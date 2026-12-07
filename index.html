@@ -661,6 +661,17 @@ a.sgcard:hover{background:var(--hover)}
 body{--k1:#3987e5;--k2:#d95926;--k3:#199e70;--k4:#c98500;--k5:#d55181;--k6:#0ca30c;--k7:#9085e9;--k8:#e66767}
 body[data-skin=clair],body[data-skin=pomme]{--k1:#2a78d6;--k2:#eb6834;--k3:#1baf7a;--k4:#eda100;--k5:#e87ba4;--k6:#008300;--k7:#6250d6;--k8:#e34948}
 .akb .bh{flex-wrap:wrap;align-items:flex-end}
+#akStep button.off{opacity:.4}
+.akopts{margin:0 0 12px;min-width:0}
+#akN{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}
+#akN::-webkit-scrollbar{display:none}
+#akN button{padding:4px 10px}
+#akCv{position:absolute;left:0;top:0;pointer-events:none}
+#akSvg{position:relative;z-index:1}
+.akhint{margin:8px 0 0;color:var(--muted);font-size:13px}
+.akg{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#tip .akq i{background:var(--ink)}
+.aknote{margin:0 0 10px;padding:10px 14px;border-radius:8px;background:var(--chip);font-size:13px;line-height:1.45}
 .akf{height:300px}
 .akl{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transition:opacity .2s}
 .akl.dash{stroke-dasharray:3 5}
@@ -1752,7 +1763,10 @@ html.calm .stobars .on i{width:100%}
     <div class="akb" id="akBox">
       <div class="bh"><div><h2>Qui monte, qui descend</h2><p class="sub" id="akSub"></p></div>
         <div class="chips" id="akStep" role="group" aria-label="Un point par"><button data-st="w" aria-pressed="false">Semaine</button><button data-st="m" aria-pressed="true">Mois</button><button data-st="y" aria-pressed="false">Année</button></div></div>
-      <div class="fig akf"><svg id="akSvg" role="group" aria-label="Courbes d'écoute de tes artistes"></svg><p class="akmsg" id="akMsg" hidden></p></div>
+      <div class="akopts" id="akNw"><div class="chips" id="akN" role="group" aria-label="Combien d'artistes afficher"><button data-n="0" aria-pressed="true">Top 5</button><button data-n="10" aria-pressed="false">Top 10</button><button data-n="100" aria-pressed="false">Top 100</button><button data-n="500" aria-pressed="false">Top 500</button><button data-n="-1" aria-pressed="false">Tous</button></div></div>
+      <p class="aknote" id="akNote" role="status" hidden></p>
+      <div class="fig akf"><canvas id="akCv" aria-hidden="true"></canvas><svg id="akSvg" role="group" aria-label="Courbes d'écoute de tes artistes"></svg><p class="akmsg" id="akMsg" hidden></p></div>
+      <p class="akhint" id="akHint" hidden></p>
       <div class="akleg" id="akLeg"></div>
       <div class="akadd" id="akAdd" hidden><input class="field" id="akQ" type="search" placeholder="Cherche un artiste" autocomplete="off" aria-label="Chercher un artiste à ajouter à la courbe"><div class="akres" id="akRes"></div></div>
       <details class="tbl"><summary>Voir les valeurs en tableau</summary><div class="scroll" id="akTab"></div></details>
@@ -2020,9 +2034,10 @@ html.calm .stobars .on i{width:100%}
 /* ================= version, nouveautés et services (page À propos) ================= */
 /* à chaque mise à jour : changer SILLON_V et ajouter une ligne en haut de SILLON_LOG.
    X refonte, Y grosse mise à jour, Z correctifs, I première version */
-const SILLON_V = '2.17.0';
+const SILLON_V = '2.18.0';
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
+  ['2.18.0', 'Y', ['Qui monte, qui descend : la courbe suit maintenant ton tri. Titres (titres différents écoutés), Albums, Fidélité (les jours où tu l\'as écouté), Ancienneté (tes écoutes cumulées depuis la toute première), Obsession (écoutes par titre), Zappés (part de morceaux zappés).', 'Nouveau choix Top 5 / Top 10 / Top 100 / Top 500 / Tous : tes 5 restent en couleur, les autres passent en gris derrière. Passe sur une courbe grise, ou touche-la, pour voir qui c\'est et sa place au classement.', 'En Année, la courbe entre deux années suit tes mois (12 mois glissants) : au milieu de chaque année, elle tombe pile sur le total de l\'année.', 'Le bouton Année marche partout : sur une période trop courte, il passe sur tout ton historique. S\'il peut vraiment pas (moins de deux années bien remplies), il est grisé et te dit pourquoi.']],
   ['2.17.0', 'Y', ['Classements : nouvelle courbe « Qui monte, qui descend ». Chaque artiste a sa courbe, qui monte quand tu l\'écoutes beaucoup et descend quand tu le lâches, semaine par semaine, mois par mois ou année par année.', 'Ça montre les 5 premiers de ton classement, sur la même période (tout l\'historique, 12 derniers mois ou celle de l\'accueil), en écoutes ou en temps selon ton tri. Touche un nom pour mettre sa courbe en avant, « + Ajouter » pour en mettre jusqu\'à 8, la croix pour en retirer.', 'Au survol (ou en touchant la courbe), t\'as la valeur de chaque artiste à cette date. Les bouts en pointillés, c\'est un mois ou une semaine pas complet (le début de ton historique, le mois en cours).']],
   ['2.16.0', 'Y', ['Récaps de saison : hiver, printemps, été et automne ont leur carte et leurs stories, comparés à la même saison l\'an d\'avant (ton été face à l\'été d\'avant, pas face au printemps), avec ta plus grosse semaine de la saison.', 'L\'icône de Sillon au choix (sur la version en ligne) : 9 icônes, dont une par thème et une faite avec la pochette de ton artiste n°\u202f1. Ça se choisit dans Toi > L\'appli, ou direct dans la fenêtre d\'installation, avant d\'ajouter Sillon à ton écran d\'accueil.', 'L\'onglet du navigateur change tout de suite. Sur l\'écran d\'accueil, l\'icône est fixée au moment où tu ajoutes Sillon : pour la changer, supprime le raccourci et rajoute-le.']],
   ['2.15.0', 'Y', ['Récaps : ton dernier mois mis en avant en haut de la page, avec où t\'en es ce mois-ci.', 'Sur les cartes : « En cours », ton mois et ta semaine record, et l\'écart avec la période d\'avant. Tous tes mois rangés par année, et tes 8 journées records de tous les temps.', 'Dans les stories : « Devine ton n°\u202f1 », les montées et descentes dans ton top, ton album, ton rythme (jours d\'écoute, série, ton heure), ta journée record et ton son en boucle, et « Pendant ce temps-là » pour la période.', 'Fini les comparaisons absurdes : une période n\'est comparée qu\'à une période d\'avant entièrement dans ton historique (adieu « +1 760 % vs 2024 »).', 'Partage : une image au format story (9:16) en plus de l\'affiche, et plus jamais de « 0 » sur l\'affiche. Glisse vers le bas pour fermer les stories.', '« Tes années » et « Sillon Wrapped » ne font plus qu\'un.']],
@@ -2111,7 +2126,7 @@ const SET_OK = { chart: ['auto', 'round', 'square', 'line', 'area', 'seg', 'note
 const SKIN_OF = { spotify: 'nuit', apple: 'pomme', ytm: 'ecarlate', deezer: 'violet' };
 const SKIN_HUE = { nuit: 141, pomme: 350, ecarlate: 352, violet: 272, clair: 141, wrapped: 252, console: 172 };
 const VIEWS = ['stats', 'profil', 'recaps', 'classements', 'predictions', 'jeux', 'guide', 'groupe', 'toi', 'suggestions', 'apropos', 'artiste'];
-const S = { view: 'stats', gran: 'week', anchor: 0, metric: 'ms', content: 'music', thr: 30, noSkip: false, cmp: true, focus: null, skin: 'nuit', rcMore: { m: false, w: false, s: false }, top: { art: 10, trk: 10, alb: 10 }, logN: 30, calYear: null, rk: { scope: 'all', sort: 'plays', dir: 'desc', n: 50, step: 'm' }, live: false, recMode: 'new', set: Object.assign({}, SET0), skinAuto: true, plat: null, setAt: 0, arName: '' };
+const S = { view: 'stats', gran: 'week', anchor: 0, metric: 'ms', content: 'music', thr: 30, noSkip: false, cmp: true, focus: null, skin: 'nuit', rcMore: { m: false, w: false, s: false }, top: { art: 10, trk: 10, alb: 10 }, logN: 30, calYear: null, rk: { scope: 'all', sort: 'plays', dir: 'desc', n: 50, step: 'm', crowd: 0 }, live: false, recMode: 'new', set: Object.assign({}, SET0), skinAuto: true, plat: null, setAt: 0, arName: '' };
 let D = null, G = null, T = null, DEMO = true, P = null, Q = null, booted = false, dataVer = 0;
 let seenT = null, seenT2 = null, seenA = null, seenL = null, stampC = 1;
 const nextStamp = k => { const b = stampC; stampC += k + 3; return b; };
@@ -2119,7 +2134,7 @@ function loadPrefs() {
   try {
     const p = JSON.parse(localStorage.getItem('sillon-prefs') || '{}');
     for (const k of ['gran', 'metric', 'content', 'thr', 'noSkip', 'cmp', 'skin', 'live', 'recMode']) if (p[k] !== undefined) S[k] = p[k];
-    if (p.rk && typeof p.rk === 'object') { if (p.rk.scope) S.rk.scope = p.rk.scope; if (p.rk.sort) S.rk.sort = p.rk.sort; if (p.rk.dir === 'asc') S.rk.dir = 'asc'; if (['w', 'm', 'y'].includes(p.rk.step)) S.rk.step = p.rk.step; }
+    if (p.rk && typeof p.rk === 'object') { if (p.rk.scope) S.rk.scope = p.rk.scope; if (p.rk.sort) S.rk.sort = p.rk.sort; if (p.rk.dir === 'asc') S.rk.dir = 'asc'; if (['w', 'm', 'y'].includes(p.rk.step)) S.rk.step = p.rk.step; if ([0, 10, 100, 500, -1].includes(p.rk.crowd)) S.rk.crowd = p.rk.crowd; }
     if (p.set && typeof p.set === 'object') for (const k in SET0) if (SET_OK[k].includes(p.set[k])) S.set[k] = p.set[k];
     S.skinAuto = typeof p.skinAuto === 'boolean' ? p.skinAuto : (p.skin === undefined || p.skin === 'nuit');
     if (['spotify', 'apple', 'ytm', 'deezer'].includes(p.plat)) S.plat = p.plat;
@@ -2134,7 +2149,7 @@ function loadPrefs() {
   if (!['new', 'deep', 'mood'].includes(S.recMode)) S.recMode = 'new';
   if (!['all', '12m', 'period'].includes(S.rk.scope)) S.rk.scope = 'all';
 }
-function savePrefs() { try { localStorage.setItem('sillon-prefs', JSON.stringify({ gran: S.gran, metric: S.metric, content: S.content, thr: S.thr, noSkip: S.noSkip, cmp: S.cmp, skin: S.skin, live: S.live, recMode: S.recMode, rk: { scope: S.rk.scope, sort: S.rk.sort, dir: S.rk.dir, step: S.rk.step }, set: S.set, skinAuto: S.skinAuto, plat: S.plat, setAt: S.setAt })); } catch (e) {} }
+function savePrefs() { try { localStorage.setItem('sillon-prefs', JSON.stringify({ gran: S.gran, metric: S.metric, content: S.content, thr: S.thr, noSkip: S.noSkip, cmp: S.cmp, skin: S.skin, live: S.live, recMode: S.recMode, rk: { scope: S.rk.scope, sort: S.rk.sort, dir: S.rk.dir, step: S.rk.step, crowd: S.rk.crowd }, set: S.set, skinAuto: S.skinAuto, plat: S.plat, setAt: S.setAt })); } catch (e) {} }
 const normT = s => norm(s).replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').replace(/\s+-\s+.*$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -3546,9 +3561,25 @@ async function estimateDisco() {
 }
 
 /* ================= qui monte, qui descend : la courbe de tes artistes (page Classements) ================= */
-/* mêmes règles que le tableau (musique seulement, une écoute = 30 s ou plus) : additionne une courbe, tu retombes sur le chiffre du tableau */
-const AK = { sel: null, ver: -1, hl: -1, open: false, rows: [], all: [], M: null };
+/* la courbe suit le tri du classement (écoutes, temps, titres, albums, fidélité, ancienneté, obsession, zappés…),
+   avec les mêmes règles que le tableau (musique seulement, une écoute = 30 s ou plus) */
+const AK = { sel: null, ver: -1, hl: -1, open: false, rows: [], all: [], M: null, note: '', py: null };
 const AK_MAX = 8;
+const fmt1 = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
+/* chaque critère : ce que dit la courbe, le format d'une valeur ; « cum » = cumulé (ça ne fait que monter) */
+const AKM = {
+  plays: { sub: 'en nombre d\'écoutes', f: v => fmtPlays(v), need: ['P'] },
+  ms: { sub: 'en temps d\'écoute', f: v => fmtDur(v), u: 'min', need: ['MS'] },
+  tracks: { sub: 'en titres différents écoutés', f: v => fmtN(v) + NS + pl(v, 'titre'), need: ['TR'] },
+  albums: { sub: 'en albums différents écoutés', f: v => fmtN(v) + NS + pl(v, 'album'), need: ['AL'] },
+  months: { sub: 'en jours où tu l\'as écouté', f: v => fmtN(v) + NS + pl(v, 'jour'), need: ['DY'] },
+  first: { sub: 'en écoutes cumulées depuis la toute première', f: v => fmtN(v) + NS + pl(v, 'écoute') + ' au total', cum: 1, need: ['P'] },
+  obs: { sub: 'en écoutes par titre', f: v => fmt1(v) + ' écoutes par titre', need: ['P', 'TR'] },
+  skip: { sub: 'en part de morceaux zappés', f: v => fmtPct(v) + ' zappés', pct: 1, need: ['SK', 'N'] },
+  rel: { sub: 'en titres découverts, cumulés', f: v => fmtN(v) + NS + pl(v, 'titre découvert', 'titres découverts'), cum: 1, need: ['NT'] },
+  cov: { sub: 'en part de sa discographie écoutée', f: v => fmtPct(v), pct: 1, cum: 1, need: ['NT'] }
+};
+const akMk = () => AKM[S.rk.sort] ? S.rk.sort : 'plays';
 /* la période : la même que celle du classement */
 function akWindow() {
   const sc = S.rk.scope, [a, b] = sc === 'all' ? [D.firstDay, D.lastDay + 1] : sc === '12m' ? [D.lastDay - 364, D.lastDay + 1] : range(S.gran, S.anchor);
@@ -3583,7 +3614,7 @@ function akBuckets(st, r0, r1) {
 }
 /* le pas affiché : ton choix s'il a au moins deux points, sinon le plus proche qui marche */
 function akStep(r0, r1) {
-  const av = {}; for (const k of ['w', 'm', 'y']) { const B = akBuckets(k, r0, r1); av[k] = !!B && B.n >= 2; }
+  const av = {}; for (const k of ['w', 'm', 'y']) av[k] = !!akBuckets(k, r0, r1);
   return { av, st: av[S.rk.step] ? S.rk.step : ['m', 'w', 'y'].find(k => av[k]) || null };
 }
 function akLab(B, i) {
@@ -3594,50 +3625,125 @@ function akPart(B, i) {
   const a = B.s(i) < B.lo ? 'à partir du ' + fmtDay(B.lo) : '', b = B.s(i + 1) > B.hi ? 'jusqu\'au ' + fmtDay(B.hi - 1) : '';
   return 'Incomplet : ' + [a, b].filter(Boolean).join(', ');
 }
-const akFmt = (v, plays) => plays ? fmtPlays(v) : fmtDur(v);
-/* qui est sur la courbe : les 5 premiers du classement (ou les plus écoutés, si ce classement est vide), ou ta sélection ;
+/* qui est en couleur : les 5 premiers du classement (ou les plus écoutés, si ce classement est vide), ou ta sélection ;
    la couleur suit l'artiste, pas son rang */
 const akBase = () => AK.rows.length ? AK.rows : AK.all;
 function akSel() {
   if (AK.sel && AK.ver !== dataVer) AK.sel = null;
   return AK.sel || akBase().slice(0, 5).map((r, c) => ({ a: r.a, c }));
 }
+function akSet(list) { AK.sel = list; AK.ver = dataVer; }
 /* tous les artistes écoutés sur la période, par écoutes : pour la recherche, et quand le classement choisi est vide */
 function akAll() { const so = S.rk.sort; S.rk.sort = 'plays'; try { return rankData(); } finally { S.rk.sort = so; } }
-function akSet(list) { AK.sel = list; AK.ver = dataVer; }
-function akCalc(sel, B, plays) {
-  const key = [dataVer, B.st, B.n, B.lo, B.hi, plays, sel.map(x => x.a).join(',')].join('|');
+
+/* les valeurs : une ligne par artiste (en couleur d'abord, puis en gris), une case par semaine, mois ou année (V),
+   et les points de la courbe (F) : les mêmes, sauf en Année (un point par mois, sur 12 mois glissants) et pour les cumuls (au bout de chaque case) */
+function akCalc(ids, nc, B, mk) {
+  const key = [dataVer, mk, B.st, B.n, B.lo, B.hi, nc, ids.join(',')].join('|');
   if (AK.M && AK.M.key === key) return AK.M;
-  const vals = sel.map(() => new Float64Array(B.n)), slot = new Int8Array(D.na).fill(-1);
-  sel.forEach((x, j) => { slot[x.a] = j; });
-  for (let i = lb(D.day, B.lo), i1 = lb(D.day, B.hi); i < i1; i++) {
-    const t = D.k[i]; if (D.tk[t] !== 0) continue;
-    const j = slot[D.ta[t]]; if (j < 0) continue;
-    const m = D.m[i]; if (plays && m < 30000) continue;
-    vals[j][B.ix(D.day[i], D.mon[i])] += plays ? 1 : m;
+  const K = ids.length, n = B.n, Md = AKM[mk], yr = B.st === 'y', cum = !!Md.cum, need = Md.need;
+  const slot = new Int32Array(D.na).fill(-1); ids.forEach((a, j) => { slot[a] = j; });
+  const m0 = yr ? monSerial(B.s(0)) : 0, NM = yr ? 12 * n : 0, A = {}, Am = {};
+  for (const k of need) { A[k] = new Float64Array(K * n); if (yr && k !== 'TR' && k !== 'AL') Am[k] = new Float64Array(K * NM); }
+  const LT = yr && A.TR ? Array.from({ length: NM }, () => []) : null, LA = yr && A.AL ? Array.from({ length: NM }, () => []) : null;
+  const nt = D.ta.length, seenT = A.TR ? new Int32Array(nt) : null, seenA = A.AL ? new Map() : null, lastD = A.DY ? new Int32Array(K).fill(-1) : null, ever = A.NT ? new Uint8Array(nt) : null;
+  const base = new Float64Array(K), i0 = lb(D.day, B.lo), i1 = lb(D.day, B.hi);
+  /* les cumuls partent de tout ce qui précède la période */
+  if (cum) for (let i = 0; i < i0; i++) {
+    const t = D.k[i]; if (D.tk[t] !== 0 || D.m[i] < 30000) continue; const j = slot[D.ta[t]]; if (j < 0) continue;
+    if (mk === 'first') base[j]++; else if (!ever[t]) { ever[t] = 1; base[j]++; }
   }
-  return (AK.M = { key, B, vals, sel, plays });
+  for (let i = i0; i < i1; i++) {
+    const t = D.k[i]; if (D.tk[t] !== 0) continue; const j = slot[D.ta[t]]; if (j < 0) continue;
+    const m = D.m[i], b = B.ix(D.day[i], D.mon[i]), q = j * n + b, mo = yr ? D.mon[i] - m0 : 0, qm = j * NM + mo;
+    if (A.N) { const s = D.f[i] & 1; A.N[q]++; A.SK[q] += s; if (yr) { Am.N[qm]++; Am.SK[qm] += s; } }
+    if (A.MS) { A.MS[q] += m; if (yr) Am.MS[qm] += m; }
+    if (m < 30000) continue;
+    if (A.P) { A.P[q]++; if (yr) Am.P[qm]++; }
+    if (A.DY && lastD[j] !== D.day[i]) { lastD[j] = D.day[i]; A.DY[q]++; if (yr) Am.DY[qm]++; }
+    if (A.TR) { if (seenT[t] !== b + 1) { seenT[t] = b + 1; A.TR[q]++; } if (yr) LT[mo].push(j, t); }
+    if (A.AL) { const l = D.tl[t]; if (l) { const k = j * 1e7 + l; if (seenA.get(k) !== b + 1) { seenA.set(k, b + 1); A.AL[q]++; } if (yr) LA[mo].push(j, l); } }
+    if (A.NT && !ever[t]) { ever[t] = 1; A.NT[q]++; if (yr) Am.NT[qm]++; }
+  }
+  const disco = Prefs.data.disco, rel = mk === 'cov' ? ids.map(a => { const d = disco[norm(D.artists[a])]; return d && d.titres > 0 ? d.titres : 0; }) : null;
+  const val = (j, P, TR, SK, N, X) => mk === 'obs' ? (P >= 5 ? P / TR : NaN) : mk === 'skip' ? (N >= 5 ? SK / N : NaN) : mk === 'cov' ? (rel[j] ? Math.min(1, X / rel[j]) : NaN) : X;
+  /* les cases */
+  const V = new Float32Array(K * n), main = { plays: 'P', ms: 'MS', months: 'DY', tracks: 'TR', albums: 'AL', first: 'P', rel: 'NT', cov: 'NT', obs: 'P', skip: 'N' }[mk];
+  for (let j = 0; j < K; j++) {
+    let c = base[j];
+    for (let b = 0; b < n; b++) {
+      const q = j * n + b, x = cum ? (c += A[main][q]) : A[main][q];
+      V[q] = val(j, A.P ? A.P[q] : 0, A.TR ? A.TR[q] : 0, A.SK ? A.SK[q] : 0, A.N ? A.N[q] : 0, x);
+    }
+  }
+  /* les points de la courbe */
+  let S2, FX, FP, F;
+  if (!yr && !cum) { S2 = n; FX = Array.from({ length: n }, (_, i) => (B.s(i) + B.s(i + 1)) / 2); FP = B.part.map(Number); F = V; }
+  else if (!yr) {
+    S2 = n + 1; FX = [B.lo].concat(Array.from({ length: n }, (_, i) => Math.min(B.s(i + 1), B.hi))); FP = new Array(S2).fill(0); F = new Float32Array(K * S2);
+    for (let j = 0; j < K; j++) { F[j * S2] = val(j, 0, 0, 0, 0, base[j]); for (let i = 0; i < n; i++) F[j * S2 + i + 1] = V[j * n + i]; }
+  } else if (!cum) {
+    /* en Année : 12 mois glissants, un point par mois ; au milieu de chaque année, le point tombe pile sur le total de l'année */
+    S2 = 12 * (n - 1) + 1; FX = []; FP = [];
+    for (let s = 0; s < S2; s++) { FX.push(monStart(m0 + s + 6)); FP.push(monStart(m0 + s) < B.lo || monStart(m0 + s + 12) > B.hi ? 1 : 0); }
+    const roll = X => { const o = new Float64Array(K * S2); for (let j = 0; j < K; j++) { let w = 0; for (let mo = 0; mo < 12; mo++) w += X[j * NM + mo]; o[j * S2] = w; for (let s = 1; s < S2; s++) { w += X[j * NM + s + 11] - X[j * NM + s - 1]; o[j * S2 + s] = w; } } return o; };
+    const rollD = (L, mul) => {
+      const o = new Float64Array(K * S2), cnt = new Map(), dist = new Int32Array(K);
+      const add = (mo, d) => { const a = L[mo]; for (let q = 0; q < a.length; q += 2) { const j = a[q], k = j * mul + a[q + 1], c = (cnt.get(k) || 0) + d; if (c) cnt.set(k, c); else cnt.delete(k); if (d > 0 && c === 1) dist[j]++; else if (d < 0 && !c) dist[j]--; } };
+      for (let mo = 0; mo < 12; mo++) add(mo, 1);
+      for (let s = 0; s < S2; s++) { if (s) { add(s - 1, -1); add(s + 11, 1); } for (let j = 0; j < K; j++) o[j * S2 + s] = dist[j]; }
+      return o;
+    };
+    const R = {}; for (const k of need) R[k] = k === 'TR' ? rollD(LT, nt) : k === 'AL' ? rollD(LA, 1e7) : roll(Am[k]);
+    F = new Float32Array(K * S2);
+    for (let j = 0; j < K; j++) for (let s = 0; s < S2; s++) { const q = j * S2 + s; F[q] = val(j, R.P ? R.P[q] : 0, R.TR ? R.TR[q] : 0, R.SK ? R.SK[q] : 0, R.N ? R.N[q] : 0, R[main][q]); }
+  } else {
+    /* un cumul en Année : sa valeur au début de chaque mois */
+    FX = [B.lo]; for (let s = 1; s < NM; s++) { const d = monStart(m0 + s); if (d > B.lo && d < B.hi) FX.push(d); } FX.push(B.hi);
+    S2 = FX.length; FP = new Array(S2).fill(0); F = new Float32Array(K * S2); const X = Am[main];
+    for (let j = 0; j < K; j++) {
+      let c = base[j], mo = 0;
+      for (let s = 0; s < S2; s++) { const lim = s === S2 - 1 ? NM : monSerial(FX[s]) - m0; while (mo < lim) c += X[j * NM + mo++]; F[j * S2 + s] = val(j, 0, 0, 0, 0, c); }
+    }
+  }
+  return (AK.M = { key, B, V, F, FX, FP, S: S2, ids, nc, mk, cum, yr, m0 });
 }
+
 function renderAk(rowsD) {
   const box = $('#akBox'); if (!box) return;
   if (rowsD) { AK.rows = rowsD; AK.all = S.rk.sort === 'plays' ? rowsD : akAll(); }
-  const [r0, r1] = akWindow(), { av, st } = akStep(r0, r1), plays = S.rk.sort === 'plays';
-  $$('#akStep button').forEach(b => { const k = b.dataset.st; b.disabled = !av[k]; b.setAttribute('aria-pressed', String(k === st)); b.title = av[k] ? '' : k === 'y' ? 'Il faut au moins deux années dans la période' : 'Période trop courte'; });
-  const sel = akSel(), svg = $('#akSvg'), msg = $('#akMsg'), B = st ? akBuckets(st, r0, r1) : null;
+  const [r0, r1] = akWindow(), { av, st } = akStep(r0, r1), mk = akMk(), Md = AKM[mk];
+  /* un pas sans assez de points ici marche quand même (il passe sur tout l'historique) ; grisé seulement si même tout l'historique suffit pas */
+  const avAll = S.rk.scope === 'all' ? av : akStep(D.firstDay, D.lastDay + 1).av;
+  $$('#akStep button').forEach(b => { const k = b.dataset.st, dead = !av[k] && !avAll[k]; b.classList.toggle('off', dead); b.setAttribute('aria-disabled', String(dead)); b.setAttribute('aria-pressed', String(k === st)); });
+  const note = $('#akNote'); note.textContent = AK.note; note.hidden = !AK.note; AK.note = '';
+  const sel = akSel(), base = akBase(), tot = base.length, svg = $('#akSvg'), msg = $('#akMsg'), B = st ? akBuckets(st, r0, r1) : null;
   if (AK.hl >= 0 && !sel.some(x => x.a === AK.hl)) AK.hl = -1;
+  /* les autres en gris : top 10, 100, 500 ou tous */
+  const want = S.rk.crowd || 0, N = want === 0 ? 0 : want < 0 || want >= tot ? tot : want;
+  $('#akNw').hidden = tot <= 5;
+  $$('#akN button').forEach(b => {
+    const v = +b.dataset.n; b.hidden = v > 0 && v >= tot;
+    if (v === 0) b.textContent = AK.sel ? 'Ta sélection' : 'Top 5';
+    b.setAttribute('aria-pressed', String(v === 0 ? N === 0 : v < 0 ? N > 0 && N >= tot : N > 0 && N < tot && v === want));
+  });
+  const have = new Set(sel.map(x => x.a)), crowd = N ? base.slice(0, N).map(r => r.a).filter(a => !have.has(a)) : [];
   const sc = S.rk.scope, win = B && B.cut ? 'sur tes 2 dernières années' : sc === 'all' ? 'depuis le début de ton historique' : sc === '12m' ? 'sur les 12 derniers mois' : 'sur ' + periodText(S.gran, ...range(S.gran, S.anchor)).toLowerCase();
-  const who = AK.sel ? (sel.length > 1 ? 'Tes artistes choisis' : 'Ton artiste choisi') : !AK.rows.length ? (sel.length > 1 ? `Tes ${sel.length} artistes les plus écoutés` : 'Ton artiste le plus écouté') : sel.length > 1 ? `Les ${sel.length} premiers du classement` : 'Le premier du classement';
-  $('#akSub').textContent = st ? `${who}, ${{ w: 'semaine par semaine', m: 'mois par mois', y: 'année par année' }[st]} ${win}, en ${plays ? 'nombre d\'écoutes' : 'temps d\'écoute'}.` : '';
-  const say = t => { msg.textContent = t; msg.hidden = false; fig(svg, () => { svg.innerHTML = ''; }); $('#akTab').innerHTML = ''; };
+  const who = AK.sel ? (sel.length > 1 ? 'Tes artistes choisis' : sel.length ? 'Ton artiste choisi' : 'Tous les autres') : !AK.rows.length ? (sel.length > 1 ? `Tes ${sel.length} artistes les plus écoutés` : 'Ton artiste le plus écouté') : sel.length > 1 ? `Les ${sel.length} premiers du classement` : 'Le premier du classement';
+  $('#akSub').textContent = st ? `${who}, ${{ w: 'semaine par semaine', m: 'mois par mois', y: 'année par année' }[st]} ${win}, ${Md.sub}.` : '';
+  const hint = $('#akHint'); hint.hidden = !crowd.length;
+  hint.textContent = crowd.length ? (N >= tot ? `En gris : tous les artistes du classement (${fmtN(tot)}).` : `En gris : les ${fmtN(N)} premiers du classement.`) + ' Passe sur une courbe grise, ou touche-la, pour voir qui c\'est.' : '';
+  const say = t => { msg.textContent = t; msg.hidden = false; fig(svg, () => { svg.innerHTML = ''; akCanvas(null); }); $('#akTab').innerHTML = ''; };
   msg.hidden = true;
   if (!AK.all.length) say('Rien à montrer sur cette période.');
   else if (!B) say('Période trop courte pour une courbe : prends-en une d\'au moins deux semaines.');
-  else if (!sel.length) say('Ajoute un artiste pour voir sa courbe.');
+  else if (!sel.length && !crowd.length) say('Ajoute un artiste pour voir sa courbe.');
   else {
-    const M = akCalc(sel, B, plays);
-    svg.setAttribute('aria-label', `Courbes d'écoute ${{ w: 'par semaine', m: 'par mois', y: 'par année' }[st]} : ${sel.map(x => D.artists[x.a]).join(', ')}`);
+    const M = akCalc(sel.map(x => x.a).concat(crowd), sel.length, B, mk);
+    M.sel = sel; M.rank = new Map(base.map((r, k) => [r.a, k + 1]));
+    svg.setAttribute('aria-label', `Courbes ${{ w: 'par semaine', m: 'par mois', y: 'par année' }[st]}, ${Md.sub} : ${sel.map(x => D.artists[x.a]).join(', ')}`);
     fig(svg, () => drawAk(svg, M));
-    $('#akTab').innerHTML = `<table><thead><tr><th>Période</th>${sel.map(x => `<th class="n">${esc(D.artists[x.a])}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: B.n }, (_, i) => `<tr><td>${esc(akLab(B, i))}${B.part[i] ? ' (incomplet)' : ''}</td>${M.vals.map(v => `<td class="n">${esc(plays ? fmtN(v[i]) : fmtDur(v[i]))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('#akTab').innerHTML = sel.length ? `<table><thead><tr><th>Période</th>${sel.map(x => `<th class="n">${esc(D.artists[x.a])}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: B.n }, (_, i) => `<tr><td>${esc(M.cum ? 'Au ' + fmtDay(Math.min(B.s(i + 1), B.hi) - 1) : akLab(B, i) + (B.part[i] ? ' (incomplet)' : ''))}</td>${sel.map((x, j) => { const v = M.V[j * B.n + i]; return `<td class="n">${esc(Number.isFinite(v) ? Md.f(v) : '–')}</td>`; }).join('')}</tr>`).join('')}</tbody></table>` : '';
   }
   const can = sel.length < AK_MAX && AK.all.length > sel.length;
   if (!can) AK.open = false;
@@ -3650,32 +3756,63 @@ function renderAk(rowsD) {
 /* ajouter un artiste : ceux écoutés sur la période, d'abord ce qui commence par ta recherche */
 function akFind() {
   const box = $('#akRes'); if (!box) return;
-  const q = normT($('#akQ').value || ''), have = new Set(akSel().map(x => x.a)), row = new Map(AK.all.map(r => [r.a, r])), plays = S.rk.sort === 'plays';
+  const q = normT($('#akQ').value || ''), have = new Set(akSel().map(x => x.a)), row = new Map(AK.all.map(r => [r.a, r]));
   const ids = q ? findIn(findIndex().a, q, i => { const r = row.get(i); return r ? r.p : -1; }, 60).filter(a => row.has(a) && !have.has(a)).slice(0, 6)
     : akBase().filter(r => !have.has(r.a)).slice(0, 6).map(r => r.a);
-  box.innerHTML = ids.length ? ids.map(a => `<button class="akri" data-akpick="${a}">${covA(a)}<span><b>${esc(D.artists[a])}</b><small>${esc(akFmt(plays ? row.get(a).p : row.get(a).ms, plays))} sur la période</small></span></button>`).join('')
+  box.innerHTML = ids.length ? ids.map(a => `<button class="akri" data-akpick="${a}">${covA(a)}<span><b>${esc(D.artists[a])}</b><small>${esc(fmtPlays(row.get(a).p))} sur la période</small></span></button>`).join('')
     : `<p class="small">${q ? 'Aucun artiste écouté sur cette période ne correspond.' : 'Plus personne à ajouter.'}</p>`;
+}
+/* les courbes grises, sur un canevas sous le dessin (des milliers de courbes, ça reste fluide) */
+function akCanvas(job) {
+  const cv = $('#akCv'); if (!cv) return;
+  const g = cv.getContext('2d'), W = cv.parentElement.clientWidth, H = cv.parentElement.clientHeight, dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  if (!job) return;
+  const { F, S2, from, to, X, y, n } = job;
+  g.strokeStyle = getComputedStyle(cv).getPropertyValue('--ink').trim() || '#fff'; g.lineWidth = 1; g.lineJoin = 'round';
+  g.globalAlpha = n <= 10 ? 0.45 : n <= 100 ? 0.25 : n <= 500 ? 0.14 : 0.08;
+  for (let j = from; j < to; j++) {
+    g.beginPath(); let pen = false;
+    for (let s = 0; s < S2; s++) { const v = F[j * S2 + s]; if (!Number.isFinite(v)) { pen = false; continue; } const yy = y(v); if (pen) g.lineTo(X[s], yy); else { g.moveTo(X[s], yy); pen = true; } }
+    g.stroke();
+  }
+  g.globalAlpha = 1;
 }
 function drawAk(svg, M) {
   const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
-  const { B, vals, sel, plays } = M, n = B.n, narrow = W < 520;
-  const cv = vals.map(a => plays ? Array.from(a) : Array.from(a, v => v / 6e4));
-  let max = 0; for (const a of cv) for (const v of a) if (v > max) max = v;
-  const tk = ticks(max, narrow ? 3 : 4, plays ? '' : 'min');
-  const mL = Math.max(narrow ? 40 : 52, Math.round(Math.max(...tk.t.map(t => tk.f(t).length)) * 6.6 + 14)), mR = 12, mT = 12, mB = 26;
-  const pw = W - mL - mR, ph = H - mT - mB, y0 = mT + ph, band = pw / n, cx = i => mL + i * band + band / 2, y = v => y0 - (v / tk.top) * ph;
+  const { B, V, F, FX, FP, S: S2, ids, nc, mk, cum, yr, m0, sel, rank } = M, n = B.n, K = ids.length, Md = AKM[mk], narrow = W < 520;
+  const conv = Md.u === 'min' ? 1 / 6e4 : Md.pct ? 100 : 1;
+  let max = 0; for (let q = 0; q < F.length; q++) if (F[q] > max) max = F[q];
+  const tk = ticks(max * conv, narrow ? 3 : 4, Md.u === 'min' ? 'min' : ''), tf = Md.pct ? t => fmtN(t) + NB + '%' : tk.f;
+  const mL = Math.max(narrow ? 40 : 52, Math.round(Math.max(...tk.t.map(t => tf(t).length)) * 6.6 + 14)), mR = 12, mT = 12, mB = 26;
+  const pw = W - mL - mR, ph = H - mT - mB, y0 = mT + ph, band = pw / n, cx = i => mL + i * band + band / 2, y = v => y0 - (v * conv / tk.top) * ph;
+  /* la place d'une date : dans la bande de sa case, au prorata des jours */
+  const xAt = d => { let i = 0; while (i < n - 1 && B.s(i + 1) <= d) i++; return mL + (i + Math.min(1, Math.max(0, (d - B.s(i)) / (B.s(i + 1) - B.s(i))))) * band; };
+  const X = FX.map(xAt);
+  /* où tombe la ligne verticale pour chaque case : au bout de la case pour un cumul, au milieu de l'année (le point de l'année), sinon au milieu */
+  const XC = Array.from({ length: n }, (_, i) => xAt(cum ? Math.min(B.s(i + 1), B.hi) : yr ? monStart(m0 + 12 * i + 6) : (B.s(i) + B.s(i + 1)) / 2));
   let s = '';
-  for (const t of tk.t) { const yy = Math.round(y(t)) + 0.5; if (t === 0 || S.set.grid) s += `<line class="${t === 0 ? 'bl' : 'gl'}" x1="${mL}" x2="${W - mR}" y1="${yy}" y2="${yy}"/>`; s += `<text x="${mL - 8}" y="${yy}" dy="0.32em" text-anchor="end">${esc(tk.f(t))}</text>`; }
-  /* les courbes : celle mise en avant par-dessus, puis le n° 1 au-dessus des autres ; les cases incomplètes en pointillés */
+  for (const t of tk.t) { const yy = Math.round(y0 - (t / tk.top) * ph) + 0.5; if (t === 0 || S.set.grid) s += `<line class="${t === 0 ? 'bl' : 'gl'}" x1="${mL}" x2="${W - mR}" y1="${yy}" y2="${yy}"/>`; s += `<text x="${mL - 8}" y="${yy}" dy="0.32em" text-anchor="end">${esc(tf(t))}</text>`; }
+  akCanvas(K > nc ? { F, S2, from: nc, to: K, X, y, n: K - nc } : null);
+  /* une courbe : des morceaux sans trou, en pointillés là où une case est incomplète */
+  const curve = (j, cls, st, attr = '') => {
+    let o = '', run = [];
+    const flush = () => {
+      if (run.length === 1) o += `<circle class="${cls}"${attr} cx="${f1(X[run[0]])}" cy="${f1(y(F[j * S2 + run[0]]))}" r="2.5" style="fill:${st}"/>`;
+      else if (run.length > 1) {
+        const pts = run.map(q => [X[q], y(F[j * S2 + q])]), sg = monoSegs(pts), dz = k => FP[run[k]] || FP[run[k + 1]] ? 1 : 0;
+        let k = 0;
+        while (k < sg.length) { const dash = dz(k); let e = k; while (e + 1 < sg.length && dz(e + 1) === dash) e++; o += `<path class="${cls}${dash ? ' dash' : ''}"${attr} style="stroke:${st}" d="M${f1(pts[k][0])},${f1(pts[k][1])}${sg.slice(k, e + 1).join('')}"/>`; k = e + 1; }
+      }
+      run = [];
+    };
+    for (let q = 0; q < S2; q++) { if (Number.isFinite(F[j * S2 + q])) run.push(q); else flush(); }
+    flush(); return o;
+  };
   const dimOf = x => AK.hl >= 0 && x.a !== AK.hl ? ' dim' : '';
   const order = sel.map((x, j) => j).sort((p, q) => (sel[p].a === AK.hl) - (sel[q].a === AK.hl) || q - p);
-  const a0 = B.part[0] ? 1 : 0, b0 = B.part[n - 1] ? n - 2 : n - 1;
-  for (const j of order) {
-    const x = sel[j], pts = cv[j].map((v, i) => [cx(i), y(v)]), sg = monoSegs(pts), st = `stroke:var(--k${x.c + 1})`, dm = dimOf(x), at = i => `M${f1(pts[i][0])},${f1(pts[i][1])}`;
-    if (b0 > a0) s += `<path class="akl${dm}" data-a="${x.a}" style="${st}" d="${at(a0)}${sg.slice(a0, b0).join('')}"/>`;
-    if (B.part[0]) s += `<path class="akl dash${dm}" data-a="${x.a}" style="${st}" d="${at(0)}${sg[0]}"/>`;
-    if (B.part[n - 1] && !(n === 2 && B.part[0])) s += `<path class="akl dash${dm}" data-a="${x.a}" style="${st}" d="${at(n - 2)}${sg[n - 2]}"/>`;
-  }
+  for (const j of order) s += curve(j, 'akl' + dimOf(sel[j]), `var(--k${sel[j].c + 1})`, ` data-a="${sel[j].a}"`);
   /* l'axe du temps : les années d'abord, puis les trimestres, puis tous les mois, seulement si tout le niveau tient */
   const cand = [];
   for (let i = 0; i < n; i++) {
@@ -3683,36 +3820,66 @@ function drawAk(svg, M) {
     if (B.st === 'w' && i && ymd(B.s(i - 1))[1] === mm) continue;
     cand.push([i, B.st === 'y' || mm === 0 ? String(yy) : MO[mm], B.st === 'y' || mm === 0 ? 2 : mm % 3 === 0 ? 1 : 0]);
   }
-  const cw = 7, fit = lv => { const pl = []; for (const [i, l, p] of cand) { if (p < lv) continue; const hw = l.length * cw / 2, x = clamp(cx(i), mL + hw, W - mR - hw); if (pl.some(q => Math.abs(q[0] - x) < q[1] + hw + 10)) return null; pl.push([x, hw, l]); } return pl; };
-  const lab = fit(0) || fit(1) || fit(2) || (() => { const pl = []; for (const [i, l, p] of cand) { if (p < 2) continue; const hw = l.length * cw / 2, x = clamp(cx(i), mL + hw, W - mR - hw); if (!pl.some(q => Math.abs(q[0] - x) < q[1] + hw + 10)) pl.push([x, hw, l]); } return pl; })();
-  for (const [x, , l] of lab) s += `<text x="${f1(x)}" y="${H - 6}" text-anchor="middle">${esc(l)}</text>`;
-  /* le survol : une ligne verticale qui suit le doigt, et la valeur de chaque artiste à cette date */
+  const cw = 7, place = (lv, strict) => { const pl2 = []; for (const [i, l, p] of cand) { if (p < lv) continue; const hw = l.length * cw / 2, x = clamp(cx(i), mL + hw, W - mR - hw); if (pl2.some(q => Math.abs(q[0] - x) < q[1] + hw + 10)) { if (strict) return null; continue; } pl2.push([x, hw, l]); } return pl2; };
+  for (const [x, , l] of place(0, 1) || place(1, 1) || place(2, 1) || place(2, 0)) s += `<text x="${f1(x)}" y="${H - 6}" text-anchor="middle">${esc(l)}</text>`;
+  /* le survol : la ligne verticale, la valeur de chaque artiste en couleur, et la courbe grise la plus proche du doigt */
+  const head = i => cum ? 'Au ' + fmtDay(Math.min(B.s(i + 1), B.hi) - 1) : akLab(B, i);
+  const ratio = mk === 'obs' || mk === 'skip';
+  const fmtV = v => Number.isFinite(v) ? (v > 0 || cum || ratio ? Md.f(v) : 'Pas écouté') : 'Pas assez d\'écoutes';
+  const near = i => {
+    if (K <= nc || AK.py == null) return -1;
+    let best = -1, bd = 18; for (let j = nc; j < K; j++) { const v = V[j * n + i]; if (!Number.isFinite(v)) continue; const d = Math.abs(y(v) - AK.py); if (d < bd) { bd = d; best = j; } }
+    if (best < 0) return -1;
+    for (let j = 0; j < nc; j++) { const v = V[j * n + i]; if (Number.isFinite(v) && Math.abs(y(v) - AK.py) < bd) return -1; }
+    return best;
+  };
   const tips = [];
   for (let i = 0; i < n; i++) {
-    const rows = sel.map((x, j) => [x, vals[j][i]]).sort((p, q) => q[1] - p[1]);
-    tips[i] = `<b>${esc(akLab(B, i))}</b>` + rows.map(([x, v]) => `<span class="akt"><i style="background:var(--k${x.c + 1})"></i><b>${esc(v > 0 ? akFmt(v, plays) : 'Pas écouté')}</b><span>${esc(D.artists[x.a])}</span></span>`).join('') + (B.part[i] ? `<span>${esc(akPart(B, i))}</span>` : '');
-    const aria = akLab(B, i) + ' : ' + rows.map(([x, v]) => D.artists[x.a] + ' ' + (v > 0 ? akFmt(v, plays) : 'pas écouté')).join(', ');
+    const rows = sel.map((x, j) => [x, V[j * n + i]]).sort((p, q) => (Number.isFinite(q[1]) ? q[1] : -1) - (Number.isFinite(p[1]) ? p[1] : -1));
+    tips[i] = `<b>${esc(head(i))}</b>` + rows.map(([x, v]) => `<span class="akt"><i style="background:var(--k${x.c + 1})"></i><b>${esc(fmtV(v))}</b><span>${esc(D.artists[x.a])}</span></span>`).join('') + (!cum && B.part[i] ? `<span>${esc(akPart(B, i))}</span>` : '');
+    const aria = head(i) + ' : ' + rows.map(([x, v]) => D.artists[x.a] + ' ' + fmtV(v)).join(', ');
     s += `<rect class="hit" data-i="${i}" x="${f1(mL + i * band)}" y="${mT}" width="${f1(band)}" height="${ph}" tabindex="0" role="img" aria-label="${esc(aria)}"/>`;
   }
   s += '<g class="akhv"></g>';
   svg.innerHTML = s;
-  svg._tip = i => tips[i]; svg._click = null;
+  svg._tip = i => { const g = near(i); return tips[i] + (g >= 0 ? `<span class="akt akq"><i></i><b>${esc(fmtV(V[g * n + i]))}</b><span>${esc(D.artists[ids[g]])}${rank.get(ids[g]) ? ' · n°' + NS + rank.get(ids[g]) : ''}</span></span>` : ''); };
+  svg._click = null;
   svg._hov = i => {
     const g = svg.querySelector('.akhv'); if (!g) return;
     if (i < 0 || i >= n) { g.innerHTML = ''; return; }
-    let h = `<line class="akcr" x1="${f1(cx(i))}" x2="${f1(cx(i))}" y1="${mT}" y2="${y0}"/>`;
-    for (const j of order) h += `<circle class="akd${dimOf(sel[j])}" cx="${f1(cx(i))}" cy="${f1(y(cv[j][i]))}" r="4" style="fill:var(--k${sel[j].c + 1})"/>`;
+    const x = f1(XC[i]), gj = near(i);
+    let h = `<line class="akcr" x1="${x}" x2="${x}" y1="${mT}" y2="${y0}"/>`;
+    if (gj >= 0) h += curve(gj, 'akg', 'var(--ink)') + `<circle class="akd" cx="${x}" cy="${f1(y(V[gj * n + i]))}" r="4" style="fill:var(--ink)"/>`;
+    for (const j of order) { const v = V[j * n + i]; if (Number.isFinite(v)) h += `<circle class="akd${dimOf(sel[j])}" cx="${x}" cy="${f1(y(v))}" r="4" style="fill:var(--k${sel[j].c + 1})"/>`; }
     g.innerHTML = h;
   };
   bindChart(svg);
-  /* au clavier aussi : la ligne verticale et les points suivent la date sélectionnée */
-  if (!svg._akf) { svg._akf = true; svg.addEventListener('focusin', e => { const h = e.target.closest('[data-i]'); if (h) svg._hov?.(+h.dataset.i); }); svg.addEventListener('focusout', () => svg._hov?.(-1)); }
+}
+/* le pas choisi : pas assez de points sur la période du classement → on passe sur tout l'historique ; pas assez même là → on dit pourquoi */
+function akPickStep(k) {
+  const [r0, r1] = akWindow(), N = { w: 'de semaines', m: 'de mois', y: 'd\'années' }[k];
+  S.rk.step = k;
+  if (!akStep(r0, r1).av[k]) {
+    if (S.rk.scope !== 'all' && akStep(D.firstDay, D.lastDay + 1).av[k]) {
+      S.rk.scope = 'all'; S.rk.n = 50; savePrefs();
+      AK.note = `Pas assez ${N} sur cette période : la courbe et le classement passent sur tout ton historique.`;
+      renderRank(); return;
+    }
+    const [y0, m0] = ymd(D.firstDay), [y1, m1] = ymd(D.lastDay);
+    AK.note = k === 'y' ? `Pour une courbe par année, il faut au moins deux années bien remplies, et ton historique va de ${MOL[m0]} ${y0} à ${MOL[m1]} ${y1}.` + (D.lastDay - D.firstDay < 400 ? ' Si t\'as importé que ta dernière année Spotify, importe ton historique de streaming étendu pour avoir toutes les autres.' : '')
+      : `Ton historique est encore trop court pour une courbe par ${k === 'w' ? 'semaine' : 'mois'}.`;
+  }
+  savePrefs(); renderAk();
 }
 function wireAk() {
   const box = $('#akBox'); if (!box) return;
+  /* la hauteur du doigt sur le dessin, pour trouver la courbe grise la plus proche (avant le survol commun des graphiques) */
+  const svg = $('#akSvg'), py = e => { AK.py = e.clientY - svg.getBoundingClientRect().top; };
+  svg.addEventListener('pointermove', py); svg.addEventListener('pointerdown', py); svg.addEventListener('pointerleave', () => { AK.py = null; });
   box.addEventListener('click', e => {
     const t = e.target;
-    const sb = t.closest('#akStep button'); if (sb) { if (!sb.disabled) { S.rk.step = sb.dataset.st; savePrefs(); renderAk(); } return; }
+    const sb = t.closest('#akStep button'); if (sb) { akPickStep(sb.dataset.st); return; }
+    const nb2 = t.closest('#akN button'); if (nb2) { S.rk.crowd = +nb2.dataset.n; savePrefs(); renderAk(); return; }
     const h = t.closest('[data-akh]'); if (h) { const a = +h.dataset.akh; AK.hl = AK.hl === a ? -1 : a; renderAk(); $(`[data-akh="${a}"]`)?.focus(); return; }
     const x = t.closest('[data-akx]'); if (x) { const a = +x.dataset.akx; akSet(akSel().filter(s => s.a !== a)); renderAk(); ($('#akLeg .akn') || $('#akLeg [data-akadd]'))?.focus(); return; }
     if (t.closest('[data-akadd]')) { AK.open = !AK.open; renderAk(); if (AK.open) $('#akQ').focus(); return; }
@@ -3728,6 +3895,9 @@ function wireAk() {
     if (e.key === 'Escape') { e.preventDefault(); AK.open = false; renderAk(); $('#akLeg [data-akadd]')?.focus(); }
     else if (e.key === 'Enter') { const f = $('#akRes [data-akpick]'); if (f) { e.preventDefault(); f.click(); } }
   });
+  /* au clavier aussi : la ligne verticale et les points suivent la date sélectionnée */
+  svg.addEventListener('focusin', e => { const h = e.target.closest('[data-i]'); if (h) svg._hov?.(+h.dataset.i); });
+  svg.addEventListener('focusout', () => svg._hov?.(-1));
 }
 /* ================= jeux ================= */
 const GAMES = [
