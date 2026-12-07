@@ -657,6 +657,41 @@ a.sgcard:hover{background:var(--hover)}
 .icob .icoi img{display:block;width:100%;height:100%}
 .icob[aria-pressed=true]{background:var(--chip)}
 .icob[aria-pressed=true] .icoi{outline:3px solid var(--acc);outline-offset:2px}
+/* qui monte, qui descend : 8 couleurs dans un ordre fixe, réglées pour les thèmes sombres puis pour les clairs */
+body{--k1:#3987e5;--k2:#d95926;--k3:#199e70;--k4:#c98500;--k5:#d55181;--k6:#0ca30c;--k7:#9085e9;--k8:#e66767}
+body[data-skin=clair],body[data-skin=pomme]{--k1:#2a78d6;--k2:#eb6834;--k3:#1baf7a;--k4:#eda100;--k5:#e87ba4;--k6:#008300;--k7:#6250d6;--k8:#e34948}
+.akb .bh{flex-wrap:wrap;align-items:flex-end}
+.akf{height:300px}
+.akl{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transition:opacity .2s}
+.akl.dash{stroke-dasharray:3 5}
+.akl.dim,.akd.dim{opacity:.2}
+.akhv{pointer-events:none}
+#akSvg .hit:focus-visible{stroke:none}
+.akcr{stroke:var(--muted);stroke-width:1}
+.akd{stroke:var(--panel);stroke-width:2}
+.akmsg{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 24px;color:var(--muted);text-align:center}
+.akleg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.akc{display:inline-flex;align-items:center;border-radius:999px;background:var(--chip)}
+.akc.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.akn{display:inline-flex;align-items:center;gap:8px;min-height:36px;max-width:220px;border:0;background:none;color:var(--ink);font:600 13px var(--f-ui);padding:0 2px 0 12px;cursor:pointer}
+.akn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.akn i{width:14px;height:3px;border-radius:2px;flex:none}
+.akx{display:grid;place-items:center;width:32px;height:36px;border:0;border-radius:0 999px 999px 0;background:none;color:var(--muted);font-size:17px;line-height:1;cursor:pointer}
+.akx:hover{color:var(--ink);background:var(--hover)}
+.akp{min-height:36px;padding:0 14px;border:1px solid var(--chip2);border-radius:999px;background:none;color:var(--ink);font:600 13px var(--f-ui);cursor:pointer}
+.akp:hover,.akp[aria-expanded=true]{background:var(--hover)}
+.akr{font-size:13px;margin-left:4px}
+.akadd{margin-top:12px;max-width:420px}
+.akres{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.akri{display:flex;align-items:center;gap:10px;padding:6px 8px;border:0;border-radius:6px;background:none;color:var(--ink);text-align:left;cursor:pointer}
+.akri:hover,.akri:focus-visible{background:var(--hover)}
+.akri .cv{width:36px;flex:none}
+.akri b{display:block;font-size:14px}
+.akri small{display:block;color:var(--muted);font-size:12px}
+#tip .akt{display:flex;align-items:center;gap:8px}
+#tip .akt i{width:12px;height:3px;border-radius:2px;flex:none}
+#tip .akt b{font-size:13px;color:var(--ink)}
+#tip .akt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .instbox .icotop{border-radius:23%;box-shadow:0 4px 18px rgba(0,0,0,.3)}
 .instico{margin:14px 0 6px;text-align:left}
 .instico p{margin:0 0 6px;color:var(--muted);font-size:13px;font-weight:600}
@@ -1714,6 +1749,14 @@ html.calm .stobars .on i{width:100%}
     </div>
     <p class="small" id="rkHint"></p>
     <div class="podium" id="podium"></div>
+    <div class="akb" id="akBox">
+      <div class="bh"><div><h2>Qui monte, qui descend</h2><p class="sub" id="akSub"></p></div>
+        <div class="chips" id="akStep" role="group" aria-label="Un point par"><button data-st="w" aria-pressed="false">Semaine</button><button data-st="m" aria-pressed="true">Mois</button><button data-st="y" aria-pressed="false">Année</button></div></div>
+      <div class="fig akf"><svg id="akSvg" role="group" aria-label="Courbes d'écoute de tes artistes"></svg><p class="akmsg" id="akMsg" hidden></p></div>
+      <div class="akleg" id="akLeg"></div>
+      <div class="akadd" id="akAdd" hidden><input class="field" id="akQ" type="search" placeholder="Cherche un artiste" autocomplete="off" aria-label="Chercher un artiste à ajouter à la courbe"><div class="akres" id="akRes"></div></div>
+      <details class="tbl"><summary>Voir les valeurs en tableau</summary><div class="scroll" id="akTab"></div></details>
+    </div>
     <div class="scroll"><table class="stack rk" id="rkTable"></table></div>
     <button class="more" id="rkMore" hidden>Voir plus</button>
     <div class="actrow">
@@ -1977,9 +2020,10 @@ html.calm .stobars .on i{width:100%}
 /* ================= version, nouveautés et services (page À propos) ================= */
 /* à chaque mise à jour : changer SILLON_V et ajouter une ligne en haut de SILLON_LOG.
    X refonte, Y grosse mise à jour, Z correctifs, I première version */
-const SILLON_V = '2.16.0';
+const SILLON_V = '2.17.0';
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
+  ['2.17.0', 'Y', ['Classements : nouvelle courbe « Qui monte, qui descend ». Chaque artiste a sa courbe, qui monte quand tu l\'écoutes beaucoup et descend quand tu le lâches, semaine par semaine, mois par mois ou année par année.', 'Ça montre les 5 premiers de ton classement, sur la même période (tout l\'historique, 12 derniers mois ou celle de l\'accueil), en écoutes ou en temps selon ton tri. Touche un nom pour mettre sa courbe en avant, « + Ajouter » pour en mettre jusqu\'à 8, la croix pour en retirer.', 'Au survol (ou en touchant la courbe), t\'as la valeur de chaque artiste à cette date. Les bouts en pointillés, c\'est un mois ou une semaine pas complet (le début de ton historique, le mois en cours).']],
   ['2.16.0', 'Y', ['Récaps de saison : hiver, printemps, été et automne ont leur carte et leurs stories, comparés à la même saison l\'an d\'avant (ton été face à l\'été d\'avant, pas face au printemps), avec ta plus grosse semaine de la saison.', 'L\'icône de Sillon au choix (sur la version en ligne) : 9 icônes, dont une par thème et une faite avec la pochette de ton artiste n°\u202f1. Ça se choisit dans Toi > L\'appli, ou direct dans la fenêtre d\'installation, avant d\'ajouter Sillon à ton écran d\'accueil.', 'L\'onglet du navigateur change tout de suite. Sur l\'écran d\'accueil, l\'icône est fixée au moment où tu ajoutes Sillon : pour la changer, supprime le raccourci et rajoute-le.']],
   ['2.15.0', 'Y', ['Récaps : ton dernier mois mis en avant en haut de la page, avec où t\'en es ce mois-ci.', 'Sur les cartes : « En cours », ton mois et ta semaine record, et l\'écart avec la période d\'avant. Tous tes mois rangés par année, et tes 8 journées records de tous les temps.', 'Dans les stories : « Devine ton n°\u202f1 », les montées et descentes dans ton top, ton album, ton rythme (jours d\'écoute, série, ton heure), ta journée record et ton son en boucle, et « Pendant ce temps-là » pour la période.', 'Fini les comparaisons absurdes : une période n\'est comparée qu\'à une période d\'avant entièrement dans ton historique (adieu « +1 760 % vs 2024 »).', 'Partage : une image au format story (9:16) en plus de l\'affiche, et plus jamais de « 0 » sur l\'affiche. Glisse vers le bas pour fermer les stories.', '« Tes années » et « Sillon Wrapped » ne font plus qu\'un.']],
   ['2.14.0', 'Y', ['Prédictions refaites : le site prolonge ton rythme de quatre façons et fait confiance à celles qui auraient le mieux prédit ton passé. Un gros mois isolé (comme un décembre à fond) n\'est plus pris pour une saison qui revient chaque année, et une grosse montée n\'est plus prolongée sans fin.', 'Fiabilité : l\'erreur typique du site sur ta dernière année, et tes derniers mois prédits le mois d\'avant, comparés au vrai.', 'Nouveau sur la page Prédictions : le mois prochain (écoutes, temps, découvertes), ton n°\u202f1 et ton son du mois, des petits paris (faire mieux que le mois d\'avant, ta plus grosse année, ta journée record, ta série) et les dépassements à venir dans ton classement de tous les temps.', 'Pendant ce temps-là : 21 anecdotes en plus (Usain Bolt, le Boléro de Ravel, 4′33″ de John Cage, les recherches Google, les éclairs dans le monde…).']],
@@ -2067,7 +2111,7 @@ const SET_OK = { chart: ['auto', 'round', 'square', 'line', 'area', 'seg', 'note
 const SKIN_OF = { spotify: 'nuit', apple: 'pomme', ytm: 'ecarlate', deezer: 'violet' };
 const SKIN_HUE = { nuit: 141, pomme: 350, ecarlate: 352, violet: 272, clair: 141, wrapped: 252, console: 172 };
 const VIEWS = ['stats', 'profil', 'recaps', 'classements', 'predictions', 'jeux', 'guide', 'groupe', 'toi', 'suggestions', 'apropos', 'artiste'];
-const S = { view: 'stats', gran: 'week', anchor: 0, metric: 'ms', content: 'music', thr: 30, noSkip: false, cmp: true, focus: null, skin: 'nuit', rcMore: { m: false, w: false, s: false }, top: { art: 10, trk: 10, alb: 10 }, logN: 30, calYear: null, rk: { scope: 'all', sort: 'plays', dir: 'desc', n: 50 }, live: false, recMode: 'new', set: Object.assign({}, SET0), skinAuto: true, plat: null, setAt: 0, arName: '' };
+const S = { view: 'stats', gran: 'week', anchor: 0, metric: 'ms', content: 'music', thr: 30, noSkip: false, cmp: true, focus: null, skin: 'nuit', rcMore: { m: false, w: false, s: false }, top: { art: 10, trk: 10, alb: 10 }, logN: 30, calYear: null, rk: { scope: 'all', sort: 'plays', dir: 'desc', n: 50, step: 'm' }, live: false, recMode: 'new', set: Object.assign({}, SET0), skinAuto: true, plat: null, setAt: 0, arName: '' };
 let D = null, G = null, T = null, DEMO = true, P = null, Q = null, booted = false, dataVer = 0;
 let seenT = null, seenT2 = null, seenA = null, seenL = null, stampC = 1;
 const nextStamp = k => { const b = stampC; stampC += k + 3; return b; };
@@ -2075,7 +2119,7 @@ function loadPrefs() {
   try {
     const p = JSON.parse(localStorage.getItem('sillon-prefs') || '{}');
     for (const k of ['gran', 'metric', 'content', 'thr', 'noSkip', 'cmp', 'skin', 'live', 'recMode']) if (p[k] !== undefined) S[k] = p[k];
-    if (p.rk && typeof p.rk === 'object') { if (p.rk.scope) S.rk.scope = p.rk.scope; if (p.rk.sort) S.rk.sort = p.rk.sort; if (p.rk.dir === 'asc') S.rk.dir = 'asc'; }
+    if (p.rk && typeof p.rk === 'object') { if (p.rk.scope) S.rk.scope = p.rk.scope; if (p.rk.sort) S.rk.sort = p.rk.sort; if (p.rk.dir === 'asc') S.rk.dir = 'asc'; if (['w', 'm', 'y'].includes(p.rk.step)) S.rk.step = p.rk.step; }
     if (p.set && typeof p.set === 'object') for (const k in SET0) if (SET_OK[k].includes(p.set[k])) S.set[k] = p.set[k];
     S.skinAuto = typeof p.skinAuto === 'boolean' ? p.skinAuto : (p.skin === undefined || p.skin === 'nuit');
     if (['spotify', 'apple', 'ytm', 'deezer'].includes(p.plat)) S.plat = p.plat;
@@ -2090,7 +2134,7 @@ function loadPrefs() {
   if (!['new', 'deep', 'mood'].includes(S.recMode)) S.recMode = 'new';
   if (!['all', '12m', 'period'].includes(S.rk.scope)) S.rk.scope = 'all';
 }
-function savePrefs() { try { localStorage.setItem('sillon-prefs', JSON.stringify({ gran: S.gran, metric: S.metric, content: S.content, thr: S.thr, noSkip: S.noSkip, cmp: S.cmp, skin: S.skin, live: S.live, recMode: S.recMode, rk: { scope: S.rk.scope, sort: S.rk.sort, dir: S.rk.dir }, set: S.set, skinAuto: S.skinAuto, plat: S.plat, setAt: S.setAt })); } catch (e) {} }
+function savePrefs() { try { localStorage.setItem('sillon-prefs', JSON.stringify({ gran: S.gran, metric: S.metric, content: S.content, thr: S.thr, noSkip: S.noSkip, cmp: S.cmp, skin: S.skin, live: S.live, recMode: S.recMode, rk: { scope: S.rk.scope, sort: S.rk.sort, dir: S.rk.dir, step: S.rk.step }, set: S.set, skinAuto: S.skinAuto, plat: S.plat, setAt: S.setAt })); } catch (e) {} }
 const normT = s => norm(s).replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').replace(/\s+-\s+.*$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -2516,7 +2560,11 @@ const f1 = v => v.toFixed(1);
 /* courbe monotone (Fritsch-Carlson) : passe par chaque point sans dépasser */
 function monoPath(pts) {
   const n = pts.length; if (!n) return '';
-  let d = `M${f1(pts[0][0])},${f1(pts[0][1])}`; if (n === 1) return d;
+  return `M${f1(pts[0][0])},${f1(pts[0][1])}` + monoSegs(pts).join('');
+}
+/* la même courbe, en morceaux : un par intervalle entre deux points (pour en tracer une partie en pointillés) */
+function monoSegs(pts) {
+  const n = pts.length, out = []; if (n < 2) return out;
   const dx = [], m = [], t = new Array(n).fill(0);
   for (let i = 0; i < n - 1; i++) { dx[i] = pts[i + 1][0] - pts[i][0]; m[i] = dx[i] ? (pts[i + 1][1] - pts[i][1]) / dx[i] : 0; }
   t[0] = m[0]; t[n - 1] = m[n - 2];
@@ -2526,8 +2574,8 @@ function monoPath(pts) {
     const a = t[i] / m[i], b = t[i + 1] / m[i], h = a * a + b * b;
     if (h > 9) { const k = 3 / Math.sqrt(h); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
   }
-  for (let i = 0; i < n - 1; i++) { const h = dx[i] / 3; d += `C${f1(pts[i][0] + h)},${f1(pts[i][1] + t[i] * h)} ${f1(pts[i + 1][0] - h)},${f1(pts[i + 1][1] - t[i + 1] * h)} ${f1(pts[i + 1][0])},${f1(pts[i + 1][1])}`; }
-  return d;
+  for (let i = 0; i < n - 1; i++) { const h = dx[i] / 3; out.push(`C${f1(pts[i][0] + h)},${f1(pts[i][1] + t[i] * h)} ${f1(pts[i + 1][0] - h)},${f1(pts[i + 1][1] - t[i + 1] * h)} ${f1(pts[i + 1][0])},${f1(pts[i + 1][1])}`); }
+  return out;
 }
 let uid = 0;
 function drawBars(svg, c) {
@@ -3470,6 +3518,7 @@ function renderRank() {
   const more = $('#rkMore'); more.hidden = rows.length <= S.rk.n; more.textContent = `Voir plus (${fmtN(rows.length - S.rk.n)} autres)`;
   $('#rkDisco').hidden = DEMO || SA;
   $$('#rkSort [data-so=rel], #rkSort [data-so=cov]').forEach(b => b.hidden = SA);
+  renderAk(rowsD);
 }
 async function estimateDisco() {
   const msg = $('#rkDiscoMsg'), btn = $('#rkDisco');
@@ -3496,6 +3545,190 @@ async function estimateDisco() {
   btn.disabled = false;
 }
 
+/* ================= qui monte, qui descend : la courbe de tes artistes (page Classements) ================= */
+/* mêmes règles que le tableau (musique seulement, une écoute = 30 s ou plus) : additionne une courbe, tu retombes sur le chiffre du tableau */
+const AK = { sel: null, ver: -1, hl: -1, open: false, rows: [], all: [], M: null };
+const AK_MAX = 8;
+/* la période : la même que celle du classement */
+function akWindow() {
+  const sc = S.rk.scope, [a, b] = sc === 'all' ? [D.firstDay, D.lastDay + 1] : sc === '12m' ? [D.lastDay - 364, D.lastDay + 1] : range(S.gran, S.anchor);
+  return [Math.max(a, D.firstDay), Math.min(b, D.lastDay + 1)];
+}
+/* les cases de temps : semaines (du lundi), mois ou années ; au plus 104 semaines, les plus récentes */
+function akBuckets(st, r0, r1) {
+  if (!(r1 > r0)) return null;
+  let B;
+  if (st === 'w') {
+    const wl = r1 - 1 - dow(r1 - 1); let w0 = r0 - dow(r0), n = (wl - w0) / 7 + 1, cut = false;
+    if (n > 104) { w0 = wl - 103 * 7; n = 104; cut = true; }
+    B = { n, cut, s: i => w0 + 7 * i, ix: d => Math.floor((d - w0) / 7) };
+  } else if (st === 'm') {
+    const m0 = monSerial(r0);
+    B = { n: monSerial(r1 - 1) - m0 + 1, s: i => monStart(m0 + i), ix: (d, mo) => mo - m0 };
+  } else {
+    const y0 = ymd(r0)[0];
+    B = { n: ymd(r1 - 1)[0] - y0 + 1, s: i => dn(y0 + i, 0, 1), ix: (d, mo) => Math.floor(mo / 12) + 1970 - y0 };
+  }
+  B.st = st; B.lo = Math.max(r0, B.s(0)); B.hi = r1;
+  /* une case du bord remplie à moins de 30 % (2 jours d'un mois, 6 semaines d'une année) ferait juste plonger ou décoller toutes les courbes : on la laisse de côté */
+  const cov = i => (Math.min(B.s(i + 1), B.hi) - Math.max(B.s(i), B.lo)) / (B.s(i + 1) - B.s(i));
+  let off = 0, n = B.n;
+  if (n && cov(0) < 0.3) { off = 1; n--; }
+  if (n && cov(off + n - 1) < 0.3) n--;
+  if (n < 2) return null;
+  if (off || n !== B.n) { const s0 = B.s, ix0 = B.ix; B.s = i => s0(i + off); B.ix = (d, mo) => ix0(d, mo) - off; B.n = n; B.lo = Math.max(B.lo, B.s(0)); B.hi = Math.min(B.hi, B.s(n)); }
+  /* une case coupée par le début ou la fin de la période (ton historique qui commence en plein mois, le mois en cours) */
+  B.part = []; for (let i = 0; i < B.n; i++) B.part.push(B.s(i) < B.lo || B.s(i + 1) > B.hi);
+  return B;
+}
+/* le pas affiché : ton choix s'il a au moins deux points, sinon le plus proche qui marche */
+function akStep(r0, r1) {
+  const av = {}; for (const k of ['w', 'm', 'y']) { const B = akBuckets(k, r0, r1); av[k] = !!B && B.n >= 2; }
+  return { av, st: av[S.rk.step] ? S.rk.step : ['m', 'w', 'y'].find(k => av[k]) || null };
+}
+function akLab(B, i) {
+  const d = B.s(i), [y, m, x] = ymd(d);
+  return B.st === 'y' ? String(y) : B.st === 'm' ? cap(MOL[m]) + ' ' + y : 'Semaine du ' + x + NS + MOL[m] + ' ' + y;
+}
+function akPart(B, i) {
+  const a = B.s(i) < B.lo ? 'à partir du ' + fmtDay(B.lo) : '', b = B.s(i + 1) > B.hi ? 'jusqu\'au ' + fmtDay(B.hi - 1) : '';
+  return 'Incomplet : ' + [a, b].filter(Boolean).join(', ');
+}
+const akFmt = (v, plays) => plays ? fmtPlays(v) : fmtDur(v);
+/* qui est sur la courbe : les 5 premiers du classement (ou les plus écoutés, si ce classement est vide), ou ta sélection ;
+   la couleur suit l'artiste, pas son rang */
+const akBase = () => AK.rows.length ? AK.rows : AK.all;
+function akSel() {
+  if (AK.sel && AK.ver !== dataVer) AK.sel = null;
+  return AK.sel || akBase().slice(0, 5).map((r, c) => ({ a: r.a, c }));
+}
+/* tous les artistes écoutés sur la période, par écoutes : pour la recherche, et quand le classement choisi est vide */
+function akAll() { const so = S.rk.sort; S.rk.sort = 'plays'; try { return rankData(); } finally { S.rk.sort = so; } }
+function akSet(list) { AK.sel = list; AK.ver = dataVer; }
+function akCalc(sel, B, plays) {
+  const key = [dataVer, B.st, B.n, B.lo, B.hi, plays, sel.map(x => x.a).join(',')].join('|');
+  if (AK.M && AK.M.key === key) return AK.M;
+  const vals = sel.map(() => new Float64Array(B.n)), slot = new Int8Array(D.na).fill(-1);
+  sel.forEach((x, j) => { slot[x.a] = j; });
+  for (let i = lb(D.day, B.lo), i1 = lb(D.day, B.hi); i < i1; i++) {
+    const t = D.k[i]; if (D.tk[t] !== 0) continue;
+    const j = slot[D.ta[t]]; if (j < 0) continue;
+    const m = D.m[i]; if (plays && m < 30000) continue;
+    vals[j][B.ix(D.day[i], D.mon[i])] += plays ? 1 : m;
+  }
+  return (AK.M = { key, B, vals, sel, plays });
+}
+function renderAk(rowsD) {
+  const box = $('#akBox'); if (!box) return;
+  if (rowsD) { AK.rows = rowsD; AK.all = S.rk.sort === 'plays' ? rowsD : akAll(); }
+  const [r0, r1] = akWindow(), { av, st } = akStep(r0, r1), plays = S.rk.sort === 'plays';
+  $$('#akStep button').forEach(b => { const k = b.dataset.st; b.disabled = !av[k]; b.setAttribute('aria-pressed', String(k === st)); b.title = av[k] ? '' : k === 'y' ? 'Il faut au moins deux années dans la période' : 'Période trop courte'; });
+  const sel = akSel(), svg = $('#akSvg'), msg = $('#akMsg'), B = st ? akBuckets(st, r0, r1) : null;
+  if (AK.hl >= 0 && !sel.some(x => x.a === AK.hl)) AK.hl = -1;
+  const sc = S.rk.scope, win = B && B.cut ? 'sur tes 2 dernières années' : sc === 'all' ? 'depuis le début de ton historique' : sc === '12m' ? 'sur les 12 derniers mois' : 'sur ' + periodText(S.gran, ...range(S.gran, S.anchor)).toLowerCase();
+  const who = AK.sel ? (sel.length > 1 ? 'Tes artistes choisis' : 'Ton artiste choisi') : !AK.rows.length ? (sel.length > 1 ? `Tes ${sel.length} artistes les plus écoutés` : 'Ton artiste le plus écouté') : sel.length > 1 ? `Les ${sel.length} premiers du classement` : 'Le premier du classement';
+  $('#akSub').textContent = st ? `${who}, ${{ w: 'semaine par semaine', m: 'mois par mois', y: 'année par année' }[st]} ${win}, en ${plays ? 'nombre d\'écoutes' : 'temps d\'écoute'}.` : '';
+  const say = t => { msg.textContent = t; msg.hidden = false; fig(svg, () => { svg.innerHTML = ''; }); $('#akTab').innerHTML = ''; };
+  msg.hidden = true;
+  if (!AK.all.length) say('Rien à montrer sur cette période.');
+  else if (!B) say('Période trop courte pour une courbe : prends-en une d\'au moins deux semaines.');
+  else if (!sel.length) say('Ajoute un artiste pour voir sa courbe.');
+  else {
+    const M = akCalc(sel, B, plays);
+    svg.setAttribute('aria-label', `Courbes d'écoute ${{ w: 'par semaine', m: 'par mois', y: 'par année' }[st]} : ${sel.map(x => D.artists[x.a]).join(', ')}`);
+    fig(svg, () => drawAk(svg, M));
+    $('#akTab').innerHTML = `<table><thead><tr><th>Période</th>${sel.map(x => `<th class="n">${esc(D.artists[x.a])}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: B.n }, (_, i) => `<tr><td>${esc(akLab(B, i))}${B.part[i] ? ' (incomplet)' : ''}</td>${M.vals.map(v => `<td class="n">${esc(plays ? fmtN(v[i]) : fmtDur(v[i]))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  const can = sel.length < AK_MAX && AK.all.length > sel.length;
+  if (!can) AK.open = false;
+  $('#akLeg').innerHTML = sel.map(x => `<span class="akc${AK.hl === x.a ? ' on' : ''}"><button class="akn" data-akh="${x.a}" aria-pressed="${AK.hl === x.a}" title="Mettre en avant"><i style="background:var(--k${x.c + 1})"></i><span>${esc(D.artists[x.a])}</span></button><button class="akx" data-akx="${x.a}" aria-label="Retirer ${esc(D.artists[x.a])} de la courbe" title="Retirer">×</button></span>`).join('')
+    + (can ? `<button class="akp" data-akadd aria-expanded="${AK.open}" aria-controls="akAdd">+ Ajouter</button>` : '')
+    + (AK.sel ? '<button class="lnk akr" data-akreset>Revenir aux 5 premiers</button>' : '');
+  $('#akAdd').hidden = !AK.open;
+  if (AK.open) akFind();
+}
+/* ajouter un artiste : ceux écoutés sur la période, d'abord ce qui commence par ta recherche */
+function akFind() {
+  const box = $('#akRes'); if (!box) return;
+  const q = normT($('#akQ').value || ''), have = new Set(akSel().map(x => x.a)), row = new Map(AK.all.map(r => [r.a, r])), plays = S.rk.sort === 'plays';
+  const ids = q ? findIn(findIndex().a, q, i => { const r = row.get(i); return r ? r.p : -1; }, 60).filter(a => row.has(a) && !have.has(a)).slice(0, 6)
+    : akBase().filter(r => !have.has(r.a)).slice(0, 6).map(r => r.a);
+  box.innerHTML = ids.length ? ids.map(a => `<button class="akri" data-akpick="${a}">${covA(a)}<span><b>${esc(D.artists[a])}</b><small>${esc(akFmt(plays ? row.get(a).p : row.get(a).ms, plays))} sur la période</small></span></button>`).join('')
+    : `<p class="small">${q ? 'Aucun artiste écouté sur cette période ne correspond.' : 'Plus personne à ajouter.'}</p>`;
+}
+function drawAk(svg, M) {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  const { B, vals, sel, plays } = M, n = B.n, narrow = W < 520;
+  const cv = vals.map(a => plays ? Array.from(a) : Array.from(a, v => v / 6e4));
+  let max = 0; for (const a of cv) for (const v of a) if (v > max) max = v;
+  const tk = ticks(max, narrow ? 3 : 4, plays ? '' : 'min');
+  const mL = Math.max(narrow ? 40 : 52, Math.round(Math.max(...tk.t.map(t => tk.f(t).length)) * 6.6 + 14)), mR = 12, mT = 12, mB = 26;
+  const pw = W - mL - mR, ph = H - mT - mB, y0 = mT + ph, band = pw / n, cx = i => mL + i * band + band / 2, y = v => y0 - (v / tk.top) * ph;
+  let s = '';
+  for (const t of tk.t) { const yy = Math.round(y(t)) + 0.5; if (t === 0 || S.set.grid) s += `<line class="${t === 0 ? 'bl' : 'gl'}" x1="${mL}" x2="${W - mR}" y1="${yy}" y2="${yy}"/>`; s += `<text x="${mL - 8}" y="${yy}" dy="0.32em" text-anchor="end">${esc(tk.f(t))}</text>`; }
+  /* les courbes : celle mise en avant par-dessus, puis le n° 1 au-dessus des autres ; les cases incomplètes en pointillés */
+  const dimOf = x => AK.hl >= 0 && x.a !== AK.hl ? ' dim' : '';
+  const order = sel.map((x, j) => j).sort((p, q) => (sel[p].a === AK.hl) - (sel[q].a === AK.hl) || q - p);
+  const a0 = B.part[0] ? 1 : 0, b0 = B.part[n - 1] ? n - 2 : n - 1;
+  for (const j of order) {
+    const x = sel[j], pts = cv[j].map((v, i) => [cx(i), y(v)]), sg = monoSegs(pts), st = `stroke:var(--k${x.c + 1})`, dm = dimOf(x), at = i => `M${f1(pts[i][0])},${f1(pts[i][1])}`;
+    if (b0 > a0) s += `<path class="akl${dm}" data-a="${x.a}" style="${st}" d="${at(a0)}${sg.slice(a0, b0).join('')}"/>`;
+    if (B.part[0]) s += `<path class="akl dash${dm}" data-a="${x.a}" style="${st}" d="${at(0)}${sg[0]}"/>`;
+    if (B.part[n - 1] && !(n === 2 && B.part[0])) s += `<path class="akl dash${dm}" data-a="${x.a}" style="${st}" d="${at(n - 2)}${sg[n - 2]}"/>`;
+  }
+  /* l'axe du temps : les années d'abord, puis les trimestres, puis tous les mois, seulement si tout le niveau tient */
+  const cand = [];
+  for (let i = 0; i < n; i++) {
+    const [yy, mm] = ymd(B.s(i));
+    if (B.st === 'w' && i && ymd(B.s(i - 1))[1] === mm) continue;
+    cand.push([i, B.st === 'y' || mm === 0 ? String(yy) : MO[mm], B.st === 'y' || mm === 0 ? 2 : mm % 3 === 0 ? 1 : 0]);
+  }
+  const cw = 7, fit = lv => { const pl = []; for (const [i, l, p] of cand) { if (p < lv) continue; const hw = l.length * cw / 2, x = clamp(cx(i), mL + hw, W - mR - hw); if (pl.some(q => Math.abs(q[0] - x) < q[1] + hw + 10)) return null; pl.push([x, hw, l]); } return pl; };
+  const lab = fit(0) || fit(1) || fit(2) || (() => { const pl = []; for (const [i, l, p] of cand) { if (p < 2) continue; const hw = l.length * cw / 2, x = clamp(cx(i), mL + hw, W - mR - hw); if (!pl.some(q => Math.abs(q[0] - x) < q[1] + hw + 10)) pl.push([x, hw, l]); } return pl; })();
+  for (const [x, , l] of lab) s += `<text x="${f1(x)}" y="${H - 6}" text-anchor="middle">${esc(l)}</text>`;
+  /* le survol : une ligne verticale qui suit le doigt, et la valeur de chaque artiste à cette date */
+  const tips = [];
+  for (let i = 0; i < n; i++) {
+    const rows = sel.map((x, j) => [x, vals[j][i]]).sort((p, q) => q[1] - p[1]);
+    tips[i] = `<b>${esc(akLab(B, i))}</b>` + rows.map(([x, v]) => `<span class="akt"><i style="background:var(--k${x.c + 1})"></i><b>${esc(v > 0 ? akFmt(v, plays) : 'Pas écouté')}</b><span>${esc(D.artists[x.a])}</span></span>`).join('') + (B.part[i] ? `<span>${esc(akPart(B, i))}</span>` : '');
+    const aria = akLab(B, i) + ' : ' + rows.map(([x, v]) => D.artists[x.a] + ' ' + (v > 0 ? akFmt(v, plays) : 'pas écouté')).join(', ');
+    s += `<rect class="hit" data-i="${i}" x="${f1(mL + i * band)}" y="${mT}" width="${f1(band)}" height="${ph}" tabindex="0" role="img" aria-label="${esc(aria)}"/>`;
+  }
+  s += '<g class="akhv"></g>';
+  svg.innerHTML = s;
+  svg._tip = i => tips[i]; svg._click = null;
+  svg._hov = i => {
+    const g = svg.querySelector('.akhv'); if (!g) return;
+    if (i < 0 || i >= n) { g.innerHTML = ''; return; }
+    let h = `<line class="akcr" x1="${f1(cx(i))}" x2="${f1(cx(i))}" y1="${mT}" y2="${y0}"/>`;
+    for (const j of order) h += `<circle class="akd${dimOf(sel[j])}" cx="${f1(cx(i))}" cy="${f1(y(cv[j][i]))}" r="4" style="fill:var(--k${sel[j].c + 1})"/>`;
+    g.innerHTML = h;
+  };
+  bindChart(svg);
+  /* au clavier aussi : la ligne verticale et les points suivent la date sélectionnée */
+  if (!svg._akf) { svg._akf = true; svg.addEventListener('focusin', e => { const h = e.target.closest('[data-i]'); if (h) svg._hov?.(+h.dataset.i); }); svg.addEventListener('focusout', () => svg._hov?.(-1)); }
+}
+function wireAk() {
+  const box = $('#akBox'); if (!box) return;
+  box.addEventListener('click', e => {
+    const t = e.target;
+    const sb = t.closest('#akStep button'); if (sb) { if (!sb.disabled) { S.rk.step = sb.dataset.st; savePrefs(); renderAk(); } return; }
+    const h = t.closest('[data-akh]'); if (h) { const a = +h.dataset.akh; AK.hl = AK.hl === a ? -1 : a; renderAk(); $(`[data-akh="${a}"]`)?.focus(); return; }
+    const x = t.closest('[data-akx]'); if (x) { const a = +x.dataset.akx; akSet(akSel().filter(s => s.a !== a)); renderAk(); ($('#akLeg .akn') || $('#akLeg [data-akadd]'))?.focus(); return; }
+    if (t.closest('[data-akadd]')) { AK.open = !AK.open; renderAk(); if (AK.open) $('#akQ').focus(); return; }
+    const k = t.closest('[data-akpick]'); if (k) {
+      const a = +k.dataset.akpick, cur = akSel(); if (cur.length >= AK_MAX || cur.some(s => s.a === a)) return;
+      const used = new Set(cur.map(s => s.c)); let c = 0; while (used.has(c)) c++;
+      akSet(cur.concat({ a, c })); $('#akQ').value = ''; renderAk(); if (AK.open) $('#akQ').focus(); return;
+    }
+    if (t.closest('[data-akreset]')) { AK.sel = null; AK.hl = -1; AK.open = false; renderAk(); return; }
+  });
+  $('#akQ').addEventListener('input', akFind);
+  $('#akQ').addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); AK.open = false; renderAk(); $('#akLeg [data-akadd]')?.focus(); }
+    else if (e.key === 'Enter') { const f = $('#akRes [data-akpick]'); if (f) { e.preventDefault(); f.click(); } }
+  });
+}
 /* ================= jeux ================= */
 const GAMES = [
   { id: 'pct', short: '%', hue: 145, name: 'Le jeu du pourcentage', desc: 'Donne un album, fais ton pronostic, et découvre à quel point il colle à tes goûts.' },
@@ -9449,7 +9682,7 @@ function wire() {
   $('#rcGo').addEventListener('click', () => openRecap(S.gran, S.anchor));
   $('#rcPrev').addEventListener('click', () => rcGo(-1));
   $('#rcNext').addEventListener('click', () => rcGo(1));
-  wireStories(); wireGuide(); wireGroup(); wireIcon(); wireInstall(); wireLink(); wireAcct(); wireMe(); wireFun(); wireArtist(); wireFind(); wireSugg(); wireSettings(); wireWelcome(); wireUpd(); wireWrapped(); wireTour();
+  wireStories(); wireGuide(); wireGroup(); wireIcon(); wireAk(); wireInstall(); wireLink(); wireAcct(); wireMe(); wireFun(); wireArtist(); wireFind(); wireSugg(); wireSettings(); wireWelcome(); wireUpd(); wireWrapped(); wireTour();
   if (SA) $$('.sao').forEach(e => { e.hidden = false; });
   document.addEventListener('click', e => { if (e.target.closest('#howBody a[href^="#guide"]')) closeAll(); });
   $('#rcPng').addEventListener('click', async () => { if (!RC || !RC.R) return; const b = await posterPng(RC.R); if (b) saveFile(`sillon-recap-${tagOf(RC.g, RC.a)}.png`, b); });
