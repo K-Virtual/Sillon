@@ -448,6 +448,7 @@ html.instlock{overflow:hidden}
 .abtag{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--chip);color:var(--muted)}
 .abtag.X{background:color-mix(in srgb,var(--acc) 30%,transparent);color:var(--ink)}
 .abtag.Y{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink)}
+.abtag.M{color:var(--ink)}
 .abcur{font-size:12px;font-weight:700;color:var(--acc-t,var(--acc))}
 .abv ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14px}
 .abl{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;max-width:80ch}
@@ -662,7 +663,34 @@ body{--k1:#3987e5;--k2:#d95926;--k3:#199e70;--k4:#c98500;--k5:#d55181;--k6:#0ca3
 body[data-skin=clair],body[data-skin=pomme]{--k1:#2a78d6;--k2:#eb6834;--k3:#1baf7a;--k4:#eda100;--k5:#e87ba4;--k6:#008300;--k7:#6250d6;--k8:#e34948}
 .akb .bh{flex-wrap:wrap;align-items:flex-end}
 #akStep button.off{opacity:.4}
-.akopts{margin:0 0 12px;min-width:0}
+.akb{background:var(--card);border-radius:14px;padding:20px 20px 16px}
+@media (max-width:600px){.akb{padding:16px 12px 12px}}
+.akopts{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;min-width:0}
+.zm{display:flex;align-items:center;gap:4px;flex:none}
+@media (max-width:600px){.akopts{flex-wrap:wrap;row-gap:8px}.akopts > .chips{flex:1 0 100%}.akopts > .zm{margin-left:auto}}
+.zm button{min-width:34px;height:34px;padding:0 10px;border:0;border-radius:999px;background:var(--chip);color:var(--ink);font:600 16px/1 var(--f-ui);cursor:pointer}
+.zm button[data-z=reset]{font-size:13px}
+.zm button:hover:not(:disabled){background:var(--hover)}
+.zm button:disabled{opacity:.35;cursor:default}
+.akpan{display:block;width:100%;margin:6px 0 0;accent-color:var(--acc)}
+.akpan[hidden]{display:none}
+#akSvg.grab{cursor:grabbing}
+.akref{stroke:var(--muted);stroke-width:1;opacity:.8}
+.akb + .akb{margin-top:16px}
+.scpair{margin:0 0 10px}
+.scf{height:380px}
+@media (max-width:600px){.scf{height:320px}}
+#scN{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}
+#scN::-webkit-scrollbar{display:none}
+#scN button{padding:4px 10px}
+#scCv{position:absolute;left:0;top:0;pointer-events:none}
+#scSvg{position:relative;z-index:1;touch-action:pan-y}
+#scSvg.zoomed{touch-action:none;cursor:grab}
+.scp{stroke:var(--card);stroke-width:2}
+.scl{fill:var(--ink);font-size:12px;font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.scat{fill:var(--muted);font-size:12px}
+.scr{fill:none;stroke:var(--ink);stroke-width:2}
+.akreft{fill:var(--ink);font-size:12px;font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 #akN{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}
 #akN::-webkit-scrollbar{display:none}
 #akN button{padding:4px 10px}
@@ -679,7 +707,7 @@ body[data-skin=clair],body[data-skin=pomme]{--k1:#2a78d6;--k2:#eb6834;--k3:#1baf
 .akhv{pointer-events:none}
 #akSvg .hit:focus-visible{stroke:none}
 .akcr{stroke:var(--muted);stroke-width:1}
-.akd{stroke:var(--panel);stroke-width:2}
+.akd{stroke:var(--card);stroke-width:2}
 .akmsg{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 24px;color:var(--muted);text-align:center}
 .akleg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 .akc{display:inline-flex;align-items:center;border-radius:999px;background:var(--chip)}
@@ -1763,13 +1791,25 @@ html.calm .stobars .on i{width:100%}
     <div class="akb" id="akBox">
       <div class="bh"><div><h2>Qui monte, qui descend</h2><p class="sub" id="akSub"></p></div>
         <div class="chips" id="akStep" role="group" aria-label="Un point par"><button data-st="w" aria-pressed="false">Semaine</button><button data-st="m" aria-pressed="true">Mois</button><button data-st="y" aria-pressed="false">Année</button></div></div>
-      <div class="akopts" id="akNw"><div class="chips" id="akN" role="group" aria-label="Combien d'artistes afficher"><button data-n="0" aria-pressed="true">Top 5</button><button data-n="10" aria-pressed="false">Top 10</button><button data-n="100" aria-pressed="false">Top 100</button><button data-n="500" aria-pressed="false">Top 500</button><button data-n="-1" aria-pressed="false">Tous</button></div></div>
+      <div class="akopts"><div class="chips" id="akN" role="group" aria-label="Combien d'artistes afficher"><button data-n="0" aria-pressed="true">Top 5</button><button data-n="10" aria-pressed="false">Top 10</button><button data-n="100" aria-pressed="false">Top 100</button><button data-n="500" aria-pressed="false">Top 500</button><button data-n="-1" aria-pressed="false">Tous</button></div>
+        <div class="zm" id="akZm" role="group" aria-label="Zoom"><button data-z="reset" hidden>Tout voir</button><button data-z="out" aria-label="Dézoomer" title="Dézoomer (Ctrl + molette)" disabled>−</button><button data-z="in" aria-label="Zoomer" title="Zoomer (Ctrl + molette)">+</button></div></div>
       <p class="aknote" id="akNote" role="status" hidden></p>
       <div class="fig akf"><canvas id="akCv" aria-hidden="true"></canvas><svg id="akSvg" role="group" aria-label="Courbes d'écoute de tes artistes"></svg><p class="akmsg" id="akMsg" hidden></p></div>
+      <input class="akpan" id="akPan" type="range" min="0" max="1000" value="0" aria-label="Déplacer la période affichée" hidden>
       <p class="akhint" id="akHint" hidden></p>
       <div class="akleg" id="akLeg"></div>
       <div class="akadd" id="akAdd" hidden><input class="field" id="akQ" type="search" placeholder="Cherche un artiste" autocomplete="off" aria-label="Chercher un artiste à ajouter à la courbe"><div class="akres" id="akRes"></div></div>
       <details class="tbl"><summary>Voir les valeurs en tableau</summary><div class="scroll" id="akTab"></div></details>
+    </div>
+    <div class="akb" id="scBox">
+      <div class="bh"><div><h2>Compare deux stats</h2><p class="sub" id="scSub"></p></div>
+        <div class="chips" id="scEnt" role="group" aria-label="Quoi comparer"><button data-e="a" aria-pressed="true">Artistes</button><button data-e="t" aria-pressed="false">Titres</button><button data-e="l" aria-pressed="false">Albums</button></div></div>
+      <div class="chips scpair" id="scPair" role="group" aria-label="Les deux stats"></div>
+      <p class="aknote" id="scHow"></p>
+      <div class="akopts"><div class="chips" id="scN" role="group" aria-label="Combien de points"><button data-n="50" aria-pressed="false">Top 50</button><button data-n="200" aria-pressed="true">Top 200</button><button data-n="1000" aria-pressed="false">Top 1 000</button><button data-n="-1" aria-pressed="false">Tous</button></div>
+        <div class="zm" id="scZm" role="group" aria-label="Zoom"><button data-z="reset" hidden>Tout voir</button><button data-z="out" aria-label="Dézoomer" title="Dézoomer (Ctrl + molette)" disabled>−</button><button data-z="in" aria-label="Zoomer" title="Zoomer (Ctrl + molette)">+</button></div></div>
+      <div class="fig scf"><canvas id="scCv" aria-hidden="true"></canvas><svg id="scSvg" role="img" aria-label="Nuage de points : chaque point est un artiste, un titre ou un album"></svg><p class="akmsg" id="scMsg" hidden></p></div>
+      <details class="tbl"><summary>Voir les valeurs en tableau</summary><div class="scroll" id="scTab"></div></details>
     </div>
     <div class="scroll"><table class="stack rk" id="rkTable"></table></div>
     <button class="more" id="rkMore" hidden>Voir plus</button>
@@ -2034,30 +2074,33 @@ html.calm .stobars .on i{width:100%}
 /* ================= version, nouveautés et services (page À propos) ================= */
 /* à chaque mise à jour : changer SILLON_V et ajouter une ligne en haut de SILLON_LOG.
    X refonte, Y grosse mise à jour, Z correctifs, I première version */
-const SILLON_V = '2.18.0';
-const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', Z: 'Correctifs', I: 'Première version' };
+const SILLON_V = '2.19.1';
+/* Y = grosse mise à jour (plusieurs grosses nouveautés), M = mise à jour (une ou deux nouveautés), Z = correctifs */
+const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
-  ['2.18.0', 'Y', ['Qui monte, qui descend : la courbe suit maintenant ton tri. Titres (titres différents écoutés), Albums, Fidélité (les jours où tu l\'as écouté), Ancienneté (tes écoutes cumulées depuis la toute première), Obsession (écoutes par titre), Zappés (part de morceaux zappés).', 'Nouveau choix Top 5 / Top 10 / Top 100 / Top 500 / Tous : tes 5 restent en couleur, les autres passent en gris derrière. Passe sur une courbe grise, ou touche-la, pour voir qui c\'est et sa place au classement.', 'En Année, la courbe entre deux années suit tes mois (12 mois glissants) : au milieu de chaque année, elle tombe pile sur le total de l\'année.', 'Le bouton Année marche partout : sur une période trop courte, il passe sur tout ton historique. S\'il peut vraiment pas (moins de deux années bien remplies), il est grisé et te dit pourquoi.']],
-  ['2.17.0', 'Y', ['Classements : nouvelle courbe « Qui monte, qui descend ». Chaque artiste a sa courbe, qui monte quand tu l\'écoutes beaucoup et descend quand tu le lâches, semaine par semaine, mois par mois ou année par année.', 'Ça montre les 5 premiers de ton classement, sur la même période (tout l\'historique, 12 derniers mois ou celle de l\'accueil), en écoutes ou en temps selon ton tri. Touche un nom pour mettre sa courbe en avant, « + Ajouter » pour en mettre jusqu\'à 8, la croix pour en retirer.', 'Au survol (ou en touchant la courbe), t\'as la valeur de chaque artiste à cette date. Les bouts en pointillés, c\'est un mois ou une semaine pas complet (le début de ton historique, le mois en cours).']],
-  ['2.16.0', 'Y', ['Récaps de saison : hiver, printemps, été et automne ont leur carte et leurs stories, comparés à la même saison l\'an d\'avant (ton été face à l\'été d\'avant, pas face au printemps), avec ta plus grosse semaine de la saison.', 'L\'icône de Sillon au choix (sur la version en ligne) : 9 icônes, dont une par thème et une faite avec la pochette de ton artiste n°\u202f1. Ça se choisit dans Toi > L\'appli, ou direct dans la fenêtre d\'installation, avant d\'ajouter Sillon à ton écran d\'accueil.', 'L\'onglet du navigateur change tout de suite. Sur l\'écran d\'accueil, l\'icône est fixée au moment où tu ajoutes Sillon : pour la changer, supprime le raccourci et rajoute-le.']],
-  ['2.15.0', 'Y', ['Récaps : ton dernier mois mis en avant en haut de la page, avec où t\'en es ce mois-ci.', 'Sur les cartes : « En cours », ton mois et ta semaine record, et l\'écart avec la période d\'avant. Tous tes mois rangés par année, et tes 8 journées records de tous les temps.', 'Dans les stories : « Devine ton n°\u202f1 », les montées et descentes dans ton top, ton album, ton rythme (jours d\'écoute, série, ton heure), ta journée record et ton son en boucle, et « Pendant ce temps-là » pour la période.', 'Fini les comparaisons absurdes : une période n\'est comparée qu\'à une période d\'avant entièrement dans ton historique (adieu « +1 760 % vs 2024 »).', 'Partage : une image au format story (9:16) en plus de l\'affiche, et plus jamais de « 0 » sur l\'affiche. Glisse vers le bas pour fermer les stories.', '« Tes années » et « Sillon Wrapped » ne font plus qu\'un.']],
+  ['2.19.1', 'Z', ['Historique des versions : « Grosse mise à jour » seulement pour les vraies grosses, et un nouveau niveau « Mise à jour » pour une ou deux nouveautés.']],
+  ['2.19.0', 'M', ['Classements : nouveau « Compare deux stats », un nuage de points. Chaque point est un artiste, un titre ou un album, et tu choisis un duo qui va ensemble : écoutes et titres différents (qui tu fais tourner en boucle), écoutes et fidélité (coups de cœur ou habitués), écoutes et zappés, découverte et écoutes (tes nouveaux favoris). Passe sur un point pour voir qui c\'est, clique pour ouvrir sa page.', 'Zoom sur les deux graphiques : boutons + et −, ou Ctrl + molette (et le pincement du pavé tactile) sur PC, puis glisse pour te déplacer. La hauteur suit ce que tu regardes.', 'Courbe Obsession : maintenant la part de son titre préféré, avec le nom du titre. Obsession et Zappés sont lissés sur 3 mois glissants (5 semaines en semaines), et Zappés montre ta moyenne.', 'Les graphiques de Classements sont dans une box, pour mieux les détacher du fond.']],
+  ['2.18.0', 'M', ['Qui monte, qui descend : la courbe suit maintenant ton tri. Titres (titres différents écoutés), Albums, Fidélité (les jours où tu l\'as écouté), Ancienneté (tes écoutes cumulées depuis la toute première), Obsession (écoutes par titre), Zappés (part de morceaux zappés).', 'Nouveau choix Top 5 / Top 10 / Top 100 / Top 500 / Tous : tes 5 restent en couleur, les autres passent en gris derrière. Passe sur une courbe grise, ou touche-la, pour voir qui c\'est et sa place au classement.', 'En Année, la courbe entre deux années suit tes mois (12 mois glissants) : au milieu de chaque année, elle tombe pile sur le total de l\'année.', 'Le bouton Année marche partout : sur une période trop courte, il passe sur tout ton historique. S\'il peut vraiment pas (moins de deux années bien remplies), il est grisé et te dit pourquoi.']],
+  ['2.17.0', 'M', ['Classements : nouvelle courbe « Qui monte, qui descend ». Chaque artiste a sa courbe, qui monte quand tu l\'écoutes beaucoup et descend quand tu le lâches, semaine par semaine, mois par mois ou année par année.', 'Ça montre les 5 premiers de ton classement, sur la même période (tout l\'historique, 12 derniers mois ou celle de l\'accueil), en écoutes ou en temps selon ton tri. Touche un nom pour mettre sa courbe en avant, « + Ajouter » pour en mettre jusqu\'à 8, la croix pour en retirer.', 'Au survol (ou en touchant la courbe), t\'as la valeur de chaque artiste à cette date. Les bouts en pointillés, c\'est un mois ou une semaine pas complet (le début de ton historique, le mois en cours).']],
+  ['2.16.0', 'M', ['Récaps de saison : hiver, printemps, été et automne ont leur carte et leurs stories, comparés à la même saison l\'an d\'avant (ton été face à l\'été d\'avant, pas face au printemps), avec ta plus grosse semaine de la saison.', 'L\'icône de Sillon au choix (sur la version en ligne) : 9 icônes, dont une par thème et une faite avec la pochette de ton artiste n°\u202f1. Ça se choisit dans Toi > L\'appli, ou direct dans la fenêtre d\'installation, avant d\'ajouter Sillon à ton écran d\'accueil.', 'L\'onglet du navigateur change tout de suite. Sur l\'écran d\'accueil, l\'icône est fixée au moment où tu ajoutes Sillon : pour la changer, supprime le raccourci et rajoute-le.']],
+  ['2.15.0', 'M', ['Récaps : ton dernier mois mis en avant en haut de la page, avec où t\'en es ce mois-ci.', 'Sur les cartes : « En cours », ton mois et ta semaine record, et l\'écart avec la période d\'avant. Tous tes mois rangés par année, et tes 8 journées records de tous les temps.', 'Dans les stories : « Devine ton n°\u202f1 », les montées et descentes dans ton top, ton album, ton rythme (jours d\'écoute, série, ton heure), ta journée record et ton son en boucle, et « Pendant ce temps-là » pour la période.', 'Fini les comparaisons absurdes : une période n\'est comparée qu\'à une période d\'avant entièrement dans ton historique (adieu « +1 760 % vs 2024 »).', 'Partage : une image au format story (9:16) en plus de l\'affiche, et plus jamais de « 0 » sur l\'affiche. Glisse vers le bas pour fermer les stories.', '« Tes années » et « Sillon Wrapped » ne font plus qu\'un.']],
   ['2.14.0', 'Y', ['Prédictions refaites : le site prolonge ton rythme de quatre façons et fait confiance à celles qui auraient le mieux prédit ton passé. Un gros mois isolé (comme un décembre à fond) n\'est plus pris pour une saison qui revient chaque année, et une grosse montée n\'est plus prolongée sans fin.', 'Fiabilité : l\'erreur typique du site sur ta dernière année, et tes derniers mois prédits le mois d\'avant, comparés au vrai.', 'Nouveau sur la page Prédictions : le mois prochain (écoutes, temps, découvertes), ton n°\u202f1 et ton son du mois, des petits paris (faire mieux que le mois d\'avant, ta plus grosse année, ta journée record, ta série) et les dépassements à venir dans ton classement de tous les temps.', 'Pendant ce temps-là : 21 anecdotes en plus (Usain Bolt, le Boléro de Ravel, 4′33″ de John Cage, les recherches Google, les éclairs dans le monde…).']],
-  ['2.13.0', 'Y', ['Recherche : la loupe en haut (ou la touche « / », ou Ctrl+K) trouve un artiste, un son ou un album et t\'y emmène direct.', 'Les artistes s\'ouvrent maintenant directement sur leur page, partout sur le site (classements, accueil, groupe…).', 'Pages artistes : passe d\'un artiste de ton top au suivant (boutons ou flèches du clavier), vois sa place dans ton top année par année, ce que t\'écoutes de lui en ce moment, et ses albums que t\'as jamais lancés.', 'Quand tu reviens d\'une page artiste, tu retrouves la page d\'avant pile là où t\'étais.', 'Plus rapide avec un gros historique : l\'accueil s\'affiche environ 2 fois plus vite, ta carte et les récaps environ 3 fois plus vite.', 'Les pochettes apparaissent en fondu et les pages ont une petite entrée (rien si t\'as demandé moins d\'animations).']],
+  ['2.13.0', 'M', ['Recherche : la loupe en haut (ou la touche « / », ou Ctrl+K) trouve un artiste, un son ou un album et t\'y emmène direct.', 'Les artistes s\'ouvrent maintenant directement sur leur page, partout sur le site (classements, accueil, groupe…).', 'Pages artistes : passe d\'un artiste de ton top au suivant (boutons ou flèches du clavier), vois sa place dans ton top année par année, ce que t\'écoutes de lui en ce moment, et ses albums que t\'as jamais lancés.', 'Quand tu reviens d\'une page artiste, tu retrouves la page d\'avant pile là où t\'étais.', 'Plus rapide avec un gros historique : l\'accueil s\'affiche environ 2 fois plus vite, ta carte et les récaps environ 3 fois plus vite.', 'Les pochettes apparaissent en fondu et les pages ont une petite entrée (rien si t\'as demandé moins d\'animations).']],
   ['2.12.1', 'Z', ['Pages artistes : la barre de chaque album s\'affiche aussi quand Deezer met du temps à répondre (avant, elle pouvait manquer pendant un mois). Jusqu\'à 20 albums, avec Spotify en renfort si t\'es connecté.']],
   ['2.12.0', 'Y', ['Pages artistes : chaque artiste a sa vraie page, aux couleurs de la pochette de ton album le plus écouté. On y arrive depuis sa fiche, avec « Voir sa page ».', 'Ton histoire avec lui : ta première écoute, ton mois à fond, ta grande pause et ton retour, ta plus grosse journée, ta dernière écoute.', 'Ses sons, ses albums avec la part que tu connais, et quand tu l\'écoutes (heure par heure, jour par jour).', 'Qui l\'écoute dans ton groupe, ses sons que t\'as jamais écoutés avec des extraits, et des artistes proches.', 'Une image « Toi et… » au format story, à partager.']],
   ['2.11.1', 'Z', ['Pendant ce temps-là : toutes les anecdotes portent sur la période affichée. En vue Jour, tout est sur la journée ; en vue Mois, tout est sur le mois.']],
-  ['2.11.0', 'Y', ['Accueil : « Pendant ce temps-là », ton temps d\'écoute vu autrement. Une trentaine d\'anecdotes (respirations, battements de cœur, tours de la Terre pour l\'ISS, paquets de pâtes…) calculées par jour, par semaine, par mois ou sur la période. Le tirage change chaque jour, et le bouton « D\'autres » en propose d\'autres.']],
+  ['2.11.0', 'M', ['Accueil : « Pendant ce temps-là », ton temps d\'écoute vu autrement. Une trentaine d\'anecdotes (respirations, battements de cœur, tours de la Terre pour l\'ISS, paquets de pâtes…) calculées par jour, par semaine, par mois ou sur la période. Le tirage change chaque jour, et le bouton « D\'autres » en propose d\'autres.']],
   ['2.10.0', 'Y', ['Ton compte : connecte-toi avec Google, ou garde un code de sauvegarde de 20 caractères, et retrouve tes stats sur n\'importe quel appareil sans réimporter ton fichier. Avec Google, tous tes appareils n\'ont plus qu\'une seule fiche dans le groupe.', 'Ta carte : tes artistes selon l\'heure (matin, après-midi, soir, nuit), tes sessions (la plus longue, la durée typique, ton record sans pause) et les albums que tu écoutes d\'une traite.', 'Suggestions : crée une playlist Spotify avec un son de chaque artiste à découvrir.', 'Écran d\'installation sur téléphone : « Ne plus me le proposer » le fait disparaître pour de bon. Tu peux toujours installer l\'appli depuis ta page Toi.']],
   ['2.9.2', 'Z', ['Groupe : une seule fiche par personne. Si tes appareils sont reliés, un seul envoie tes chiffres (celui qui a créé le groupe), l\'autre affiche ta fiche sans en créer une deuxième. Pas reliés ? Le bouton « C\'est moi sur un autre appareil » fait pareil.', 'Groupe : quand une fiche en double est celle qui a créé le groupe, la page explique comment la retirer.']],
   ['2.9.1', 'Z', ['YouTube Music : les clips et les sons des chaînes d\'artistes que tu regardes sur YouTube comptent aussi. Réimporte ton fichier Google Takeout pour les avoir (réglage dans Toi si tu n\'en veux pas).', 'YouTube Music : les sons rangés sous « Release » (artiste qui n\'a pas rempli sa chaîne) retrouvent leur vrai artiste quand c\'est sûr, sinon ils vont dans « Artiste inconnu ».', 'Réimporter un fichier YouTube ne crée plus de doublons, même quand les durées estimées changent.', 'Sur téléphone, le titre de la période en haut ne passe plus sous les boutons.', 'Groupe : les vraies pochettes s\'affichent aussi pour les titres, et pour les artistes que tu n\'écoutes pas toi-même.', 'Groupe : une fiche en double (même pseudo, souvent un ancien appareil ou un test) est signalée, et la personne qui a créé le groupe peut la retirer. Elle n\'apparaît plus dans le Wrapped.', 'Récaps en stories : plus de carré bleu quand tu touches à gauche ou à droite.', 'Tes records : la date de première écoute ne déborde plus de sa case sur téléphone.']],
   ['2.9.0', 'Y', ['Sillon Wrapped : ton année en stories, de mi-novembre à fin janvier, avec ton mois préféré, ta journée record, ton profil d\'auditeur et ta place dans le groupe.', 'Tes goûts, mois par mois : la part de chaque genre dans ton écoute, sur la page Ta carte.', 'Groupe : la semaine du groupe (en tête, son et artiste de la semaine, gagnant de la semaine dernière), un classement « Cette semaine », et les sons de la semaine à faire écouter à tes potes, avec un défi pour les écouter.', 'Groupe : Sillon te dit à l\'ouverture quand un pote t\'a dépassé ce mois-ci ou te fait écouter un son.', 'Les pochettes apparaissent aussi dans les images que tu télécharges ou partages : récaps, affiches et ta carte.', 'Une mini-visite après ton premier import, à revoir quand tu veux depuis les réglages.']],
-  ['2.8.0', 'Y', ['Mises à jour : Sillon repère quand une nouvelle version est en ligne et te propose de recharger, sans attendre.', 'Tes réglages et ton thème suivent entre tes appareils reliés.', 'Sillon te prévient quand des écoutes manquent entre ton dernier import et tes 50 derniers morceaux Spotify.', 'Règles Firebase plus souples : plus besoin de les recoller quand le groupe gagne des stats.']],
+  ['2.8.0', 'M', ['Mises à jour : Sillon repère quand une nouvelle version est en ligne et te propose de recharger, sans attendre.', 'Tes réglages et ton thème suivent entre tes appareils reliés.', 'Sillon te prévient quand des écoutes manquent entre ton dernier import et tes 50 derniers morceaux Spotify.', 'Règles Firebase plus souples : plus besoin de les recoller quand le groupe gagne des stats.']],
   ['2.7.1', 'Z', ['Pochettes aussi quand le fichier ne donne pas le nom de l\'album (souvent avec YouTube Music) : Sillon les retrouve à partir du titre du morceau.']],
-  ['2.7.0', 'Y', ['Fenêtre de bienvenue à la première visite : tu choisis ta plateforme, Sillon se met à ses couleurs et t\'ouvre la fiche pour récupérer tes données.', 'Pochettes pour tout le monde, sans connexion ni compte Spotify : elles viennent de Deezer. Un artiste prend la pochette de son album le plus écouté.']],
-  ['2.6.0', 'Y', ['Réglages dans la page Toi : style des graphiques (barres arrondies ou droites, courbe, aire, rétro, notes de musique), ligne de moyenne, lignes de repère, valeur du record.', 'Durées en heures et minutes, en heures ou en minutes, et dates en lettres ou en chiffres.', 'Couleur des pages, pochettes, animations réduites, page et période d\'ouverture, rappel de mise à jour.', 'Thème automatique : Sillon prend les couleurs de ta plateforme (Spotify, Apple Music, YouTube Music ou Deezer).']],
-  ['2.5.1', 'Z', ['Classements : touche une colonne deux fois pour passer de l\'ordre décroissant à l\'ordre croissant.', 'Nouvelle page À propos : versions, services utilisés, comment marche le site.']],
+  ['2.7.0', 'M', ['Fenêtre de bienvenue à la première visite : tu choisis ta plateforme, Sillon se met à ses couleurs et t\'ouvre la fiche pour récupérer tes données.', 'Pochettes pour tout le monde, sans connexion ni compte Spotify : elles viennent de Deezer. Un artiste prend la pochette de son album le plus écouté.']],
+  ['2.6.0', 'M', ['Réglages dans la page Toi : style des graphiques (barres arrondies ou droites, courbe, aire, rétro, notes de musique), ligne de moyenne, lignes de repère, valeur du record.', 'Durées en heures et minutes, en heures ou en minutes, et dates en lettres ou en chiffres.', 'Couleur des pages, pochettes, animations réduites, page et période d\'ouverture, rappel de mise à jour.', 'Thème automatique : Sillon prend les couleurs de ta plateforme (Spotify, Apple Music, YouTube Music ou Deezer).']],
+  ['2.5.1', 'M', ['Classements : touche une colonne deux fois pour passer de l\'ordre décroissant à l\'ordre croissant.', 'Nouvelle page À propos : versions, services utilisés, comment marche le site.']],
   ['2.5.0', 'Y', ['Page Toi : ta photo, ton pseudo, ton groupe, tes appareils, le thème et tes données au même endroit.', 'Sur téléphone, la barre du bas avec l\'onglet Plus.', 'Groupe : trophées, duel 1 contre 1 et équivalences.', 'Page Suggestions : micro-genres, artistes et albums à découvrir, extraits de 30 secondes.', 'Numéro de version.']],
-  ['2.4.0', 'Y', ['Écran pour installer l\'appli sur téléphone.', 'Liaison entre ton PC et ton tel, avec des écoutes chiffrées.', 'Photos de profil dans le groupe.']],
+  ['2.4.0', 'M', ['Écran pour installer l\'appli sur téléphone.', 'Liaison entre ton PC et ton tel, avec des écoutes chiffrées.', 'Photos de profil dans le groupe.']],
   ['2.3.0', 'Y', ['Stats de groupe entre potes, en direct : classement, top commun, jumeau musical.', 'Fiche pas à pas pour activer Firebase.']],
   ['2.2.0', 'Y', ['Imports Apple Music, YouTube Music et Deezer.', 'Guide pas à pas pour récupérer ses stats.', 'Récaps en stories et en affiche.', 'Thèmes façon Apple Music, YouTube Music et Deezer.']],
   ['2.1.0', 'Y', ['Version GitHub : vraies pochettes, connexion Spotify et derniers morceaux à chaque ouverture.', 'Appli installable sur PC et téléphone.']],
@@ -2126,7 +2169,7 @@ const SET_OK = { chart: ['auto', 'round', 'square', 'line', 'area', 'seg', 'note
 const SKIN_OF = { spotify: 'nuit', apple: 'pomme', ytm: 'ecarlate', deezer: 'violet' };
 const SKIN_HUE = { nuit: 141, pomme: 350, ecarlate: 352, violet: 272, clair: 141, wrapped: 252, console: 172 };
 const VIEWS = ['stats', 'profil', 'recaps', 'classements', 'predictions', 'jeux', 'guide', 'groupe', 'toi', 'suggestions', 'apropos', 'artiste'];
-const S = { view: 'stats', gran: 'week', anchor: 0, metric: 'ms', content: 'music', thr: 30, noSkip: false, cmp: true, focus: null, skin: 'nuit', rcMore: { m: false, w: false, s: false }, top: { art: 10, trk: 10, alb: 10 }, logN: 30, calYear: null, rk: { scope: 'all', sort: 'plays', dir: 'desc', n: 50, step: 'm', crowd: 0 }, live: false, recMode: 'new', set: Object.assign({}, SET0), skinAuto: true, plat: null, setAt: 0, arName: '' };
+const S = { view: 'stats', gran: 'week', anchor: 0, metric: 'ms', content: 'music', thr: 30, noSkip: false, cmp: true, focus: null, skin: 'nuit', rcMore: { m: false, w: false, s: false }, top: { art: 10, trk: 10, alb: 10 }, logN: 30, calYear: null, rk: { scope: 'all', sort: 'plays', dir: 'desc', n: 50, step: 'm', crowd: 0, sc: { e: 'a', p: 'loop', n: 200 } }, live: false, recMode: 'new', set: Object.assign({}, SET0), skinAuto: true, plat: null, setAt: 0, arName: '' };
 let D = null, G = null, T = null, DEMO = true, P = null, Q = null, booted = false, dataVer = 0;
 let seenT = null, seenT2 = null, seenA = null, seenL = null, stampC = 1;
 const nextStamp = k => { const b = stampC; stampC += k + 3; return b; };
@@ -2134,7 +2177,7 @@ function loadPrefs() {
   try {
     const p = JSON.parse(localStorage.getItem('sillon-prefs') || '{}');
     for (const k of ['gran', 'metric', 'content', 'thr', 'noSkip', 'cmp', 'skin', 'live', 'recMode']) if (p[k] !== undefined) S[k] = p[k];
-    if (p.rk && typeof p.rk === 'object') { if (p.rk.scope) S.rk.scope = p.rk.scope; if (p.rk.sort) S.rk.sort = p.rk.sort; if (p.rk.dir === 'asc') S.rk.dir = 'asc'; if (['w', 'm', 'y'].includes(p.rk.step)) S.rk.step = p.rk.step; if ([0, 10, 100, 500, -1].includes(p.rk.crowd)) S.rk.crowd = p.rk.crowd; }
+    if (p.rk && typeof p.rk === 'object') { if (p.rk.scope) S.rk.scope = p.rk.scope; if (p.rk.sort) S.rk.sort = p.rk.sort; if (p.rk.dir === 'asc') S.rk.dir = 'asc'; if (['w', 'm', 'y'].includes(p.rk.step)) S.rk.step = p.rk.step; if ([0, 10, 100, 500, -1].includes(p.rk.crowd)) S.rk.crowd = p.rk.crowd; const q = p.rk.sc; if (q && ['a', 't', 'l'].includes(q.e)) { S.rk.sc.e = q.e; if (typeof q.p === 'string') S.rk.sc.p = q.p; if ([50, 200, 1000, -1].includes(q.n)) S.rk.sc.n = q.n; } }
     if (p.set && typeof p.set === 'object') for (const k in SET0) if (SET_OK[k].includes(p.set[k])) S.set[k] = p.set[k];
     S.skinAuto = typeof p.skinAuto === 'boolean' ? p.skinAuto : (p.skin === undefined || p.skin === 'nuit');
     if (['spotify', 'apple', 'ytm', 'deezer'].includes(p.plat)) S.plat = p.plat;
@@ -2149,7 +2192,7 @@ function loadPrefs() {
   if (!['new', 'deep', 'mood'].includes(S.recMode)) S.recMode = 'new';
   if (!['all', '12m', 'period'].includes(S.rk.scope)) S.rk.scope = 'all';
 }
-function savePrefs() { try { localStorage.setItem('sillon-prefs', JSON.stringify({ gran: S.gran, metric: S.metric, content: S.content, thr: S.thr, noSkip: S.noSkip, cmp: S.cmp, skin: S.skin, live: S.live, recMode: S.recMode, rk: { scope: S.rk.scope, sort: S.rk.sort, dir: S.rk.dir, step: S.rk.step, crowd: S.rk.crowd }, set: S.set, skinAuto: S.skinAuto, plat: S.plat, setAt: S.setAt })); } catch (e) {} }
+function savePrefs() { try { localStorage.setItem('sillon-prefs', JSON.stringify({ gran: S.gran, metric: S.metric, content: S.content, thr: S.thr, noSkip: S.noSkip, cmp: S.cmp, skin: S.skin, live: S.live, recMode: S.recMode, rk: { scope: S.rk.scope, sort: S.rk.sort, dir: S.rk.dir, step: S.rk.step, crowd: S.rk.crowd, sc: S.rk.sc }, set: S.set, skinAuto: S.skinAuto, plat: S.plat, setAt: S.setAt })); } catch (e) {} }
 const normT = s => norm(s).replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').replace(/\s+-\s+.*$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -3534,6 +3577,7 @@ function renderRank() {
   $('#rkDisco').hidden = DEMO || SA;
   $$('#rkSort [data-so=rel], #rkSort [data-so=cov]').forEach(b => b.hidden = SA);
   renderAk(rowsD);
+  renderSc();
 }
 async function estimateDisco() {
   const msg = $('#rkDiscoMsg'), btn = $('#rkDisco');
@@ -3563,9 +3607,8 @@ async function estimateDisco() {
 /* ================= qui monte, qui descend : la courbe de tes artistes (page Classements) ================= */
 /* la courbe suit le tri du classement (écoutes, temps, titres, albums, fidélité, ancienneté, obsession, zappés…),
    avec les mêmes règles que le tableau (musique seulement, une écoute = 30 s ou plus) */
-const AK = { sel: null, ver: -1, hl: -1, open: false, rows: [], all: [], M: null, note: '', py: null };
+const AK = { sel: null, ver: -1, hl: -1, open: false, rows: [], all: [], M: null, note: '', py: null, z: null };
 const AK_MAX = 8;
-const fmt1 = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
 /* chaque critère : ce que dit la courbe, le format d'une valeur ; « cum » = cumulé (ça ne fait que monter) */
 const AKM = {
   plays: { sub: 'en nombre d\'écoutes', f: v => fmtPlays(v), need: ['P'] },
@@ -3574,7 +3617,7 @@ const AKM = {
   albums: { sub: 'en albums différents écoutés', f: v => fmtN(v) + NS + pl(v, 'album'), need: ['AL'] },
   months: { sub: 'en jours où tu l\'as écouté', f: v => fmtN(v) + NS + pl(v, 'jour'), need: ['DY'] },
   first: { sub: 'en écoutes cumulées depuis la toute première', f: v => fmtN(v) + NS + pl(v, 'écoute') + ' au total', cum: 1, need: ['P'] },
-  obs: { sub: 'en écoutes par titre', f: v => fmt1(v) + ' écoutes par titre', need: ['P', 'TR'] },
+  obs: { sub: 'en part de ses écoutes sur son titre le plus écouté', f: v => fmtPct(v), pct: 1, need: ['P', 'TOP'] },
   skip: { sub: 'en part de morceaux zappés', f: v => fmtPct(v) + ' zappés', pct: 1, need: ['SK', 'N'] },
   rel: { sub: 'en titres découverts, cumulés', f: v => fmtN(v) + NS + pl(v, 'titre découvert', 'titres découverts'), cum: 1, need: ['NT'] },
   cov: { sub: 'en part de sa discographie écoutée', f: v => fmtPct(v), pct: 1, cum: 1, need: ['NT'] }
@@ -3644,8 +3687,14 @@ function akCalc(ids, nc, B, mk) {
   const K = ids.length, n = B.n, Md = AKM[mk], yr = B.st === 'y', cum = !!Md.cum, need = Md.need;
   const slot = new Int32Array(D.na).fill(-1); ids.forEach((a, j) => { slot[a] = j; });
   const m0 = yr ? monSerial(B.s(0)) : 0, NM = yr ? 12 * n : 0, A = {}, Am = {};
-  for (const k of need) { A[k] = new Float64Array(K * n); if (yr && k !== 'TR' && k !== 'AL') Am[k] = new Float64Array(K * NM); }
-  const LT = yr && A.TR ? Array.from({ length: NM }, () => []) : null, LA = yr && A.AL ? Array.from({ length: NM }, () => []) : null;
+  for (const k of need) { A[k] = new Float64Array(K * n); if (yr && k !== 'TR' && k !== 'AL' && k !== 'TOP') Am[k] = new Float64Array(K * NM); }
+  const LT = yr && (A.TR || A.TOP) ? Array.from({ length: NM }, () => []) : null, LA = yr && A.AL ? Array.from({ length: NM }, () => []) : null;
+  /* obsession : le titre le plus écouté de chaque case, artiste par artiste (les écoutes arrivent dans l'ordre du temps) */
+  const TT = A.TOP ? new Int32Array(K * n).fill(-1) : null, curB = A.TOP ? new Int32Array(K).fill(-1) : null, mp = A.TOP ? Array.from({ length: K }, () => new Map()) : null, bestC = A.TOP ? new Float64Array(K) : null, bestT = A.TOP ? new Int32Array(K) : null;
+  const topOut = j => { if (curB[j] >= 0) { A.TOP[j * n + curB[j]] = bestC[j]; TT[j * n + curB[j]] = bestT[j]; } };
+  let gN = 0, gSK = 0;
+  /* obsession et zappés, en semaines ou en mois : lissés sur 5 semaines ou 3 mois glissants (moins de dents de scie) */
+  const hw = (mk === 'obs' || mk === 'skip') && !yr ? (B.st === 'w' ? 2 : 1) : 0, LB = hw && mk === 'obs' ? Array.from({ length: n }, () => []) : null;
   const nt = D.ta.length, seenT = A.TR ? new Int32Array(nt) : null, seenA = A.AL ? new Map() : null, lastD = A.DY ? new Int32Array(K).fill(-1) : null, ever = A.NT ? new Uint8Array(nt) : null;
   const base = new Float64Array(K), i0 = lb(D.day, B.lo), i1 = lb(D.day, B.hi);
   /* les cumuls partent de tout ce qui précède la période */
@@ -3654,7 +3703,9 @@ function akCalc(ids, nc, B, mk) {
     if (mk === 'first') base[j]++; else if (!ever[t]) { ever[t] = 1; base[j]++; }
   }
   for (let i = i0; i < i1; i++) {
-    const t = D.k[i]; if (D.tk[t] !== 0) continue; const j = slot[D.ta[t]]; if (j < 0) continue;
+    const t = D.k[i]; if (D.tk[t] !== 0) continue;
+    if (mk === 'skip') { gN++; gSK += D.f[i] & 1; }
+    const j = slot[D.ta[t]]; if (j < 0) continue;
     const m = D.m[i], b = B.ix(D.day[i], D.mon[i]), q = j * n + b, mo = yr ? D.mon[i] - m0 : 0, qm = j * NM + mo;
     if (A.N) { const s = D.f[i] & 1; A.N[q]++; A.SK[q] += s; if (yr) { Am.N[qm]++; Am.SK[qm] += s; } }
     if (A.MS) { A.MS[q] += m; if (yr) Am.MS[qm] += m; }
@@ -3664,16 +3715,39 @@ function akCalc(ids, nc, B, mk) {
     if (A.TR) { if (seenT[t] !== b + 1) { seenT[t] = b + 1; A.TR[q]++; } if (yr) LT[mo].push(j, t); }
     if (A.AL) { const l = D.tl[t]; if (l) { const k = j * 1e7 + l; if (seenA.get(k) !== b + 1) { seenA.set(k, b + 1); A.AL[q]++; } if (yr) LA[mo].push(j, l); } }
     if (A.NT && !ever[t]) { ever[t] = 1; A.NT[q]++; if (yr) Am.NT[qm]++; }
+    if (A.TOP) {
+      if (curB[j] !== b) { topOut(j); curB[j] = b; mp[j].clear(); bestC[j] = 0; bestT[j] = -1; }
+      const c = (mp[j].get(t) || 0) + 1; mp[j].set(t, c); if (c > bestC[j]) { bestC[j] = c; bestT[j] = t; }
+      if (yr) LT[mo].push(j, t);
+      if (LB) LB[b].push(j, t);
+    }
+  }
+  if (A.TOP) for (let j = 0; j < K; j++) topOut(j);
+  /* zappés : peu d'écoutes sur une case, on rapproche de l'habitude de l'artiste sur la période (8 écoutes « fictives » à son taux) */
+  const pr = new Float64Array(K).fill(NaN);
+  if (A.N) for (let j = 0; j < K; j++) { let a = 0, b = 0; for (let q = j * n; q < j * n + n; q++) { a += A.SK[q]; b += A.N[q]; } if (b) pr[j] = a / b; }
+  /* la fenêtre glissante : sommes sur les cases voisines ; pour l'obsession, le titre en tête sur la fenêtre */
+  const winSum = X => { const o = new Float64Array(K * n); for (let j = 0; j < K; j++) for (let i = 0; i < n; i++) { let w = 0; for (let b = Math.max(0, i - hw); b <= Math.min(n - 1, i + hw); b++) w += X[j * n + b]; o[j * n + i] = w; } return o; };
+  if (hw) {
+    if (mk === 'skip') { A.SK = winSum(A.SK); A.N = winSum(A.N); }
+    else {
+      A.P = winSum(A.P);
+      const cnt = Array.from({ length: K }, () => new Map()), best = new Float64Array(K), bt = new Int32Array(K).fill(-1), dirty = new Uint8Array(K);
+      const add = (b, d) => { if (b < 0 || b >= n) return; const a = LB[b]; for (let q = 0; q < a.length; q += 2) { const j = a[q], t = a[q + 1], m2 = cnt[j], c = (m2.get(t) || 0) + d; if (c) m2.set(t, c); else m2.delete(t); if (d > 0 && c > best[j]) { best[j] = c; bt[j] = t; } else if (d < 0 && t === bt[j]) dirty[j] = 1; } };
+      const fix = j => { let b = 0, w = -1; for (const [t, c] of cnt[j]) if (c > b) { b = c; w = t; } best[j] = b; bt[j] = w; dirty[j] = 0; };
+      for (let b = 0; b <= hw; b++) add(b, 1);
+      for (let i = 0; i < n; i++) { if (i) { add(i - hw - 1, -1); add(i + hw, 1); } for (let j = 0; j < K; j++) { if (dirty[j]) fix(j); A.TOP[j * n + i] = best[j]; TT[j * n + i] = bt[j]; } }
+    }
   }
   const disco = Prefs.data.disco, rel = mk === 'cov' ? ids.map(a => { const d = disco[norm(D.artists[a])]; return d && d.titres > 0 ? d.titres : 0; }) : null;
-  const val = (j, P, TR, SK, N, X) => mk === 'obs' ? (P >= 5 ? P / TR : NaN) : mk === 'skip' ? (N >= 5 ? SK / N : NaN) : mk === 'cov' ? (rel[j] ? Math.min(1, X / rel[j]) : NaN) : X;
+  const val = (j, P, TOP, SK, N, X) => mk === 'obs' ? (P >= 8 ? TOP / P : NaN) : mk === 'skip' ? (N >= 3 && pr[j] === pr[j] ? (SK + 8 * pr[j]) / (N + 8) : NaN) : mk === 'cov' ? (rel[j] ? Math.min(1, X / rel[j]) : NaN) : X;
   /* les cases */
   const V = new Float32Array(K * n), main = { plays: 'P', ms: 'MS', months: 'DY', tracks: 'TR', albums: 'AL', first: 'P', rel: 'NT', cov: 'NT', obs: 'P', skip: 'N' }[mk];
   for (let j = 0; j < K; j++) {
     let c = base[j];
     for (let b = 0; b < n; b++) {
       const q = j * n + b, x = cum ? (c += A[main][q]) : A[main][q];
-      V[q] = val(j, A.P ? A.P[q] : 0, A.TR ? A.TR[q] : 0, A.SK ? A.SK[q] : 0, A.N ? A.N[q] : 0, x);
+      V[q] = val(j, A.P ? A.P[q] : 0, A.TOP ? A.TOP[q] : 0, A.SK ? A.SK[q] : 0, A.N ? A.N[q] : 0, x);
     }
   }
   /* les points de la courbe */
@@ -3694,9 +3768,18 @@ function akCalc(ids, nc, B, mk) {
       for (let s = 0; s < S2; s++) { if (s) { add(s - 1, -1); add(s + 11, 1); } for (let j = 0; j < K; j++) o[j * S2 + s] = dist[j]; }
       return o;
     };
-    const R = {}; for (const k of need) R[k] = k === 'TR' ? rollD(LT, nt) : k === 'AL' ? rollD(LA, 1e7) : roll(Am[k]);
+    /* le titre le plus écouté sur 12 mois glissants (on ne recalcule le maximum que quand le titre en tête perd des écoutes) */
+    const rollTop = L => {
+      const o = new Float64Array(K * S2), cnt = Array.from({ length: K }, () => new Map()), best = new Float64Array(K), bt = new Int32Array(K).fill(-1), dirty = new Uint8Array(K);
+      const add = (mo, d) => { const a = L[mo]; for (let q = 0; q < a.length; q += 2) { const j = a[q], t = a[q + 1], m = cnt[j], c = (m.get(t) || 0) + d; if (c) m.set(t, c); else m.delete(t); if (d > 0 && c > best[j]) { best[j] = c; bt[j] = t; } else if (d < 0 && t === bt[j]) dirty[j] = 1; } };
+      const fix = j => { let b = 0, w = -1; for (const [t, c] of cnt[j]) if (c > b) { b = c; w = t; } best[j] = b; bt[j] = w; dirty[j] = 0; };
+      for (let mo = 0; mo < 12; mo++) add(mo, 1);
+      for (let s = 0; s < S2; s++) { if (s) { add(s - 1, -1); add(s + 11, 1); } for (let j = 0; j < K; j++) { if (dirty[j]) fix(j); o[j * S2 + s] = best[j]; } }
+      return o;
+    };
+    const R = {}; for (const k of need) R[k] = k === 'TR' ? rollD(LT, nt) : k === 'AL' ? rollD(LA, 1e7) : k === 'TOP' ? rollTop(LT) : roll(Am[k]);
     F = new Float32Array(K * S2);
-    for (let j = 0; j < K; j++) for (let s = 0; s < S2; s++) { const q = j * S2 + s; F[q] = val(j, R.P ? R.P[q] : 0, R.TR ? R.TR[q] : 0, R.SK ? R.SK[q] : 0, R.N ? R.N[q] : 0, R[main][q]); }
+    for (let j = 0; j < K; j++) for (let s = 0; s < S2; s++) { const q = j * S2 + s; F[q] = val(j, R.P ? R.P[q] : 0, R.TOP ? R.TOP[q] : 0, R.SK ? R.SK[q] : 0, R.N ? R.N[q] : 0, R[main][q]); }
   } else {
     /* un cumul en Année : sa valeur au début de chaque mois */
     FX = [B.lo]; for (let s = 1; s < NM; s++) { const d = monStart(m0 + s); if (d > B.lo && d < B.hi) FX.push(d); } FX.push(B.hi);
@@ -3706,7 +3789,7 @@ function akCalc(ids, nc, B, mk) {
       for (let s = 0; s < S2; s++) { const lim = s === S2 - 1 ? NM : monSerial(FX[s]) - m0; while (mo < lim) c += X[j * NM + mo++]; F[j * S2 + s] = val(j, 0, 0, 0, 0, c); }
     }
   }
-  return (AK.M = { key, B, V, F, FX, FP, S: S2, ids, nc, mk, cum, yr, m0 });
+  return (AK.M = { key, B, V, F, FX, FP, S: S2, ids, nc, mk, cum, yr, m0, TT, SK: A.SK, N: A.N, avg: gN >= 20 ? gSK / gN : NaN });
 }
 
 function renderAk(rowsD) {
@@ -3721,7 +3804,7 @@ function renderAk(rowsD) {
   if (AK.hl >= 0 && !sel.some(x => x.a === AK.hl)) AK.hl = -1;
   /* les autres en gris : top 10, 100, 500 ou tous */
   const want = S.rk.crowd || 0, N = want === 0 ? 0 : want < 0 || want >= tot ? tot : want;
-  $('#akNw').hidden = tot <= 5;
+  $('#akN').hidden = tot <= 5;
   $$('#akN button').forEach(b => {
     const v = +b.dataset.n; b.hidden = v > 0 && v >= tot;
     if (v === 0) b.textContent = AK.sel ? 'Ta sélection' : 'Top 5';
@@ -3730,7 +3813,8 @@ function renderAk(rowsD) {
   const have = new Set(sel.map(x => x.a)), crowd = N ? base.slice(0, N).map(r => r.a).filter(a => !have.has(a)) : [];
   const sc = S.rk.scope, win = B && B.cut ? 'sur tes 2 dernières années' : sc === 'all' ? 'depuis le début de ton historique' : sc === '12m' ? 'sur les 12 derniers mois' : 'sur ' + periodText(S.gran, ...range(S.gran, S.anchor)).toLowerCase();
   const who = AK.sel ? (sel.length > 1 ? 'Tes artistes choisis' : sel.length ? 'Ton artiste choisi' : 'Tous les autres') : !AK.rows.length ? (sel.length > 1 ? `Tes ${sel.length} artistes les plus écoutés` : 'Ton artiste le plus écouté') : sel.length > 1 ? `Les ${sel.length} premiers du classement` : 'Le premier du classement';
-  $('#akSub').textContent = st ? `${who}, ${{ w: 'semaine par semaine', m: 'mois par mois', y: 'année par année' }[st]} ${win}, ${Md.sub}.` : '';
+  const lis = (mk === 'obs' || mk === 'skip') && st !== 'y' ? (st === 'w' ? ', sur 5 semaines glissantes' : ', sur 3 mois glissants') : '';
+  $('#akSub').textContent = st ? `${who}, ${{ w: 'semaine par semaine', m: 'mois par mois', y: 'année par année' }[st]} ${win}, ${Md.sub}${lis}.` : '';
   const hint = $('#akHint'); hint.hidden = !crowd.length;
   hint.textContent = crowd.length ? (N >= tot ? `En gris : tous les artistes du classement (${fmtN(tot)}).` : `En gris : les ${fmtN(N)} premiers du classement.`) + ' Passe sur une courbe grise, ou touche-la, pour voir qui c\'est.' : '';
   const say = t => { msg.textContent = t; msg.hidden = false; fig(svg, () => { svg.innerHTML = ''; akCanvas(null); }); $('#akTab').innerHTML = ''; };
@@ -3769,7 +3853,8 @@ function akCanvas(job) {
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
   if (!job) return;
-  const { F, S2, from, to, X, y, n } = job;
+  const { F, S2, from, to, X, y, n, clip } = job;
+  g.save(); g.beginPath(); g.rect(...clip); g.clip();
   g.strokeStyle = getComputedStyle(cv).getPropertyValue('--ink').trim() || '#fff'; g.lineWidth = 1; g.lineJoin = 'round';
   g.globalAlpha = n <= 10 ? 0.45 : n <= 100 ? 0.25 : n <= 500 ? 0.14 : 0.08;
   for (let j = from; j < to; j++) {
@@ -3777,31 +3862,40 @@ function akCanvas(job) {
     for (let s = 0; s < S2; s++) { const v = F[j * S2 + s]; if (!Number.isFinite(v)) { pen = false; continue; } const yy = y(v); if (pen) g.lineTo(X[s], yy); else { g.moveTo(X[s], yy); pen = true; } }
     g.stroke();
   }
-  g.globalAlpha = 1;
+  g.restore();
 }
 function drawAk(svg, M) {
   const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
-  const { B, V, F, FX, FP, S: S2, ids, nc, mk, cum, yr, m0, sel, rank } = M, n = B.n, K = ids.length, Md = AKM[mk], narrow = W < 520;
+  const { B, V, F, FX, FP, S: S2, ids, nc, mk, cum, yr, m0, sel, rank, TT } = M, n = B.n, K = ids.length, Md = AKM[mk], narrow = W < 520;
   const conv = Md.u === 'min' ? 1 / 6e4 : Md.pct ? 100 : 1;
-  let max = 0; for (let q = 0; q < F.length; q++) if (F[q] > max) max = F[q];
+  /* le zoom : la partie visible, comptée en cases (il saute si les cases changent : autre pas, autre période) */
+  const zk = B.st + ':' + n + ':' + B.lo;
+  if (AK.z && AK.z.key !== zk) AK.z = null;
+  const za = AK.z ? AK.z.a : 0, zb = AK.z ? AK.z.b : n;
+  /* la place d'une date, en cases : dans sa case, au prorata des jours */
+  const bu = d => { let i = 0; while (i < n - 1 && B.s(i + 1) <= d) i++; return i + Math.min(1, Math.max(0, (d - B.s(i)) / (B.s(i + 1) - B.s(i)))); };
+  const U = FX.map(bu);
+  /* la hauteur suit ce qu'on voit : le plus haut des points visibles */
+  let max = 0; for (let q = 0; q < S2; q++) { if (U[q] < za - 1 || U[q] > zb + 1) continue; for (let j = 0; j < K; j++) { const v = F[j * S2 + q]; if (v > max) max = v; } }
+  const avg = mk === 'skip' ? M.avg : NaN; if (avg === avg) max = Math.max(max, avg);
   const tk = ticks(max * conv, narrow ? 3 : 4, Md.u === 'min' ? 'min' : ''), tf = Md.pct ? t => fmtN(t) + NB + '%' : tk.f;
   const mL = Math.max(narrow ? 40 : 52, Math.round(Math.max(...tk.t.map(t => tf(t).length)) * 6.6 + 14)), mR = 12, mT = 12, mB = 26;
-  const pw = W - mL - mR, ph = H - mT - mB, y0 = mT + ph, band = pw / n, cx = i => mL + i * band + band / 2, y = v => y0 - (v * conv / tk.top) * ph;
-  /* la place d'une date : dans la bande de sa case, au prorata des jours */
-  const xAt = d => { let i = 0; while (i < n - 1 && B.s(i + 1) <= d) i++; return mL + (i + Math.min(1, Math.max(0, (d - B.s(i)) / (B.s(i + 1) - B.s(i))))) * band; };
-  const X = FX.map(xAt);
-  /* où tombe la ligne verticale pour chaque case : au bout de la case pour un cumul, au milieu de l'année (le point de l'année), sinon au milieu */
-  const XC = Array.from({ length: n }, (_, i) => xAt(cum ? Math.min(B.s(i + 1), B.hi) : yr ? monStart(m0 + 12 * i + 6) : (B.s(i) + B.s(i + 1)) / 2));
-  let s = '';
+  const pw = W - mL - mR, ph = H - mT - mB, y0 = mT + ph, ux = pw / (zb - za), X = u => mL + (u - za) * ux, y = v => y0 - (v * conv / tk.top) * ph;
+  const XS = U.map(X);
+  /* où tombe la ligne verticale de chaque case : au bout de la case pour un cumul, au milieu de l'année (le point de l'année), sinon au milieu */
+  const XC = Array.from({ length: n }, (_, i) => X(cum ? bu(Math.min(B.s(i + 1), B.hi)) : yr ? bu(monStart(m0 + 12 * i + 6)) : i + 0.5));
+  let s = `<defs><clipPath id="akClip"><rect x="${mL - 4}" y="0" width="${pw + 8}" height="${H}"/></clipPath></defs>`;
   for (const t of tk.t) { const yy = Math.round(y0 - (t / tk.top) * ph) + 0.5; if (t === 0 || S.set.grid) s += `<line class="${t === 0 ? 'bl' : 'gl'}" x1="${mL}" x2="${W - mR}" y1="${yy}" y2="${yy}"/>`; s += `<text x="${mL - 8}" y="${yy}" dy="0.32em" text-anchor="end">${esc(tf(t))}</text>`; }
-  akCanvas(K > nc ? { F, S2, from: nc, to: K, X, y, n: K - nc } : null);
+  /* zappés : la ligne de ta moyenne, toute ta musique confondue, pour situer chaque artiste */
+  if (avg === avg) s += `<line class="akref" x1="${mL}" x2="${W - mR}" y1="${f1(y(avg))}" y2="${f1(y(avg))}"/>`;
+  akCanvas(K > nc ? { F, S2, from: nc, to: K, X: XS, y, n: K - nc, clip: [mL - 4, 0, pw + 8, H] } : null);
   /* une courbe : des morceaux sans trou, en pointillés là où une case est incomplète */
   const curve = (j, cls, st, attr = '') => {
     let o = '', run = [];
     const flush = () => {
-      if (run.length === 1) o += `<circle class="${cls}"${attr} cx="${f1(X[run[0]])}" cy="${f1(y(F[j * S2 + run[0]]))}" r="2.5" style="fill:${st}"/>`;
+      if (run.length === 1) o += `<circle class="${cls}"${attr} cx="${f1(XS[run[0]])}" cy="${f1(y(F[j * S2 + run[0]]))}" r="2.5" style="fill:${st}"/>`;
       else if (run.length > 1) {
-        const pts = run.map(q => [X[q], y(F[j * S2 + q])]), sg = monoSegs(pts), dz = k => FP[run[k]] || FP[run[k + 1]] ? 1 : 0;
+        const pts = run.map(q => [XS[q], y(F[j * S2 + q])]), sg = monoSegs(pts), dz = k => FP[run[k]] || FP[run[k + 1]] ? 1 : 0;
         let k = 0;
         while (k < sg.length) { const dash = dz(k); let e = k; while (e + 1 < sg.length && dz(e + 1) === dash) e++; o += `<path class="${cls}${dash ? ' dash' : ''}"${attr} style="stroke:${st}" d="M${f1(pts[k][0])},${f1(pts[k][1])}${sg.slice(k, e + 1).join('')}"/>`; k = e + 1; }
       }
@@ -3812,20 +3906,26 @@ function drawAk(svg, M) {
   };
   const dimOf = x => AK.hl >= 0 && x.a !== AK.hl ? ' dim' : '';
   const order = sel.map((x, j) => j).sort((p, q) => (sel[p].a === AK.hl) - (sel[q].a === AK.hl) || q - p);
+  s += '<g clip-path="url(#akClip)">';
   for (const j of order) s += curve(j, 'akl' + dimOf(sel[j]), `var(--k${sel[j].c + 1})`, ` data-a="${sel[j].a}"`);
-  /* l'axe du temps : les années d'abord, puis les trimestres, puis tous les mois, seulement si tout le niveau tient */
-  const cand = [];
+  s += '</g>';
+  if (avg === avg) s += `<text class="akreft" x="${W - mR - 4}" y="${f1(y(avg) - 7)}" text-anchor="end">Ta moyenne : ${esc(fmtPct(avg))}</text>`;
+  /* l'axe du temps : les années d'abord, puis les trimestres, puis tous les mois, seulement si tout le niveau tient ; zoomé sur des semaines, chaque semaine */
+  const cand = [], wk = B.st === 'w' && ux >= 46;
   for (let i = 0; i < n; i++) {
-    const [yy, mm] = ymd(B.s(i));
-    if (B.st === 'w' && i && ymd(B.s(i - 1))[1] === mm) continue;
+    if (i + 1 <= za || i >= zb) continue;
+    const [yy, mm, dd] = ymd(B.s(i)), newM = !i || ymd(B.s(i - 1))[1] !== mm;
+    if (wk) { cand.push([i, mm === 0 && newM ? String(yy) : dd + NS + MO[mm], newM ? 2 : 1]); continue; }
+    if (B.st === 'w' && !newM) continue;
     cand.push([i, B.st === 'y' || mm === 0 ? String(yy) : MO[mm], B.st === 'y' || mm === 0 ? 2 : mm % 3 === 0 ? 1 : 0]);
   }
-  const cw = 7, place = (lv, strict) => { const pl2 = []; for (const [i, l, p] of cand) { if (p < lv) continue; const hw = l.length * cw / 2, x = clamp(cx(i), mL + hw, W - mR - hw); if (pl2.some(q => Math.abs(q[0] - x) < q[1] + hw + 10)) { if (strict) return null; continue; } pl2.push([x, hw, l]); } return pl2; };
+  const cw = 7, place = (lv, strict) => { const pl2 = []; for (const [i, l, p] of cand) { if (p < lv) continue; const hw = l.length * cw / 2, x = clamp(X(i + 0.5), mL + hw, W - mR - hw); if (pl2.some(q => Math.abs(q[0] - x) < q[1] + hw + 10)) { if (strict) return null; continue; } pl2.push([x, hw, l]); } return pl2; };
   for (const [x, , l] of place(0, 1) || place(1, 1) || place(2, 1) || place(2, 0)) s += `<text x="${f1(x)}" y="${H - 6}" text-anchor="middle">${esc(l)}</text>`;
   /* le survol : la ligne verticale, la valeur de chaque artiste en couleur, et la courbe grise la plus proche du doigt */
   const head = i => cum ? 'Au ' + fmtDay(Math.min(B.s(i + 1), B.hi) - 1) : akLab(B, i);
   const ratio = mk === 'obs' || mk === 'skip';
   const fmtV = v => Number.isFinite(v) ? (v > 0 || cum || ratio ? Md.f(v) : 'Pas écouté') : 'Pas assez d\'écoutes';
+  const more = (j, i) => { const q = j * n + i; if (mk === 'obs' && TT && TT[q] >= 0 && Number.isFinite(V[q])) return ' · « ' + D.tn[TT[q]] + ' »'; if (mk === 'skip' && M.N[q]) return ' · ' + fmtN(M.SK[q]) + ' sur ' + fmtN(M.N[q]); return ''; };
   const near = i => {
     if (K <= nc || AK.py == null) return -1;
     let best = -1, bd = 18; for (let j = nc; j < K; j++) { const v = V[j * n + i]; if (!Number.isFinite(v)) continue; const d = Math.abs(y(v) - AK.py); if (d < bd) { bd = d; best = j; } }
@@ -3835,14 +3935,16 @@ function drawAk(svg, M) {
   };
   const tips = [];
   for (let i = 0; i < n; i++) {
-    const rows = sel.map((x, j) => [x, V[j * n + i]]).sort((p, q) => (Number.isFinite(q[1]) ? q[1] : -1) - (Number.isFinite(p[1]) ? p[1] : -1));
-    tips[i] = `<b>${esc(head(i))}</b>` + rows.map(([x, v]) => `<span class="akt"><i style="background:var(--k${x.c + 1})"></i><b>${esc(fmtV(v))}</b><span>${esc(D.artists[x.a])}</span></span>`).join('') + (!cum && B.part[i] ? `<span>${esc(akPart(B, i))}</span>` : '');
-    const aria = head(i) + ' : ' + rows.map(([x, v]) => D.artists[x.a] + ' ' + fmtV(v)).join(', ');
-    s += `<rect class="hit" data-i="${i}" x="${f1(mL + i * band)}" y="${mT}" width="${f1(band)}" height="${ph}" tabindex="0" role="img" aria-label="${esc(aria)}"/>`;
+    const rows = sel.map((x, j) => [x, V[j * n + i], j]).sort((p, q) => (Number.isFinite(q[1]) ? q[1] : -1) - (Number.isFinite(p[1]) ? p[1] : -1));
+    tips[i] = `<b>${esc(head(i))}</b>` + rows.map(([x, v, j]) => `<span class="akt"><i style="background:var(--k${x.c + 1})"></i><b>${esc(fmtV(v))}</b><span>${esc(D.artists[x.a] + more(j, i))}</span></span>`).join('') + (!cum && B.part[i] ? `<span>${esc(akPart(B, i))}</span>` : '');
+    if (i + 1 <= za || i >= zb) continue;
+    const aria = head(i) + ' : ' + rows.map(([x, v]) => D.artists[x.a] + ' ' + fmtV(v)).join(', '), x0 = Math.max(mL, X(i)), x1 = Math.min(mL + pw, X(i + 1));
+    s += `<rect class="hit" data-i="${i}" x="${f1(x0)}" y="${mT}" width="${f1(x1 - x0)}" height="${ph}" tabindex="0" role="img" aria-label="${esc(aria)}"/>`;
   }
-  s += '<g class="akhv"></g>';
+  s += '<g class="akhv" clip-path="url(#akClip)"></g>';
   svg.innerHTML = s;
-  svg._tip = i => { const g = near(i); return tips[i] + (g >= 0 ? `<span class="akt akq"><i></i><b>${esc(fmtV(V[g * n + i]))}</b><span>${esc(D.artists[ids[g]])}${rank.get(ids[g]) ? ' · n°' + NS + rank.get(ids[g]) : ''}</span></span>` : ''); };
+  svg._akg = { mL, pw, za, zb, n, ux };
+  svg._tip = i => { const g = near(i); return tips[i] + (g >= 0 ? `<span class="akt akq"><i></i><b>${esc(fmtV(V[g * n + i]))}</b><span>${esc(D.artists[ids[g]] + more(g, i))}${rank.get(ids[g]) ? ' · n°' + NS + rank.get(ids[g]) : ''}</span></span>` : ''); };
   svg._click = null;
   svg._hov = i => {
     const g = svg.querySelector('.akhv'); if (!g) return;
@@ -3854,6 +3956,22 @@ function drawAk(svg, M) {
     g.innerHTML = h;
   };
   bindChart(svg);
+  /* les commandes du zoom */
+  $('#akZm [data-z=in]').disabled = zb - za <= Math.min(3, n) + 1e-6; $('#akZm [data-z=out]').disabled = !AK.z; $('#akZm [data-z=reset]').hidden = !AK.z;
+  const pan = $('#akPan'); pan.hidden = !AK.z; if (AK.z) pan.value = String(Math.round(za / Math.max(1e-9, n - (zb - za)) * 1000));
+}
+/* zoomer : f < 1 rapproche, f > 1 éloigne, autour de la case cu (le milieu par défaut) */
+function akZoom(f, cu) {
+  const M = AK.M, svg = $('#akSvg'), g = svg && svg._akg; if (!M || !g) return;
+  const n = M.B.n, span = Math.min(n, Math.max(Math.min(3, n), (g.zb - g.za) * f)); if (cu == null) cu = (g.za + g.zb) / 2;
+  const a = Math.max(0, Math.min(n - span, cu - (cu - g.za) / (g.zb - g.za) * span));
+  AK.z = span >= n - 1e-6 ? null : { key: M.B.st + ':' + n + ':' + M.B.lo, a, b: a + span };
+  drawAk(svg, M);
+}
+function akPanTo(a) {
+  const M = AK.M, svg = $('#akSvg'); if (!M || !AK.z) return;
+  const span = AK.z.b - AK.z.a; a = Math.max(0, Math.min(M.B.n - span, a)); AK.z = { key: AK.z.key, a, b: a + span };
+  drawAk(svg, M);
 }
 /* le pas choisi : pas assez de points sur la période du classement → on passe sur tout l'historique ; pas assez même là → on dit pourquoi */
 function akPickStep(k) {
@@ -3876,6 +3994,19 @@ function wireAk() {
   /* la hauteur du doigt sur le dessin, pour trouver la courbe grise la plus proche (avant le survol commun des graphiques) */
   const svg = $('#akSvg'), py = e => { AK.py = e.clientY - svg.getBoundingClientRect().top; };
   svg.addEventListener('pointermove', py); svg.addEventListener('pointerdown', py); svg.addEventListener('pointerleave', () => { AK.py = null; });
+  /* zoom : Ctrl (ou Cmd) + molette, ou le pincement du pavé tactile, autour de la souris ; molette de côté (ou Maj + molette) pour se déplacer */
+  svg.addEventListener('wheel', e => {
+    const g = svg._akg; if (!g) return;
+    if (e.ctrlKey || e.metaKey) { e.preventDefault(); akZoom(e.deltaY < 0 ? 0.8 : 1.25, g.za + (e.clientX - svg.getBoundingClientRect().left - g.mL) / g.ux); return; }
+    if (AK.z && (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY))) { e.preventDefault(); akPanTo(g.za + (e.shiftKey ? e.deltaY : e.deltaX) / g.ux); }
+  }, { passive: false });
+  let drag = null;
+  svg.addEventListener('pointerdown', e => { if (AK.z && e.pointerType === 'mouse' && e.button === 0 && svg._akg) { drag = { x: e.clientX, a: svg._akg.za }; svg.classList.add('grab'); } });
+  let raf = 0;
+  window.addEventListener('pointermove', e => { if (!drag || !svg._akg || raf) return; const x = e.clientX; raf = requestAnimationFrame(() => { raf = 0; if (drag) akPanTo(drag.a - (x - drag.x) / svg._akg.ux); }); });
+  window.addEventListener('pointerup', () => { if (drag) { drag = null; svg.classList.remove('grab'); } });
+  $('#akZm').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; const z = b.dataset.z; if (z === 'reset') { AK.z = null; drawAk(svg, AK.M); } else akZoom(z === 'in' ? 0.6 : 1 / 0.6); });
+  $('#akPan').addEventListener('input', e => { const M = AK.M; if (!M || !AK.z) return; akPanTo(+e.target.value / 1000 * (M.B.n - (AK.z.b - AK.z.a))); });
   box.addEventListener('click', e => {
     const t = e.target;
     const sb = t.closest('#akStep button'); if (sb) { akPickStep(sb.dataset.st); return; }
@@ -3898,6 +4029,233 @@ function wireAk() {
   /* au clavier aussi : la ligne verticale et les points suivent la date sélectionnée */
   svg.addEventListener('focusin', e => { const h = e.target.closest('[data-i]'); if (h) svg._hov?.(+h.dataset.i); });
   svg.addEventListener('focusout', () => svg._hov?.(-1));
+}
+/* ================= compare deux stats : le nuage de points (page Classements) ================= */
+/* un point par artiste, titre ou album de la période du classement ; deux stats qui vont ensemble ;
+   mêmes règles que le reste (musique seulement, une écoute = 30 s ou plus) */
+const SC = { C: null, first: null, z: null, pts: null, hl: -1 };
+const SCM = {
+  p: { n: 'Écoutes', f: v => fmtPlays(v), log: 1 },
+  tr: { n: 'Titres différents', f: v => fmtN(v) + NS + pl(v, 'titre'), log: 1 },
+  days: { n: 'Jours d\'écoute', f: v => fmtN(v) + NS + pl(v, 'jour'), log: 1 },
+  skr: { n: 'Zappés', f: v => fmtPct(v), pct: 1 },
+  first: { n: 'Découverte', f: d => 'découvert le ' + fmtDay(d), date: 1 }
+};
+/* les duos, et comment lire le nuage */
+const SCP = {
+  a: [
+    ['loop', 'Écoutes et titres', 'tr', 'p', 'En haut à gauche : beaucoup d\'écoutes sur peu de titres, tu tournes en boucle. En bas à droite : tu pioches dans tout son répertoire.'],
+    ['loyal', 'Écoutes et fidélité', 'days', 'p', 'En haut à gauche : des coups de cœur, beaucoup d\'écoutes en peu de jours. En bas à droite : des habitués, un peu à chaque fois mais souvent.'],
+    ['skip', 'Écoutes et zappés', 'p', 'skr', 'En haut : ceux que tu zappes souvent. À droite : ceux que t\'écoutes le plus. En bas à droite : tes valeurs sûres.'],
+    ['disc', 'Découverte et écoutes', 'first', 'p', 'À droite : tes découvertes récentes. En haut à droite, tes nouveaux favoris ; en haut à gauche, tes fidèles de toujours.']
+  ],
+  t: [
+    ['loyal', 'Écoutes et fidélité', 'days', 'p', 'En haut à gauche : des titres écoutés en boucle sur peu de jours. En bas à droite : des titres qui reviennent souvent, sans excès.'],
+    ['skip', 'Écoutes et zappés', 'p', 'skr', 'En haut : les titres que tu zappes souvent. À droite : ceux que t\'écoutes le plus. En bas à droite : tes valeurs sûres.'],
+    ['disc', 'Découverte et écoutes', 'first', 'p', 'À droite : tes découvertes récentes. En haut à droite, tes nouveaux sons préférés ; en haut à gauche, tes classiques.']
+  ],
+  l: [
+    ['depth', 'Écoutes et titres', 'tr', 'p', 'À droite : les albums que t\'as écoutés presque en entier. En haut à gauche : un ou deux titres repassés en boucle.'],
+    ['loyal', 'Écoutes et fidélité', 'days', 'p', 'En haut à gauche : des albums saignés en peu de jours. En bas à droite : des albums qui reviennent souvent, sans excès.'],
+    ['skip', 'Écoutes et zappés', 'p', 'skr', 'En haut : les albums que tu zappes souvent. À droite : ceux que t\'écoutes le plus.'],
+    ['disc', 'Découverte et écoutes', 'first', 'p', 'À droite : tes découvertes récentes. En haut à droite, tes nouveaux albums préférés ; en haut à gauche, tes classiques.']
+  ]
+};
+const scEnt = (e, t) => e === 'a' ? D.ta[t] : e === 't' ? t : D.tl[t];
+const scName = (e, x) => e === 'a' ? D.artists[x] : e === 't' ? D.tn[x] : D.albums[x];
+const scBy = (e, x) => e === 't' ? D.artists[D.ta[x]] : e === 'l' ? D.artists[D.la[x]] : '';
+/* la première écoute de chaque artiste, titre, album (tout l'historique) */
+function scFirst(e) {
+  const key = dataVer + e; if (SC.first && SC.first.key === key) return SC.first.d;
+  const nE = e === 'a' ? D.na : e === 't' ? D.ta.length : D.albums.length, d = new Int32Array(nE).fill(-1);
+  for (let i = 0; i < D.day.length; i++) { const t = D.k[i]; if (D.tk[t] !== 0 || D.m[i] < 30000) continue; const x = scEnt(e, t); if (d[x] < 0) d[x] = D.day[i]; }
+  SC.first = { key, d }; return d;
+}
+function scCalc(e, lo, hi) {
+  const key = [dataVer, e, lo, hi].join('|'); if (SC.C && SC.C.key === key) return SC.C;
+  const nE = e === 'a' ? D.na : e === 't' ? D.ta.length : D.albums.length;
+  const p = new Float64Array(nE), n = new Float64Array(nE), sk = new Float64Array(nE), days = new Float64Array(nE), tr = new Float64Array(nE), last = new Int32Array(nE).fill(-1), seen = new Uint8Array(D.ta.length);
+  for (let i = lb(D.day, lo), i1 = lb(D.day, hi); i < i1; i++) {
+    const t = D.k[i]; if (D.tk[t] !== 0) continue; const x = scEnt(e, t); if (e === 'l' && !x) continue;
+    n[x]++; sk[x] += D.f[i] & 1;
+    if (D.m[i] < 30000) continue;
+    p[x]++; if (last[x] !== D.day[i]) { last[x] = D.day[i]; days[x]++; } if (!seen[t]) { seen[t] = 1; tr[x]++; }
+  }
+  return (SC.C = { key, e, nE, p, n, sk, days, tr, first: scFirst(e) });
+}
+const scVal = (C, m, x) => m === 'p' ? C.p[x] : m === 'tr' ? C.tr[x] : m === 'days' ? C.days[x] : m === 'skr' ? (C.n[x] >= 5 ? C.sk[x] / C.n[x] : NaN) : C.first[x] >= 0 ? C.first[x] : NaN;
+function scPreset() {
+  const e = S.rk.sc.e, L = SCP[e]; return L.find(x => x[0] === S.rk.sc.p) || L[0];
+}
+function renderSc() {
+  const box = $('#scBox'); if (!box) return;
+  const e = S.rk.sc.e, P = scPreset(), [, , mx, my, how] = P, N = S.rk.sc.n;
+  $$('#scEnt button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.e === e)));
+  $('#scPair').innerHTML = SCP[e].map(x => `<button data-p="${x[0]}" aria-pressed="${x[0] === P[0]}">${esc(x[1])}</button>`).join('');
+  $$('#scN button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === N)));
+  $('#scHow').textContent = how;
+  const [lo, hi] = akWindow(), C = scCalc(e, lo, hi), svg = $('#scSvg'), msg = $('#scMsg');
+  /* les points : les plus écoutés d'abord, avec deux valeurs utilisables */
+  const ids = []; for (let x = 0; x < C.nE; x++) if (C.p[x] > 0) ids.push(x);
+  ids.sort((a, b) => C.p[b] - C.p[a]);
+  const ok = ids.filter(x => { const u = scVal(C, mx, x), v = scVal(C, my, x); return u === u && v === v && (!SCM[mx].log || u > 0) && (!SCM[my].log || v > 0); });
+  const pts = N > 0 ? ok.slice(0, N) : ok;
+  const sc = S.rk.scope, win = sc === 'all' ? 'depuis le début de ton historique' : sc === '12m' ? 'sur les 12 derniers mois' : 'sur ' + periodText(S.gran, ...range(S.gran, S.anchor)).toLowerCase();
+  const what = { a: ['artiste', 'artistes'], t: ['titre', 'titres'], l: ['album', 'albums'] }[e];
+  $('#scSub').textContent = pts.length ? (pts.length < ok.length ? `Tes ${fmtN(pts.length)} ${what[1]} les plus écoutés ${win}.` : `${pts.length > 1 ? 'Tes ' + fmtN(pts.length) + ' ' + what[1] : 'Ton ' + what[0]} ${win}${my === 'skr' || mx === 'skr' ? ' (lancés au moins 5 fois)' : ''}.`) : '';
+  SC.pts = { C, ids: pts, mx, my, e, key: [C.key, mx, my, N].join('|') };
+  if (SC.z && SC.z.key !== SC.pts.key) SC.z = null;
+  msg.hidden = pts.length >= 2;
+  if (pts.length < 2) { msg.textContent = 'Pas assez de points sur cette période pour comparer.'; fig(svg, () => { svg.innerHTML = ''; scCanvas(null); }); $('#scTab').innerHTML = ''; return; }
+  fig(svg, () => drawSc(svg));
+  /* le tableau : les 50 plus écoutés */
+  $('#scTab').innerHTML = `<table><thead><tr><th>${esc(cap(what[0]))}</th><th class="n">${esc(SCM[mx].n)}</th><th class="n">${esc(SCM[my].n)}</th></tr></thead><tbody>${pts.slice(0, 50).map(x => `<tr><td>${esc(scName(e, x))}${scBy(e, x) ? ' · ' + esc(scBy(e, x)) : ''}</td><td class="n">${esc(SCM[mx].f(scVal(C, mx, x)))}</td><td class="n">${esc(SCM[my].f(scVal(C, my, x)))}</td></tr>`).join('')}</tbody></table>`;
+}
+/* une échelle : logarithmique pour les comptes (de 1 à des milliers), linéaire pour les % et les dates */
+function scAxis(m, vals) {
+  const M = SCM[m]; let a = Infinity, b = -Infinity; for (const v of vals) { if (v < a) a = v; if (v > b) b = v; }
+  if (M.log) { const T = v => Math.log10(v); return { M, T, Ti: t => 10 ** t, t0: T(a) - 0.08, t1: T(b) + 0.08 }; }
+  if (M.pct) return { M, T: v => v, Ti: t => t, t0: 0, t1: Math.max(0.05, b * 1.06) };
+  const pad = Math.max(15, (b - a) * 0.03); return { M, T: v => v, Ti: t => t, t0: a - pad, t1: b + pad };
+}
+/* les graduations d'une échelle, entre a et b (valeurs) */
+function scTicks(ax, a, b) {
+  const M = ax.M, out = [];
+  /* une échelle log resserrée (moins d'un facteur 10) : des graduations ordinaires, sinon il n'en resterait qu'une */
+  if (M.log && b / a < 8) { const st = Math.max(1, niceStep((b - a) / 4)); for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) out.push([v, fmtN(v)]); return out; }
+  if (M.log) {
+    const d0 = Math.floor(Math.log10(Math.max(a, 1e-9))), d1 = Math.ceil(Math.log10(b)), few = d1 - d0 <= 2;
+    for (let d = d0; d <= d1; d++) for (const k of few ? [1, 2, 5] : [1]) { const v = k * 10 ** d; if (v >= a && v <= b) out.push([v, v >= 10000 ? fmtN(Math.round(v / 1000)) + NB + 'k' : fmtN(v)]); }
+    return out;
+  }
+  if (M.date) {
+    const [ya] = ymd(Math.ceil(a)), [yb] = ymd(Math.floor(b)), yrs = [];
+    for (let y = ya; y <= yb + 1; y++) { const d = dn(y, 0, 1); if (d >= a && d <= b) yrs.push([d, String(y)]); }
+    if (yrs.length >= 2) return yrs;
+    for (let mo = monSerial(Math.ceil(a)); monStart(mo) <= b; mo++) { const d = monStart(mo); if (d >= a) { const [y, m] = ymd(d); out.push([d, m === 0 ? String(y) : MO[m]]); } }
+    return out;
+  }
+  const st = niceStep(Math.max(1e-6, (b - a) * 100 / 4)) / 100;
+  for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) out.push([v, fmtN(Math.round(v * 1000) / 10) + NB + '%']);
+  return out;
+}
+function scCanvas(job) {
+  const cv = $('#scCv'); if (!cv) return;
+  const g = cv.getContext('2d'), W = cv.parentElement.clientWidth, H = cv.parentElement.clientHeight, dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  if (!job) return;
+  const { P, clip, r, skip } = job, n = P.length / 2;
+  g.save(); g.beginPath(); g.rect(...clip); g.clip();
+  g.fillStyle = getComputedStyle(cv).getPropertyValue('--acc').trim() || '#1ed760'; g.globalAlpha = n <= 300 ? 0.55 : n <= 2000 ? 0.4 : 0.25;
+  g.beginPath(); for (let k = 0; k < n; k++) { if (skip.has(k)) continue; const x = P[2 * k], y = P[2 * k + 1]; g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832); } g.fill();
+  g.restore();
+}
+function drawSc(svg) {
+  const W = svg.clientWidth, H = svg.clientHeight, S0 = SC.pts; if (!W || !H || !S0) return;
+  const { C, ids, mx, my, e } = S0, n = ids.length, narrow = W < 520;
+  const xs = ids.map(x => scVal(C, mx, x)), ys = ids.map(x => scVal(C, my, x));
+  const AX = scAxis(mx, xs), AY = scAxis(my, ys), z = SC.z || { x0: 0, x1: 1, y0: 0, y1: 1 };
+  /* la partie visible (zoom), en coordonnées d'échelle */
+  const vx0 = AX.t0 + z.x0 * (AX.t1 - AX.t0), vx1 = AX.t0 + z.x1 * (AX.t1 - AX.t0), vy0 = AY.t0 + z.y0 * (AY.t1 - AY.t0), vy1 = AY.t0 + z.y1 * (AY.t1 - AY.t0);
+  const tx = scTicks(AX, AX.Ti(vx0), AX.Ti(vx1)), ty = scTicks(AY, AY.Ti(vy0), AY.Ti(vy1));
+  const mL = Math.max(narrow ? 40 : 50, Math.round(Math.max(0, ...ty.map(t => t[1].length)) * 6.6 + 16)), mR = 14, mT = 30, mB = 40;
+  const pw = W - mL - mR, ph = H - mT - mB, X = v => mL + (AX.T(v) - vx0) / (vx1 - vx0) * pw, Y = v => mT + ph - (AY.T(v) - vy0) / (vy1 - vy0) * ph;
+  let s = `<defs><clipPath id="scClip"><rect x="${mL - 6}" y="${mT - 6}" width="${pw + 12}" height="${ph + 12}"/></clipPath></defs>`;
+  for (const [v, l] of ty) { const yy = f1(Y(v)); s += `<line class="gl" x1="${mL}" x2="${W - mR}" y1="${yy}" y2="${yy}"/><text x="${mL - 8}" y="${yy}" dy="0.32em" text-anchor="end">${esc(l)}</text>`; }
+  let lastX = -1e9;
+  for (const [v, l] of tx) { const xx = X(v), hw = l.length * 3.5; if (xx - hw < lastX + 8) continue; lastX = xx + hw; s += `<line class="gl" x1="${f1(xx)}" x2="${f1(xx)}" y1="${mT}" y2="${mT + ph}"/><text x="${f1(clamp(xx, mL + hw, W - mR - hw))}" y="${mT + ph + 16}" text-anchor="middle">${esc(l)}</text>`; }
+  s += `<line class="bl" x1="${mL}" x2="${W - mR}" y1="${mT + ph + 0.5}" y2="${mT + ph + 0.5}"/>`;
+  s += `<text class="scat" x="${W - mR}" y="${H - 4}" text-anchor="end">${esc(SCM[mx].n)} →</text><text class="scat" x="${mL - 8}" y="12" text-anchor="start">↑ ${esc(SCM[my].n)}</text>`;
+  /* les points : tous sur le canevas ; en couleur et nommés, ceux de la courbe (artistes) ou tes 5 plus écoutés (titres, albums) */
+  const P = new Float32Array(2 * n); for (let k = 0; k < n; k++) { P[2 * k] = X(xs[k]); P[2 * k + 1] = Y(ys[k]); }
+  const pos = new Map(ids.map((x, k) => [x, k]));
+  const hl = (e === 'a' ? akSel().map(o => [o.a, o.c]) : ids.slice(0, 5).map((x, c) => [x, c])).filter(([x]) => pos.has(x));
+  const skip = new Set(hl.map(([x]) => pos.get(x)));
+  const r = n <= 300 ? 4 : n <= 2000 ? 3 : 2;
+  scCanvas({ P, clip: [mL - 6, mT - 6, pw + 12, ph + 12], r, skip });
+  s += '<g clip-path="url(#scClip)">';
+  const boxes = [];
+  for (const [x, c] of hl) {
+    const k = pos.get(x), px = P[2 * k], py = P[2 * k + 1]; if (px < mL - 6 || px > W - mR + 6 || py < mT - 6 || py > mT + ph + 6) continue;
+    s += `<circle class="scp" cx="${f1(px)}" cy="${f1(py)}" r="${r + 1.5}" style="fill:var(--k${c + 1})"/>`;
+    const l = scName(e, x), lt = l.length > 22 ? l.slice(0, 21) + '…' : l, w = lt.length * 7.4 + 8, right = px + 8 + w < W - mR, lx = right ? px + 8 : px - 8 - w, ly = py - 8;
+    if (boxes.some(b => lx < b[0] + b[2] && lx + w > b[0] && ly < b[1] + 16 && ly + 16 > b[1])) continue;
+    boxes.push([lx, ly, w]);
+    s += `<text class="scl" x="${f1(right ? px + 8 : px - 8)}" y="${f1(py + 4)}" text-anchor="${right ? 'start' : 'end'}">${esc(lt)}</text>`;
+  }
+  s += '</g><g class="schv"></g>';
+  svg.innerHTML = s;
+  /* le survol : le point le plus proche du pointeur */
+  const near = (cx, cy) => { let b = -1, bd = 16 * 16; for (let k = 0; k < n; k++) { const dx = P[2 * k] - cx, dy = P[2 * k + 1] - cy, d = dx * dx + dy * dy; if (d < bd) { bd = d; b = k; } } return b; };
+  svg._scg = { mL, mT, pw, ph, near, P, ids, xs, ys, z, AX, AY, vx0, vx1, vy0, vy1 };
+  const zm = $('#scZm'); $('[data-z=out]', zm).disabled = !SC.z; $('[data-z=reset]', zm).hidden = !SC.z; $('[data-z=in]', zm).disabled = (z.x1 - z.x0) < 0.02;
+  svg.classList.toggle('zoomed', !!SC.z);
+}
+function scTipAt(svg, cx, cy, ex, ey) {
+  const g = svg._scg; if (!g) return;
+  const k = g.near(cx, cy), hv = $('.schv', svg);
+  if (k < 0) { hideTip(); if (hv) hv.innerHTML = ''; svg.style.cursor = ''; return -1; }
+  const { e, C, mx, my } = SC.pts, x = g.ids[k];
+  if (hv) hv.innerHTML = `<circle class="scr" cx="${f1(g.P[2 * k])}" cy="${f1(g.P[2 * k + 1])}" r="7"/>`;
+  const by = scBy(e, x), extra = mx !== 'p' && my !== 'p' ? `<span>${esc(fmtPlays(C.p[x]))}</span>` : '';
+  showTip(`<b>${esc(scName(e, x))}</b>${by ? `<span>${esc(by)}</span>` : ''}<span>${esc(SCM[my].n)} : ${esc(SCM[my].f(g.ys[k]))}</span><span>${esc(SCM[mx].n)} : ${esc(SCM[mx].f(g.xs[k]))}</span>${extra}`, ex, ey);
+  svg.style.cursor = 'pointer'; return k;
+}
+/* zoomer, en coordonnées 0 → 1 de l'échelle entière, autour d'un point (le centre par défaut) */
+function scZoom(f, cu, cv) {
+  const svg = $('#scSvg'), g = svg && svg._scg; if (!g) return;
+  const z = g.z, w = Math.min(1, Math.max(0.01, (z.x1 - z.x0) * f)), h = Math.min(1, Math.max(0.01, (z.y1 - z.y0) * f));
+  if (cu == null) { cu = (z.x0 + z.x1) / 2; cv = (z.y0 + z.y1) / 2; }
+  const x0 = Math.max(0, Math.min(1 - w, cu - (cu - z.x0) / (z.x1 - z.x0) * w)), y0 = Math.max(0, Math.min(1 - h, cv - (cv - z.y0) / (z.y1 - z.y0) * h));
+  SC.z = w >= 1 - 1e-6 && h >= 1 - 1e-6 ? null : { key: SC.pts.key, x0, x1: x0 + w, y0, y1: y0 + h };
+  hideTip(); drawSc(svg);
+}
+function scPan(du, dv) {
+  const svg = $('#scSvg'); if (!SC.z) return;
+  const z = SC.z, w = z.x1 - z.x0, h = z.y1 - z.y0, x0 = Math.max(0, Math.min(1 - w, z.x0 + du)), y0 = Math.max(0, Math.min(1 - h, z.y0 + dv));
+  SC.z = { key: z.key, x0, x1: x0 + w, y0, y1: y0 + h }; drawSc(svg);
+}
+function wireSc() {
+  const box = $('#scBox'); if (!box) return;
+  const svg = $('#scSvg'), loc = e => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  box.addEventListener('click', e => {
+    const t = e.target;
+    const be = t.closest('#scEnt button'); if (be) { S.rk.sc.e = be.dataset.e; if (!SCP[S.rk.sc.e].some(x => x[0] === S.rk.sc.p)) S.rk.sc.p = SCP[S.rk.sc.e][0][0]; SC.z = null; savePrefs(); renderSc(); return; }
+    const bp = t.closest('#scPair button'); if (bp) { S.rk.sc.p = bp.dataset.p; SC.z = null; savePrefs(); renderSc(); return; }
+    const bn = t.closest('#scN button'); if (bn) { S.rk.sc.n = +bn.dataset.n; SC.z = null; savePrefs(); renderSc(); return; }
+    const bz = t.closest('#scZm [data-z]'); if (bz) { const z = bz.dataset.z; if (z === 'reset') { SC.z = null; drawSc(svg); } else scZoom(z === 'in' ? 0.6 : 1 / 0.6); return; }
+  });
+  /* survol et toucher : le point le plus proche ; clic à la souris : sa fiche */
+  let drag = null, raf = 0, lastPT = 'mouse';
+  svg.addEventListener('pointermove', e => {
+    const [cx, cy] = loc(e);
+    if (drag) { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const g = svg._scg; if (!drag || !g) return; scPan(-(cx - drag.x) / g.pw * (g.z.x1 - g.z.x0), (cy - drag.y) / g.ph * (g.z.y1 - g.z.y0)); drag.x = cx; drag.y = cy; drag.moved = true; }); return; }
+    scTipAt(svg, cx, cy, e.clientX, e.clientY);
+  });
+  svg.addEventListener('pointerdown', e => {
+    const [cx, cy] = loc(e); lastPT = e.pointerType;
+    if (SC.z && (e.pointerType === 'mouse' ? e.button === 0 : true)) { drag = { x: cx, y: cy, moved: false }; if (e.pointerType !== 'mouse') svg.setPointerCapture?.(e.pointerId); }
+    if (e.pointerType !== 'mouse') scTipAt(svg, cx, cy, e.clientX, e.clientY);
+  });
+  const end = () => { if (drag) setTimeout(() => { drag = null; }, 0); };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  /* au doigt, l'info reste affichée après le toucher (elle part au toucher suivant, ailleurs) */
+  svg.addEventListener('pointerleave', e => { if (!drag && e.pointerType === 'mouse') { hideTip(); const hv = $('.schv', svg); if (hv) hv.innerHTML = ''; } });
+  const off = () => { if (lastPT !== 'mouse') { hideTip(); const hv = $('.schv', svg); if (hv) hv.innerHTML = ''; } };
+  window.addEventListener('scroll', off, { passive: true });
+  document.addEventListener('pointerdown', e => { if (!svg.contains(e.target)) off(); });
+  svg.addEventListener('click', e => {
+    if (lastPT !== 'mouse' || drag && drag.moved) return;
+    const g = svg._scg; if (!g) return; const [cx, cy] = loc(e), k = g.near(cx, cy); if (k < 0) return;
+    const x = g.ids[k], ent = SC.pts.e; hideTip();
+    if (ent === 'a') location.hash = arHref(x); else openDetail(ent === 't' ? 't' : 'l', x);
+  });
+  svg.addEventListener('wheel', e => {
+    const g = svg._scg; if (!g) return;
+    if (e.ctrlKey || e.metaKey) { e.preventDefault(); const [cx, cy] = loc(e); scZoom(e.deltaY < 0 ? 0.8 : 1.25, g.z.x0 + (cx - g.mL) / g.pw * (g.z.x1 - g.z.x0), g.z.y0 + (1 - (cy - g.mT) / g.ph) * (g.z.y1 - g.z.y0)); return; }
+    if (SC.z && (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY))) { e.preventDefault(); scPan((e.shiftKey ? e.deltaY : e.deltaX) / g.pw * (g.z.x1 - g.z.x0), 0); }
+  }, { passive: false });
 }
 /* ================= jeux ================= */
 const GAMES = [
@@ -8694,7 +9052,7 @@ function renderAbout() {
   $('#abLead').textContent = `Version ${SILLON_V}, ${SA ? 'version GitHub' : 'version Claude'}. Tes stats d'écoute, lues dans ton navigateur.`;
   const li = a => `<ul class="abl">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
   b.innerHTML = `
-  <section class="blk"><div class="bh"><div><h2>Les versions</h2><p class="sub">Trois chiffres, X.Y.Z : X change pour une refonte complète, Y pour une grosse mise à jour, Z pour les correctifs et les petites améliorations.</p></div></div>
+  <section class="blk"><div class="bh"><div><h2>Les versions</h2><p class="sub">Trois chiffres, X.Y.Z : X change pour une refonte complète, Y quand il y a des nouveautés (une grosse mise à jour quand il y en a beaucoup), Z pour les correctifs et les petits ajouts.</p></div></div>
     <ol class="abv">${SILLON_LOG.map(([v, t, items]) => `<li><div class="abvh"><b>${v}</b><span class="abtag ${t}">${SV_TYPE[t]}</span>${v === SILLON_V ? '<span class="abcur">ta version</span>' : ''}</div><ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol></section>
   <section class="blk"><div class="bh"><div><h2>Comment ça marche</h2></div></div>${li([
     'Ton fichier est lu directement dans ton navigateur : il n\'est envoyé sur aucun serveur.',
@@ -9852,7 +10210,7 @@ function wire() {
   $('#rcGo').addEventListener('click', () => openRecap(S.gran, S.anchor));
   $('#rcPrev').addEventListener('click', () => rcGo(-1));
   $('#rcNext').addEventListener('click', () => rcGo(1));
-  wireStories(); wireGuide(); wireGroup(); wireIcon(); wireAk(); wireInstall(); wireLink(); wireAcct(); wireMe(); wireFun(); wireArtist(); wireFind(); wireSugg(); wireSettings(); wireWelcome(); wireUpd(); wireWrapped(); wireTour();
+  wireStories(); wireGuide(); wireGroup(); wireIcon(); wireAk(); wireSc(); wireInstall(); wireLink(); wireAcct(); wireMe(); wireFun(); wireArtist(); wireFind(); wireSugg(); wireSettings(); wireWelcome(); wireUpd(); wireWrapped(); wireTour();
   if (SA) $$('.sao').forEach(e => { e.hidden = false; });
   document.addEventListener('click', e => { if (e.target.closest('#howBody a[href^="#guide"]')) closeAll(); });
   $('#rcPng').addEventListener('click', async () => { if (!RC || !RC.R) return; const b = await posterPng(RC.R); if (b) saveFile(`sillon-recap-${tagOf(RC.g, RC.a)}.png`, b); });
