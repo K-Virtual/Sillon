@@ -269,7 +269,8 @@ svg text{fill:var(--dim);font:12px var(--f-ui)}
 .ghost{fill:none;stroke:var(--ghost);stroke-width:1.5;stroke-dasharray:3 3}
 .pkl{fill:var(--ink);font-weight:800}
 .hit{fill:transparent;cursor:pointer}
-.hit:focus-visible{outline:none;stroke:var(--ink);stroke-width:2}
+.hit:focus{outline:none}
+.hit:focus-visible{stroke:var(--ink);stroke-width:2}
 .fc .bar{fill:url(#hatch)}
 .fc .bar.pk{fill:url(#hatch)}
 .fc .bar.on{fill:var(--ink)}
@@ -2074,14 +2075,15 @@ html.calm .stobars .on i{width:100%}
 /* ================= version, nouveautés et services (page À propos) ================= */
 /* à chaque mise à jour : changer SILLON_V, ajouter 1 à SILLON_BUILD et ajouter une ligne en haut de SILLON_LOG.
    X refonte, Y grosse mise à jour (le chiffre du milieu), M mise à jour ou Z correctifs (le dernier chiffre), I première version */
-const SILLON_V = '2.8.6';
+const SILLON_V = '2.8.7';
 /* +1 à chaque version, même petite : c'est lui qui dit qu'une version en ligne est plus récente (les numéros ont été refaits en 2.8.6) */
-const SILLON_BUILD = 28;
+const SILLON_BUILD = 29;
 /* les anciens numéros (avant 2.8.6), pour reconnaître la dernière version que t'avais vue */
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 /* X = refonte, Y = grosse mise à jour (le chiffre du milieu) ; sinon le dernier chiffre bouge : M = mise à jour (des nouveautés), Z = correctifs */
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
+  ['2.8.7', 'Z', ['Zoom plus propre : les courbes grises sont arrondies comme les autres, tout s\'arrête pile au bord du graphique, et le zoom glisse en douceur (boutons, molette ou curseur). Avec « Tous », la foule de courbes reste grise au lieu de faire un bloc blanc en bas.', 'Survol : la courbe grise est trouvée là où elle passe vraiment, même entre deux mois, et les valeurs s\'affichent n\'importe où dans la colonne, tout en haut du graphique comme sur les dates. Plus besoin de descendre le curseur, et pareil sur les autres graphiques du site.', 'Compare deux stats : les points au bord ne sont plus coupés en deux, les noms ne dépassent plus du graphique, et si tu zoomes sur un coin vide, il te le dit.', 'Au doigt : toucher une courbe grise affiche son nom, et le cadre blanc autour de la colonne touchée a disparu.']],
   ['2.8.6', 'Z', ['Numéros de version refaits : le chiffre du milieu ne bouge plus que pour les grosses mises à jour, tout le reste va dans le dernier chiffre. Ta 2.19.1 s\'appelle maintenant 2.8.6.', 'Dans l\'historique, l\'étiquette dit le genre : Grosse mise à jour, Mise à jour (des nouveautés) ou Correctifs.']],
   ['2.8.5', 'M', ['Classements : nouveau « Compare deux stats », un nuage de points. Chaque point est un artiste, un titre ou un album, et tu choisis un duo qui va ensemble : écoutes et titres différents (qui tu fais tourner en boucle), écoutes et fidélité (coups de cœur ou habitués), écoutes et zappés, découverte et écoutes (tes nouveaux favoris). Passe sur un point pour voir qui c\'est, clique pour ouvrir sa page.', 'Zoom sur les deux graphiques : boutons + et −, ou Ctrl + molette (et le pincement du pavé tactile) sur PC, puis glisse pour te déplacer. La hauteur suit ce que tu regardes.', 'Courbe Obsession : maintenant la part de son titre préféré, avec le nom du titre. Obsession et Zappés sont lissés sur 3 mois glissants (5 semaines en semaines), et Zappés montre ta moyenne.', 'Les graphiques de Classements sont dans une box, pour mieux les détacher du fond.']],
   ['2.8.4', 'M', ['Qui monte, qui descend : la courbe suit maintenant ton tri. Titres (titres différents écoutés), Albums, Fidélité (les jours où tu l\'as écouté), Ancienneté (tes écoutes cumulées depuis la toute première), Obsession (écoutes par titre), Zappés (part de morceaux zappés).', 'Nouveau choix Top 5 / Top 10 / Top 100 / Top 500 / Tous : tes 5 restent en couleur, les autres passent en gris derrière. Passe sur une courbe grise, ou touche-la, pour voir qui c\'est et sa place au classement.', 'En Année, la courbe entre deux années suit tes mois (12 mois glissants) : au milieu de chaque année, elle tombe pile sur le total de l\'année.', 'Le bouton Année marche partout : sur une période trop courte, il passe sur tout ton historique. S\'il peut vraiment pas (moins de deux années bien remplies), il est grisé et te dit pourquoi.']],
@@ -2597,10 +2599,17 @@ function showTip(html, x, y) {
 const hideTip = () => tip.classList.remove('on');
 function bindChart(svg) {
   if (svg._bound) return; svg._bound = true;
-  const at = e => e.target.closest('[data-i]');
+  /* la colonne sous le pointeur ; au-dessus du dessin ou sur les dates, celle de la même abscisse (pas besoin de descendre sur la courbe) */
+  const at = e => {
+    const h = e.target.closest?.('[data-i]'); if (h || e.type === 'focusin' || e.type === 'keydown') return h;
+    const x = e.clientX - svg.getBoundingClientRect().left;
+    for (const c of svg.querySelectorAll('.hit')) { const cx = +c.getAttribute('x'), w = +c.getAttribute('width'); if (x >= cx - 0.5 && x < cx + w + 0.5) return c; }
+    return null;
+  };
   svg.addEventListener('pointermove', e => { const h = at(e); if (!h || !svg._tip) { hideTip(); svg._hov?.(-1); return; } const i = +h.dataset.i; showTip(svg._tip(i), e.clientX, e.clientY); svg._hov?.(i); });
   svg.addEventListener('pointerleave', () => { hideTip(); svg._hov?.(-1); });
-  svg.addEventListener('click', e => { const h = at(e); if (h && svg._click) { hideTip(); svg._click(+h.dataset.i); } });
+  /* un clic (ou une touche du doigt) : l'action du graphique s'il en a une, sinon les valeurs, là où on a touché */
+  svg.addEventListener('click', e => { const h = at(e); if (!h) return; if (svg._click) { hideTip(); svg._click(+h.dataset.i); } else if (svg._tip) { showTip(svg._tip(+h.dataset.i), e.clientX, e.clientY); svg._hov?.(+h.dataset.i); } });
   svg.addEventListener('focusin', e => { const h = at(e); if (!h || !svg._tip) return; const r = h.getBoundingClientRect(); showTip(svg._tip(+h.dataset.i), r.left + r.width / 2, r.top + 10); });
   svg.addEventListener('focusout', hideTip);
   svg.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && svg._click) { const h = at(e); if (h) { e.preventDefault(); svg._click(+h.dataset.i); } } });
@@ -2627,7 +2636,13 @@ function monoPath(pts) {
 /* la même courbe, en morceaux : un par intervalle entre deux points (pour en tracer une partie en pointillés) */
 function monoSegs(pts) {
   const n = pts.length, out = []; if (n < 2) return out;
-  const dx = [], m = [], t = new Array(n).fill(0);
+  const { t, dx } = monoT(pts);
+  for (let i = 0; i < n - 1; i++) { const h = dx[i] / 3; out.push(`C${f1(pts[i][0] + h)},${f1(pts[i][1] + t[i] * h)} ${f1(pts[i + 1][0] - h)},${f1(pts[i + 1][1] - t[i + 1] * h)} ${f1(pts[i + 1][0])},${f1(pts[i + 1][1])}`); }
+  return out;
+}
+/* les pentes de la courbe monotone en chaque point (même calcul que le dessin) : pour la tracer ailleurs, ou trouver sa hauteur à un endroit précis */
+function monoT(pts) {
+  const n = pts.length, dx = [], m = [], t = new Array(n).fill(0); if (n < 2) return { t, dx };
   for (let i = 0; i < n - 1; i++) { dx[i] = pts[i + 1][0] - pts[i][0]; m[i] = dx[i] ? (pts[i + 1][1] - pts[i][1]) / dx[i] : 0; }
   t[0] = m[0]; t[n - 1] = m[n - 2];
   for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
@@ -2636,8 +2651,7 @@ function monoSegs(pts) {
     const a = t[i] / m[i], b = t[i + 1] / m[i], h = a * a + b * b;
     if (h > 9) { const k = 3 / Math.sqrt(h); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
   }
-  for (let i = 0; i < n - 1; i++) { const h = dx[i] / 3; out.push(`C${f1(pts[i][0] + h)},${f1(pts[i][1] + t[i] * h)} ${f1(pts[i + 1][0] - h)},${f1(pts[i + 1][1] - t[i + 1] * h)} ${f1(pts[i + 1][0])},${f1(pts[i + 1][1])}`); }
-  return out;
+  return { t, dx };
 }
 let uid = 0;
 function drawBars(svg, c) {
@@ -3611,7 +3625,7 @@ async function estimateDisco() {
 /* ================= qui monte, qui descend : la courbe de tes artistes (page Classements) ================= */
 /* la courbe suit le tri du classement (écoutes, temps, titres, albums, fidélité, ancienneté, obsession, zappés…),
    avec les mêmes règles que le tableau (musique seulement, une écoute = 30 s ou plus) */
-const AK = { sel: null, ver: -1, hl: -1, open: false, rows: [], all: [], M: null, note: '', py: null, z: null };
+const AK = { sel: null, ver: -1, hl: -1, open: false, rows: [], all: [], M: null, note: '', px: null, py: null, z: null, zt: null, raf: 0, anim: null, yt: null };
 const AK_MAX = 8;
 /* chaque critère : ce que dit la courbe, le format d'une valeur ; « cum » = cumulé (ça ne fait que monter) */
 const AKM = {
@@ -3683,6 +3697,8 @@ function akSet(list) { AK.sel = list; AK.ver = dataVer; }
 /* tous les artistes écoutés sur la période, par écoutes : pour la recherche, et quand le classement choisi est vide */
 function akAll() { const so = S.rk.sort; S.rk.sort = 'plays'; try { return rankData(); } finally { S.rk.sort = so; } }
 
+/* la place d'une date, en cases : dans sa case, au prorata des jours */
+function akBu(B, d) { let lo = 0, hi = B.n - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (B.s(m) <= d) lo = m; else hi = m - 1; } return lo + Math.min(1, Math.max(0, (d - B.s(lo)) / (B.s(lo + 1) - B.s(lo)))); }
 /* les valeurs : une ligne par artiste (en couleur d'abord, puis en gris), une case par semaine, mois ou année (V),
    et les points de la courbe (F) : les mêmes, sauf en Année (un point par mois, sur 12 mois glissants) et pour les cumuls (au bout de chaque case) */
 function akCalc(ids, nc, B, mk) {
@@ -3793,7 +3809,19 @@ function akCalc(ids, nc, B, mk) {
       for (let s = 0; s < S2; s++) { const lim = s === S2 - 1 ? NM : monSerial(FX[s]) - m0; while (mo < lim) c += X[j * NM + mo++]; F[j * S2 + s] = val(j, 0, 0, 0, 0, c); }
     }
   }
-  return (AK.M = { key, B, V, F, FX, FP, S: S2, ids, nc, mk, cum, yr, m0, TT, SK: A.SK, N: A.N, avg: gN >= 20 ? gSK / gN : NaN });
+  /* la place de chaque point, en cases, et la pente de chaque courbe en chaque point (pour tracer les courbes grises en douceur
+     et retrouver la hauteur exacte d'une courbe sous le pointeur) */
+  const U = FX.map(d => akBu(B, d)), TG = new Float32Array(K * S2);
+  for (let j = 0; j < K; j++) {
+    let q = 0;
+    while (q < S2) {
+      if (!Number.isFinite(F[j * S2 + q])) { q++; continue; }
+      let e = q; while (e + 1 < S2 && Number.isFinite(F[j * S2 + e + 1])) e++;
+      if (e > q) { const pts = []; for (let k = q; k <= e; k++) pts.push([U[k], F[j * S2 + k]]); const { t } = monoT(pts); for (let k = q; k <= e; k++) TG[j * S2 + k] = t[k - q]; }
+      q = e + 1;
+    }
+  }
+  return (AK.M = { key, B, V, F, FX, FP, S: S2, ids, nc, mk, cum, yr, m0, TT, SK: A.SK, N: A.N, avg: gN >= 20 ? gSK / gN : NaN, U, TG });
 }
 
 function renderAk(rowsD) {
@@ -3857,42 +3885,70 @@ function akCanvas(job) {
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
   if (!job) return;
-  const { F, S2, from, to, X, y, n, clip } = job;
-  g.save(); g.beginPath(); g.rect(...clip); g.clip();
-  g.strokeStyle = getComputedStyle(cv).getPropertyValue('--ink').trim() || '#fff'; g.lineWidth = 1; g.lineJoin = 'round';
-  g.globalAlpha = n <= 10 ? 0.45 : n <= 100 ? 0.25 : n <= 500 ? 0.14 : 0.08;
-  for (let j = from; j < to; j++) {
-    g.beginPath(); let pen = false;
-    for (let s = 0; s < S2; s++) { const v = F[j * S2 + s]; if (!Number.isFinite(v)) { pen = false; continue; } const yy = y(v); if (pen) g.lineTo(X[s], yy); else { g.moveTo(X[s], yy); pen = true; } }
-    g.stroke();
+  const { F, TG, S2, from, to, X, y, k, n, clip, lo, hi, vmin } = job, ink = getComputedStyle(cv).getPropertyValue('--ink').trim() || '#fff';
+  const pen0 = c => { c.save(); c.beginPath(); c.rect(...clip); c.clip(); c.strokeStyle = ink; c.lineWidth = 1; c.lineJoin = 'round'; c.beginPath(); };
+  /* une courbe ajoutée au tracé : rien sur un trou, ni là où l'artiste reste collé au zéro des deux côtés */
+  const add = (c, j) => {
+    let pen = false;
+    for (let s = Math.max(0, lo); s < Math.min(S2 - 1, hi); s++) {
+      const a = F[j * S2 + s], b = F[j * S2 + s + 1];
+      if (!Number.isFinite(a) || !Number.isFinite(b) || a <= vmin && b <= vmin) { pen = false; continue; }
+      const x0 = X[s], x1 = X[s + 1], y0 = y(a), y1 = y(b), h = (x1 - x0) / 3;
+      if (!pen) { c.moveTo(x0, y0); pen = true; }
+      c.bezierCurveTo(x0 + h, y0 + TG[j * S2 + s] * k * h, x1 - h, y1 - TG[j * S2 + s + 1] * k * h, x1, y1);
+    }
+  };
+  if (n <= 10) { pen0(g); g.globalAlpha = 0.45; for (let j = from; j < to; j++) { g.beginPath(); add(g, j); g.stroke(); } g.restore(); return; }
+  /* beaucoup de courbes : quelques paquets, chacun tracé en plein à part puis posé en transparence.
+     Là où des centaines de courbes passent au même endroit, le gris fonce mais ne vire jamais au blanc */
+  const G = n <= 100 ? 6 : 5, A = n <= 100 ? 0.2 : n <= 500 ? 0.13 : 0.1;
+  const off = cv._off || (cv._off = document.createElement('canvas')); off.width = cv.width; off.height = cv.height;
+  const o = off.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = A;
+  for (let gi = 0; gi < G; gi++) {
+    o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, off.width, off.height); o.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pen0(o); for (let j = from + gi; j < to; j += G) add(o, j); o.stroke(); o.restore();
+    g.drawImage(off, 0, 0);
   }
-  g.restore();
+  g.globalAlpha = 1;
 }
 function drawAk(svg, M) {
   const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
-  const { B, V, F, FX, FP, S: S2, ids, nc, mk, cum, yr, m0, sel, rank, TT } = M, n = B.n, K = ids.length, Md = AKM[mk], narrow = W < 520;
+  const { B, V, F, FP, S: S2, ids, nc, mk, cum, yr, m0, sel, rank, TT, U, TG } = M, n = B.n, K = ids.length, Md = AKM[mk], narrow = W < 520;
   const conv = Md.u === 'min' ? 1 / 6e4 : Md.pct ? 100 : 1;
   /* le zoom : la partie visible, comptée en cases (il saute si les cases changent : autre pas, autre période) */
   const zk = B.st + ':' + n + ':' + B.lo;
   if (AK.z && AK.z.key !== zk) AK.z = null;
   const za = AK.z ? AK.z.a : 0, zb = AK.z ? AK.z.b : n;
-  /* la place d'une date, en cases : dans sa case, au prorata des jours */
-  const bu = d => { let i = 0; while (i < n - 1 && B.s(i + 1) <= d) i++; return i + Math.min(1, Math.max(0, (d - B.s(i)) / (B.s(i + 1) - B.s(i)))); };
-  const U = FX.map(bu);
+  const bu = d => akBu(B, d);
   /* la hauteur suit ce qu'on voit : le plus haut des points visibles */
   let max = 0; for (let q = 0; q < S2; q++) { if (U[q] < za - 1 || U[q] > zb + 1) continue; for (let j = 0; j < K; j++) { const v = F[j * S2 + q]; if (v > max) max = v; } }
   const avg = mk === 'skip' ? M.avg : NaN; if (avg === avg) max = Math.max(max, avg);
   const tk = ticks(max * conv, narrow ? 3 : 4, Md.u === 'min' ? 'min' : ''), tf = Md.pct ? t => fmtN(t) + NB + '%' : tk.f;
   const mL = Math.max(narrow ? 40 : 52, Math.round(Math.max(...tk.t.map(t => tf(t).length)) * 6.6 + 14)), mR = 12, mT = 12, mB = 26;
-  const pw = W - mL - mR, ph = H - mT - mB, y0 = mT + ph, ux = pw / (zb - za), X = u => mL + (u - za) * ux, y = v => y0 - (v * conv / tk.top) * ph;
-  const XS = U.map(X);
+  /* la hauteur glisse elle aussi : quand le haut de l'échelle change (zoom, déplacement), elle s'étire en douceur au lieu de sauter */
+  const yk = M.key + '|' + zk; let top = tk.top, ymore = false;
+  if (AK.yt && AK.yt.k === yk && !REDUCED()) {
+    const T = AK.yt, now = performance.now();
+    if (T.to !== tk.top) { T.from = T.cur; T.to = tk.top; T.t0 = now; }
+    const e = Math.min(1, Math.max(0, (now - T.t0) / 240));
+    T.cur = T.from + (T.to - T.from) * (1 - Math.pow(1 - e, 3)); top = T.cur; ymore = e < 1;
+  } else AK.yt = { k: yk, from: tk.top, to: tk.top, cur: tk.top, t0: 0 };
+  const pw = W - mL - mR, ph = H - mT - mB, y0 = mT + ph, ux = pw / (zb - za), X = u => mL + (u - za) * ux, y = v => y0 - (v * conv / top) * ph;
+  const XS = U.map(X), kp = -(conv / top) * ph / ux;
+  /* les points utiles : ceux de la partie visible, plus un de chaque côté */
+  let lo = 0, hi = S2 - 1; while (lo < S2 - 1 && U[lo + 1] <= za) lo++; while (hi > 0 && U[hi - 1] >= zb) hi--;
   /* où tombe la ligne verticale de chaque case : au bout de la case pour un cumul, au milieu de l'année (le point de l'année), sinon au milieu */
   const XC = Array.from({ length: n }, (_, i) => X(cum ? bu(Math.min(B.s(i + 1), B.hi)) : yr ? bu(monStart(m0 + 12 * i + 6)) : i + 0.5));
-  let s = `<defs><clipPath id="akClip"><rect x="${mL - 4}" y="0" width="${pw + 8}" height="${H}"/></clipPath></defs>`;
-  for (const t of tk.t) { const yy = Math.round(y0 - (t / tk.top) * ph) + 0.5; if (t === 0 || S.set.grid) s += `<line class="${t === 0 ? 'bl' : 'gl'}" x1="${mL}" x2="${W - mR}" y1="${yy}" y2="${yy}"/>`; s += `<text x="${mL - 8}" y="${yy}" dy="0.32em" text-anchor="end">${esc(tf(t))}</text>`; }
+  /* tout ce qui est tracé s'arrête pile au bord du dessin (propre quand on zoome) */
+  const clip = [mL, mT - 4, pw, ph + 6];
+  let s = `<defs><clipPath id="akClip"><rect x="${clip[0]}" y="${clip[1]}" width="${clip[2]}" height="${clip[3]}"/></clipPath></defs>`;
+  for (const t of tk.t) { if (t > top * 1.0001) continue; const yy = Math.round(y0 - (t / top) * ph) + 0.5; if (t === 0 || S.set.grid) s += `<line class="${t === 0 ? 'bl' : 'gl'}" x1="${mL}" x2="${W - mR}" y1="${yy}" y2="${yy}"/>`; s += `<text x="${mL - 8}" y="${yy}" dy="0.32em" text-anchor="end">${esc(tf(t))}</text>`; }
   /* zappés : la ligne de ta moyenne, toute ta musique confondue, pour situer chaque artiste */
   if (avg === avg) s += `<line class="akref" x1="${mL}" x2="${W - mR}" y1="${f1(y(avg))}" y2="${f1(y(avg))}"/>`;
-  akCanvas(K > nc ? { F, S2, from: nc, to: K, X: XS, y, n: K - nc, clip: [mL - 4, 0, pw + 8, H] } : null);
+  /* beaucoup de courbes grises : celles qui restent à moins de 3 px du zéro ne se voient pas, on ne les trace pas */
+  const vmin = K - nc > 100 ? 3 / (ph * conv / top) : 0;
+  akCanvas(K > nc ? { F, TG, S2, from: nc, to: K, X: XS, y, k: kp, n: K - nc, clip, lo, hi, vmin } : null);
   /* une courbe : des morceaux sans trou, en pointillés là où une case est incomplète */
   const curve = (j, cls, st, attr = '') => {
     let o = '', run = [];
@@ -3930,11 +3986,21 @@ function drawAk(svg, M) {
   const ratio = mk === 'obs' || mk === 'skip';
   const fmtV = v => Number.isFinite(v) ? (v > 0 || cum || ratio ? Md.f(v) : 'Pas écouté') : 'Pas assez d\'écoutes';
   const more = (j, i) => { const q = j * n + i; if (mk === 'obs' && TT && TT[q] >= 0 && Number.isFinite(V[q])) return ' · « ' + D.tn[TT[q]] + ' »'; if (mk === 'skip' && M.N[q]) return ' · ' + fmtN(M.SK[q]) + ' sur ' + fmtN(M.N[q]); return ''; };
-  const near = i => {
-    if (K <= nc || AK.py == null) return -1;
-    let best = -1, bd = 18; for (let j = nc; j < K; j++) { const v = V[j * n + i]; if (!Number.isFinite(v)) continue; const d = Math.abs(y(v) - AK.py); if (d < bd) { bd = d; best = j; } }
+  /* la hauteur d'une courbe à l'endroit du pointeur (le même arrondi que le dessin) : plus besoin de viser le point du mois */
+  const lineY = (j, px, grey) => {
+    const u = za + (px - mL) / ux; let a = 0, b = S2 - 1; if (u < U[0] || u > U[b]) return NaN;
+    while (b - a > 1) { const m = (a + b) >> 1; if (U[m] <= u) a = m; else b = m; }
+    const f0 = F[j * S2 + a], f1v = F[j * S2 + b];
+    if (!Number.isFinite(f0) || !Number.isFinite(f1v)) { const q = Number.isFinite(f0) ? a : Number.isFinite(f1v) ? b : -1; return q >= 0 && Math.abs(XS[q] - px) < 4 ? y(F[j * S2 + q]) : NaN; }
+    if (grey && f0 <= vmin && f1v <= vmin) return NaN;
+    const h = U[b] - U[a], t = h ? (u - U[a]) / h : 0, t2 = t * t, t3 = t2 * t;
+    return y((2 * t3 - 3 * t2 + 1) * f0 + (t3 - 2 * t2 + t) * h * TG[j * S2 + a] + (-2 * t3 + 3 * t2) * f1v + (t3 - t2) * h * TG[j * S2 + b]);
+  };
+  const near = () => {
+    if (K <= nc || AK.py == null || AK.px == null) return -1;
+    let best = -1, bd = 10; for (let j = nc; j < K; j++) { const d = Math.abs(lineY(j, AK.px, 1) - AK.py); if (d < bd) { bd = d; best = j; } }
     if (best < 0) return -1;
-    for (let j = 0; j < nc; j++) { const v = V[j * n + i]; if (Number.isFinite(v) && Math.abs(y(v) - AK.py) < bd) return -1; }
+    for (let j = 0; j < nc; j++) if (Math.abs(lineY(j, AK.px) - AK.py) < bd) return -1;
     return best;
   };
   const tips = [];
@@ -3942,18 +4008,19 @@ function drawAk(svg, M) {
     const rows = sel.map((x, j) => [x, V[j * n + i], j]).sort((p, q) => (Number.isFinite(q[1]) ? q[1] : -1) - (Number.isFinite(p[1]) ? p[1] : -1));
     tips[i] = `<b>${esc(head(i))}</b>` + rows.map(([x, v, j]) => `<span class="akt"><i style="background:var(--k${x.c + 1})"></i><b>${esc(fmtV(v))}</b><span>${esc(D.artists[x.a] + more(j, i))}</span></span>`).join('') + (!cum && B.part[i] ? `<span>${esc(akPart(B, i))}</span>` : '');
     if (i + 1 <= za || i >= zb) continue;
-    const aria = head(i) + ' : ' + rows.map(([x, v]) => D.artists[x.a] + ' ' + fmtV(v)).join(', '), x0 = Math.max(mL, X(i)), x1 = Math.min(mL + pw, X(i + 1));
-    s += `<rect class="hit" data-i="${i}" x="${f1(x0)}" y="${mT}" width="${f1(x1 - x0)}" height="${ph}" tabindex="0" role="img" aria-label="${esc(aria)}"/>`;
+    /* des colonnes bord à bord, sans le moindre interstice entre deux mois */
+    const aria = head(i) + ' : ' + rows.map(([x, v]) => D.artists[x.a] + ' ' + fmtV(v)).join(', '), x0 = +f1(Math.max(mL, X(i))), x1 = +f1(Math.min(mL + pw, X(i + 1)));
+    s += `<rect class="hit" data-i="${i}" x="${x0}" y="0" width="${(x1 - x0).toFixed(1)}" height="${H}" tabindex="0" role="img" aria-label="${esc(aria)}"/>`;
   }
   s += '<g class="akhv" clip-path="url(#akClip)"></g>';
   svg.innerHTML = s;
   svg._akg = { mL, pw, za, zb, n, ux };
-  svg._tip = i => { const g = near(i); return tips[i] + (g >= 0 ? `<span class="akt akq"><i></i><b>${esc(fmtV(V[g * n + i]))}</b><span>${esc(D.artists[ids[g]] + more(g, i))}${rank.get(ids[g]) ? ' · n°' + NS + rank.get(ids[g]) : ''}</span></span>` : ''); };
+  svg._tip = i => { const g = near(); return tips[i] + (g >= 0 ? `<span class="akt akq"><i></i><b>${esc(fmtV(V[g * n + i]))}</b><span>${esc(D.artists[ids[g]] + more(g, i))}${rank.get(ids[g]) ? ' · n°' + NS + rank.get(ids[g]) : ''}</span></span>` : ''); };
   svg._click = null;
   svg._hov = i => {
     const g = svg.querySelector('.akhv'); if (!g) return;
     if (i < 0 || i >= n) { g.innerHTML = ''; return; }
-    const x = f1(XC[i]), gj = near(i);
+    const x = f1(XC[i]), gj = near();
     let h = `<line class="akcr" x1="${x}" x2="${x}" y1="${mT}" y2="${y0}"/>`;
     if (gj >= 0) h += curve(gj, 'akg', 'var(--ink)') + `<circle class="akd" cx="${x}" cy="${f1(y(V[gj * n + i]))}" r="4" style="fill:var(--ink)"/>`;
     for (const j of order) { const v = V[j * n + i]; if (Number.isFinite(v)) h += `<circle class="akd${dimOf(sel[j])}" cx="${x}" cy="${f1(y(v))}" r="4" style="fill:var(--k${sel[j].c + 1})"/>`; }
@@ -3963,18 +4030,45 @@ function drawAk(svg, M) {
   /* les commandes du zoom */
   $('#akZm [data-z=in]').disabled = zb - za <= Math.min(3, n) + 1e-6; $('#akZm [data-z=out]').disabled = !AK.z; $('#akZm [data-z=reset]').hidden = !AK.z;
   const pan = $('#akPan'); pan.hidden = !AK.z; if (AK.z) pan.value = String(Math.round(za / Math.max(1e-9, n - (zb - za)) * 1000));
+  if (ymore) akKick();
 }
-/* zoomer : f < 1 rapproche, f > 1 éloigne, autour de la case cu (le milieu par défaut) */
-function akZoom(f, cu) {
+/* zoomer : f < 1 rapproche, f > 1 éloigne ; fx = l'endroit du dessin qui reste en place (0 à 1, le milieu par défaut) ;
+   cur = garder ce qui est sous le pointeur maintenant (molette), sinon on part de la vue visée (clics rapides sur +) */
+function akZoom(f, fx = 0.5, cur = false) {
   const M = AK.M, svg = $('#akSvg'), g = svg && svg._akg; if (!M || !g) return;
-  const n = M.B.n, span = Math.min(n, Math.max(Math.min(3, n), (g.zb - g.za) * f)); if (cu == null) cu = (g.za + g.zb) / 2;
-  const a = Math.max(0, Math.min(n - span, cu - (cu - g.za) / (g.zb - g.za) * span));
-  AK.z = span >= n - 1e-6 ? null : { key: M.B.st + ':' + n + ':' + M.B.lo, a, b: a + span };
+  const n = M.B.n, base = AK.zt || { a: g.za, b: g.zb }, ref = cur ? { a: g.za, b: g.zb } : base;
+  const span = Math.min(n, Math.max(Math.min(3, n), (base.b - base.a) * f)), cu = ref.a + fx * (ref.b - ref.a), a = Math.max(0, Math.min(n - span, cu - fx * span));
+  akAnimTo(span >= n - 1e-6 ? null : { a, b: a + span });
+}
+/* une seule image à la fois pour la courbe : le zoom qui glisse et la hauteur qui suit se dessinent ensemble */
+function akKick() { if (!AK.raf) AK.raf = requestAnimationFrame(akTick); }
+function akTick(now) {
+  AK.raf = 0; const M = AK.M, svg = $('#akSvg'), A = AK.anim; if (!M || !svg) return;
+  if (A) {
+    /* la courbe peut être redessinée en route (un artiste ajouté…) : on continue tant que ce sont les mêmes cases */
+    if (M.B.st + ':' + M.B.n + ':' + M.B.lo !== A.key) AK.anim = AK.zt = null;
+    else {
+      const k = A.dur ? Math.min(1, Math.max(0, (now - A.t0) / A.dur)) : 1, e = 1 - Math.pow(1 - k, 3);
+      AK.z = k >= 1 && !A.to ? null : { key: A.key, a: A.fa + (A.ta - A.fa) * e, b: A.fb + (A.tb - A.fb) * e };
+      if (k >= 1) AK.anim = AK.zt = null;
+    }
+  }
   drawAk(svg, M);
+  if (AK.anim) akKick();
+}
+/* le zoom glisse en douceur jusqu'à la vue visée (sauf si tu as demandé moins d'animations) */
+function akAnimTo(to) {
+  const M = AK.M, svg = $('#akSvg'), g = svg && svg._akg; if (!M || !g) return;
+  const n = M.B.n;
+  AK.anim = { key: M.B.st + ':' + n + ':' + M.B.lo, fa: g.za, fb: g.zb, ta: to ? to.a : 0, tb: to ? to.b : n, to, t0: performance.now(), dur: REDUCED() ? 0 : 220 };
+  AK.zt = to; hideTip(); akKick();
 }
 function akPanTo(a) {
   const M = AK.M, svg = $('#akSvg'); if (!M || !AK.z) return;
-  const span = AK.z.b - AK.z.a; a = Math.max(0, Math.min(M.B.n - span, a)); AK.z = { key: AK.z.key, a, b: a + span };
+  /* si un zoom glissait encore, on garde la largeur visée */
+  const t = AK.zt, span = t ? t.b - t.a : AK.z.b - AK.z.a;
+  AK.anim = AK.zt = null;
+  a = Math.max(0, Math.min(M.B.n - span, a)); AK.z = { key: AK.z.key, a, b: a + span };
   drawAk(svg, M);
 }
 /* le pas choisi : pas assez de points sur la période du classement → on passe sur tout l'historique ; pas assez même là → on dit pourquoi */
@@ -3996,12 +4090,13 @@ function akPickStep(k) {
 function wireAk() {
   const box = $('#akBox'); if (!box) return;
   /* la hauteur du doigt sur le dessin, pour trouver la courbe grise la plus proche (avant le survol commun des graphiques) */
-  const svg = $('#akSvg'), py = e => { AK.py = e.clientY - svg.getBoundingClientRect().top; };
-  svg.addEventListener('pointermove', py); svg.addEventListener('pointerdown', py); svg.addEventListener('pointerleave', () => { AK.py = null; });
+  const svg = $('#akSvg'), py = e => { const r = svg.getBoundingClientRect(); AK.px = e.clientX - r.left; AK.py = e.clientY - r.top; };
+  /* au doigt, on garde l'endroit touché : les valeurs s'affichent juste après que le doigt s'est levé */
+  svg.addEventListener('pointermove', py); svg.addEventListener('pointerdown', py); svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') AK.px = AK.py = null; });
   /* zoom : Ctrl (ou Cmd) + molette, ou le pincement du pavé tactile, autour de la souris ; molette de côté (ou Maj + molette) pour se déplacer */
   svg.addEventListener('wheel', e => {
     const g = svg._akg; if (!g) return;
-    if (e.ctrlKey || e.metaKey) { e.preventDefault(); akZoom(e.deltaY < 0 ? 0.8 : 1.25, g.za + (e.clientX - svg.getBoundingClientRect().left - g.mL) / g.ux); return; }
+    if (e.ctrlKey || e.metaKey) { e.preventDefault(); akZoom(e.deltaY < 0 ? 0.8 : 1.25, Math.min(1, Math.max(0, (e.clientX - svg.getBoundingClientRect().left - g.mL) / g.pw)), true); return; }
     if (AK.z && (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY))) { e.preventDefault(); akPanTo(g.za + (e.shiftKey ? e.deltaY : e.deltaX) / g.ux); }
   }, { passive: false });
   let drag = null;
@@ -4009,7 +4104,7 @@ function wireAk() {
   let raf = 0;
   window.addEventListener('pointermove', e => { if (!drag || !svg._akg || raf) return; const x = e.clientX; raf = requestAnimationFrame(() => { raf = 0; if (drag) akPanTo(drag.a - (x - drag.x) / svg._akg.ux); }); });
   window.addEventListener('pointerup', () => { if (drag) { drag = null; svg.classList.remove('grab'); } });
-  $('#akZm').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; const z = b.dataset.z; if (z === 'reset') { AK.z = null; drawAk(svg, AK.M); } else akZoom(z === 'in' ? 0.6 : 1 / 0.6); });
+  $('#akZm').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; const z = b.dataset.z; if (z === 'reset') akAnimTo(null); else akZoom(z === 'in' ? 0.6 : 1 / 0.6); });
   $('#akPan').addEventListener('input', e => { const M = AK.M; if (!M || !AK.z) return; akPanTo(+e.target.value / 1000 * (M.B.n - (AK.z.b - AK.z.a))); });
   box.addEventListener('click', e => {
     const t = e.target;
@@ -4037,7 +4132,7 @@ function wireAk() {
 /* ================= compare deux stats : le nuage de points (page Classements) ================= */
 /* un point par artiste, titre ou album de la période du classement ; deux stats qui vont ensemble ;
    mêmes règles que le reste (musique seulement, une écoute = 30 s ou plus) */
-const SC = { C: null, first: null, z: null, pts: null, hl: -1 };
+const SC = { C: null, first: null, z: null, zt: null, raf: 0, pts: null, hl: -1 };
 const SCM = {
   p: { n: 'Écoutes', f: v => fmtPlays(v), log: 1 },
   tr: { n: 'Titres différents', f: v => fmtN(v) + NS + pl(v, 'titre'), log: 1 },
@@ -4149,10 +4244,10 @@ function scCanvas(job) {
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
   if (!job) return;
-  const { P, clip, r, skip } = job, n = P.length / 2;
+  const { P, clip, r, skip, inn } = job, n = P.length / 2;
   g.save(); g.beginPath(); g.rect(...clip); g.clip();
   g.fillStyle = getComputedStyle(cv).getPropertyValue('--acc').trim() || '#1ed760'; g.globalAlpha = n <= 300 ? 0.55 : n <= 2000 ? 0.4 : 0.25;
-  g.beginPath(); for (let k = 0; k < n; k++) { if (skip.has(k)) continue; const x = P[2 * k], y = P[2 * k + 1]; g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832); } g.fill();
+  g.beginPath(); for (let k = 0; k < n; k++) { if (skip.has(k) || !inn[k]) continue; const x = P[2 * k], y = P[2 * k + 1]; g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832); } g.fill();
   g.restore();
 }
 function drawSc(svg) {
@@ -4165,34 +4260,42 @@ function drawSc(svg) {
   const tx = scTicks(AX, AX.Ti(vx0), AX.Ti(vx1)), ty = scTicks(AY, AY.Ti(vy0), AY.Ti(vy1));
   const mL = Math.max(narrow ? 40 : 50, Math.round(Math.max(0, ...ty.map(t => t[1].length)) * 6.6 + 16)), mR = 14, mT = 30, mB = 40;
   const pw = W - mL - mR, ph = H - mT - mB, X = v => mL + (AX.T(v) - vx0) / (vx1 - vx0) * pw, Y = v => mT + ph - (AY.T(v) - vy0) / (vy1 - vy0) * ph;
-  let s = `<defs><clipPath id="scClip"><rect x="${mL - 6}" y="${mT - 6}" width="${pw + 12}" height="${ph + 12}"/></clipPath></defs>`;
+  let s = `<defs><clipPath id="scClip"><rect x="${mL - 8}" y="${mT - 8}" width="${pw + 16}" height="${ph + 16}"/></clipPath></defs>`;
   for (const [v, l] of ty) { const yy = f1(Y(v)); s += `<line class="gl" x1="${mL}" x2="${W - mR}" y1="${yy}" y2="${yy}"/><text x="${mL - 8}" y="${yy}" dy="0.32em" text-anchor="end">${esc(l)}</text>`; }
   let lastX = -1e9;
   for (const [v, l] of tx) { const xx = X(v), hw = l.length * 3.5; if (xx - hw < lastX + 8) continue; lastX = xx + hw; s += `<line class="gl" x1="${f1(xx)}" x2="${f1(xx)}" y1="${mT}" y2="${mT + ph}"/><text x="${f1(clamp(xx, mL + hw, W - mR - hw))}" y="${mT + ph + 16}" text-anchor="middle">${esc(l)}</text>`; }
   s += `<line class="bl" x1="${mL}" x2="${W - mR}" y1="${mT + ph + 0.5}" y2="${mT + ph + 0.5}"/>`;
   s += `<text class="scat" x="${W - mR}" y="${H - 4}" text-anchor="end">${esc(SCM[mx].n)} →</text><text class="scat" x="${mL - 8}" y="12" text-anchor="start">↑ ${esc(SCM[my].n)}</text>`;
   /* les points : tous sur le canevas ; en couleur et nommés, ceux de la courbe (artistes) ou tes 5 plus écoutés (titres, albums) */
-  const P = new Float32Array(2 * n); for (let k = 0; k < n; k++) { P[2 * k] = X(xs[k]); P[2 * k + 1] = Y(ys[k]); }
+  const P = new Float32Array(2 * n), inn = new Uint8Array(n);
+  for (let k = 0; k < n; k++) { const px = X(xs[k]), py = Y(ys[k]); P[2 * k] = px; P[2 * k + 1] = py; inn[k] = px >= mL - 0.5 && px <= mL + pw + 0.5 && py >= mT - 0.5 && py <= mT + ph + 0.5 ? 1 : 0; }
   const pos = new Map(ids.map((x, k) => [x, k]));
   const hl = (e === 'a' ? akSel().map(o => [o.a, o.c]) : ids.slice(0, 5).map((x, c) => [x, c])).filter(([x]) => pos.has(x));
   const skip = new Set(hl.map(([x]) => pos.get(x)));
-  const r = n <= 300 ? 4 : n <= 2000 ? 3 : 2;
-  scCanvas({ P, clip: [mL - 6, mT - 6, pw + 12, ph + 12], r, skip });
+  const r = n <= 300 ? 4 : n <= 2000 ? 3 : 2, pad = r + 3;
+  scCanvas({ P, clip: [mL - pad, mT - pad, pw + 2 * pad, ph + 2 * pad], r, skip, inn });
   s += '<g clip-path="url(#scClip)">';
   const boxes = [];
   for (const [x, c] of hl) {
-    const k = pos.get(x), px = P[2 * k], py = P[2 * k + 1]; if (px < mL - 6 || px > W - mR + 6 || py < mT - 6 || py > mT + ph + 6) continue;
+    const k = pos.get(x), px = P[2 * k], py = P[2 * k + 1]; if (!inn[k]) continue;
     s += `<circle class="scp" cx="${f1(px)}" cy="${f1(py)}" r="${r + 1.5}" style="fill:var(--k${c + 1})"/>`;
-    const l = scName(e, x), lt = l.length > 22 ? l.slice(0, 21) + '…' : l, w = lt.length * 7.4 + 8, right = px + 8 + w < W - mR, lx = right ? px + 8 : px - 8 - w, ly = py - 8;
+    /* le nom à droite du point, sinon à gauche ; jamais coupé par le bord, jamais sur un autre nom */
+    const l = scName(e, x), lt = l.length > 22 ? l.slice(0, 21) + '…' : l, w = lt.length * 7.4 + 8, ly = py - 8;
+    if (ly < mT - 4 || ly + 16 > mT + ph + 4) continue;
+    const right = px + 8 + w <= mL + pw, left = px - 8 - w >= mL; if (!right && !left) continue;
+    const lx = right ? px + 8 : px - 8 - w;
     if (boxes.some(b => lx < b[0] + b[2] && lx + w > b[0] && ly < b[1] + 16 && ly + 16 > b[1])) continue;
     boxes.push([lx, ly, w]);
     s += `<text class="scl" x="${f1(right ? px + 8 : px - 8)}" y="${f1(py + 4)}" text-anchor="${right ? 'start' : 'end'}">${esc(lt)}</text>`;
   }
-  s += '</g><g class="schv"></g>';
+  s += '</g>';
+  /* zoomé sur un coin vide : on le dit, plutôt qu'un dessin blanc */
+  if (SC.z && !inn.some(v => v)) { const cx = f1(mL + pw / 2); s += `<text class="scat scvide" x="${cx}" y="${f1(mT + ph / 2 - 4)}" text-anchor="middle">Rien par ici<tspan x="${cx}" dy="18">Fais glisser le nuage ou dézoome</tspan></text>`; }
+  s += '<g class="schv"></g>';
   svg.innerHTML = s;
   /* le survol : le point le plus proche du pointeur */
-  const near = (cx, cy) => { let b = -1, bd = 16 * 16; for (let k = 0; k < n; k++) { const dx = P[2 * k] - cx, dy = P[2 * k + 1] - cy, d = dx * dx + dy * dy; if (d < bd) { bd = d; b = k; } } return b; };
-  svg._scg = { mL, mT, pw, ph, near, P, ids, xs, ys, z, AX, AY, vx0, vx1, vy0, vy1 };
+  const near = (cx, cy) => { let b = -1, bd = 16 * 16; for (let k = 0; k < n; k++) { if (!inn[k]) continue; const dx = P[2 * k] - cx, dy = P[2 * k + 1] - cy, d = dx * dx + dy * dy; if (d < bd) { bd = d; b = k; } } return b; };
+  svg._scg = { mL, mT, pw, ph, r, near, P, ids, xs, ys, z, AX, AY, vx0, vx1, vy0, vy1 };
   const zm = $('#scZm'); $('[data-z=out]', zm).disabled = !SC.z; $('[data-z=reset]', zm).hidden = !SC.z; $('[data-z=in]', zm).disabled = (z.x1 - z.x0) < 0.02;
   svg.classList.toggle('zoomed', !!SC.z);
 }
@@ -4206,29 +4309,45 @@ function scTipAt(svg, cx, cy, ex, ey) {
   showTip(`<b>${esc(scName(e, x))}</b>${by ? `<span>${esc(by)}</span>` : ''}<span>${esc(SCM[my].n)} : ${esc(SCM[my].f(g.ys[k]))}</span><span>${esc(SCM[mx].n)} : ${esc(SCM[mx].f(g.xs[k]))}</span>${extra}`, ex, ey);
   svg.style.cursor = 'pointer'; return k;
 }
-/* zoomer, en coordonnées 0 → 1 de l'échelle entière, autour d'un point (le centre par défaut) */
+/* zoomer, en coordonnées 0 → 1 de l'échelle entière, autour d'un point (le centre par défaut) ; ça glisse en douceur */
 function scZoom(f, cu, cv) {
   const svg = $('#scSvg'), g = svg && svg._scg; if (!g) return;
-  const z = g.z, w = Math.min(1, Math.max(0.01, (z.x1 - z.x0) * f)), h = Math.min(1, Math.max(0.01, (z.y1 - z.y0) * f));
-  if (cu == null) { cu = (z.x0 + z.x1) / 2; cv = (z.y0 + z.y1) / 2; }
-  const x0 = Math.max(0, Math.min(1 - w, cu - (cu - z.x0) / (z.x1 - z.x0) * w)), y0 = Math.max(0, Math.min(1 - h, cv - (cv - z.y0) / (z.y1 - z.y0) * h));
-  SC.z = w >= 1 - 1e-6 && h >= 1 - 1e-6 ? null : { key: SC.pts.key, x0, x1: x0 + w, y0, y1: y0 + h };
-  hideTip(); drawSc(svg);
+  const base = SC.zt || g.z, w = Math.min(1, Math.max(0.01, (base.x1 - base.x0) * f)), h = Math.min(1, Math.max(0.01, (base.y1 - base.y0) * f));
+  let fx = 0.5, fy = 0.5; if (cu != null) { fx = (cu - g.z.x0) / (g.z.x1 - g.z.x0); fy = (cv - g.z.y0) / (g.z.y1 - g.z.y0); } else { cu = (base.x0 + base.x1) / 2; cv = (base.y0 + base.y1) / 2; }
+  const x0 = Math.max(0, Math.min(1 - w, cu - fx * w)), y0 = Math.max(0, Math.min(1 - h, cv - fy * h));
+  hideTip(); scAnimTo(w >= 1 - 1e-6 && h >= 1 - 1e-6 ? null : { x0, x1: x0 + w, y0, y1: y0 + h });
+}
+function scAnimTo(to) {
+  const svg = $('#scSvg'), g = svg && svg._scg, P0 = SC.pts; if (!g || !P0) return;
+  const from = g.z, tz = to || { x0: 0, x1: 1, y0: 0, y1: 1 }, dur = REDUCED() ? 0 : 220, t0 = performance.now();
+  SC.zt = to; cancelAnimationFrame(SC.raf);
+  const step = now => {
+    if (!SC.pts || SC.pts.key !== P0.key) { SC.zt = null; return; }
+    const k = dur ? Math.min(1, Math.max(0, (now - t0) / dur)) : 1, e = 1 - Math.pow(1 - k, 3), L = (a, b) => a + (b - a) * e;
+    SC.z = k >= 1 && !to ? null : { key: P0.key, x0: L(from.x0, tz.x0), x1: L(from.x1, tz.x1), y0: L(from.y0, tz.y0), y1: L(from.y1, tz.y1) };
+    drawSc(svg);
+    if (k < 1) SC.raf = requestAnimationFrame(step); else SC.zt = null;
+  };
+  SC.raf = requestAnimationFrame(step);
 }
 function scPan(du, dv) {
   const svg = $('#scSvg'); if (!SC.z) return;
-  const z = SC.z, w = z.x1 - z.x0, h = z.y1 - z.y0, x0 = Math.max(0, Math.min(1 - w, z.x0 + du)), y0 = Math.max(0, Math.min(1 - h, z.y0 + dv));
+  /* si un zoom glissait encore, on part de la vue visée */
+  const z = SC.zt ? { key: SC.z.key, ...SC.zt } : SC.z, w = z.x1 - z.x0, h = z.y1 - z.y0;
+  cancelAnimationFrame(SC.raf); SC.zt = null;
+  const x0 = Math.max(0, Math.min(1 - w, z.x0 + du)), y0 = Math.max(0, Math.min(1 - h, z.y0 + dv));
   SC.z = { key: z.key, x0, x1: x0 + w, y0, y1: y0 + h }; drawSc(svg);
 }
+function scUnzoom() { cancelAnimationFrame(SC.raf); SC.zt = null; SC.z = null; }
 function wireSc() {
   const box = $('#scBox'); if (!box) return;
   const svg = $('#scSvg'), loc = e => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   box.addEventListener('click', e => {
     const t = e.target;
-    const be = t.closest('#scEnt button'); if (be) { S.rk.sc.e = be.dataset.e; if (!SCP[S.rk.sc.e].some(x => x[0] === S.rk.sc.p)) S.rk.sc.p = SCP[S.rk.sc.e][0][0]; SC.z = null; savePrefs(); renderSc(); return; }
-    const bp = t.closest('#scPair button'); if (bp) { S.rk.sc.p = bp.dataset.p; SC.z = null; savePrefs(); renderSc(); return; }
-    const bn = t.closest('#scN button'); if (bn) { S.rk.sc.n = +bn.dataset.n; SC.z = null; savePrefs(); renderSc(); return; }
-    const bz = t.closest('#scZm [data-z]'); if (bz) { const z = bz.dataset.z; if (z === 'reset') { SC.z = null; drawSc(svg); } else scZoom(z === 'in' ? 0.6 : 1 / 0.6); return; }
+    const be = t.closest('#scEnt button'); if (be) { S.rk.sc.e = be.dataset.e; if (!SCP[S.rk.sc.e].some(x => x[0] === S.rk.sc.p)) S.rk.sc.p = SCP[S.rk.sc.e][0][0]; scUnzoom(); savePrefs(); renderSc(); return; }
+    const bp = t.closest('#scPair button'); if (bp) { S.rk.sc.p = bp.dataset.p; scUnzoom(); savePrefs(); renderSc(); return; }
+    const bn = t.closest('#scN button'); if (bn) { S.rk.sc.n = +bn.dataset.n; scUnzoom(); savePrefs(); renderSc(); return; }
+    const bz = t.closest('#scZm [data-z]'); if (bz) { const z = bz.dataset.z; if (z === 'reset') scAnimTo(null); else scZoom(z === 'in' ? 0.6 : 1 / 0.6); return; }
   });
   /* survol et toucher : le point le plus proche ; clic à la souris : sa fiche */
   let drag = null, raf = 0, lastPT = 'mouse';
