@@ -16,12 +16,12 @@
 <meta name="apple-mobile-web-app-title" content="Sillon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Doto:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;600;800&family=Nunito:wght@400;600;700;800&family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Libre+Franklin:wght@400;500;600;700;800&family=Limelight&family=Josefin+Sans:wght@400;600;700&family=Syne:wght@600;700;800&display=swap">
 <style>
 /* VOICE a music app for your own listening: dark, warm, a bit of a show
    IDEA a streaming app's library, but every shelf is about you: covers, shelves, tracklists, a header that takes the colour of your n°1
-   COLOUR Nuit: black + #121212 panel + green; Clair: white + deep green; Wrapped: violet + lime; Console: graphite + teal VFD
-   TYPE Figtree 400-900 (geometric, close to streaming apps), Doto numerals in Console
+   COLOUR Spotify (nuit): black + #121212 panel + green. Neuf autres thèmes dans src/themes/, un fichier chacun
+   TYPE Figtree 400-900 (geometric, close to streaming apps) ; chaque thème a ses polices
    LAYOUT desktop: sidebar (nav + library) and one rounded main panel with a coloured header; phone: one column + bottom tab bar */
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -29,12 +29,6 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-ui);overflow-x:clip;-webkit-font-smoothing:antialiased}
 body{--f-ui:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--f-head:var(--f-ui);--f-num:var(--f-ui);--numw:800}
 body[data-skin=nuit]{color-scheme:dark;--bg:#000;--panel:#121212;--card:#181818;--card2:#202020;--elev:#242424;--hover:rgba(255,255,255,.07);--chip:rgba(255,255,255,.08);--chip2:rgba(255,255,255,.15);--ink:#fff;--muted:#b3b3b3;--dim:#8d8d8d;--line:rgba(255,255,255,.1);--acc:#1ed760;--acc2:#3be477;--acc-ink:#000;--bar:#3f6f50;--hS:44%;--hL:32%;--hL2:17%;--tL:22%;--q0:#1f1f1f;--shadow:0 8px 24px rgba(0,0,0,.5)}
-body[data-skin=clair]{color-scheme:light;--bg:#e6e6e6;--panel:#fff;--card:#f5f5f5;--card2:#ececec;--elev:#fff;--hover:rgba(0,0,0,.05);--chip:rgba(0,0,0,.06);--chip2:rgba(0,0,0,.13);--ink:#121212;--muted:#555;--dim:#6e6e6e;--line:rgba(0,0,0,.1);--acc:#12833a;--acc2:#16a149;--acc-ink:#fff;--bar:#8fc6a2;--hS:58%;--hL:83%;--hL2:93%;--tL:90%;--q0:#eeeeee;--shadow:0 8px 22px rgba(0,0,0,.14)}
-body[data-skin=wrapped]{color-scheme:dark;--bg:#0b0319;--panel:#16072f;--card:#20103f;--card2:#29154f;--elev:#2b1659;--hover:rgba(255,255,255,.08);--chip:rgba(255,255,255,.1);--chip2:rgba(255,255,255,.2);--ink:#fff;--muted:#d2c4f4;--dim:#a896d8;--line:rgba(255,255,255,.12);--acc:#d4ff3f;--acc2:#e4ff7a;--acc-ink:#16072f;--bar:#7656ff;--hS:82%;--hL:46%;--hL2:24%;--tL:26%;--q0:#22104a;--shadow:0 10px 30px rgba(0,0,0,.45)}
-body[data-skin=pomme]{color-scheme:light;--bg:#f2f2f7;--panel:#fff;--card:#f5f5f7;--card2:#ebebf0;--elev:#fff;--hover:rgba(0,0,0,.04);--chip:rgba(0,0,0,.05);--chip2:rgba(0,0,0,.12);--ink:#1d1d1f;--muted:#6e6e73;--dim:#6e6e73;--line:rgba(0,0,0,.1);--acc:#d01f3f;--acc2:#e02a4b;--acc-ink:#fff;--bar:#f0a2b0;--hS:72%;--hL:86%;--hL2:94%;--tL:93%;--q0:#ebebf0;--f-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Figtree",system-ui,sans-serif;--f-head:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Figtree",system-ui,sans-serif;--f-num:var(--f-head);--shadow:0 8px 22px rgba(0,0,0,.1)}
-body[data-skin=ecarlate]{color-scheme:dark;--bg:#030303;--panel:#0f0f0f;--card:#1a1a1a;--card2:#212121;--elev:#282828;--hover:rgba(255,255,255,.08);--chip:rgba(255,255,255,.1);--chip2:rgba(255,255,255,.18);--ink:#fff;--muted:#aaa;--dim:#909090;--line:rgba(255,255,255,.1);--acc:#e8002e;--acc2:#ff1744;--acc-ink:#fff;--acc-t:#ff4e45;--btn:#fff;--btn-ink:#030303;--bar:#6e2a31;--hS:36%;--hL:24%;--hL2:9%;--tL:13%;--q0:#1a1a1a;--f-ui:"Roboto","Figtree",system-ui,sans-serif;--shadow:0 8px 24px rgba(0,0,0,.6)}
-body[data-skin=violet]{color-scheme:dark;--bg:#0f0d13;--panel:#1b191f;--card:#23202a;--card2:#2b2833;--elev:#2b2833;--hover:rgba(255,255,255,.07);--chip:rgba(255,255,255,.08);--chip2:rgba(162,56,255,.3);--ink:#fff;--muted:#bdb7c9;--dim:#958fa3;--line:rgba(255,255,255,.1);--acc:#a238ff;--acc2:#b45cff;--acc-ink:#fff;--acc-t:#bd7bff;--bar:#5b3a8a;--hS:62%;--hL:32%;--hL2:14%;--tL:18%;--q0:#221f29;--shadow:0 8px 24px rgba(0,0,0,.55)}
-body[data-skin=console]{color-scheme:dark;--bg:#060809;--panel:#0e1213;--card:#141a1c;--card2:#1a2124;--elev:#1a2124;--hover:rgba(57,220,199,.07);--chip:rgba(255,255,255,.06);--chip2:rgba(57,220,199,.2);--ink:#e4e9ec;--muted:#8c969d;--dim:#707b82;--line:#232a2e;--acc:#39dcc7;--acc2:#64f0dd;--acc-ink:#04110f;--bar:#2c8f83;--hS:22%;--hL:17%;--hL2:12%;--tL:12%;--q0:#121a19;--f-num:"Doto","Figtree",ui-monospace,monospace;--shadow:0 8px 24px rgba(0,0,0,.6)}
 body{--q1:color-mix(in oklab,var(--acc) 22%,var(--q0));--q2:color-mix(in oklab,var(--acc) 42%,var(--q0));--q3:color-mix(in oklab,var(--acc) 62%,var(--q0));--q4:color-mix(in oklab,var(--acc) 82%,var(--q0));--q5:var(--acc);--ghost:color-mix(in srgb,var(--ink) 40%,transparent)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -71,17 +65,11 @@ p{margin:0}
 .libl small{display:block;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sfoot{display:flex;flex-direction:column;gap:8px;padding:12px}
 .sfoot .row2{display:flex;align-items:center;gap:8px}
-.skins{display:flex;gap:6px}
+.skins{display:flex;flex-wrap:wrap;gap:6px}
 .sk{width:30px;height:30px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none}
 .sk i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px rgba(127,127,127,.5)}
 .sk[aria-pressed=true] i{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
 .sk[data-s=nuit] i{background:linear-gradient(135deg,#121212 50%,#1ed760 50%)}
-.sk[data-s=clair] i{background:linear-gradient(135deg,#fff 50%,#12833a 50%)}
-.sk[data-s=wrapped] i{background:linear-gradient(135deg,#7656ff 50%,#d4ff3f 50%)}
-.sk[data-s=console] i{background:linear-gradient(135deg,#141a1c 50%,#39dcc7 50%)}
-.sk[data-s=pomme] i{background:linear-gradient(135deg,#fff 50%,#fa243c 50%)}
-.sk[data-s=ecarlate] i{background:linear-gradient(135deg,#0f0f0f 50%,#ff0033 50%)}
-.sk[data-s=violet] i{background:linear-gradient(135deg,#1b191f 50%,#a238ff 50%)}
 .skins{flex-wrap:wrap}
 .skins.lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
 .skins.lab .sk{width:auto;height:auto;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:9px 12px;border-radius:8px;background:var(--card);color:var(--ink);text-align:left}
@@ -104,12 +92,12 @@ p{margin:0}
 .mini .mshort{display:none}
 .tr{display:flex;align-items:center;gap:8px;margin-left:auto}
 .np{display:inline-flex;align-items:center;gap:8px;max-width:280px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.35);color:#fff;font-size:13px;white-space:nowrap;overflow:hidden}
-body[data-skin=clair] .np,body[data-skin=pomme] .np{background:rgba(255,255,255,.7);color:#121212}
+body[data-tone=light] .np{background:rgba(255,255,255,.7);color:#121212}
 .np i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.6s ease-in-out infinite}
 .np a{text-decoration:none;overflow:hidden;text-overflow:ellipsis}
 @keyframes pulse{50%{opacity:.35}}
 .ib{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;flex:none}
-body[data-skin=clair] .ib,body[data-skin=pomme] .ib{background:rgba(255,255,255,.8);color:#121212}
+body[data-tone=light] .ib{background:rgba(255,255,255,.8);color:#121212}
 .ib:hover{transform:scale(1.04)}
 .ib:disabled{opacity:.35;cursor:default;transform:none}
 .ib .ic{width:18px;height:18px}
@@ -222,7 +210,8 @@ body[data-skin=clair] .ib,body[data-skin=pomme] .ib{background:rgba(255,255,255,
 .tile>small{color:var(--muted);font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tile .rk{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;font-weight:700}
 .up{color:var(--acc-t,var(--acc))}.dn{color:#ff8a7a}
-body[data-skin=clair] .dn,body[data-skin=pomme] .dn{color:#c0392b}
+body[data-tone=light] .dn{color:#c0392b}
+body[data-tone=light] .kpi .d b.dn{color:#c0392b}
 
 /* tracklist */
 .tl{list-style:none;margin:0 -12px;padding:0}
@@ -661,7 +650,7 @@ a.sgcard:hover{background:var(--hover)}
 .icob[aria-pressed=true] .icoi{outline:3px solid var(--acc);outline-offset:2px}
 /* qui monte, qui descend : 8 couleurs dans un ordre fixe, réglées pour les thèmes sombres puis pour les clairs */
 body{--k1:#3987e5;--k2:#d95926;--k3:#199e70;--k4:#c98500;--k5:#d55181;--k6:#0ca30c;--k7:#9085e9;--k8:#e66767}
-body[data-skin=clair],body[data-skin=pomme]{--k1:#2a78d6;--k2:#eb6834;--k3:#1baf7a;--k4:#eda100;--k5:#e87ba4;--k6:#008300;--k7:#6250d6;--k8:#e34948}
+body[data-tone=light]{--k1:#2a78d6;--k2:#eb6834;--k3:#1baf7a;--k4:#eda100;--k5:#e87ba4;--k6:#008300;--k7:#6250d6;--k8:#e34948}
 .akb .bh{flex-wrap:wrap;align-items:flex-end}
 #akStep button.off{opacity:.4}
 .akb{background:var(--card);border-radius:14px;padding:20px 20px 16px}
@@ -1116,7 +1105,7 @@ button.opt:hover:not(:disabled){border-color:var(--chip2)}
 .dh .meta{font-size:14px;opacity:.85}
 .x{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;font-size:22px;line-height:1;padding:0}
 .dh .x{position:absolute;top:12px;right:12px}
-body[data-skin=clair] .dh .x,body[data-skin=pomme] .dh .x{background:rgba(255,255,255,.75);color:#121212}
+body[data-tone=light] .dh .x{background:rgba(255,255,255,.75);color:#121212}
 .dact{display:flex;align-items:center;gap:16px;padding:20px 24px 8px}
 .dbody{padding:8px 24px 28px}
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
@@ -1276,7 +1265,10 @@ svg .head.on{fill:var(--ink)}
 svg text.avgl{fill:var(--muted);font-size:11px;font-weight:700;paint-order:stroke;stroke:var(--chbg,var(--panel));stroke-width:4px;stroke-linejoin:round}
 .card{--chbg:var(--card)}
 .sfoot .skins{gap:3px}
-.sfoot .sk{width:28px;height:28px}
+/* dix thèmes sur une ligne */
+.sfoot .skins{gap:2px}
+.sfoot .sk{width:24px;height:26px}
+.sfoot .sk i{width:18px;height:18px}
 html[data-chart=line] .lg i:not(.g):not(.h),html[data-chart=area] .lg i:not(.g):not(.h){height:3px;border-radius:2px;background:var(--acc)}
 html[data-chart=line] .lg i.g,html[data-chart=area] .lg i.g{height:0;border:0;border-top:2px dashed var(--ghost);border-radius:0}
 /* réglages */
@@ -1316,7 +1308,6 @@ html[data-chart=line] .lg i.g,html[data-chart=area] .lg i.g{height:0;border:0;bo
 .stl .md.pk{fill:var(--acc)}
 .setreset{margin:22px 0 0}
 .setlk{display:inline-block;margin-top:4px;font-size:14px;font-weight:700;color:var(--ink)}
-.sk[data-s=auto] i{background:conic-gradient(#1ed760 0 25%,#fa243c 0 50%,#ff0033 0 75%,#a238ff 0)}
 /* première visite */
 .wel{position:fixed;inset:0;z-index:104;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:rgba(0,0,0,.66);overflow-y:auto;overscroll-behavior:contain}
 .welbox{position:relative;width:100%;max-width:470px;display:flex;flex-direction:column;gap:14px;padding:26px 24px 18px;border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.55)}
@@ -1368,7 +1359,7 @@ svg text.yr{fill:var(--ink);font-weight:700}
 .wrtx small{font-size:13px;line-height:1.4;color:rgba(255,255,255,.85)}
 .wrban .btn.pri{flex:none;background:#fff;color:#111}
 .wrban .x{flex:none;color:#fff}
-@media (max-width:720px){.wrban{flex-wrap:wrap}.wrban .wrtx{flex:1 1 60%}.wrban .btn.pri{order:3;flex:1 1 100%}}
+@media (max-width:720px){.wrban{flex-wrap:wrap}.wrban .wrtx{flex:1 1 0}.wrban .btn.pri{order:3;flex:1 1 100%}}
 .wrrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .wrc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:170px;padding:14px;border:0;border-radius:12px;color:#fff;text-align:left;font:inherit;cursor:pointer;overflow:hidden;background:linear-gradient(140deg,hsl(var(--wh) 72% 40%),hsl(calc(var(--wh) + 70) 78% 22%))}
 .wrc.big{grid-column:span 2;min-height:200px}
@@ -1451,12 +1442,12 @@ svg text.yr{fill:var(--ink);font-weight:700}
 .setreset{display:flex;flex-wrap:wrap;gap:8px}
 /* ===== page artiste ===== */
 .arp{--art:hsl(var(--hh) min(72%,var(--as,72%)) 62%);--art-s:color-mix(in oklab,var(--art) 32%,var(--card))}
-body[data-skin=clair] .arp,body[data-skin=pomme] .arp{--art:hsl(var(--hh) min(68%,var(--as,68%)) 36%);--art-s:color-mix(in oklab,var(--art) 30%,var(--card))}
+body[data-tone=light] .arp{--art:hsl(var(--hh) min(68%,var(--as,68%)) 36%);--art-s:color-mix(in oklab,var(--art) 30%,var(--card))}
 .arh{position:relative;isolation:isolate;overflow:hidden;min-height:380px;background:linear-gradient(hsl(var(--hh) min(var(--hS),var(--as,100%)) var(--hL)),hsl(var(--hh) min(var(--hS),var(--as,100%)) var(--hL2)))}
 .arh>:not(.arbg){position:relative;z-index:1}
 .arbg{position:absolute;z-index:0;left:-8%;top:-30%;width:min(720px,90%);height:160%;background-size:cover;background-position:center;filter:blur(60px) saturate(1.5);opacity:0;transition:opacity .6s;-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent);mask-image:radial-gradient(closest-side,#000 30%,transparent);pointer-events:none}
 .arbg.on{opacity:.5}
-body[data-skin=clair] .arbg.on,body[data-skin=pomme] .arbg.on{opacity:.32}
+body[data-tone=light] .arbg.on{opacity:.32}
 .arh .hcv{width:clamp(150px,21vw,272px);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .arh .ht{font-size:clamp(46px,8.6vw,124px);line-height:.9;text-wrap:balance}
 .arstats{display:flex;flex-wrap:wrap;gap:8px 32px;margin:14px 0 0;padding:0;list-style:none}
@@ -1536,7 +1527,7 @@ body[data-skin=clair] .arbg.on,body[data-skin=pomme] .arbg.on{opacity:.32}
 .aryrs small{color:var(--muted);font-size:13px}
 .aryrs .mv{margin-top:2px;color:var(--muted);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .aryrs .mv.up{color:var(--acc-t,var(--acc))}.aryrs .mv.dn{color:#ff8a7a}
-body[data-skin=clair] .aryrs .mv.dn,body[data-skin=pomme] .aryrs .mv.dn{color:#c0392b}
+body[data-tone=light] .aryrs .mv.dn{color:#c0392b}
 .arnow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px;padding:12px 14px;border-radius:10px;background:color-mix(in oklab,var(--art) 13%,var(--card))}
 .arnow p{display:flex;flex-direction:column;margin:0;line-height:1.25}
 .arnow p b{font:800 16px/1.2 var(--f-head)}
@@ -1556,6 +1547,763 @@ body[data-skin=clair] .aryrs .mv.dn,body[data-skin=pomme] .aryrs .mv.dn{color:#c
 html.calm *,html.calm *::before,html.calm *::after{transition:none!important;animation:none!important}
 html.calm .stobars .on i{width:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* paliers d'écoute (accueil) */
+.pals{grid-auto-columns:minmax(212px,240px)}
+.pal{display:flex;flex-direction:column;gap:6px;min-width:0;padding:18px;border:0;border-radius:8px;background:var(--card);text-align:left;color:inherit;scroll-snap-align:start;margin:0 4px}
+button.pal:hover{background:var(--card2)}
+.palk{font:var(--numw) 26px/1.1 var(--f-num);letter-spacing:-.02em}
+.pal small{font-size:13px;color:var(--muted)}
+.palt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;margin-top:auto;padding-top:8px}
+.palt .nm{display:flex;flex-direction:column;min-width:0}
+.palt .nm b,.palt .nm small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.palt .nm b{font-weight:600;font-size:15px}
+.palnx{background:transparent;box-shadow:inset 0 0 0 1px var(--chip2)}
+.palbar{display:block;height:6px;margin:8px 0 2px;border-radius:3px;background:var(--chip);overflow:hidden}
+.palbar i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+@media (max-width:600px){.pals{grid-auto-columns:minmax(196px,212px)}.pal{padding:16px}}
+/* la playlist de ton année (récaps) */
+#ypYears{margin:2px 0 14px}
+.yphd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:10px}
+.yphd>.small:first-child{flex:1 1 260px;margin:0}
+.ypact{display:flex;flex-wrap:wrap;gap:8px}
+.ypst{flex:1 0 100%;margin:0}
+.ypst:empty{display:none}
+.tl .nm .ypn{margin-top:3px;font-size:13px;line-height:1.35;color:var(--ink);white-space:normal}
+.ypn::before{content:'';display:inline-block;width:6px;height:6px;margin:0 7px 1px 1px;border-radius:50%;background:var(--acc);vertical-align:middle}
+.ypl+.more{margin-top:8px}
+/* ===== thème Bento Grid : tout est rangé en cases arrondies, blanches sur gris clair, quelques cases pleines (encre, bleu) pour rythmer ===== */
+body[data-skin=bento]{color-scheme:light;--bg:#e4e7ec;--panel:#eef0f4;--card:#f3f5f8;--card2:#e8ebf0;--elev:#fff;--hover:rgba(15,23,42,.05);--chip:#fff;--chip2:rgba(15,23,42,.1);--ink:#0f172a;--muted:#556074;--dim:#6b7588;--line:rgba(15,23,42,.08);--acc:#2f55f4;--acc2:#4568ff;--acc-ink:#fff;--bar:#a9b9fb;--hS:74%;--hL:87%;--hL2:94%;--tL:93%;--q0:#e9ecf1;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.07);--f-ui:"Plus Jakarta Sans","Figtree",system-ui,sans-serif;--f-head:var(--f-ui);--f-num:var(--f-ui);--numw:800;--tile:#fff;--r:24px}
+.sk[data-s=bento] i{background:linear-gradient(90deg,#0f172a 0 48%,transparent 48% 52%,#2f55f4 52%) top/100% 48% no-repeat,linear-gradient(90deg,#fff 0 48%,transparent 48% 52%,#c9d3e3 52%) bottom/100% 48% no-repeat,#e4e7ec}
+/* le cadre : barre de côté et panneau principal en grandes cases */
+body[data-skin=bento] .app{gap:12px;padding:12px}
+body[data-skin=bento] .sbox{background:var(--tile);border-radius:var(--r);box-shadow:var(--shadow)}
+body[data-skin=bento] .main{background:var(--panel);border-radius:28px}
+body[data-skin=bento] .side{top:12px;height:calc(100vh - 24px)}
+body[data-skin=bento] .snav a{border-radius:14px}
+body[data-skin=bento] .snav a[aria-current=page]{background:var(--card)}
+body[data-skin=bento] .libl button{border-radius:14px}
+/* l'en-tête : une grande case teintée par ton n°1 */
+body[data-skin=bento] .hero{margin:10px 10px 0;border-radius:var(--r);background:linear-gradient(135deg,hsl(var(--hh) 80% 88%),hsl(calc(var(--hh) + 40) 70% 94%));padding-top:84px}
+body[data-skin=bento] .ht{font-weight:800;letter-spacing:-.05em}
+body[data-skin=bento] .hero .hcv{border-radius:20px;box-shadow:0 18px 40px rgba(15,23,42,.18)}
+body[data-skin=bento] .top.solid{background:rgba(238,240,244,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+body[data-skin=bento] .ib{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.1)}
+body[data-skin=bento] .np{background:#fff;color:var(--ink)}
+/* chaque bloc de la page devient une case blanche ; les blocs en colonnes donnent une case par colonne */
+body[data-skin=bento] .pad{gap:12px;padding:12px 10px 32px}
+body[data-skin=bento] .pad>.blk{background:var(--tile);border-radius:var(--r);padding:22px 22px 20px;box-shadow:var(--shadow)}
+body[data-skin=bento] .pad>.blk.cols{background:none;box-shadow:none;padding:0;gap:12px}
+body[data-skin=bento] .pad>.blk.cols>div{background:var(--tile);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+body[data-skin=bento] .pad>.blk.card,body[data-skin=bento] .card{background:var(--tile);border-radius:var(--r)}
+body[data-skin=bento] .blk .card{background:var(--card)}
+body[data-skin=bento] .blk h2{font-weight:800;letter-spacing:-.035em}
+body[data-skin=bento] .row{margin:0 -8px}
+/* les petites cases : chiffres, records, paliers ; une pleine d'encre, une bleue, le reste en gris doux */
+body[data-skin=bento] .kpis{gap:10px}
+body[data-skin=bento] .kpi,body[data-skin=bento] .rec,body[data-skin=bento] .pal,body[data-skin=bento] .fun,body[data-skin=bento] .slotc,body[data-skin=bento] .game,body[data-skin=bento] .sgcard{border-radius:20px;background:var(--card)}
+body[data-skin=bento] .kpis .kpi:first-child,body[data-skin=bento] .recs .rec:first-child,body[data-skin=bento] .pals .pal:nth-child(2){background:var(--ink);color:#fff}
+body[data-skin=bento] .kpis .kpi:first-child .k,body[data-skin=bento] .kpis .kpi:first-child .d,body[data-skin=bento] .recs .rec:first-child span,body[data-skin=bento] .recs .rec:first-child small,body[data-skin=bento] .pals .pal:nth-child(2) small{color:rgba(255,255,255,.72)}
+body[data-skin=bento] .kpis .kpi:first-child .d b{color:#fff}
+body[data-skin=bento] .kpis .kpi:nth-child(2),body[data-skin=bento] .recs .rec:nth-child(2){background:var(--acc);color:#fff}
+body[data-skin=bento] .kpis .kpi:nth-child(2) .k,body[data-skin=bento] .kpis .kpi:nth-child(2) .d,body[data-skin=bento] .recs .rec:nth-child(2) span,body[data-skin=bento] .recs .rec:nth-child(2) small{color:rgba(255,255,255,.8)}
+body[data-skin=bento] .kpis .kpi:nth-child(2) .d b{color:#fff}
+body[data-skin=bento] .palnx{background:var(--card);box-shadow:inset 0 0 0 2px var(--acc)}
+/* pochettes, listes, boutons, pastilles */
+body[data-skin=bento] .cv{border-radius:14px}
+body[data-skin=bento] .cv.r{border-radius:50%}
+body[data-skin=bento] .tile{border-radius:20px}
+body[data-skin=bento] .tile .cv{box-shadow:0 8px 20px rgba(15,23,42,.14)}
+body[data-skin=bento] .tl>li>.tlr{border-radius:14px}
+body[data-skin=bento] .btn{border-radius:14px;border-color:var(--line);background:#fff}
+body[data-skin=bento] .btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+body[data-skin=bento] .btn.pri:hover{background:var(--acc);border-color:var(--acc)}
+body[data-skin=bento] .chips button,body[data-skin=bento] .seg span{border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+body[data-skin=bento] .chips button[aria-pressed=true],body[data-skin=bento] .seg input:checked+span{background:var(--ink);color:#fff;box-shadow:none}
+body[data-skin=bento] .field{border-radius:14px;background:#fff;border-color:var(--line)}
+body[data-skin=bento] .play{border-radius:18px}
+body[data-skin=bento] .akb{background:var(--card);border-radius:var(--r)}
+body[data-skin=bento] .pad>.blk .akb{background:var(--card)}
+/* les fenêtres */
+body[data-skin=bento] .drawer,body[data-skin=bento] .modal{border-radius:28px;background:var(--panel)}
+body[data-skin=bento] .dh{border-radius:24px;margin:8px}
+body[data-skin=bento] #tip{border-radius:14px;background:#fff;box-shadow:0 12px 32px rgba(15,23,42,.16)}
+body[data-skin=bento] #toast{border-radius:14px}
+body[data-skin=bento] .sheetbox{border-radius:28px 28px 0 0}
+body[data-skin=bento] .sheetnav a,body[data-skin=bento] .sheetme{border-radius:18px;background:#fff}
+body[data-skin=bento] .skins.lab .sk{border-radius:16px;background:#fff}
+/* la bande des boutons sous l'en-tête */
+body[data-skin=bento] .actions{background:none}
+@media (max-width:720px){
+  body[data-skin=bento] .pad{padding:10px 8px 96px}
+  body[data-skin=bento] .pad>.blk,body[data-skin=bento] .pad>.blk.cols>div{border-radius:20px;padding:16px}
+  body[data-skin=bento] .hero{margin:8px 8px 0;border-radius:20px}
+  body[data-skin=bento] .bnav{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -1px 0 var(--line);padding-top:8px}
+}
+/* ===== thème Brutalism : le web brut. Blanc, noir, bleu lien, gros traits, aucun arrondi, aucune ombre, titres en capitales, texte machine ===== */
+body[data-skin=brutal]{color-scheme:light;--bg:#fff;--panel:#fff;--card:#fff;--card2:#f0f0f0;--elev:#fff;--hover:#ffff00;--chip:#fff;--chip2:#000;--ink:#000;--muted:#333;--dim:#555;--line:#000;--acc:#0000ee;--acc2:#0000aa;--acc-ink:#fff;--bar:#000;--hS:0%;--hL:100%;--hL2:100%;--tL:100%;--q0:#ececec;--shadow:none;--f-ui:"IBM Plex Mono",ui-monospace,"Courier New",monospace;--f-head:"Archivo Black","Arial Black",Impact,sans-serif;--f-num:"Archivo Black","Arial Black",sans-serif;--numw:400;--k1:#0000ee;--k2:#e00000;--k3:#008a00;--k4:#b36b00;--k5:#c2007a;--k6:#007c7c;--k7:#5a2fd0;--k8:#6b6b6b}
+.sk[data-s=brutal] i{background:linear-gradient(90deg,#000 0 50%,#fff 50%);box-shadow:0 0 0 2px #000!important}
+.sk[data-s=brutal][aria-pressed=true] i{box-shadow:0 0 0 2px #000,0 0 0 4px #0000ee!important}
+/* pas un seul arrondi, pas une seule ombre */
+body[data-skin=brutal] *,body[data-skin=brutal] *::before,body[data-skin=brutal] *::after{border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+body[data-skin=brutal] ::selection{background:#ffff00;color:#000}
+body[data-skin=brutal] a{color:var(--acc)}
+body[data-skin=brutal] :focus-visible{outline:3px solid #0000ee;outline-offset:2px}
+/* le cadre : des boîtes tracées au gros feutre */
+body[data-skin=brutal] .app{gap:0;padding:0}
+body[data-skin=brutal] .side{top:0;height:100vh;gap:0;border-right:3px solid #000}
+body[data-skin=brutal] .sbox{border-bottom:3px solid #000;padding:10px 14px}
+body[data-skin=brutal] .sbox:last-child{border-bottom:0}
+body[data-skin=brutal] .main{min-height:100vh}
+body[data-skin=brutal] .logo{font:400 26px/1 var(--f-head);text-transform:uppercase;letter-spacing:0}
+body[data-skin=brutal] .snav a{color:#000;font-weight:500;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+body[data-skin=brutal] .snav a:hover,body[data-skin=brutal] .libl button:hover,body[data-skin=brutal] .tl>li>.tlr:hover,body[data-skin=brutal] .tile:hover{background:#ffff00;color:#000}
+body[data-skin=brutal] .snav a[aria-current=page]{background:#000;color:#fff;text-decoration:none}
+body[data-skin=brutal] .snav a[aria-current=page] .ic{color:#fff}
+/* l'en-tête : du blanc, un titre énorme, un trait épais */
+body[data-skin=brutal] .hero{background:#fff;color:#000;border-bottom:3px solid #000}
+body[data-skin=brutal] .ht{font:400 clamp(44px,7.4vw,112px)/.9 var(--f-head);letter-spacing:-.03em;text-transform:uppercase}
+body[data-skin=brutal] .kick{text-transform:uppercase;font-weight:700;background:#000;color:#fff;align-self:flex-start;padding:2px 8px}
+body[data-skin=brutal] .hero .hcv{border:3px solid #000}
+body[data-skin=brutal] .top.solid{background:#fff;border-bottom:3px solid #000}
+body[data-skin=brutal] .ttl{font:400 22px/1 var(--f-head);text-transform:uppercase}
+body[data-skin=brutal] .ib,body[data-skin=brutal] .np{background:#fff;color:#000;border:2px solid #000}
+body[data-skin=brutal] .ib:hover{background:#ffff00;transform:none}
+/* les blocs : séparés par un trait plein, titres en capitales */
+body[data-skin=brutal] .pad{gap:0;padding:0 0 40px}
+body[data-skin=brutal] .pad>.blk{border-bottom:3px solid #000;padding:22px 28px 26px}
+body[data-skin=brutal] .blk h2{font:400 30px/1.05 var(--f-head);text-transform:uppercase;letter-spacing:0}
+body[data-skin=brutal] .sub,body[data-skin=brutal] .small,body[data-skin=brutal] .note{color:#333}
+body[data-skin=brutal] .card,body[data-skin=brutal] .kpi,body[data-skin=brutal] .rec,body[data-skin=brutal] .pal,body[data-skin=brutal] .akb,body[data-skin=brutal] .fun,body[data-skin=brutal] .slotc,body[data-skin=brutal] .game,body[data-skin=brutal] .sgcard{background:#fff;border:2px solid #000}
+body[data-skin=brutal] .kpis{gap:0}
+body[data-skin=brutal] .kpis .kpi{margin:0 -2px -2px 0}
+body[data-skin=brutal] .kpi .v,body[data-skin=brutal] .rec b,body[data-skin=brutal] .palk{font-family:var(--f-head);font-weight:400}
+body[data-skin=brutal] .kpi .d b.up{color:#008a00}
+body[data-skin=brutal] .rec:hover,body[data-skin=brutal] button.pal:hover{background:#ffff00}
+body[data-skin=brutal] .palbar{border:2px solid #000;background:#fff;height:12px}
+body[data-skin=brutal] .palbar i{background:#000}
+body[data-skin=brutal] .meb .cv{border:0}
+body[data-skin=brutal] .wrban{background:#000;color:#fff}
+body[data-skin=brutal] .wrban .btn.pri{background:#ffff00;border-color:#ffff00;color:#000}
+/* pochettes et listes */
+body[data-skin=brutal] .cv{border:2px solid #000}
+body[data-skin=brutal] .tile .cv{box-shadow:none}
+body[data-skin=brutal] .tl>li{border-bottom:1px solid #000}
+body[data-skin=brutal] .tl .nm b{font-weight:700}
+body[data-skin=brutal] .ypn::before{background:#000}
+/* boutons : cadre noir, et tout s'inverse au survol */
+body[data-skin=brutal] .btn,body[data-skin=brutal] .chips button,body[data-skin=brutal] .seg span{background:#fff;color:#000;border:2px solid #000;text-transform:uppercase;font-weight:700;font-size:13px}
+body[data-skin=brutal] .btn:hover,body[data-skin=brutal] .chips button:hover,body[data-skin=brutal] .seg label:hover span{background:#000;color:#fff;transform:none}
+body[data-skin=brutal] .btn.pri{background:#0000ee;border-color:#0000ee;color:#fff}
+body[data-skin=brutal] .btn.pri:hover{background:#000;border-color:#000}
+body[data-skin=brutal] .chips button[aria-pressed=true],body[data-skin=brutal] .seg input:checked+span{background:#ffff00;color:#000}
+body[data-skin=brutal] .more{color:#0000ee;text-decoration:underline}
+body[data-skin=brutal] .field{background:#fff;border:2px solid #000}
+body[data-skin=brutal] .play{background:#000;color:#fff;border:3px solid #000}
+/* les fenêtres */
+body[data-skin=brutal] .drawer,body[data-skin=brutal] .modal{border:3px solid #000;background:#fff}
+body[data-skin=brutal] .dh{background:#fff;color:#000;border-bottom:3px solid #000}
+body[data-skin=brutal] #tip{background:#ffff00;color:#000;border:2px solid #000}
+body[data-skin=brutal] #tip span{color:#000}
+body[data-skin=brutal] #toast{background:#000;color:#fff;border:2px solid #ffff00}
+body[data-skin=brutal] .sheetbox{border-top:3px solid #000}
+body[data-skin=brutal] .sheetnav a,body[data-skin=brutal] .sheetme,body[data-skin=brutal] .skins.lab .sk{background:#fff;border:2px solid #000}
+body[data-skin=brutal] .bar{shape-rendering:crispEdges}
+/* les états choisis qui passaient par une ombre : en jaune fluo à la place */
+body[data-skin=brutal] .skins.lab .sk[aria-pressed=true],body[data-skin=brutal] .sheetnav a[aria-current=page],body[data-skin=brutal] .sheetme[aria-current=page],body[data-skin=brutal] .stl button[aria-pressed=true]{background:#ffff00;outline:3px solid #000;outline-offset:-3px}
+/* les cases de chiffres des fiches, les artistes voisins */
+body[data-skin=brutal] .dgrid .num,body[data-skin=brutal] .arrel a{border:2px solid #000}
+/* pas de lueur floue derrière la page artiste ; la bannière Wrapped en sobre */
+body[data-skin=brutal] .arbg{display:none}
+@media (max-width:720px){
+  body[data-skin=brutal] .pad>.blk{padding:18px 14px 22px}
+  body[data-skin=brutal] .bnav{background:#fff;border-top:3px solid #000;padding-top:8px}
+  body[data-skin=brutal] .bnav a[aria-current=page]{background:#000;color:#fff}
+}
+/* ===== thème Neo-brutalism : aplats de couleurs vives, gros contour noir, ombres pleines décalées, coins un peu arrondis, grotesque grasse ===== */
+body[data-skin=neobrutal]{color-scheme:light;--bg:#ffd23f;--panel:#fffaf0;--card:#fff;--card2:#f4efe4;--elev:#fff;--hover:rgba(0,0,0,.06);--chip:#fff;--chip2:#111;--ink:#111;--muted:#3b3b3b;--dim:#4f4f4f;--line:#111;--acc:#ff4f8b;--acc2:#ff6b9d;--acc-ink:#111;--bar:#7b61ff;--hS:92%;--hL:72%;--hL2:72%;--tL:72%;--q0:#f1ece0;--shadow:4px 4px 0 #111;--f-ui:"Space Grotesk","Figtree",system-ui,sans-serif;--f-head:"Space Grotesk","Figtree",sans-serif;--f-num:"Space Grotesk",sans-serif;--numw:700;--nb:3px solid #111;--hard:4px 4px 0 #111;--c1:#ff8fb1;--c2:#7ce0b4;--c3:#b9a5ff;--c4:#7fd0ff;--c5:#ffb057;--c6:#fff27a;--k1:#2a78d6;--k2:#eb6834;--k3:#1baf7a;--k4:#c98500;--k5:#d0478a;--k6:#008300;--k7:#6250d6;--k8:#e34948}
+.sk[data-s=neobrutal] i{background:linear-gradient(135deg,#ff4f8b 50%,#ffd23f 50%);box-shadow:0 0 0 2px #111,2px 2px 0 2px #111}
+/* le cadre : des cartes posées sur un fond jaune, contour noir et ombre pleine */
+body[data-skin=neobrutal] .app{gap:14px;padding:14px}
+body[data-skin=neobrutal] .side{top:14px;height:calc(100vh - 28px);gap:14px}
+body[data-skin=neobrutal] .sbox{background:var(--panel);border:var(--nb);border-radius:14px;box-shadow:var(--hard)}
+body[data-skin=neobrutal] .main{border:var(--nb);border-radius:16px;box-shadow:6px 6px 0 #111}
+body[data-skin=neobrutal] .logo{font-weight:700;letter-spacing:-.04em}
+body[data-skin=neobrutal] .snav a{color:#111;border:2px solid transparent;border-radius:10px;font-weight:600}
+body[data-skin=neobrutal] .snav a:hover{background:var(--c6);border-color:#111}
+body[data-skin=neobrutal] .snav a[aria-current=page]{background:var(--c1);border-color:#111;box-shadow:3px 3px 0 #111}
+body[data-skin=neobrutal] .snav a[aria-current=page] .ic{color:#111}
+body[data-skin=neobrutal] .libl button{border-radius:10px}
+body[data-skin=neobrutal] .libl button:hover{background:var(--c6)}
+/* l'en-tête : un aplat franc de la couleur de ton n°1, souligné d'un trait épais */
+body[data-skin=neobrutal] .hero{background:hsl(var(--hh) 90% 74%);border-bottom:var(--nb);color:#111}
+body[data-skin=neobrutal] .ht{font-weight:700;letter-spacing:-.05em}
+body[data-skin=neobrutal] .kick{align-self:flex-start;padding:2px 10px;border:2px solid #111;border-radius:999px;background:#fff;box-shadow:2px 2px 0 #111}
+body[data-skin=neobrutal] .hero .hcv{border:var(--nb);border-radius:14px;box-shadow:6px 6px 0 #111}
+body[data-skin=neobrutal] .top.solid{background:hsl(var(--hh) 90% 74%);border-bottom:var(--nb)}
+body[data-skin=neobrutal] .ib{background:#fff;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111}
+body[data-skin=neobrutal] .ib:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 #111}
+body[data-skin=neobrutal] .np{background:#fff;color:#111;border:2px solid #111}
+/* les blocs */
+body[data-skin=neobrutal] .blk h2{font-weight:700;letter-spacing:-.035em}
+body[data-skin=neobrutal] .card,body[data-skin=neobrutal] .akb,body[data-skin=neobrutal] .fun,body[data-skin=neobrutal] .slotc,body[data-skin=neobrutal] .game,body[data-skin=neobrutal] .sgcard{background:#fff;border:var(--nb);border-radius:14px;box-shadow:var(--hard)}
+/* les petites cartes changent de couleur une sur deux, comme des post-it */
+body[data-skin=neobrutal] .kpi,body[data-skin=neobrutal] .rec,body[data-skin=neobrutal] .pal{border:var(--nb);border-radius:14px;box-shadow:var(--hard);background:var(--c1)}
+body[data-skin=neobrutal] .kpis{gap:14px}
+body[data-skin=neobrutal] .kpi:nth-child(6n+2),body[data-skin=neobrutal] .rec:nth-child(6n+2),body[data-skin=neobrutal] .pal:nth-child(6n+2){background:var(--c2)}
+body[data-skin=neobrutal] .kpi:nth-child(6n+3),body[data-skin=neobrutal] .rec:nth-child(6n+3),body[data-skin=neobrutal] .pal:nth-child(6n+3){background:var(--c3)}
+body[data-skin=neobrutal] .kpi:nth-child(6n+4),body[data-skin=neobrutal] .rec:nth-child(6n+4),body[data-skin=neobrutal] .pal:nth-child(6n+4){background:var(--c4)}
+body[data-skin=neobrutal] .kpi:nth-child(6n+5),body[data-skin=neobrutal] .rec:nth-child(6n+5),body[data-skin=neobrutal] .pal:nth-child(6n+5){background:var(--c5)}
+body[data-skin=neobrutal] .kpi:nth-child(6n),body[data-skin=neobrutal] .rec:nth-child(6n),body[data-skin=neobrutal] .pal:nth-child(6n){background:var(--c6)}
+body[data-skin=neobrutal] .kpi .k,body[data-skin=neobrutal] .kpi .d,body[data-skin=neobrutal] .rec span,body[data-skin=neobrutal] .rec small,body[data-skin=neobrutal] .pal small{color:#222}
+body[data-skin=neobrutal] .kpi .d b.up{color:#0a6b2f}
+body[data-skin=neobrutal] .row{padding-bottom:14px}
+body[data-skin=neobrutal] .rec,body[data-skin=neobrutal] .pal{margin:0 7px}
+body[data-skin=neobrutal] button.rec:hover,body[data-skin=neobrutal] button.pal:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
+body[data-skin=neobrutal] .palnx{background:#fff}
+body[data-skin=neobrutal] .palbar{height:12px;border:2px solid #111;background:#fff}
+body[data-skin=neobrutal] .palbar i{background:var(--acc);border-right:2px solid #111}
+body[data-skin=neobrutal] .meb .cv{border:0}
+/* pochettes, listes */
+body[data-skin=neobrutal] .cv{border:var(--nb);border-radius:12px}
+body[data-skin=neobrutal] .cv.r{border-radius:50%}
+body[data-skin=neobrutal] .tile{border-radius:14px}
+body[data-skin=neobrutal] .tile:hover{background:var(--c6)}
+body[data-skin=neobrutal] .tile .cv{box-shadow:var(--hard)}
+body[data-skin=neobrutal] .tl>li>.tlr{border-radius:10px;border:2px solid transparent}
+body[data-skin=neobrutal] .tl>li>.tlr:hover{background:var(--c6);border-color:#111}
+body[data-skin=neobrutal] .tl .cv{border-width:2px;border-radius:8px}
+/* boutons : ils s'enfoncent quand on clique */
+body[data-skin=neobrutal] .btn,body[data-skin=neobrutal] .chips button,body[data-skin=neobrutal] .seg span{background:#fff;color:#111;border:2px solid #111;border-radius:10px;box-shadow:3px 3px 0 #111;font-weight:700;transition:transform .08s,box-shadow .08s}
+body[data-skin=neobrutal] .btn:hover,body[data-skin=neobrutal] .chips button:hover,body[data-skin=neobrutal] .seg label:hover span{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111;background:var(--c6)}
+body[data-skin=neobrutal] .btn:active,body[data-skin=neobrutal] .chips button:active{transform:translate(3px,3px);box-shadow:0 0 0 #111}
+body[data-skin=neobrutal] .btn.pri{background:var(--acc);border-color:#111;color:#111}
+body[data-skin=neobrutal] .btn.pri:hover{background:var(--acc2)}
+body[data-skin=neobrutal] .chips button[aria-pressed=true],body[data-skin=neobrutal] .seg input:checked+span{background:#111;color:#fff;box-shadow:3px 3px 0 var(--acc)}
+body[data-skin=neobrutal] .field{background:#fff;border:2px solid #111;border-radius:10px}
+body[data-skin=neobrutal] .play{border:var(--nb);box-shadow:var(--hard);color:#111}
+body[data-skin=neobrutal] .more{color:#111;text-decoration:underline;text-decoration-thickness:2px}
+/* les fenêtres */
+body[data-skin=neobrutal] .drawer,body[data-skin=neobrutal] .modal{border:var(--nb);border-radius:16px;box-shadow:8px 8px 0 #111;background:var(--panel)}
+body[data-skin=neobrutal] .dh{background:hsl(var(--dh) 90% 74%);color:#111;border-bottom:var(--nb)}
+body[data-skin=neobrutal] .dh .cv{box-shadow:var(--hard)}
+body[data-skin=neobrutal] #tip{background:#fff;color:#111;border:2px solid #111;border-radius:10px;box-shadow:4px 4px 0 #111}
+body[data-skin=neobrutal] #tip span{color:#333}
+body[data-skin=neobrutal] #toast{background:#111;color:#fff;border:2px solid #111;border-radius:10px;box-shadow:4px 4px 0 var(--acc)}
+body[data-skin=neobrutal] .sheetbox{border:var(--nb);border-bottom:0}
+body[data-skin=neobrutal] .sheetnav a,body[data-skin=neobrutal] .sheetme,body[data-skin=neobrutal] .skins.lab .sk{background:#fff;border:2px solid #111;box-shadow:3px 3px 0 #111}
+body[data-skin=neobrutal] .sheetnav a[aria-current=page],body[data-skin=neobrutal] .sheetme[aria-current=page],body[data-skin=neobrutal] .skins.lab .sk[aria-pressed=true]{background:var(--c1);box-shadow:3px 3px 0 #111}
+/* graphiques : barres cernées de noir */
+body[data-skin=neobrutal] .bar{stroke:#111;stroke-width:1.5px}
+/* la bande des boutons sous l'en-tête */
+body[data-skin=neobrutal] .actions{background:var(--panel)}
+body[data-skin=neobrutal] .wrban{border:var(--nb);box-shadow:var(--hard)}
+body[data-skin=neobrutal] .wrban .btn.pri{background:#fff;color:#111}
+/* les cases de chiffres des fiches, les artistes voisins */
+body[data-skin=neobrutal] .dgrid .num,body[data-skin=neobrutal] .arrel a{border:2px solid #111;border-radius:10px;box-shadow:3px 3px 0 #111}
+@media (max-width:720px){
+  body[data-skin=neobrutal] .app{padding:0}
+  body[data-skin=neobrutal] .main{border:0;border-radius:0;box-shadow:none}
+  body[data-skin=neobrutal] .bnav{background:var(--panel);border-top:var(--nb);padding-top:8px}
+  body[data-skin=neobrutal] .bnav a[aria-current=page] .ic{color:#111;background:var(--c1);border:2px solid #111;border-radius:8px;box-shadow:2px 2px 0 #111}
+}
+/* ===== thème Y2K : l'an 2000 en plastique brillant. Reflets holographiques, chrome, boutons gélules glossy, coins tout ronds, petites étoiles ===== */
+body[data-skin=y2k]{color-scheme:light;--bg:#ecdcff;--panel:#fbf7ff;--card:#fff;--card2:#f6eeff;--elev:#fff;--hover:rgba(140,60,200,.07);--chip:rgba(255,255,255,.8);--chip2:rgba(120,50,180,.18);--ink:#2a1340;--muted:#6a4f86;--dim:#7d6596;--line:rgba(120,50,180,.16);--acc:#d4148c;--acc2:#e8329f;--acc-ink:#fff;--bar:#c39bff;--hS:90%;--hL:80%;--hL2:90%;--tL:92%;--q0:#f1e8fb;--shadow:0 10px 30px rgba(110,40,170,.16);--f-ui:"Nunito","Figtree",system-ui,sans-serif;--f-head:"Unbounded","Figtree",sans-serif;--f-num:"Unbounded",sans-serif;--numw:800;--holo:linear-gradient(120deg,#ff9fe0,#b8a4ff 30%,#8fe6ff 55%,#c6ffe0 75%,#ffc4f2);--chrome:linear-gradient(180deg,#fff 0%,#f2ecff 38%,#b8a9cf 52%,#efe7ff 66%,#fff 100%);--gloss:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 52%)}
+.sk[data-s=y2k] i{background:conic-gradient(from 30deg,#ff9fe0,#b8a4ff,#8fe6ff,#c6ffe0,#ffc4f2,#ff9fe0)}
+/* le fond : un dégradé holographique qui ne bouge pas quand on défile */
+body[data-skin=y2k]{background:radial-gradient(1200px 700px at 10% 0%,#ffd6f3 0,transparent 60%),radial-gradient(900px 700px at 100% 30%,#cfe9ff 0,transparent 60%),radial-gradient(800px 600px at 40% 100%,#e2d4ff 0,transparent 60%),#ecdcff;background-attachment:fixed}
+/* le cadre : des fenêtres façon logiciel de l'époque, bord chromé et coins bien ronds */
+body[data-skin=y2k] .app{gap:12px;padding:12px}
+body[data-skin=y2k] .side{top:12px;height:calc(100vh - 24px)}
+body[data-skin=y2k] .sbox,body[data-skin=y2k] .main{border:1.5px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(160deg,#fff,#c9b6e6 40%,#fff 60%,#b6d8f0) border-box;box-shadow:0 12px 40px rgba(110,40,170,.14)}
+body[data-skin=y2k] .sbox{border-radius:22px}
+body[data-skin=y2k] .main{border-radius:26px}
+body[data-skin=y2k] .logo{font:800 21px/1 var(--f-head);letter-spacing:-.02em}
+body[data-skin=y2k] .logo span{background:linear-gradient(90deg,#d4148c,#7a4dff,#1aa7d8);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-skin=y2k] .snav a{border-radius:999px}
+body[data-skin=y2k] .snav a[aria-current=page]{background:var(--holo);color:var(--ink)}
+body[data-skin=y2k] .snav a[aria-current=page] .ic{color:var(--ink)}
+body[data-skin=y2k] .libl button{border-radius:16px}
+/* l'en-tête : un reflet holographique, le titre en chrome, des étoiles */
+body[data-skin=y2k] .hero{position:relative;margin:10px 10px 0;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.7) 0 6%,transparent 22%),var(--holo);color:var(--ink)}
+body[data-skin=y2k] .hero::before,body[data-skin=y2k] .hero::after{content:"✦";position:absolute;color:#fff;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 2px #b38cff;pointer-events:none}
+body[data-skin=y2k] .hero::before{right:9%;top:22%;font-size:44px}
+body[data-skin=y2k] .hero::after{content:"✧";right:22%;top:13%;font-size:26px}
+body[data-skin=y2k] .ht{font:800 clamp(34px,5.6vw,82px)/1 var(--f-head);letter-spacing:-.04em;background:linear-gradient(180deg,#3a1a5e 0%,#6b3fa0 45%,#2a1340 52%,#8a5cc4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(255,255,255,.85))}
+body[data-skin=y2k] .kick{align-self:flex-start;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.7);color:var(--ink)}
+body[data-skin=y2k] .hero .hcv{border-radius:20px;box-shadow:0 14px 34px rgba(110,40,170,.3),0 0 0 3px #fff}
+body[data-skin=y2k] .top.solid{background:rgba(251,247,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body[data-skin=y2k] .ib{background:var(--gloss),linear-gradient(#fff,#efe4ff);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(120,50,180,.22),0 2px 6px rgba(110,40,170,.18)}
+body[data-skin=y2k] .np{background:rgba(255,255,255,.8);color:var(--ink)}
+/* les blocs : des bulles blanches au liseré irisé */
+body[data-skin=y2k] .pad{gap:28px}
+body[data-skin=y2k] .blk h2{font:800 22px/1.2 var(--f-head);letter-spacing:-.03em}
+body[data-skin=y2k] .card,body[data-skin=y2k] .kpi,body[data-skin=y2k] .rec,body[data-skin=y2k] .pal,body[data-skin=y2k] .akb,body[data-skin=y2k] .fun,body[data-skin=y2k] .slotc,body[data-skin=y2k] .game,body[data-skin=y2k] .sgcard{border:1.5px solid transparent;border-radius:20px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ff9fe0,#b8a4ff,#8fe6ff) border-box;box-shadow:0 8px 24px rgba(110,40,170,.1)}
+body[data-skin=y2k] .kpi .v,body[data-skin=y2k] .rec b,body[data-skin=y2k] .palk{font-family:var(--f-head);letter-spacing:-.03em}
+body[data-skin=y2k] .kpi .d b.up{color:#0b7a55}
+body[data-skin=y2k] .palbar{height:10px;border-radius:999px;background:#f1e8fb;box-shadow:inset 0 1px 2px rgba(110,40,170,.2)}
+body[data-skin=y2k] .palbar i{background:var(--gloss),var(--holo)}
+/* pochettes : arrondies, avec un reflet de plastique */
+body[data-skin=y2k] .cv{border-radius:16px}
+body[data-skin=y2k] .cv.r{border-radius:50%}
+body[data-skin=y2k] .cv::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(160deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.08) 38%,transparent 39%);pointer-events:none}
+body[data-skin=y2k] .tile{border-radius:20px}
+body[data-skin=y2k] .tile .cv{box-shadow:0 10px 22px rgba(110,40,170,.22)}
+body[data-skin=y2k] .tl>li>.tlr{border-radius:16px}
+/* boutons gélules glossy */
+body[data-skin=y2k] .btn,body[data-skin=y2k] .chips button,body[data-skin=y2k] .seg span{border:0;border-radius:999px;background:var(--gloss),linear-gradient(#fff,#f1e7ff);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(120,50,180,.24),0 2px 6px rgba(110,40,170,.14);font-weight:800}
+body[data-skin=y2k] .btn:hover,body[data-skin=y2k] .chips button:hover,body[data-skin=y2k] .seg label:hover span{background:var(--gloss),linear-gradient(#fff,#e7d8ff)}
+body[data-skin=y2k] .btn.pri{background:var(--gloss),linear-gradient(#f04aae,#b80f7a);color:#fff;box-shadow:inset 0 0 0 1px rgba(120,0,70,.4),0 4px 12px rgba(212,20,140,.35)}
+body[data-skin=y2k] .btn.pri:hover{background:var(--gloss),linear-gradient(#f765bb,#c81585)}
+body[data-skin=y2k] .chips button[aria-pressed=true],body[data-skin=y2k] .seg input:checked+span{background:var(--gloss),var(--holo);color:var(--ink);box-shadow:inset 0 0 0 1.5px #fff,0 3px 10px rgba(110,40,170,.25)}
+body[data-skin=y2k] .field{border-radius:999px;background:#fff;box-shadow:inset 0 1px 3px rgba(110,40,170,.18)}
+body[data-skin=y2k] .play{background:var(--gloss),linear-gradient(#f04aae,#b80f7a);color:#fff}
+/* les fenêtres */
+body[data-skin=y2k] .drawer,body[data-skin=y2k] .modal{border-radius:26px;border:1.5px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(160deg,#fff,#c9b6e6 40%,#fff 60%,#b6d8f0) border-box}
+body[data-skin=y2k] .dh{background:var(--holo);color:var(--ink)}
+body[data-skin=y2k] #tip{border-radius:16px;background:rgba(255,255,255,.95);box-shadow:inset 0 0 0 1.5px #e3cfff,0 12px 30px rgba(110,40,170,.22)}
+body[data-skin=y2k] #toast{border-radius:999px;background:var(--gloss),linear-gradient(#5b2a8f,#2a1340);color:#fff}
+body[data-skin=y2k] .sheetbox{border-radius:26px 26px 0 0}
+body[data-skin=y2k] .sheetnav a,body[data-skin=y2k] .sheetme,body[data-skin=y2k] .skins.lab .sk{border-radius:18px;background:#fff}
+body[data-skin=y2k] .sheetnav a[aria-current=page],body[data-skin=y2k] .sheetme[aria-current=page]{background:var(--holo)}
+body[data-skin=y2k] .ypn::before{background:var(--holo)}
+/* la bande des boutons sous l'en-tête */
+body[data-skin=y2k] .actions{background:none}
+@media (max-width:720px){
+  body[data-skin=y2k] .app{padding:0}
+  body[data-skin=y2k] .main{border-radius:0;border:0}
+  body[data-skin=y2k] .hero{margin:8px 8px 0}
+  body[data-skin=y2k] .hero::before{top:16%;font-size:34px}
+  body[data-skin=y2k] .bnav{background:rgba(251,247,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -1px 0 var(--line);padding-top:8px}
+}
+/* ===== thème Cyberpunk : la ville la nuit. Noir bleuté, jaune néon, cyan, magenta, coins coupés en biais, titres qui bavent, lignes d'écran ===== */
+body[data-skin=cyber]{color-scheme:dark;--bg:#05040a;--panel:#0a0913;--card:#100f1c;--card2:#161427;--elev:#121022;--hover:rgba(0,240,255,.07);--chip:rgba(0,240,255,.06);--chip2:rgba(0,240,255,.16);--ink:#e9f6ff;--muted:#93a1b8;--dim:#7c89a0;--line:rgba(0,240,255,.2);--acc:#fcee0a;--acc2:#fff45c;--acc-ink:#05040a;--bar:#00e5ff;--hS:85%;--hL:16%;--hL2:8%;--tL:10%;--q0:#13122a;--shadow:0 0 0 1px rgba(0,240,255,.25),0 10px 30px rgba(0,0,0,.6);--f-ui:"Chakra Petch","Figtree",system-ui,sans-serif;--f-head:"Chakra Petch","Figtree",sans-serif;--f-num:"Share Tech Mono","Chakra Petch",ui-monospace,monospace;--numw:400;--cy:#00f0ff;--mg:#ff2a6d;--cut:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));--cut-s:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.sk[data-s=cyber] i{background:linear-gradient(135deg,#05040a 0 38%,#fcee0a 38% 62%,#ff2a6d 62% 78%,#00f0ff 78%)}
+/* des lignes d'écran, très légères, par-dessus tout (sauf si tu as demandé moins d'animations, elles restent fixes de toute façon) */
+body[data-skin=cyber]::after{content:"";position:fixed;inset:0;z-index:65;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+body[data-skin=cyber] ::selection{background:var(--mg);color:#fff}
+body[data-skin=cyber] :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* le cadre */
+body[data-skin=cyber] .sbox{border-radius:0;clip-path:var(--cut);background:linear-gradient(180deg,rgba(0,240,255,.05),transparent 40%),var(--panel);box-shadow:inset 0 0 0 1px rgba(0,240,255,.18)}
+body[data-skin=cyber] .main{border-radius:0;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));box-shadow:inset 0 0 0 1px rgba(0,240,255,.16)}
+body[data-skin=cyber] .logo{text-transform:uppercase;letter-spacing:.06em;font:700 20px/1 var(--f-head)}
+body[data-skin=cyber] .logo span{color:var(--acc);text-shadow:2px 0 var(--mg),-2px 0 var(--cy)}
+body[data-skin=cyber] .snav a{text-transform:uppercase;letter-spacing:.06em;font-weight:600;font-size:14px;border-radius:0}
+body[data-skin=cyber] .snav a[aria-current=page]{color:var(--acc);background:linear-gradient(90deg,rgba(252,238,10,.14),transparent);box-shadow:inset 3px 0 0 var(--acc)}
+body[data-skin=cyber] .snav a[aria-current=page] .ic{color:var(--acc)}
+body[data-skin=cyber] .libl button{border-radius:0}
+/* l'en-tête : la nuit, un sol quadrillé en néon, une lueur magenta, le titre qui bave */
+body[data-skin=cyber] .hero{position:relative;background:radial-gradient(ellipse 70% 90% at 78% 0%,hsl(var(--hh) 90% 38% / .45),transparent 70%),radial-gradient(ellipse 60% 70% at 10% 110%,rgba(255,42,109,.32),transparent 70%),linear-gradient(transparent 55%,rgba(0,240,255,.05)),#0a0913;overflow:hidden}
+body[data-skin=cyber] .hero::before{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:46%;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(0,240,255,.22) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(255,42,109,.26) 0 1px,transparent 1px 22px);transform:perspective(320px) rotateX(58deg);transform-origin:bottom;-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%)}
+body[data-skin=cyber] .hero>:not(.arbg){position:relative}
+body[data-skin=cyber] .ht{font:700 clamp(40px,6.4vw,92px)/.95 var(--f-head);letter-spacing:-.01em;text-transform:uppercase;color:var(--acc);text-shadow:3px 0 var(--mg),-3px 0 var(--cy)}
+body[data-skin=cyber] .kick{font:400 14px/1.2 var(--f-num);color:var(--cy);text-transform:uppercase;letter-spacing:.08em}
+body[data-skin=cyber] .kick::before{content:"// ";color:var(--mg)}
+body[data-skin=cyber] .hero .hcv{clip-path:var(--cut);box-shadow:none}
+body[data-skin=cyber] .top.solid{background:rgba(10,9,19,.92);box-shadow:inset 0 -1px 0 var(--line)}
+body[data-skin=cyber] .ttl{text-transform:uppercase;color:var(--acc)}
+body[data-skin=cyber] .ib{border-radius:0;clip-path:var(--cut-s);background:rgba(0,240,255,.12);color:var(--cy)}
+body[data-skin=cyber] .ib:hover{background:var(--cy);color:#05040a;transform:none}
+body[data-skin=cyber] .np{border-radius:0;clip-path:var(--cut-s);background:rgba(0,240,255,.1);color:var(--ink)}
+body[data-skin=cyber] .np i{border-radius:0;background:var(--mg)}
+/* les blocs : titres en capitales marqués d'un trait jaune */
+body[data-skin=cyber] .blk h2{font:700 23px/1.15 var(--f-head);text-transform:uppercase;letter-spacing:.03em;padding-left:12px;box-shadow:inset 4px 0 0 var(--acc)}
+body[data-skin=cyber] .sub{font-family:var(--f-ui)}
+body[data-skin=cyber] .card,body[data-skin=cyber] .kpi,body[data-skin=cyber] .rec,body[data-skin=cyber] .pal,body[data-skin=cyber] .akb,body[data-skin=cyber] .fun,body[data-skin=cyber] .slotc,body[data-skin=cyber] .game,body[data-skin=cyber] .sgcard{border-radius:0;clip-path:var(--cut);background:linear-gradient(135deg,rgba(0,240,255,.07),transparent 45%),var(--card);box-shadow:inset 0 0 0 1px rgba(0,240,255,.2)}
+body[data-skin=cyber] .kpi .v,body[data-skin=cyber] .rec b,body[data-skin=cyber] .palk{font-family:var(--f-num);font-weight:400;color:var(--cy);text-shadow:0 0 10px rgba(0,240,255,.45);letter-spacing:0}
+body[data-skin=cyber] .kpi .k,body[data-skin=cyber] .rec span{text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+body[data-skin=cyber] .kpi .d b.up{color:#3dff9a}
+body[data-skin=cyber] .kpi .d b.dn{color:var(--mg)}
+body[data-skin=cyber] .palnx{box-shadow:inset 0 0 0 1px var(--acc)}
+body[data-skin=cyber] .palbar{height:8px;border-radius:0;background:repeating-linear-gradient(90deg,rgba(0,240,255,.18) 0 6px,transparent 6px 8px)}
+body[data-skin=cyber] .palbar i{border-radius:0;background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 8px)}
+/* pochettes et listes */
+body[data-skin=cyber] .cv{border-radius:0;clip-path:var(--cut-s)}
+body[data-skin=cyber] .cv.r{clip-path:none;border-radius:50%}
+body[data-skin=cyber] .tile{border-radius:0}
+body[data-skin=cyber] .tile:hover{background:rgba(0,240,255,.06)}
+body[data-skin=cyber] .tile .cv{box-shadow:none}
+body[data-skin=cyber] .tl>li>.tlr{border-radius:0}
+body[data-skin=cyber] .tl>li>.tlr:hover{background:linear-gradient(90deg,rgba(255,42,109,.16),transparent);box-shadow:inset 3px 0 0 var(--mg)}
+body[data-skin=cyber] .tl .n{font-family:var(--f-num);color:var(--cy)}
+body[data-skin=cyber] .ypn::before{border-radius:0;background:var(--mg)}
+/* boutons : jaune néon taillé en biais */
+body[data-skin=cyber] .btn{border:0;border-radius:0;clip-path:var(--cut-s);background:rgba(0,240,255,.1);color:var(--cy);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+body[data-skin=cyber] .btn:hover{background:var(--cy);color:#05040a;transform:none}
+body[data-skin=cyber] .btn.pri{background:var(--acc);color:#05040a}
+body[data-skin=cyber] .btn.pri:hover{background:var(--mg);color:#fff}
+body[data-skin=cyber] .chips button,body[data-skin=cyber] .seg span{border-radius:0;clip-path:var(--cut-s);background:rgba(0,240,255,.07);color:var(--ink);text-transform:uppercase;letter-spacing:.05em;font-size:13px;font-weight:600}
+body[data-skin=cyber] .chips button:hover,body[data-skin=cyber] .seg label:hover span{background:rgba(0,240,255,.2)}
+body[data-skin=cyber] .chips button[aria-pressed=true],body[data-skin=cyber] .seg input:checked+span{background:var(--cy);color:#05040a}
+body[data-skin=cyber] .field{border-radius:0;background:rgba(0,240,255,.06);border:1px solid var(--line);font-family:var(--f-num)}
+body[data-skin=cyber] .field:focus{border-color:var(--acc)}
+body[data-skin=cyber] .play{border-radius:0;clip-path:var(--cut-s);box-shadow:none}
+body[data-skin=cyber] .more{color:var(--cy);text-transform:uppercase;letter-spacing:.05em;font-size:13px}
+/* les fenêtres */
+body[data-skin=cyber] .drawer,body[data-skin=cyber] .modal{border-radius:0;clip-path:var(--cut);background:var(--panel);box-shadow:inset 0 0 0 1px rgba(0,240,255,.3)}
+body[data-skin=cyber] .dh{background:radial-gradient(ellipse 80% 100% at 80% 0%,hsl(var(--dh) 90% 40% / .5),transparent 70%),#0a0913}
+body[data-skin=cyber] .dh h2{text-transform:uppercase;color:var(--acc);text-shadow:2px 0 var(--mg),-2px 0 var(--cy)}
+body[data-skin=cyber] .dh .cv{clip-path:var(--cut)}
+body[data-skin=cyber] #tip{border-radius:0;background:rgba(10,9,19,.96);box-shadow:inset 0 0 0 1px var(--cy),0 0 18px rgba(0,240,255,.25)}
+body[data-skin=cyber] #tip b{color:var(--acc);font-family:var(--f-num);font-weight:400}
+body[data-skin=cyber] #toast{border-radius:0;clip-path:var(--cut-s);background:var(--acc);color:#05040a;text-transform:uppercase;letter-spacing:.04em}
+body[data-skin=cyber] .sheetbox{border-radius:0;box-shadow:inset 0 1px 0 var(--cy)}
+body[data-skin=cyber] .sheetnav a,body[data-skin=cyber] .sheetme,body[data-skin=cyber] .skins.lab .sk{border-radius:0;clip-path:var(--cut-s)}
+body[data-skin=cyber] .sheetnav a[aria-current=page],body[data-skin=cyber] .sheetme[aria-current=page],body[data-skin=cyber] .skins.lab .sk[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--acc)}
+/* la bande des boutons sous l'en-tête */
+body[data-skin=cyber] .actions{background:none}
+@media (max-width:720px){
+  body[data-skin=cyber] .main{clip-path:none;box-shadow:none}
+  body[data-skin=cyber] .bnav{background:linear-gradient(transparent,#05040a 30%);box-shadow:none}
+  body[data-skin=cyber] .bnav a,body[data-skin=cyber] .bnav .bmore{text-transform:uppercase;letter-spacing:.04em}
+  body[data-skin=cyber] .bnav a[aria-current=page]{color:var(--acc)}
+}
+/* ===== thème Minimalisme : l'essentiel. Blanc, noir, gris, des filets d'un pixel, de l'air, pas de fond derrière les blocs, des chiffres fins ===== */
+body[data-skin=mini]{color-scheme:light;--bg:#fff;--panel:#fff;--card:#fff;--card2:#f6f6f6;--elev:#fff;--hover:#f5f5f5;--chip:transparent;--chip2:#e2e2e2;--ink:#111;--muted:#6b6b6b;--dim:#7a7a7a;--line:#e6e6e6;--acc:#111;--acc2:#333;--acc-ink:#fff;--bar:#c8c8c8;--hS:0%;--hL:100%;--hL2:100%;--tL:100%;--q0:#f2f2f2;--shadow:none;--f-ui:"Instrument Sans","Figtree",system-ui,sans-serif;--f-head:"Instrument Sans","Figtree",sans-serif;--f-num:"Instrument Sans",sans-serif;--numw:400}
+.sk[data-s=mini] i{background:linear-gradient(135deg,#fff 0 50%,#111 50%)}
+/* le cadre : pas de boîtes, un seul filet entre la barre de côté et le reste */
+body[data-skin=mini] .app{gap:0;padding:0}
+body[data-skin=mini] .side{top:0;height:100vh;gap:0;border-right:1px solid var(--line)}
+body[data-skin=mini] .sbox{border-radius:0;padding:14px 20px}
+body[data-skin=mini] .sbox+.sbox{border-top:1px solid var(--line)}
+body[data-skin=mini] .main{border-radius:0;min-height:100vh}
+body[data-skin=mini] .logo{font-weight:500;letter-spacing:-.04em}
+body[data-skin=mini] .disc .d3{fill:#111}
+body[data-skin=mini] .snav a{font-weight:400;color:var(--muted);border-radius:0;padding-left:0}
+body[data-skin=mini] .snav a[aria-current=page]{color:#111;font-weight:500}
+body[data-skin=mini] .snav a[aria-current=page] .ic{color:#111}
+body[data-skin=mini] .ic{stroke-width:1.5}
+body[data-skin=mini] .libl button{border-radius:0}
+/* l'en-tête : du blanc et un grand titre fin */
+body[data-skin=mini] .hero{background:#fff;padding:104px 48px 40px;border-bottom:1px solid var(--line);min-height:300px}
+body[data-skin=mini] .ht{font:400 clamp(40px,6.2vw,92px)/1 var(--f-head);letter-spacing:-.055em}
+body[data-skin=mini] .kick{font-weight:500;color:var(--muted)}
+body[data-skin=mini] .hl{font-weight:400;color:var(--muted)}
+body[data-skin=mini] .hero .hcv{border-radius:0;box-shadow:none}
+body[data-skin=mini] .top.solid{background:rgba(255,255,255,.94);box-shadow:0 1px 0 var(--line)}
+body[data-skin=mini] .ttl{font-weight:500}
+body[data-skin=mini] .ib{background:transparent;color:#111;box-shadow:inset 0 0 0 1px var(--line)}
+body[data-skin=mini] .ib:hover{transform:none;box-shadow:inset 0 0 0 1px #111}
+body[data-skin=mini] .np{background:transparent;color:#111;box-shadow:inset 0 0 0 1px var(--line)}
+body[data-skin=mini] .np i{background:#111}
+/* les blocs : beaucoup d'air, rien derrière */
+body[data-skin=mini] .pad{gap:64px;padding:40px 48px 72px}
+body[data-skin=mini] .blk h2{font-weight:500;font-size:22px;letter-spacing:-.03em}
+body[data-skin=mini] .bh{margin-bottom:22px}
+body[data-skin=mini] .card,body[data-skin=mini] .akb,body[data-skin=mini] .fun,body[data-skin=mini] .slotc,body[data-skin=mini] .game,body[data-skin=mini] .sgcard{background:transparent;border-radius:0;padding-left:0;padding-right:0;box-shadow:none}
+body[data-skin=mini] .akb{padding:0}
+body[data-skin=mini] .kpis{gap:0;border-top:1px solid var(--line)}
+body[data-skin=mini] .kpi{background:transparent;border-radius:0;padding:18px 18px 18px 0}
+body[data-skin=mini] .kpi+.kpi{padding-left:18px;box-shadow:inset 1px 0 0 var(--line)}
+body[data-skin=mini] .kpi .v,body[data-skin=mini] .rec b,body[data-skin=mini] .palk{font-weight:400;letter-spacing:-.04em}
+body[data-skin=mini] .kpi .d b.up{color:#111}
+body[data-skin=mini] .kpi .d b.dn{color:#111}
+body[data-skin=mini] .rec,body[data-skin=mini] .pal{background:transparent;border-radius:0;box-shadow:inset 0 1px 0 #111;padding:16px 14px 0 0;margin:0 14px 0 0}
+body[data-skin=mini] .rec:hover,body[data-skin=mini] button.pal:hover{background:transparent;box-shadow:inset 0 2px 0 #111}
+body[data-skin=mini] .palnx{box-shadow:inset 0 1px 0 var(--line)}
+body[data-skin=mini] .palbar{height:2px;border-radius:0;background:var(--line)}
+body[data-skin=mini] .palbar i{border-radius:0;background:#111}
+/* pochettes et listes */
+body[data-skin=mini] .cv{border-radius:2px}
+body[data-skin=mini] .cv.r{border-radius:50%}
+body[data-skin=mini] .tile{border-radius:0;padding:0 0 12px;margin-right:16px}
+body[data-skin=mini] .tile:hover{background:transparent}
+body[data-skin=mini] .tile:hover>b{text-decoration:underline;text-underline-offset:3px}
+body[data-skin=mini] .tile .cv{box-shadow:none}
+body[data-skin=mini] .tl>li{border-bottom:1px solid var(--line)}
+body[data-skin=mini] .tl>li>.tlr{border-radius:0}
+body[data-skin=mini] .tl>li>.tlr:hover{background:#fafafa}
+body[data-skin=mini] .tl .nm b{font-weight:500}
+body[data-skin=mini] .ypn::before{background:#111;width:4px;height:4px}
+/* boutons et pastilles : du texte, un filet ; la sélection est soulignée */
+body[data-skin=mini] .btn{border-radius:0;border-color:#111;font-weight:500}
+body[data-skin=mini] .btn:hover{transform:none;background:#111;color:#fff}
+body[data-skin=mini] .btn.pri{background:#111;border-color:#111;color:#fff}
+body[data-skin=mini] .btn.pri:hover{background:#333;border-color:#333}
+body[data-skin=mini] .chips{gap:4px 18px}
+body[data-skin=mini] .chips button,body[data-skin=mini] .seg span{min-height:30px;padding:4px 0;border-radius:0;background:transparent;color:var(--muted);font-weight:400}
+body[data-skin=mini] .chips button:hover,body[data-skin=mini] .seg label:hover span{background:transparent;color:#111}
+body[data-skin=mini] .chips button[aria-pressed=true],body[data-skin=mini] .seg input:checked+span{background:transparent;color:#111;box-shadow:inset 0 -1.5px 0 #111}
+body[data-skin=mini] .field{border-radius:0;background:transparent;border:0;border-bottom:1px solid #111;padding-left:0}
+body[data-skin=mini] .play{background:#111;color:#fff;box-shadow:none}
+body[data-skin=mini] .more{font-weight:500}
+/* les fenêtres */
+body[data-skin=mini] .drawer,body[data-skin=mini] .modal{border-radius:0;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.08)}
+body[data-skin=mini] .dh{background:#fff;color:#111;border-bottom:1px solid var(--line)}
+body[data-skin=mini] .dh .cv{box-shadow:none}
+body[data-skin=mini] #tip{border-radius:0;background:#fff;color:#111;box-shadow:0 0 0 1px #111}
+body[data-skin=mini] #toast{border-radius:0;background:#111}
+body[data-skin=mini] .sheetbox{border-radius:0;box-shadow:0 -1px 0 var(--line)}
+body[data-skin=mini] .sheetnav a,body[data-skin=mini] .sheetme,body[data-skin=mini] .skins.lab .sk{border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+body[data-skin=mini] .sheetnav a[aria-current=page],body[data-skin=mini] .sheetme[aria-current=page],body[data-skin=mini] .skins.lab .sk[aria-pressed=true]{box-shadow:inset 0 0 0 1px #111}
+/* pas de lueur floue derrière la page artiste ; la bannière Wrapped en sobre */
+body[data-skin=mini] .arbg{display:none}
+body[data-skin=mini] .wrban{border-radius:0;background:#fff;color:#111;box-shadow:inset 0 0 0 1px #111}
+body[data-skin=mini] .wrban .btn.pri{background:#111;border-color:#111;color:#fff}
+body[data-skin=mini] .wrban .x{color:#111}
+@media (max-width:720px){
+  body[data-skin=mini] .hero{padding:80px 18px 28px}
+  body[data-skin=mini] .pad{gap:48px;padding:28px 18px 96px}
+  body[data-skin=mini] .bnav{background:#fff;box-shadow:0 -1px 0 var(--line);padding-top:8px}
+  body[data-skin=mini] .bnav .ic{stroke-width:1.5}
+}
+/* ===== thème Éditorial : un magazine. Titres en Didone, italiques, filets doubles, chiffres de une, noir sur blanc avec un rouge de couverture ===== */
+body[data-skin=edito]{color-scheme:light;--bg:#e4e4e1;--panel:#fff;--card:#fff;--card2:#f4f4f2;--elev:#fff;--hover:#f3f3f1;--chip:transparent;--chip2:#121212;--ink:#121212;--muted:#575757;--dim:#6a6a6a;--line:#d8d8d4;--acc:#d6001c;--acc2:#b00017;--acc-ink:#fff;--bar:#2b2b2b;--hS:0%;--hL:100%;--hL2:100%;--tL:100%;--q0:#efefec;--shadow:none;--f-ui:"Libre Franklin","Figtree",system-ui,sans-serif;--f-head:"Playfair Display",Georgia,"Times New Roman",serif;--f-num:"Playfair Display",Georgia,serif;--numw:900;--serif:"Playfair Display",Georgia,serif}
+.sk[data-s=edito] i{background:linear-gradient(#fff 0 18%,#121212 18% 30%,#fff 30% 38%,#121212 38% 42%,#fff 42% 60%,#d6001c 60% 68%,#fff 68%)}
+/* le cadre */
+body[data-skin=edito] .app{gap:10px;padding:10px}
+body[data-skin=edito] .sbox{border-radius:0}
+body[data-skin=edito] .main{border-radius:0}
+body[data-skin=edito] .logo{font:900 26px/1 var(--serif);font-style:italic;letter-spacing:-.03em}
+body[data-skin=edito] .disc .d3{fill:var(--acc)}
+body[data-skin=edito] .snav a{border-radius:0;font-weight:600;font-size:14px;color:#575757}
+body[data-skin=edito] .snav a[aria-current=page]{color:#121212;box-shadow:inset 3px 0 0 var(--acc)}
+body[data-skin=edito] .snav a[aria-current=page] .ic{color:var(--acc)}
+body[data-skin=edito] .libl button{border-radius:0}
+/* l'en-tête : une couverture. Filet épais, filet fin, grand titre italique, chapô */
+body[data-skin=edito] .hero{background:#fff;color:#121212;margin:0 32px;padding:96px 0 30px;border-bottom:1px solid #121212;box-shadow:inset 0 -5px 0 #fff,inset 0 -6px 0 #121212}
+body[data-skin=edito] .hero .htx{border-top:6px solid #121212;padding-top:14px}
+body[data-skin=edito] .kick{color:var(--acc);font:700 12px/1.2 var(--f-ui);letter-spacing:.14em;text-transform:uppercase}
+body[data-skin=edito] .ht{font:italic 900 clamp(44px,7vw,104px)/.92 var(--serif);letter-spacing:-.035em}
+body[data-skin=edito] .hl{font:italic 400 clamp(17px,1.5vw,21px)/1.45 var(--serif);opacity:1;color:#333}
+body[data-skin=edito] .since{font-size:13px;color:#575757;opacity:1}
+body[data-skin=edito] .hero .hcv{border-radius:0;box-shadow:none;outline:1px solid #121212;outline-offset:4px}
+body[data-skin=edito] .top.solid{background:#fff;box-shadow:0 1px 0 #121212}
+body[data-skin=edito] .ttl{font:italic 900 22px/1 var(--serif)}
+body[data-skin=edito] .ib{background:#fff;color:#121212;box-shadow:inset 0 0 0 1px #121212}
+body[data-skin=edito] .np{background:#fff;color:#121212;box-shadow:inset 0 0 0 1px #121212}
+body[data-skin=edito] .np i{background:var(--acc)}
+/* les rubriques : un filet au-dessus, un titre en Didone, un sous-titre en italique */
+body[data-skin=edito] .pad{gap:44px;padding:28px 32px 56px}
+body[data-skin=edito] .pad>.blk{border-top:1px solid #121212;padding-top:16px}
+body[data-skin=edito] .blk h2{font:900 32px/1.08 var(--serif);letter-spacing:-.02em}
+body[data-skin=edito] .sub{font:italic 400 15px/1.45 var(--serif);color:#575757}
+body[data-skin=edito] .h3{font:italic 700 19px/1.3 var(--serif)}
+body[data-skin=edito] .card,body[data-skin=edito] .akb,body[data-skin=edito] .fun,body[data-skin=edito] .slotc,body[data-skin=edito] .game,body[data-skin=edito] .sgcard{border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+body[data-skin=edito] .pad>.blk.card{box-shadow:none;padding:16px 0 0}
+/* les chiffres : comme en une, en gros caractères, séparés par des filets verticaux */
+body[data-skin=edito] .kpis{gap:0}
+body[data-skin=edito] .kpi{background:transparent;border-radius:0;padding:4px 16px 6px}
+body[data-skin=edito] .kpi:first-child{padding-left:0}
+body[data-skin=edito] .kpi+.kpi{box-shadow:inset 1px 0 0 var(--line)}
+body[data-skin=edito] .kpi .k{font:700 11px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:#575757}
+body[data-skin=edito] .kpi .v{font-family:var(--serif);font-weight:900;letter-spacing:-.03em}
+body[data-skin=edito] .kpi .d{font-family:var(--serif);font-style:italic}
+body[data-skin=edito] .kpi .d b.up{color:#0a6b2f}
+body[data-skin=edito] .kpi .d b.dn{color:var(--acc)}
+body[data-skin=edito] .rec,body[data-skin=edito] .pal{border-radius:0;background:#fff;box-shadow:inset 0 3px 0 #121212;padding:16px 16px 14px 0;margin:0 16px 0 0}
+body[data-skin=edito] .rec span{font:700 11px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+body[data-skin=edito] .rec b,body[data-skin=edito] .palk{font-family:var(--serif);font-weight:900}
+body[data-skin=edito] .rec small,body[data-skin=edito] .pal small{font-family:var(--serif);font-style:italic;font-size:14px}
+body[data-skin=edito] .rec:hover,body[data-skin=edito] button.pal:hover{background:#fafaf8}
+body[data-skin=edito] .palbar{height:3px;border-radius:0;background:var(--line)}
+body[data-skin=edito] .palbar i{border-radius:0;background:var(--acc)}
+/* pochettes et classements : numéros en italique, filets fins */
+body[data-skin=edito] .cv{border-radius:0}
+body[data-skin=edito] .cv.r{border-radius:50%}
+body[data-skin=edito] .tile{border-radius:0}
+body[data-skin=edito] .tile:hover{background:#f6f6f4}
+body[data-skin=edito] .tile .cv{box-shadow:none}
+body[data-skin=edito] .tile>b{font-family:var(--serif);font-weight:700;font-size:16px}
+body[data-skin=edito] .tl>li{border-bottom:1px solid var(--line)}
+body[data-skin=edito] .tl>li>.tlr{border-radius:0}
+body[data-skin=edito] .tl .n{font:italic 900 22px/1 var(--serif);color:var(--acc);text-align:right}
+body[data-skin=edito] .tl .nm b{font-family:var(--serif);font-weight:700;font-size:16px}
+body[data-skin=edito] .ypn{font-family:var(--serif);font-style:italic}
+body[data-skin=edito] .ypn::before{background:var(--acc)}
+/* boutons : petites capitales espacées */
+body[data-skin=edito] .btn{border-radius:0;border-color:#121212;font:700 12px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;min-height:38px;padding:8px 18px}
+body[data-skin=edito] .btn:hover{transform:none;background:#121212;color:#fff}
+body[data-skin=edito] .btn.pri{background:#121212;border-color:#121212;color:#fff}
+body[data-skin=edito] .btn.pri:hover{background:var(--acc);border-color:var(--acc)}
+body[data-skin=edito] .chips button,body[data-skin=edito] .seg span{border-radius:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:13px}
+body[data-skin=edito] .chips button:hover,body[data-skin=edito] .seg label:hover span{box-shadow:inset 0 0 0 1px #121212;background:transparent}
+body[data-skin=edito] .chips button[aria-pressed=true],body[data-skin=edito] .seg input:checked+span{background:#121212;color:#fff;box-shadow:none}
+body[data-skin=edito] .field{border-radius:0;background:#fff;border:1px solid #121212}
+body[data-skin=edito] .play{background:var(--acc);color:#fff;box-shadow:none}
+body[data-skin=edito] .more{font:italic 700 15px/1.2 var(--serif);color:#121212;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+/* les fenêtres */
+body[data-skin=edito] .drawer,body[data-skin=edito] .modal{border-radius:0;box-shadow:0 0 0 1px #121212,0 30px 70px rgba(0,0,0,.18)}
+body[data-skin=edito] .dh{background:#fff;color:#121212;border-bottom:6px double #121212}
+body[data-skin=edito] .dh h2{font:italic 900 clamp(30px,5vw,46px)/1 var(--serif)}
+body[data-skin=edito] .dh .cv{box-shadow:none}
+body[data-skin=edito] #tip{border-radius:0;background:#fff;color:#121212;box-shadow:0 0 0 1px #121212,4px 4px 0 rgba(0,0,0,.1)}
+body[data-skin=edito] #tip b{font-family:var(--serif)}
+body[data-skin=edito] #toast{border-radius:0;background:#121212}
+body[data-skin=edito] .sheetbox{border-radius:0;box-shadow:0 -6px 0 #121212}
+body[data-skin=edito] .sheetnav a,body[data-skin=edito] .sheetme,body[data-skin=edito] .skins.lab .sk{border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+body[data-skin=edito] .sheetnav a[aria-current=page],body[data-skin=edito] .sheetme[aria-current=page],body[data-skin=edito] .skins.lab .sk[aria-pressed=true]{box-shadow:inset 0 0 0 1px #121212,inset 0 -3px 0 var(--acc)}
+/* pas de lueur floue derrière la page artiste ; la bannière Wrapped en sobre */
+body[data-skin=edito] .arbg{display:none}
+body[data-skin=edito] .wrban{border-radius:0;background:#121212;color:#fff}
+body[data-skin=edito] .wrban .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (max-width:720px){
+  body[data-skin=edito] .hero{margin:0 16px;padding:78px 0 22px}
+  body[data-skin=edito] .pad{padding:22px 16px 96px}
+  body[data-skin=edito] .kpi:nth-child(odd){padding-left:0;box-shadow:none}
+  body[data-skin=edito] .bnav{background:#fff;box-shadow:0 -1px 0 #121212;padding-top:8px}
+  body[data-skin=edito] .bnav a[aria-current=page]{color:var(--acc)}
+}
+/* ===== thème Art déco : laque noire et vert profond, or, rayons de soleil, doubles filets, coins ornés, capitales espacées ===== */
+body[data-skin=deco]{color-scheme:dark;--bg:#060606;--panel:#0b110f;--card:#101915;--card2:#16221d;--elev:#13201b;--hover:rgba(217,180,74,.08);--chip:rgba(217,180,74,.07);--chip2:rgba(217,180,74,.22);--ink:#f3e9cf;--muted:#cbbb91;--dim:#a8996e;--line:rgba(217,180,74,.26);--acc:#d9b44a;--acc2:#ecca62;--acc-ink:#0a0a0a;--bar:#b8963a;--hS:30%;--hL:14%;--hL2:8%;--tL:9%;--q0:#15201c;--shadow:0 12px 34px rgba(0,0,0,.6);--f-ui:"Josefin Sans","Figtree",system-ui,sans-serif;--f-head:"Limelight","Josefin Sans",serif;--f-num:"Limelight","Josefin Sans",serif;--numw:400;--gold:linear-gradient(180deg,#f8e9a6 0%,#dcb94e 44%,#9a7724 56%,#ead27f 100%);--frame:inset 0 0 0 1px rgba(217,180,74,.6),inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(217,180,74,.28);--corners:linear-gradient(var(--acc),var(--acc)) left 6px top 6px/16px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) left 6px top 6px/2px 16px no-repeat,linear-gradient(var(--acc),var(--acc)) right 6px top 6px/16px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) right 6px top 6px/2px 16px no-repeat,linear-gradient(var(--acc),var(--acc)) left 6px bottom 6px/16px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) left 6px bottom 6px/2px 16px no-repeat,linear-gradient(var(--acc),var(--acc)) right 6px bottom 6px/16px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) right 6px bottom 6px/2px 16px no-repeat}
+.sk[data-s=deco] i{background:repeating-conic-gradient(from -90deg at 50% 100%,#d9b44a 0 9deg,#0b110f 9deg 18deg)}
+/* le cadre */
+body[data-skin=deco] .sbox{border-radius:0;box-shadow:inset 0 0 0 1px rgba(217,180,74,.35),inset 0 0 0 4px var(--panel),inset 0 0 0 5px rgba(217,180,74,.18)}
+body[data-skin=deco] .main{border-radius:0;box-shadow:inset 0 0 0 1px rgba(217,180,74,.3)}
+body[data-skin=deco] .logo{font:400 24px/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase}
+body[data-skin=deco] .logo span{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-skin=deco] .snav a{border-radius:0;text-transform:uppercase;letter-spacing:.14em;font-weight:600;font-size:13px}
+body[data-skin=deco] .snav a[aria-current=page]{color:var(--acc)}
+body[data-skin=deco] .snav a[aria-current=page] .ic{color:var(--acc)}
+body[data-skin=deco] .libl button{border-radius:0}
+/* l'en-tête : un soleil levant en rayons dorés, double filet, titre en or */
+body[data-skin=deco] .hero{position:relative;background:radial-gradient(ellipse 60% 80% at 50% 100%,rgba(217,180,74,.2),transparent 70%),repeating-conic-gradient(from -90deg at 50% 100%,rgba(217,180,74,.12) 0 3deg,transparent 3deg 9deg),linear-gradient(#0b110f,#070b0a);border-bottom:5px double var(--acc);text-align:center;justify-content:center}
+body[data-skin=deco] .hero .htx{align-items:center}
+body[data-skin=deco] .ht{font:400 clamp(38px,6vw,88px)/1 var(--f-head);letter-spacing:.03em;text-transform:uppercase;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+body[data-skin=deco] .kick{font:600 13px/1.2 var(--f-ui);letter-spacing:.32em;text-transform:uppercase;color:var(--acc)}
+body[data-skin=deco] .kick::before,body[data-skin=deco] .kick::after{content:"◆";margin:0 .8em;font-size:.7em;vertical-align:.15em}
+body[data-skin=deco] .hl,body[data-skin=deco] .since{margin:0 auto}
+body[data-skin=deco] .hero .hcv{border-radius:0;box-shadow:0 0 0 1px var(--acc),0 0 0 6px #0b110f,0 0 0 7px rgba(217,180,74,.5),0 16px 40px rgba(0,0,0,.6)}
+body[data-skin=deco] .top.solid{background:rgba(11,17,15,.95);box-shadow:inset 0 -1px 0 rgba(217,180,74,.4)}
+body[data-skin=deco] .ttl{font:400 21px/1 var(--f-head);letter-spacing:.05em;text-transform:uppercase;color:var(--acc)}
+body[data-skin=deco] .ib{border-radius:0;background:rgba(0,0,0,.5);color:var(--acc);box-shadow:inset 0 0 0 1px rgba(217,180,74,.5)}
+body[data-skin=deco] .ib:hover{background:var(--acc);color:#0a0a0a;transform:none}
+body[data-skin=deco] .np{border-radius:0;background:rgba(0,0,0,.5);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(217,180,74,.4)}
+body[data-skin=deco] .np i{border-radius:0;transform:rotate(45deg);background:var(--acc)}
+/* les rubriques : séparées par un filet d'or qui s'estompe, titres en capitales espacées */
+body[data-skin=deco] .pad>.blk+.blk::before{content:"";display:block;height:1px;margin:-20px 0 20px;background:linear-gradient(90deg,transparent,var(--acc) 30%,var(--acc) 70%,transparent)}
+body[data-skin=deco] .blk h2{font:400 24px/1.15 var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+body[data-skin=deco] .sub{letter-spacing:.02em}
+body[data-skin=deco] .card,body[data-skin=deco] .akb,body[data-skin=deco] .fun,body[data-skin=deco] .slotc,body[data-skin=deco] .game,body[data-skin=deco] .sgcard{border-radius:0;box-shadow:var(--frame)}
+/* les petites cartes : double cadre et coins ornés */
+body[data-skin=deco] .kpi,body[data-skin=deco] .rec,body[data-skin=deco] .pal{border-radius:0;background:var(--corners),var(--card);box-shadow:var(--frame);padding:20px 22px}
+body[data-skin=deco] .kpi .k,body[data-skin=deco] .rec span{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:600;color:var(--muted)}
+body[data-skin=deco] .kpi .v,body[data-skin=deco] .rec b,body[data-skin=deco] .palk{font-family:var(--f-head);font-weight:400;color:var(--acc);letter-spacing:.01em}
+body[data-skin=deco] .kpi .d b.up{color:#9fd3a6}
+body[data-skin=deco] .kpi .d b.dn{color:#e8907c}
+body[data-skin=deco] .rec:hover,body[data-skin=deco] button.pal:hover{background:var(--corners),var(--card2)}
+body[data-skin=deco] .palnx{box-shadow:inset 0 0 0 1px var(--acc),inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--acc)}
+body[data-skin=deco] .palbar{height:6px;border-radius:0;background:rgba(217,180,74,.15)}
+body[data-skin=deco] .palbar i{border-radius:0;background:var(--gold)}
+/* pochettes encadrées d'or, listes à filets */
+body[data-skin=deco] .cv{border-radius:0}
+body[data-skin=deco] .cv.r{border-radius:50%}
+body[data-skin=deco] .tile{border-radius:0}
+body[data-skin=deco] .tile:hover{background:var(--hover)}
+body[data-skin=deco] .tile .cv{box-shadow:0 0 0 1px var(--acc),0 0 0 4px var(--panel),0 0 0 5px rgba(217,180,74,.45)}
+body[data-skin=deco] .tl>li{border-bottom:1px solid rgba(217,180,74,.14)}
+body[data-skin=deco] .tl>li>.tlr{border-radius:0}
+body[data-skin=deco] .tl .n{font:400 18px/1 var(--f-head);color:var(--acc)}
+body[data-skin=deco] .ypn::before{border-radius:0;transform:rotate(45deg);background:var(--acc)}
+/* boutons : capitales espacées, or plein ou double filet */
+body[data-skin=deco] .btn{border-radius:0;border:3px double var(--acc);background:transparent;color:var(--acc);text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;padding:8px 18px}
+body[data-skin=deco] .btn:hover{background:rgba(217,180,74,.12);transform:none}
+body[data-skin=deco] .btn.pri{background:var(--gold);border:3px double #0a0a0a;color:#0a0a0a;box-shadow:0 0 0 1px var(--acc)}
+body[data-skin=deco] .btn.pri:hover{background:var(--acc2)}
+body[data-skin=deco] .chips button,body[data-skin=deco] .seg span{border-radius:0;background:transparent;box-shadow:inset 0 0 0 1px rgba(217,180,74,.4);text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:600}
+body[data-skin=deco] .chips button:hover,body[data-skin=deco] .seg label:hover span{background:rgba(217,180,74,.1)}
+body[data-skin=deco] .chips button[aria-pressed=true],body[data-skin=deco] .seg input:checked+span{background:var(--acc);color:#0a0a0a;box-shadow:none}
+body[data-skin=deco] .field{border-radius:0;background:rgba(217,180,74,.05);border:1px solid rgba(217,180,74,.4)}
+body[data-skin=deco] .field:focus{border-color:var(--acc)}
+body[data-skin=deco] .play{width:46px;height:46px;margin:0 6px;border-radius:0;transform:rotate(45deg);background:var(--gold);color:#0a0a0a}
+body[data-skin=deco] .play .ic{transform:rotate(-45deg)}
+body[data-skin=deco] .play:hover{transform:rotate(45deg) scale(1.05)}
+body[data-skin=deco] .more{color:var(--acc);text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+/* les fenêtres */
+body[data-skin=deco] .drawer,body[data-skin=deco] .modal{border-radius:0;background:var(--panel);box-shadow:inset 0 0 0 1px var(--acc),inset 0 0 0 5px var(--panel),inset 0 0 0 6px rgba(217,180,74,.4),0 30px 80px rgba(0,0,0,.7)}
+body[data-skin=deco] .dh{background:repeating-conic-gradient(from -90deg at 50% 100%,rgba(217,180,74,.1) 0 3deg,transparent 3deg 9deg),linear-gradient(#0b110f,#070b0a);border-bottom:5px double var(--acc)}
+body[data-skin=deco] .dh h2{font:400 clamp(28px,4.6vw,42px)/1.05 var(--f-head);letter-spacing:.03em;text-transform:uppercase;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-skin=deco] .dh .cv{box-shadow:0 0 0 1px var(--acc),0 0 0 6px #0b110f,0 0 0 7px rgba(217,180,74,.5)}
+body[data-skin=deco] #tip{border-radius:0;background:#0b110f;box-shadow:inset 0 0 0 1px var(--acc),0 10px 30px rgba(0,0,0,.6)}
+body[data-skin=deco] #tip b{color:var(--acc)}
+body[data-skin=deco] #toast{border-radius:0;background:var(--gold);color:#0a0a0a;letter-spacing:.06em}
+body[data-skin=deco] .sheetbox{border-radius:0;box-shadow:inset 0 1px 0 var(--acc)}
+body[data-skin=deco] .sheetnav a,body[data-skin=deco] .sheetme,body[data-skin=deco] .skins.lab .sk{border-radius:0;box-shadow:inset 0 0 0 1px rgba(217,180,74,.3)}
+body[data-skin=deco] .sheetnav a[aria-current=page],body[data-skin=deco] .sheetme[aria-current=page],body[data-skin=deco] .skins.lab .sk[aria-pressed=true]{box-shadow:var(--frame)}
+/* la bande des boutons sous l'en-tête */
+body[data-skin=deco] .actions{background:none}
+/* la bannière Wrapped dans un cadre doré ; les boutons du bas de la barre de côté moins espacés */
+body[data-skin=deco] .wrban{border-radius:0;background:var(--corners),var(--card);box-shadow:var(--frame);color:var(--ink)}
+body[data-skin=deco] .wrban .btn.pri{color:#0a0a0a}
+body[data-skin=deco] .sfoot .btn{letter-spacing:.06em;padding:6px 10px}
+@media (max-width:720px){
+  body[data-skin=deco] .main{box-shadow:none}
+  body[data-skin=deco] .bnav{background:linear-gradient(transparent,#060606 30%)}
+  body[data-skin=deco] .bnav a[aria-current=page]{color:var(--acc)}
+  body[data-skin=deco] .kick{letter-spacing:.2em}
+}
+/* ===== thème 3D Abstract : des formes en relief qui flottent (sphères, anneau), du verre dépoli, des dégradés irisés, de la profondeur ===== */
+body[data-skin=abstrait]{color-scheme:dark;--bg:#0b0919;--panel:rgba(17,14,38,.84);--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--elev:#1a1636;--hover:rgba(255,255,255,.07);--chip:rgba(255,255,255,.08);--chip2:rgba(255,255,255,.16);--ink:#f2f0ff;--muted:#b7b1d8;--dim:#9a93c2;--line:rgba(255,255,255,.1);--acc:#7cf5ff;--acc2:#a7f9ff;--acc-ink:#0b0919;--bar:#8b7dff;--hS:70%;--hL:30%;--hL2:14%;--tL:14%;--q0:#1c1838;--shadow:0 18px 40px rgba(0,0,0,.45);--f-ui:"Figtree",system-ui,sans-serif;--f-head:"Syne","Figtree",sans-serif;--f-num:"Figtree",sans-serif;--numw:800;--iri:linear-gradient(135deg,#7cf5ff,#a78bfa 52%,#f472b6);--glass:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));--edge:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.08);--tc:#0b0919}
+.sk[data-s=abstrait] i{background:radial-gradient(circle at 34% 30%,#fff 0,#c4b5fd 14%,#7c3aed 46%,#1e1047 70%)}
+/* le décor : trois sphères et un halo, fixés derrière tout le site */
+body[data-skin=abstrait]{background:radial-gradient(circle at 34% 30%,#fbf7ff 0,#c7b4ff 7%,#7d52f5 24%,#3a1a9c 40%,rgba(58,26,156,0) 41%) calc(100% + 120px) -140px/620px 620px no-repeat,radial-gradient(circle at 36% 30%,#f2fffe 0,#8ff3ff 8%,#1fb5d4 26%,#0b4d72 42%,rgba(11,77,114,0) 43%) -150px calc(100% + 120px)/520px 520px no-repeat,radial-gradient(ellipse 60% 50% at 70% 40%,rgba(124,58,237,.22),transparent 70%),#0b0919;background-attachment:fixed}
+/* le cadre : du verre */
+body[data-skin=abstrait] .app{gap:12px;padding:12px}
+body[data-skin=abstrait] .side{top:12px;height:calc(100vh - 24px)}
+body[data-skin=abstrait] .sbox{border-radius:22px;background:var(--glass),var(--panel);box-shadow:var(--edge),0 20px 50px rgba(0,0,0,.3);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body[data-skin=abstrait] .main{border-radius:26px;box-shadow:var(--edge)}
+body[data-skin=abstrait] .logo{font:700 22px/1 var(--f-head);letter-spacing:-.02em}
+body[data-skin=abstrait] .snav a{border-radius:14px}
+body[data-skin=abstrait] .snav a[aria-current=page]{background:rgba(255,255,255,.08);box-shadow:var(--edge)}
+body[data-skin=abstrait] .libl button{border-radius:14px}
+/* l'en-tête : une sphère et un anneau en relief, teintés par ton n°1 */
+body[data-skin=abstrait] .hero{position:relative;overflow:hidden;margin:10px 10px 0;border-radius:22px;background:radial-gradient(ellipse 80% 90% at 80% 10%,hsl(var(--hh) 80% 45% / .55),transparent 70%),linear-gradient(160deg,#1b1442,#0d0b22)}
+body[data-skin=abstrait] .hero::before{content:"";position:absolute;width:300px;height:300px;right:6%;top:-60px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 30%,#fff 0,hsl(var(--hh) 90% 82%) 10%,hsl(var(--hh) 80% 56%) 34%,hsl(var(--hh) 70% 26%) 70%,hsl(var(--hh) 70% 12%) 100%);box-shadow:0 40px 80px rgba(0,0,0,.5)}
+body[data-skin=abstrait] .hero::after{content:"";position:absolute;width:230px;height:230px;right:2%;bottom:-150px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 0 47%,#2a8fb0 48%,#8ff3ff 53%,#e8fdff 55%,#7a5cf0 60%,#2b1878 64%,transparent 65%);transform:rotateX(64deg) rotateZ(-18deg);filter:drop-shadow(0 18px 18px rgba(0,0,0,.5))}
+body[data-skin=abstrait] .hero>:not(.arbg){position:relative;z-index:1}
+body[data-skin=abstrait] .ht{font:700 clamp(38px,5.6vw,80px)/.98 var(--f-head);letter-spacing:-.035em;text-shadow:0 8px 30px rgba(0,0,0,.4)}
+body[data-skin=abstrait] .kick{color:var(--acc)}
+body[data-skin=abstrait] .hero .hcv{border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.55),var(--edge)}
+body[data-skin=abstrait] .top.solid{background:rgba(17,14,38,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 -1px 0 var(--line)}
+body[data-skin=abstrait] .ib{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:var(--edge);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body[data-skin=abstrait] .np{background:rgba(255,255,255,.1);box-shadow:var(--edge)}
+/* les blocs : des plaques de verre qui flottent */
+body[data-skin=abstrait] .blk h2{font:700 24px/1.15 var(--f-head);letter-spacing:-.02em}
+body[data-skin=abstrait] .card,body[data-skin=abstrait] .kpi,body[data-skin=abstrait] .rec,body[data-skin=abstrait] .pal,body[data-skin=abstrait] .akb,body[data-skin=abstrait] .fun,body[data-skin=abstrait] .slotc,body[data-skin=abstrait] .game,body[data-skin=abstrait] .sgcard{border-radius:20px;background:var(--glass);box-shadow:var(--edge),0 16px 36px rgba(0,0,0,.28)}
+body[data-skin=abstrait] .kpi .v,body[data-skin=abstrait] .rec b,body[data-skin=abstrait] .palk{letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#c9c2f2);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-skin=abstrait] .kpi .d b.up{color:#7ef0b2}
+body[data-skin=abstrait] .kpi .d b.dn{color:#ff9ab8}
+body[data-skin=abstrait] .rec:hover,body[data-skin=abstrait] button.pal:hover{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));transform:translateY(-2px)}
+body[data-skin=abstrait] .palnx{box-shadow:inset 0 0 0 1px rgba(124,245,255,.5),0 16px 36px rgba(0,0,0,.28)}
+body[data-skin=abstrait] .palbar{height:8px;border-radius:999px;background:rgba(255,255,255,.08)}
+body[data-skin=abstrait] .palbar i{border-radius:999px;background:var(--iri)}
+/* pochettes : arrondies, en relief ; les artistes deviennent de petites sphères brillantes */
+body[data-skin=abstrait] .cv{border-radius:18px}
+body[data-skin=abstrait] .cv.r{border-radius:50%}
+body[data-skin=abstrait] .cv.r::after{content:"";position:absolute;inset:0;z-index:3;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.5),rgba(255,255,255,0) 40%),radial-gradient(circle at 70% 80%,rgba(0,0,0,.35),transparent 55%)}
+body[data-skin=abstrait] .tile{border-radius:20px}
+body[data-skin=abstrait] .tile:hover{background:rgba(255,255,255,.06)}
+body[data-skin=abstrait] .tile .cv{box-shadow:0 18px 30px rgba(0,0,0,.45)}
+body[data-skin=abstrait] .tl>li>.tlr{border-radius:14px}
+body[data-skin=abstrait] .ypn::before{background:var(--iri)}
+/* boutons : des gélules irisées */
+body[data-skin=abstrait] .btn{border-radius:999px;border:0;background:rgba(255,255,255,.08);box-shadow:var(--edge)}
+body[data-skin=abstrait] .btn:hover{background:rgba(255,255,255,.14)}
+body[data-skin=abstrait] .btn.pri{background:var(--iri);color:#0b0919;box-shadow:0 10px 24px rgba(167,139,250,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+body[data-skin=abstrait] .btn.pri:hover{filter:brightness(1.08);background:var(--iri)}
+body[data-skin=abstrait] .chips button,body[data-skin=abstrait] .seg span{background:rgba(255,255,255,.07);box-shadow:var(--edge)}
+body[data-skin=abstrait] .chips button[aria-pressed=true],body[data-skin=abstrait] .seg input:checked+span{background:var(--iri);color:#0b0919;box-shadow:0 6px 16px rgba(124,245,255,.25)}
+body[data-skin=abstrait] .field{border-radius:16px;background:rgba(255,255,255,.06);box-shadow:var(--edge)}
+body[data-skin=abstrait] .play{background:var(--iri);color:#0b0919;box-shadow:0 14px 30px rgba(124,245,255,.3)}
+/* le panneau est translucide : là où le site écrit « couleur du panneau » sur un aplat, on reprend le fond plein */
+body[data-skin=abstrait] .btn.lite,body[data-skin=abstrait] .gsteps>li::before{color:#0b0919}
+/* les fenêtres */
+body[data-skin=abstrait] .drawer,body[data-skin=abstrait] .modal{border-radius:26px;background:rgba(20,17,44,.9);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:var(--edge),0 40px 100px rgba(0,0,0,.6)}
+body[data-skin=abstrait] .dh{border-radius:22px;margin:8px;background:radial-gradient(circle at 80% 10%,hsl(var(--dh) 80% 50% / .6),transparent 65%),linear-gradient(160deg,#1b1442,#0d0b22)}
+body[data-skin=abstrait] #tip{border-radius:14px;background:rgba(26,22,54,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--edge),0 16px 36px rgba(0,0,0,.45)}
+body[data-skin=abstrait] #toast{border-radius:999px;background:var(--iri);color:#0b0919}
+body[data-skin=abstrait] .sheetbox{border-radius:26px 26px 0 0;background:rgba(20,17,44,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+body[data-skin=abstrait] .sheetnav a,body[data-skin=abstrait] .sheetme,body[data-skin=abstrait] .skins.lab .sk{border-radius:18px;background:rgba(255,255,255,.06);box-shadow:var(--edge)}
+body[data-skin=abstrait] .sheetnav a[aria-current=page],body[data-skin=abstrait] .sheetme[aria-current=page],body[data-skin=abstrait] .skins.lab .sk[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--acc)}
+/* la bande des boutons sous l'en-tête */
+body[data-skin=abstrait] .actions{background:none}
+@media (max-width:720px){
+  body[data-skin=abstrait] .app{padding:0}
+  body[data-skin=abstrait] .main{border-radius:0;box-shadow:none}
+  body[data-skin=abstrait] .hero{margin:8px 8px 0}
+  body[data-skin=abstrait] .hero::before{width:190px;height:190px;top:-40px;right:-30px}
+  body[data-skin=abstrait] .hero::after{width:170px;height:170px;right:-30px;bottom:-112px}
+  body[data-skin=abstrait] .bnav{background:rgba(17,14,38,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 var(--line);padding-top:8px}
+}
 </style>
 </head>
 <body data-skin="nuit">
@@ -1583,14 +2331,6 @@ html.calm .stobars .on i{width:100%}
   </div>
   <div class="sbox sfoot">
     <div class="skins" role="group" aria-label="Thème">
-      <button class="sk" data-s="auto" aria-pressed="false" title="Auto : selon ta plateforme" aria-label="Thème automatique, selon ta plateforme"><i></i></button>
-      <button class="sk" data-s="nuit" aria-pressed="true" title="Nuit" aria-label="Thème Nuit"><i></i></button>
-      <button class="sk" data-s="clair" aria-pressed="false" title="Clair" aria-label="Thème Clair"><i></i></button>
-      <button class="sk" data-s="wrapped" aria-pressed="false" title="Wrapped" aria-label="Thème Wrapped"><i></i></button>
-      <button class="sk" data-s="console" aria-pressed="false" title="Console" aria-label="Thème Console"><i></i></button>
-      <button class="sk" data-s="pomme" aria-pressed="false" title="Pomme, façon Apple Music" aria-label="Thème Pomme, façon Apple Music"><i></i></button>
-      <button class="sk" data-s="ecarlate" aria-pressed="false" title="Écarlate, façon YouTube Music" aria-label="Thème Écarlate, façon YouTube Music"><i></i></button>
-      <button class="sk" data-s="violet" aria-pressed="false" title="Violet, façon Deezer" aria-label="Thème Violet, façon Deezer"><i></i></button>
     </div>
     <div class="row2">
       <button class="btn" data-act="data" title="Tes données"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Données</span></button>
@@ -1711,6 +2451,7 @@ html.calm .stobars .on i{width:100%}
       <div><h3 class="h3" id="discListT" style="margin-top:0"></h3><ol class="tl nob" id="discList"></ol></div>
     </section>
     <section class="blk"><div class="bh"><div><h2>Tes records</h2><p class="sub">Sur tout ton historique. Clique pour ouvrir le jour.</p></div></div><div class="row recs" id="recs"></div></section>
+    <section class="blk" id="palB" hidden><div class="bh"><div><h2>Tes paliers d'écoute</h2><p class="sub" id="palSub"></p></div></div><div class="row pals" id="pals"></div></section>
     <section class="blk cols c21">
       <div><h2 id="yrTitle">Année par année</h2><p class="sub" id="yrSub"></p><div class="scroll" style="margin-top:10px"><table class="stack" id="yrTable"></table></div></div>
       <div><h2 id="otdTitle"></h2><p class="sub">Ce que tu écoutais à la même date</p><ol class="otd" id="otdList" style="margin-top:10px"></ol></div>
@@ -1757,6 +2498,7 @@ html.calm .stobars .on i{width:100%}
   <div class="pad">
     <section class="blk rcfeat" id="rcFeat" hidden></section>
     <section class="blk" id="wrRc" hidden><div class="bh"><div><h2>Tes années</h2><p class="sub">Chaque année en stories, façon Wrapped : ton top, ton mois préféré, ta journée record, ton profil d'auditeur</p></div></div><div class="wrrow" id="wrList"></div></section>
+    <section class="blk" id="ypB" hidden><div class="bh"><div><h2>La playlist de ton année</h2><p class="sub">Tous les sons que t'as écoutés plus de 50 fois dans l'année, chacun avec sa petite note</p></div></div><div class="chips" id="ypYears" role="group" aria-label="Année de la playlist"></div><div id="ypBody"></div></section>
     <section class="blk" id="rcSeasonsB" hidden><div class="bh"><div><h2>Tes saisons</h2><p class="sub">Hiver, printemps, été, automne. Entre parenthèses : l'écart avec la même saison l'an d'avant</p></div><button class="more" data-rcm="s"></button></div><div class="row" id="rcSeasons"></div></section>
     <section class="blk"><div class="bh"><div><h2>Tes mois</h2><p class="sub">Entre parenthèses : l'écart avec le mois d'avant</p></div><button class="more" data-rcm="m"></button></div><div class="row" id="rcMonths"></div></section>
     <section class="blk"><div class="bh"><div><h2>Tes semaines</h2><p class="sub">Les 52 dernières</p></div><button class="more" data-rcm="w"></button></div><div class="row" id="rcWeeks"></div></section>
@@ -1891,14 +2633,6 @@ html.calm .stobars .on i{width:100%}
     <section class="blk" id="meInstW" hidden><div class="bh"><div><h2>L'appli</h2></div></div><div id="meInst"></div></section>
     <section class="blk setb" id="setTop" aria-labelledby="setH"><div class="bh"><div><h2 id="setH">Réglages</h2><p class="sub">Ils restent sur cet appareil.</p></div></div>
       <div class="setsec"><h3>Thème</h3><div class="appear skins lab" role="group" aria-label="Thème de Sillon">
-    <button class="sk" data-s="auto" aria-pressed="false"><i></i><span>Auto<small class="skasub">selon ta plateforme</small></span></button>
-    <button class="sk" data-s="nuit" aria-pressed="true"><i></i><span>Nuit<small>façon Spotify</small></span></button>
-    <button class="sk" data-s="pomme" aria-pressed="false"><i></i><span>Pomme<small>façon Apple Music</small></span></button>
-    <button class="sk" data-s="ecarlate" aria-pressed="false"><i></i><span>Écarlate<small>façon YouTube Music</small></span></button>
-    <button class="sk" data-s="violet" aria-pressed="false"><i></i><span>Violet<small>façon Deezer</small></span></button>
-    <button class="sk" data-s="clair" aria-pressed="false"><i></i><span>Clair<small>tout en clair</small></span></button>
-    <button class="sk" data-s="wrapped" aria-pressed="false"><i></i><span>Wrapped<small>violet et citron</small></span></button>
-    <button class="sk" data-s="console" aria-pressed="false"><i></i><span>Console<small>écran rétro</small></span></button>
       </div></div>
       <div class="setsec" id="setG"></div>
       <div class="setsec" id="setD"></div>
@@ -2034,14 +2768,6 @@ html.calm .stobars .on i{width:100%}
   </details>
   <h3 class="h3">Apparence</h3>
   <div class="appear skins lab" role="group" aria-label="Thème">
-    <button class="sk" data-s="auto" aria-pressed="false"><i></i><span>Auto<small class="skasub">selon ta plateforme</small></span></button>
-    <button class="sk" data-s="nuit" aria-pressed="true"><i></i><span>Nuit<small>façon Spotify</small></span></button>
-    <button class="sk" data-s="pomme" aria-pressed="false"><i></i><span>Pomme<small>façon Apple Music</small></span></button>
-    <button class="sk" data-s="ecarlate" aria-pressed="false"><i></i><span>Écarlate<small>façon YouTube Music</small></span></button>
-    <button class="sk" data-s="violet" aria-pressed="false"><i></i><span>Violet<small>façon Deezer</small></span></button>
-    <button class="sk" data-s="clair" aria-pressed="false"><i></i><span>Clair<small>tout en clair</small></span></button>
-    <button class="sk" data-s="wrapped" aria-pressed="false"><i></i><span>Wrapped<small>violet et citron</small></span></button>
-    <button class="sk" data-s="console" aria-pressed="false"><i></i><span>Console<small>écran rétro</small></span></button>
   </div>
   <p class="small" id="skName"></p>
   <h3 class="h3">Exporter</h3>
@@ -2075,14 +2801,16 @@ html.calm .stobars .on i{width:100%}
 /* ================= version, nouveautés et services (page À propos) ================= */
 /* à chaque mise à jour : changer SILLON_V, ajouter 1 à SILLON_BUILD et ajouter une ligne en haut de SILLON_LOG.
    X refonte, Y grosse mise à jour (le chiffre du milieu), M mise à jour ou Z correctifs (le dernier chiffre), I première version */
-const SILLON_V = '2.8.7';
+const SILLON_V = '2.9.0';
 /* +1 à chaque version, même petite : c'est lui qui dit qu'une version en ligne est plus récente (les numéros ont été refaits en 2.8.6) */
-const SILLON_BUILD = 29;
+const SILLON_BUILD = 31;
 /* les anciens numéros (avant 2.8.6), pour reconnaître la dernière version que t'avais vue */
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 /* X = refonte, Y = grosse mise à jour (le chiffre du milieu) ; sinon le dernier chiffre bouge : M = mise à jour (des nouveautés), Z = correctifs */
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
+  ['2.9.0', 'Y', ['Les thèmes repartent de zéro. Spotify reste le thème de base, et neuf nouveaux arrivent, chacun avec ses couleurs, ses polices et ses formes : Bento Grid, Brutalism, Neo-brutalism, Y2K, Cyberpunk, Minimalisme, Éditorial, Art déco et 3D Abstract.', 'Les anciens thèmes (Clair, Wrapped, Console, Pomme, Écarlate, Violet) et le thème automatique selon ta plateforme sont partis. Si tu avais Clair, tu passes en Minimalisme, Console en Cyberpunk, et les autres en Spotify.', 'Avec le style « Auto », les graphiques suivent le thème : barres droites, segments rétro, courbe ou aire.']],
+  ['2.8.8', 'M', ['Tes paliers d\'écoute, sur l\'accueil : à chaque cap (1 h, 10 h, 100 h, 250 h, 500 h, 1 000 h, puis toutes les 500 h), le son qui te l\'a fait passer, avec le jour et l\'heure. Le prochain cap est là aussi, avec ce qu\'il te reste et une date estimée à ton rythme.', 'La playlist de ton année, dans les récaps : tous les sons écoutés plus de 50 fois dans l\'année, chacun avec sa petite note façon Wrapped (ton n° 1, ton record sur une journée, ta plus longue série, une découverte, le son qui t\'a fait passer un cap…).', 'Un bouton la crée pour de vrai sur ton compte Spotify, en privé, et un autre copie la liste avec les notes.']],
   ['2.8.7', 'Z', ['Zoom plus propre : les courbes grises sont arrondies comme les autres, tout s\'arrête pile au bord du graphique, et le zoom glisse en douceur (boutons, molette ou curseur). Avec « Tous », la foule de courbes reste grise au lieu de faire un bloc blanc en bas.', 'Survol : la courbe grise est trouvée là où elle passe vraiment, même entre deux mois, et les valeurs s\'affichent n\'importe où dans la colonne, tout en haut du graphique comme sur les dates. Plus besoin de descendre le curseur, et pareil sur les autres graphiques du site.', 'Compare deux stats : les points au bord ne sont plus coupés en deux, les noms ne dépassent plus du graphique, et si tu zoomes sur un coin vide, il te le dit.', 'Au doigt : toucher une courbe grise affiche son nom, et le cadre blanc autour de la colonne touchée a disparu.']],
   ['2.8.6', 'Z', ['Numéros de version refaits : le chiffre du milieu ne bouge plus que pour les grosses mises à jour, tout le reste va dans le dernier chiffre. Ta 2.19.1 s\'appelle maintenant 2.8.6.', 'Dans l\'historique, l\'étiquette dit le genre : Grosse mise à jour, Mise à jour (des nouveautés) ou Correctifs.']],
   ['2.8.5', 'M', ['Classements : nouveau « Compare deux stats », un nuage de points. Chaque point est un artiste, un titre ou un album, et tu choisis un duo qui va ensemble : écoutes et titres différents (qui tu fais tourner en boucle), écoutes et fidélité (coups de cœur ou habitués), écoutes et zappés, découverte et écoutes (tes nouveaux favoris). Passe sur un point pour voir qui c\'est, clique pour ouvrir sa page.', 'Zoom sur les deux graphiques : boutons + et −, ou Ctrl + molette (et le pincement du pavé tactile) sur PC, puis glisse pour te déplacer. La hauteur suit ce que tu regardes.', 'Courbe Obsession : maintenant la part de son titre préféré, avec le nom du titre. Obsession et Zappés sont lissés sur 3 mois glissants (5 semaines en semaines), et Zappés montre ta moyenne.', 'Les graphiques de Classements sont dans une box, pour mieux les détacher du fond.']],
@@ -2166,14 +2894,20 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 
 /* ================= état ================= */
 const SA = /*@SA*/true; // true = version autonome (GitHub Pages)
-const SKINS = ['nuit', 'pomme', 'ecarlate', 'violet', 'clair', 'wrapped', 'console'];
-const SKIN_NAMES = { nuit: 'Nuit, façon Spotify', pomme: 'Pomme, façon Apple Music', ecarlate: 'Écarlate, façon YouTube Music', violet: 'Violet, façon Deezer', clair: 'Clair', wrapped: 'Wrapped', console: 'Console' };
+/* les thèmes : Spotify (celui de base) et neuf styles graphiques.
+   SKIN_LIGHT = fond clair ; SKIN_CHART = le style des graphiques en « Auto » ; SKIN_HUE = la teinte quand l'en-tête suit le thème */
+const SKINS = ['nuit', 'bento', 'brutal', 'neobrutal', 'y2k', 'cyber', 'mini', 'edito', 'deco', 'abstrait'];
+const SKIN_NAMES = { nuit: 'Spotify', bento: 'Bento Grid', brutal: 'Brutalism', neobrutal: 'Neo-brutalism', y2k: 'Y2K', cyber: 'Cyberpunk', mini: 'Minimalisme', edito: 'Éditorial', deco: 'Art déco', abstrait: '3D Abstract' };
+const SKIN_SUB = { nuit: 'le thème de base', bento: 'tout rangé en cases', brutal: 'brut, sans fard', neobrutal: 'aplats et ombres franches', y2k: 'chrome et paillettes', cyber: 'néons dans la nuit', mini: 'l\'essentiel, rien de plus', edito: 'façon magazine', deco: 'or et géométrie', abstrait: 'formes en relief' };
+const SKIN_LIGHT = new Set(['bento', 'brutal', 'neobrutal', 'y2k', 'mini', 'edito']);
+const SKIN_CHART = { nuit: 'round', bento: 'round', brutal: 'square', neobrutal: 'square', y2k: 'round', cyber: 'seg', mini: 'line', edito: 'square', deco: 'square', abstrait: 'area' };
 const GRANS = ['day', 'week', 'month', 'year', 'all'];
 /* réglages de la page Toi (restent sur l'appareil) */
 const SET0 = { chart: 'auto', avg: false, grid: true, peak: true, hue: 'artist', motion: 'normal', cov: 'real', dur: 'hm', date: 'short', home: 'stats', gran0: 'last', remind: 30, ytc: true };
 const SET_OK = { chart: ['auto', 'round', 'square', 'line', 'area', 'seg', 'note'], avg: [true, false], grid: [true, false], peak: [true, false], hue: ['artist', 'theme'], motion: ['normal', 'calm'], cov: ['real', 'gen'], dur: ['hm', 'dec', 'min'], date: ['short', 'num'], home: ['stats', 'recaps', 'classements', 'profil', 'groupe'], gran0: ['last', 'day', 'week', 'month', 'year', 'all'], remind: [30, 90, 0], ytc: [true, false] };
-const SKIN_OF = { spotify: 'nuit', apple: 'pomme', ytm: 'ecarlate', deezer: 'violet' };
-const SKIN_HUE = { nuit: 141, pomme: 350, ecarlate: 352, violet: 272, clair: 141, wrapped: 252, console: 172 };
+/* plus de thème par plateforme : tout le monde part sur Spotify */
+const SKIN_OF = {};
+const SKIN_HUE = { nuit: 141, bento: 222, brutal: 0, neobrutal: 48, y2k: 300, cyber: 322, mini: 0, edito: 4, deco: 42, abstrait: 262 };
 const VIEWS = ['stats', 'profil', 'recaps', 'classements', 'predictions', 'jeux', 'guide', 'groupe', 'toi', 'suggestions', 'apropos', 'artiste'];
 const S = { view: 'stats', gran: 'week', anchor: 0, metric: 'ms', content: 'music', thr: 30, noSkip: false, cmp: true, focus: null, skin: 'nuit', rcMore: { m: false, w: false, s: false }, top: { art: 10, trk: 10, alb: 10 }, logN: 30, calYear: null, rk: { scope: 'all', sort: 'plays', dir: 'desc', n: 50, step: 'm', crowd: 0, sc: { e: 'a', p: 'loop', n: 200 } }, live: false, recMode: 'new', set: Object.assign({}, SET0), skinAuto: true, plat: null, setAt: 0, arName: '' };
 let D = null, G = null, T = null, DEMO = true, P = null, Q = null, booted = false, dataVer = 0;
@@ -2190,7 +2924,9 @@ function loadPrefs() {
     if (typeof p.setAt === 'number') S.setAt = p.setAt;
   } catch (e) {}
   if (S.set.gran0 !== 'last') S.gran = S.set.gran0;
-  S.skin = { sombre: 'nuit', orbite: 'nuit', partition: 'clair' }[S.skin] || S.skin;
+  /* les anciens thèmes : le clair passe en Minimalisme, la console en Cyberpunk, les autres sur Spotify */
+  S.skin = { sombre: 'nuit', orbite: 'nuit', partition: 'mini', clair: 'mini', console: 'cyber' }[S.skin] || S.skin;
+  S.skinAuto = false;
   if (!SKINS.includes(S.skin)) S.skin = 'nuit';
   if (!GRANS.includes(S.gran)) S.gran = 'week';
   if (!['plays', 'ms', 'uniq'].includes(S.metric)) S.metric = 'ms';
@@ -2626,7 +3362,7 @@ function ticks(max, n, unit) {
 }
 function barPath(x, y0, y1, w, r) { const h = y0 - y1; if (h <= 0.4) return ''; r = Math.min(r, w / 2, h); return r <= 0 ? `M${x},${y0}V${y1}H${x + w}V${y0}Z` : `M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + w - r}Q${x + w},${y1} ${x + w},${y1 + r}V${y0}Z`; }
 /* style des graphiques : réglage de la page Toi, « auto » suit le thème */
-function chartStyle() { const c = S.set.chart; return c === 'auto' ? (S.skin === 'console' ? 'seg' : 'round') : c; }
+function chartStyle() { const c = S.set.chart; return c === 'auto' ? (SKIN_CHART[S.skin] || 'round') : c; }
 const f1 = v => v.toFixed(1);
 /* courbe monotone (Fritsch-Carlson) : passe par chaque point sans dépasser */
 function monoPath(pts) {
@@ -2664,7 +3400,7 @@ function drawBars(svg, c) {
   const lw = Math.max(...tk.t.map(t => tk.f(t).length)) * 6.6 + 14;
   const mL = Math.max(narrow ? 40 : 52, Math.round(lw)), mR = 10, mT = c.small ? 12 : 26, mB = c.noX ? 8 : 26;
   const pw = W - mL - mR, ph = H - mT - mB, y = v => mT + ph - (v / tk.top) * ph, y0 = mT + ph;
-  const band = pw / Math.max(1, n), bw = Math.max(1, Math.min(skin === 'pochette' ? 30 : 24, band * (n > 60 ? 0.78 : 0.66)));
+  const band = pw / Math.max(1, n), bw = Math.max(1, Math.min(24, band * (n > 60 ? 0.78 : 0.66)));
   const style = chartStyle(), curve = style === 'line' || style === 'area', cx = i => mL + i * band + band / 2;
   let pk = -1, pv = 0; vals.forEach((v, i) => { if (v > pv) { pv = v; pk = i; } });
   const id = 'b' + (++uid);
@@ -2706,7 +3442,7 @@ function drawBars(svg, c) {
   if (pk >= 0 && !c.small && st.peak) { const x = cx(pk), lab = c.fmtV(c.vals[pk]); const tw = lab.length * 7.4; const lx = clamp(x, mL + tw / 2, W - mR - tw / 2); s += `<text class="pkl" x="${f1(lx)}" y="${f1(y(pv) - (style === 'note' ? 11 : curve ? 11 : 7))}" text-anchor="middle">${esc(lab)}</text>`; }
   if (!c.noX) {
     const labs = []; for (let i = 0; i < n; i++) labs.push(c.label(i, true, narrow));
-    const cw = skin === 'terminal' ? 8.6 : 7.2;
+    const cw = skin === 'brutal' || skin === 'cyber' ? 8.6 : 7.2;
     const maxL = Math.max(1, ...labs.map(l => l.length)), need = maxL * cw + 10;
     const step = Math.max(1, Math.ceil(need / band));
     let lastX = -1e9;
@@ -3063,7 +3799,7 @@ function render() {
     }
   }
   const ta = topList(P, 'a', 1)[0]; setHue(ta ? hueA(ta.i) : 140);
-  renderPanel(r0, r1); renderNums(Qd); renderMain(); renderRanks(); renderFun(); renderGenres(); renderCal(); renderRhythm(); renderHabits(); renderDisc(); renderRecs(); renderYears(); renderOtd(); renderLog(); renderLive(); renderWrapHome();
+  renderPanel(r0, r1); renderNums(Qd); renderMain(); renderRanks(); renderFun(); renderGenres(); renderCal(); renderRhythm(); renderHabits(); renderDisc(); renderRecs(); renderPaliers(); renderYears(); renderOtd(); renderLog(); renderLive(); renderWrapHome();
 }
 function renderHead() {
   $('#demoBar').hidden = !DEMO || !booted;
@@ -3190,7 +3926,7 @@ function renderCal() {
   $('#calTitle').textContent = tot ? `${fmtN(act)} jours d'écoute sur ${fmtN(tot)} en ${y}` : `Pas de données en ${y}`;
   $('#calSub').textContent = (S.metric === 'ms' ? 'Temps d\'écoute' : 'Écoutes') + ' par jour. Clique un jour pour l\'ouvrir.';
   const [p0, p1] = range(S.gran, S.anchor);
-  const svg = $('#svgCal'), wrap = $('#calWrap'), round = S.skin === 'console' || S.skin === 'orbite';
+  const svg = $('#svgCal'), wrap = $('#calWrap'), round = S.skin === 'y2k' || S.skin === 'abstrait';
   fig(wrap, () => {
     const W = wrap.clientWidth; if (!W) return;
     const sd = dow(r0), weeks = Math.ceil((sd + n) / 7), left = 34, top = 20;
@@ -3523,6 +4259,62 @@ function renderFun() {
 }
 function wireFun() {
   const b = $('#funMore'); if (b) b.addEventListener('click', () => { FUN_SH++; renderFun(); });
+}
+/* ================= paliers d'écoute : le son qui t'a fait passer chaque cap ================= */
+/* 1 h, 10 h, 100 h, 250 h, 500 h, 1 000 h, puis toutes les 500 h. palNext(h) = le cap d'après h */
+const palNext = h => h < 1 ? 1 : h < 10 ? 10 : h < 100 ? 100 : h < 250 ? 250 : h < 500 ? 500 : (Math.floor(h / 500) + 1) * 500;
+const palPrev = h => h <= 1 ? 0 : h <= 10 ? 1 : h <= 100 ? 10 : h <= 250 ? 100 : h <= 500 ? 250 : h - 500 <= 500 ? 500 : h - 500;
+let PALX = null;
+function palCalc() {
+  const key = dataVer + '|' + S.content + '|' + S.noSkip;
+  if (PALX && PALX.key === key) return PALX;
+  const pass = makePass(false), L = [];
+  let acc = 0, h = palNext(0), thr = h * 3.6e6, recent = 0;
+  const r0 = D.lastDay - 89;
+  for (let i = 0; i < D.n; i++) {
+    if (!pass(i)) continue;
+    const m = D.m[i]; if (!m) continue;
+    /* le cap tombe pendant ce son : l'instant exact = son début + ce qu'il manquait */
+    while (acc + m >= thr) { L.push({ h, i, t: D.k[i], at: D.s[i] + (thr - acc) / 1000 }); h = palNext(h); thr = h * 3.6e6; }
+    acc += m;
+    if (D.day[i] >= r0) recent += m;
+  }
+  /* le rythme des 90 derniers jours de ton historique, pour estimer le prochain cap */
+  const pace = recent / Math.min(90, D.lastDay - D.firstDay + 1);
+  PALX = { key, L, acc, next: h, pace };
+  return PALX;
+}
+/* « le 1er janvier » plutôt que « le 1 janvier » */
+const dayMon = d => { const [, m, x] = ymd(d); return (x === 1 ? '1er' : x) + NS + MOL[m]; };
+const hhmm = sec => { const x = new Date(sec * 1000); return x.getHours() + NS + 'h' + NS + String(x.getMinutes()).padStart(2, '0'); };
+function renderPaliers() {
+  const sec = $('#palB'), box = $('#pals'); if (!sec || !box) return;
+  if (!D || !D.n) { sec.hidden = true; return; }
+  const P = palCalc(), prev = palPrev(P.next), rem = P.next * 3.6e6 - P.acc;
+  const f = Math.max(0, Math.min(1, (P.acc - prev * 3.6e6) / ((P.next - prev) * 3.6e6)));
+  let eta = '';
+  if (P.pace > 0) { const n = Math.ceil(rem / P.pace); eta = n > 1826 ? 'À ton rythme, pas avant cinq ans' : `À ton rythme, vers le ${fmtDay(D.lastDay + n)}`; }
+  const min = h => `${fmtN(h * 60)}${NS}min`;
+  const nx = `<div class="pal palnx"><span class="palk">${min(P.next)}</span><small class="palh">Prochain cap : ${fmtN(P.next)}${NS}h</small>`
+    + `<span class="palbar" role="progressbar" aria-label="Vers ${fmtN(P.next)} heures" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}"><i style="width:${(f * 100).toFixed(1)}%"></i></span>`
+    + `<small>Encore ${fmtDur(rem)}${eta ? '. ' + esc(eta) : ''}</small></div>`;
+  const cards = P.L.slice().reverse().map(e => {
+    const t = e.t, d = D.day[e.i];
+    return `<button class="pal" data-open="t:${t}" aria-label="${esc(`${fmtN(e.h)} heures, le ${fmtDay(d)}, avec ${D.tn[t]} de ${D.artists[D.ta[t]]}`)}">`
+      + `<span class="palk">${min(e.h)}</span><small class="palh">${fmtN(e.h)}${NS}h, le ${fmtDay(d)} à ${hhmm(e.at)}</small>`
+      + `<span class="palt">${covT(t)}<span class="nm"><b>${esc(D.tn[t])}</b><small>${esc(D.artists[D.ta[t]])}</small></span></span></button>`;
+  });
+  sec.hidden = false;
+  $('#palSub').textContent = P.L.length
+    ? `${fmtN(P.L.length)} ${pl(P.L.length, 'cap passé', 'caps passés')} : le son qui t'a fait franchir chacun, du plus récent au tout premier`
+    : 'Le son qui te fera passer ta première heure d\'écoute apparaîtra ici';
+  box.innerHTML = nx + cards.join('');
+}
+/* le cap passé avec un son pendant une année donnée (pour les petites notes de la playlist de l'année) */
+function palOfYear(y) {
+  const m = new Map();
+  for (const e of palCalc().L) if (ymd(D.day[e.i])[0] === y) m.set(e.t, Math.max(m.get(e.t) || 0, e.h));
+  return m;
 }
 /* ================= classements ================= */
 function artistStatsRange(r0, r1) {
@@ -5432,6 +6224,7 @@ function renderRecaps() {
   $('#rcLead').textContent = `${fmtN(X.Y.length)} ${pl(X.Y.length, 'année')}, ${fmtN(X.M.length)} mois et ${fmtN(X.W.length)} semaines à revivre, en stories ou en image.`;
   renderRcFeat(X);
   renderWrapRecaps();
+  renderYearPl();
   const mkM = rcMarks('month', X.M), mkW = rcMarks('week', X.W), mkS = rcMarks('season', X.Sn);
   $('#rcSeasonsB').hidden = X.Sn.length < 2;
   const sn = S.rcMore.s ? X.Sn : X.Sn.slice(0, 8);
@@ -5660,6 +6453,222 @@ function fcOut(F) {
   /* un total sur plusieurs mois : l'erreur d'un mois se retrouve en partie dans les autres (corrélation 0,5) */
   F.span = ss => { const L = ss.map(F.month), est = L.reduce((a, x) => a + x.est, 0), m1 = L.reduce((a, x) => a + x.sd, 0) / L.length, m2 = L.reduce((a, x) => a + x.sd * x.sd, 0) / L.length, sd = Math.sqrt(0.5 * m1 * m1 + 0.5 * m2 / L.length), k = FC_Z * sd; return { est, lo: est * Math.exp(-k), hi: est * Math.exp(k), sd, months: L }; };
   return F;
+}
+/* ================= la playlist de ton année : les sons écoutés plus de 50 fois, chacun avec sa petite note ================= */
+const YP_MIN = 50;
+const YP = { y: null, all: false, st: {}, auto: null };
+let YPX = null;
+/* combien de fois chaque son a été écouté, année par année */
+function ypBase() {
+  const key = dataVer + '|' + S.content + '|' + S.thr + '|' + S.noSkip;
+  if (YPX && YPX.key === key) return YPX;
+  const pass = makePass(false), thr = S.thr * 1000, by = new Map();
+  for (let i = 0; i < D.n; i++) {
+    if (!pass(i) || D.m[i] < thr) continue;
+    const y = Math.floor(D.mon[i] / 12) + 1970; let m = by.get(y); if (!m) by.set(y, m = new Map());
+    const t = D.k[i]; m.set(t, (m.get(t) || 0) + 1);
+  }
+  const years = [...by.keys()].filter(y => [...by.get(y).values()].some(c => c > YP_MIN)).sort((a, b) => b - a);
+  YPX = { key, by, years, rows: new Map() };
+  return YPX;
+}
+/* le détail de l'année y pour les sons retenus, puis une petite note pour chacun */
+function ypRows(y) {
+  const B = ypBase(); if (B.rows.has(y)) return B.rows.get(y);
+  const cnt = B.by.get(y) || new Map(), keep = new Map();
+  for (const [t, c] of cnt) if (c > YP_MIN) keep.set(t, { t, n: 0, ms: 0, mon: new Uint16Array(12), hb: new Uint16Array(4), hr: new Uint16Array(24), wd: new Uint16Array(7),
+    cd: -1, cc: 0, maxD: 0, maxDd: 0, sd: -9, run: 0, best: 0, first: -1, last: -1, ext: 0, sk: 0, rb: 0, rbD: 0 });
+  const pass = makePass(false), thr = S.thr * 1000, i0 = lb(D.day, dn(y, 0, 1)), i1 = lb(D.day, dn(y + 1, 0, 1));
+  let prevT = -1, rn = 0, intro = -1;
+  for (let i = i0; i < i1; i++) {
+    if (!pass(i)) continue;
+    const t = D.k[i], r = keep.get(t), f = D.f[i];
+    if (r && !(f & 64)) { r.ext++; if (f & 1) r.sk++; }
+    if (D.m[i] < thr) continue;
+    if (intro < 0) intro = t;
+    rn = t === prevT ? rn + 1 : 1; prevT = t;
+    if (!r) continue;
+    const d = D.day[i], [, mo] = ymd(d), h = D.hr[i];
+    r.n++; r.ms += D.m[i]; r.mon[mo]++; r.hb[h < 6 ? 0 : h < 12 ? 1 : h < 18 ? 2 : 3]++; r.hr[h]++; r.wd[dow(d)]++;
+    if (r.first < 0) r.first = d; r.last = d;
+    if (d === r.cd) r.cc++; else { r.cd = d; r.cc = 1; r.run = d === r.sd + 1 ? r.run + 1 : 1; r.sd = d; if (r.run > r.best) r.best = r.run; }
+    if (r.cc > r.maxD) { r.maxD = r.cc; r.maxDd = d; }
+    if (rn > r.rb) { r.rb = rn; r.rbD = d; }
+  }
+  const rows = [...keep.values()].sort((a, b) => b.n - a.n || b.ms - a.ms);
+  let tot = 0; for (const c of cnt.values()) tot += c;
+  ypNotes(rows, y, { intro, tot, pal: palOfYear(y), prev: B.by.get(y - 1), prev2: B.by.get(y - 2) });
+  B.rows.set(y, rows);
+  return rows;
+}
+/* les notes : pour chaque son, le fait le plus marquant, en évitant de répéter la même note tout au long de la liste.
+   v(k, [textes]) : la même sorte de note se dit autrement à chaque fois qu'elle revient */
+function ypCands(r, y, X) {
+  const C = [], n = r.n, v = (k, L) => L[(X.used.get(k) || 0) % L.length], add = (k, s, txt, k2) => C.push({ k, s, txt, k2 });
+  /* les mois de cette année qui sont dans ton historique (il peut commencer ou s'arrêter en cours d'année) */
+  const [fy, fm0] = ymd(D.firstDay), [ly, lm0] = ymd(D.lastDay), done = y < ly, fm = y === fy ? fm0 : 0, lm = y === ly ? lm0 : 11, mAv = lm - fm + 1;
+  if (r.rank === 1) add('n1', 3, `Ton son n°${NS}1 de ${y}`);
+  if (X.pal.has(r.t)) add('pal', 2.5, `Il t'a fait passer le cap des ${fmtN(X.pal.get(r.t))}${NS}h`);
+  if (X.intro === r.t) add('intro', 2.2, `Le tout premier son de ton ${y}`);
+  const ft = G.firstT[r.t];
+  /* une vraie découverte, pas juste le début de ton historique */
+  if (ft >= 0 && ymd(D.day[ft])[0] === y && D.day[ft] > D.firstDay + 30) add('dec', 0.95, v('dec', [`Découvert le ${dayMon(D.day[ft])}`, `Arrivé dans ta vie le ${dayMon(D.day[ft])}`, `Première écoute le ${dayMon(D.day[ft])}`]));
+  else if (r.first >= 0 && ymd(r.first)[1] >= 5) add('retour', 0.55, v('retour', [`Ressorti en ${MOL[ymd(r.first)[1]]}`, `Revenu d'un coup en ${MOL[ymd(r.first)[1]]}`]));
+  const pc = X.prev && X.prev.get(r.t) || 0;
+  if (pc > YP_MIN) {
+    if (X.prev2 && X.prev2.get(r.t) > YP_MIN) add('fid', 0.95, v('fid3', ['Trois ans de suite dans ta playlist', `Dans ta playlist depuis ${y - 2}`]));
+    else add('fid', 0.8, v('fid', [`Déjà dans ta playlist ${y - 1}`, `Déjà ${fmtN(pc)} écoutes en ${y - 1}`, `Toujours là, comme en ${y - 1}`]));
+  }
+  if (X.art.get(r.t) >= 3) add('art', 0.62, `Le préféré de tes ${fmtN(X.art.get(r.t))} sons de ${D.artists[D.ta[r.t]]}`);
+  let bm = 0; for (let m = 1; m < 12; m++) if (r.mon[m] > r.mon[bm]) bm = m;
+  const sm = r.mon[bm] / n;
+  if (sm >= 0.4) add('mois', sm, sm >= 0.6 ? `Ton obsession de ${MOL[bm]} : ${fmtPct(sm)} de ses écoutes` : `Ton son de ${MOL[bm]}`, 'm' + bm);
+  if (r.maxD >= 5) add('jour', Math.min(1, (r.maxD - 3) / 8) + 0.05, v('jour', [`${fmtN(r.maxD)} fois rien que le ${dayMon(r.maxDd)}`, `Le ${dayMon(r.maxDd)} : ${fmtN(r.maxD)} écoutes dans la journée`, `Record perso : ${fmtN(r.maxD)} fois le ${dayMon(r.maxDd)}`]));
+  if (r.rb >= 4) add('boucle', Math.min(1.05, r.rb / 7), v('boucle', [`En boucle : ${fmtN(r.rb)} fois de suite le ${dayMon(r.rbD)}`, `${fmtN(r.rb)} fois d'affilée le ${dayMon(r.rbD)}, sans rien entre`]));
+  if (r.best >= 5) add('serie', Math.min(1, r.best / 14), v('serie', [`Écouté ${fmtN(r.best)} jours d'affilée`, `${fmtN(r.best)} jours de suite sans le lâcher`, `Une série de ${fmtN(r.best)} jours`]));
+  let bh = 0; for (let b = 1; b < 4; b++) if (r.hb[b] > r.hb[bh]) bh = b;
+  const sh = r.hb[bh] / n;
+  if (sh >= 0.5) add('heure', sh * 0.85, `${['Ton son de la nuit', 'Ton son du matin', 'Ton son de l\'après-midi', 'Ton son du soir'][bh]}, ${Math.round(sh * 10)} écoutes sur 10`, 'h' + bh);
+  let ph = 0; for (let h = 1; h < 24; h++) if (r.hr[h] > r.hr[ph]) ph = h;
+  if (r.hr[ph] / n >= 0.22) add('pic', Math.min(0.9, r.hr[ph] / n * 1.6), `Surtout vers ${ph}${NS}h`, 'p' + ph);
+  let bw = 0; for (let w = 1; w < 7; w++) if (r.wd[w] > r.wd[bw]) bw = w;
+  const sw = r.wd[bw] / n, we = (r.wd[5] + r.wd[6]) / n;
+  if (sw >= 0.3) add('wd', sw * 1.5, `Ton son du ${WDL[bw]}`, 'w' + bw);
+  if (we >= 0.5) add('we', we * 1.1, 'Ton son du week-end');
+  const ss = [r.mon[11] + r.mon[0] + r.mon[1], r.mon[2] + r.mon[3] + r.mon[4], r.mon[5] + r.mon[6] + r.mon[7], r.mon[8] + r.mon[9] + r.mon[10]];
+  let bs = 0; for (let k = 1; k < 4; k++) if (ss[k] > ss[bs]) bs = k;
+  if (ss[bs] / n >= 0.6) add('saison', ss[bs] / n * 0.9, `Le son de ton ${['hiver', 'printemps', 'été', 'automne'][bs]}`, 's' + bs);
+  const mc = r.mon.reduce((a, x) => a + (x > 0), 0);
+  if (mAv >= 6 && mc >= Math.max(6, mAv - 1)) add('annee', 0.45 + 0.05 * (mc - 6), mc >= mAv
+    ? v('annee', [`Là tous les mois${fm ? ' depuis ' + MOL[fm] : ' de l\'année'}`, 'Pas un seul mois sans lui', `Fidèle au poste, de ${MOL[fm]} à ${MOL[lm]}`, `${fmtN(mc)} mois sur ${fmtN(mAv)}, jamais lâché`])
+    : `Là ${fmtN(mc)} mois sur ${fmtN(mAv)}`);
+  if (r.ext >= 30 && !r.sk) add('zap', 0.7, v('zap', ['Jamais zappé, pas une seule fois', 'Toujours écouté jusqu\'au bout']));
+  if (done && r.last >= 0 && ymd(r.last)[1] <= 8) add('lache', 0.5, v('lache', [`Mis de côté après ${MOL[ymd(r.last)[1]]}`, `Plus touché depuis ${MOL[ymd(r.last)[1]]}`]));
+  if (X.tot && n / X.tot >= 0.008) add('part', 0.3 + n / X.tot * 10, `${fmtPct(n / X.tot)} de toutes tes écoutes de ${y}`);
+  add('temps', 0.05, v('temps', [`${fmtDur(r.ms)} d'écoute au total`, `${fmtDur(r.ms)} passées dessus`]));
+  return C;
+}
+function ypNotes(rows, y, X) {
+  const used = new Map(), said = new Set(), u = k => used.get(k) || 0;
+  /* combien de sons de chaque artiste dans la liste : la note « le préféré de tes 6 sons de… » va au premier */
+  const na = new Map(); for (const r of rows) na.set(D.ta[r.t], (na.get(D.ta[r.t]) || 0) + 1);
+  const art = new Map(), seenA = new Set(); for (const r of rows) { const a = D.ta[r.t]; if (!seenA.has(a)) { seenA.add(a); art.set(r.t, na.get(a)); } }
+  X.used = used; X.art = art;
+  rows.forEach((r, j) => {
+    r.rank = j + 1;
+    let best = null, bs = -1e9;
+    for (const c of ypCands(r, y, X)) { const s = c.s - 0.3 * u(c.k) - (c.k2 ? 0.4 * u(c.k2) : 0) - (said.has(c.txt) ? 1 : 0); if (s > bs) { bs = s; best = c; } }
+    r.note = best.txt; said.add(best.txt);
+    for (const k of [best.k, best.k2, best.k === 'fid' && best.txt.includes('ans') ? 'fid3' : '']) if (k) used.set(k, u(k) + 1);
+  });
+}
+/* ---------- affichage, dans les récaps ---------- */
+function renderYearPl() {
+  const sec = $('#ypB'); if (!sec) return;
+  if (!D || !D.n) { sec.hidden = true; return; }
+  const B = ypBase(); sec.hidden = false;
+  if (!B.years.length) {
+    $('#ypYears').innerHTML = ''; $('#ypBody').innerHTML = `<p class="empty">Aucun son n'a encore passé les ${YP_MIN} écoutes sur une même année. Ça viendra !</p>`;
+    return;
+  }
+  if (!B.years.includes(YP.y)) { YP.y = B.years[0]; YP.all = false; }
+  $('#ypYears').innerHTML = B.years.map(y => `<button data-yp-y="${y}" aria-pressed="${y === YP.y}">${y}</button>`).join('');
+  const y = YP.y, R = ypRows(y), ms = R.reduce((a, r) => a + r.ms, 0), lim = 25, L = YP.all ? R : R.slice(0, lim);
+  $('#ypBody').innerHTML = `<div class="yphd"><p class="small"><b>${fmtN(R.length)} ${pl(R.length, 'son')}</b>, ${fmtDur(ms)} d'écoute à eux seuls, du plus au moins écouté</p>`
+    + `<div class="ypact"><button class="btn pri" data-yp="sp">${YP.st[y] && YP.st[y].url ? 'Recréer la playlist' : 'Créer la playlist sur Spotify'}</button><button class="btn" data-yp="copy">Copier la liste</button></div>`
+    + `<p class="small ypst" aria-live="polite">${ypStatusHTML(y)}</p></div>`
+    + `<ol class="tl nob ypl">${L.map(r => `<li><button class="tlr" data-open="t:${r.t}"><span class="n">${r.rank}</span>${covT(r.t)}<span class="nm"><b>${esc(D.tn[r.t])}</b><small>${esc(D.artists[D.ta[r.t]])}</small><span class="ypn">${esc(r.note)}</span></span><span class="v">${fmtPlays(r.n)}</span></button></li>`).join('')}</ol>`
+    + (R.length > lim ? `<button class="more" data-yp="all">${YP.all ? 'Réduire' : `Tout afficher (${fmtN(R.length)})`}</button>` : '');
+  if (YP.auto === y) { YP.auto = null; ypCreate(y); }
+}
+function ypStatusHTML(y) {
+  const P = YP.st[y]; if (!P) return '';
+  if (P.busy) return esc(P.msg || 'Un instant…');
+  if (P.url) return `Playlist créée : ${fmtN(P.n)} ${pl(P.n, 'son')}${P.n < P.of ? ` sur ${fmtN(P.of)} (les autres ne sont pas sur Spotify)` : ''}. <a class="lnk" href="${esc(P.url)}" target="_blank" rel="noopener">Ouvrir dans Spotify</a>`;
+  return `<span class="sgplerr" role="alert">${esc(P.err || '')}</span>`;
+}
+function ypSet(y, o) {
+  YP.st[y] = o;
+  if (S.view !== 'recaps' || YP.y !== y) return;
+  const st = $('#ypBody .ypst'); if (st) st.innerHTML = ypStatusHTML(y);
+  const b = $('#ypBody [data-yp="sp"]'); if (b) { b.disabled = !!(o && o.busy); b.textContent = o && o.url ? 'Recréer la playlist' : 'Créer la playlist sur Spotify'; }
+}
+/* ---------- la vraie playlist, sur ton compte Spotify ---------- */
+/* version GitHub : l'API Spotify (droit « playlists » demandé au besoin) ; version Claude : le connecteur Spotify de claude.ai */
+function ypAsk(y) {
+  try { localStorage.setItem('sillon-sp-next', JSON.stringify({ a: 'yrpl', y, t: Date.now() })); } catch (e) {}
+  toast('Spotify va te demander le droit de créer des playlists.');
+  setTimeout(() => SPA.login(SG_PL_SC), 900);
+}
+function ypResume(p) {
+  if (Date.now() - p.t > 15 * 60000 || !SPA.hasScope(SG_PL_SC)) return false;
+  YP.y = p.y; YP.auto = p.y;
+  if (location.hash !== '#recaps') location.hash = 'recaps'; else if (S.view === 'recaps') renderYearPl();
+  return true;
+}
+const ypPlId = r => { const s = JSON.stringify(r || ''), m = s.match(/spotify:playlist:([A-Za-z0-9]{10,})/) || s.match(/open\.spotify\.com\/playlist\/([A-Za-z0-9]{10,})/); return m ? m[1] : ''; };
+async function ypCreate(y) {
+  if (YP.st[y] && YP.st[y].busy) return;
+  const R = ypRows(y); if (!R.length) return;
+  if (SA) {
+    if (typeof SPA === 'undefined' || !SPA.cid) { ypSet(y, { err: 'Pour créer la playlist, Spotify doit être relié au site (Réglages, Spotify).' }); return; }
+    if (!SPA.ok() || !SPA.hasScope(SG_PL_SC)) return ypAsk(y);
+  }
+  ypSet(y, { busy: true, msg: 'Je prépare la liste…' });
+  try {
+    const uris = [];
+    for (let j = 0; j < R.length; j++) {
+      /* l'historique Spotify garde l'identifiant du son (22 caractères) : c'est son lien direct */
+      const t = R[j].t, id = String(D.tu[t] || '').split(':').pop(), u = D.tk[t] === 0 && /^[A-Za-z0-9]{22}$/.test(id) ? 'spotify:track:' + id : '';
+      if (u) { if (!uris.includes(u)) uris.push(u); continue; }
+      /* un son venu d'Apple, de YouTube ou de Deezer : on le cherche sur Spotify (version GitHub seulement) */
+      if (SA) {
+        try { const f = await sgSpFind(D.artists[D.ta[t]], D.tn[t]); if (f && !uris.includes(f)) uris.push(f); }
+        catch (e) { if (e.status === 401 || e.status === 403) throw e; }
+        ypSet(y, { busy: true, msg: `Je cherche les sons sur Spotify… ${j + 1} sur ${R.length}` });
+        await sleep(120);
+      }
+    }
+    if (!uris.length) throw Object.assign(new Error('Aucun de ces sons n\'est sur Spotify.'), { user: 1 });
+    ypSet(y, { busy: true, msg: 'Je crée la playlist…' });
+    const name = `Sillon : ton année ${y}`, description = `Tes ${R.length} sons écoutés plus de ${YP_MIN} fois en ${y}, du plus au moins écouté. Fait avec Sillon.`;
+    let id = '', url = '';
+    if (SA) {
+      const p = await SPA.req('POST', '/me/playlists', { name, description, public: false });
+      if (!p || !p.id) throw new Error('pas de playlist');
+      id = p.id; url = (p.external_urls && p.external_urls.spotify) || '';
+      for (let i = 0; i < uris.length; i += 100) await SPA.req('POST', `/playlists/${encodeURIComponent(id)}/items`, { uris: uris.slice(i, i + 100) });
+    } else {
+      await SP.init(); if (!SP.mcp) throw { code: 'unavailable' };
+      id = ypPlId(await SP.mcp.callTool('Spotify', 'create_playlist', { name, description }));
+      if (!id) throw new Error('pas de playlist');
+      for (let i = 0; i < uris.length; i += 100) await SP.mcp.callTool('Spotify', 'add_playlist_items', { playlist_uri: 'spotify:playlist:' + id, uris: uris.slice(i, i + 100) });
+    }
+    ypSet(y, { url: url || 'https://open.spotify.com/playlist/' + id, n: uris.length, of: R.length });
+    toast(`Playlist ${y} créée sur Spotify : ${fmtN(uris.length)} ${pl(uris.length, 'son')}.`);
+  } catch (e) {
+    console.warn('playlist année', e);
+    if (SA && /scope/i.test(e.message || '')) { ypSet(y, null); return ypAsk(y); }
+    ypSet(y, { err: e.user ? e.message
+      : !SA ? SP.err(e)
+      : e.status === 403 ? 'Spotify refuse de créer la playlist. Avec une appli Spotify en mode développement, le compte qui l\'a créée doit avoir Premium, et ton compte doit être dans sa liste d\'utilisateurs (User Management, sur developer.spotify.com/dashboard).'
+      : 'Spotify ne répond pas pour l\'instant, réessaie dans un moment.' });
+  }
+}
+function ypCopy(y) {
+  const txt = ypRows(y).map(r => `${r.rank}. ${D.tn[r.t]} – ${D.artists[D.ta[r.t]]} (${fmtPlays(r.n)}) : ${r.note}`).join('\n');
+  navigator.clipboard.writeText(`Ma playlist ${y}, faite avec Sillon\n\n` + txt).then(() => toast('Liste copiée : colle-la où tu veux.'), () => toast('Impossible de copier ici.'));
+}
+function wireYp() {
+  const sec = $('#ypB'); if (!sec) return;
+  sec.addEventListener('click', e => {
+    const by = e.target.closest('[data-yp-y]'); if (by) { YP.y = +by.dataset.ypY; YP.all = false; renderYearPl(); return; }
+    const b = e.target.closest('[data-yp]'); if (!b) return;
+    const a = b.dataset.yp;
+    if (a === 'all') { YP.all = !YP.all; renderYearPl(); if (!YP.all) sec.scrollIntoView({ block: 'start' }); }
+    else if (a === 'sp') ypCreate(YP.y);
+    else if (a === 'copy') ypCopy(YP.y);
+  });
 }
 /* ================= prédictions ================= */
 /* les chiffres viennent du moteur de prévision (23b-prevision.js) ; ici, ce qu'on en tire et la page */
@@ -9422,6 +10431,7 @@ function sgPlHTML() {
 /* au retour de la page Spotify (droit « playlists » accordé), on reprend là où on en était */
 function sgPlResume() {
   let p = null; try { p = JSON.parse(localStorage.getItem('sillon-sp-next') || 'null'); localStorage.removeItem('sillon-sp-next'); } catch (e) {}
+  if (p && p.a === 'yrpl') return ypResume(p);
   if (!p || p.a !== 'playlist' || Date.now() - p.t > 15 * 60000 || !SPA.hasScope(SG_PL_SC)) return false;
   SG.autoPl = true; if (location.hash !== '#suggestions') location.hash = 'suggestions'; else if (S.view === 'suggestions') renderSugg();
   return true;
@@ -9471,7 +10481,7 @@ async function sgPlaylist() {
   }
 }
 /* ================= réglages, fenêtre de bienvenue et nouvelle version en ligne ================= */
-const SKIN_SHORT = { nuit: 'Nuit', pomme: 'Pomme', ecarlate: 'Écarlate', violet: 'Violet', clair: 'Clair', wrapped: 'Wrapped', console: 'Console' };
+const SKIN_SHORT = SKIN_NAMES;
 function applySet() {
   const r = document.documentElement;
   r.classList.toggle('calm', S.set.motion === 'calm');
@@ -9489,7 +10499,7 @@ function mainSvc() {
 }
 const platNow = () => (!DEMO && mainSvc()) || S.plat || (!DEMO && Prefs.data.sync && SVCS[Prefs.data.sync.svc] ? Prefs.data.sync.svc : null);
 function skSync() {
-  $$('.sk').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === 'auto' ? S.skinAuto : !S.skinAuto && b.dataset.s === S.skin)));
+  $$('.sk').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === S.skin)));
   const k = platNow(), t = S.skinAuto && k ? `${SKIN_SHORT[S.skin]}, pour ${SVCS[k].n}` : 'selon ta plateforme';
   $$('.skasub').forEach(e => { e.textContent = t; });
   const sn = $('#skName'); if (sn && !$('#dataModal').hidden) sn.textContent = 'Thème : ' + SKIN_NAMES[S.skin];
@@ -9547,7 +10557,7 @@ const ytUser = () => platNow() === 'ytm' || (Prefs.data.sync.sources || []).some
 /* petit dessin de chaque style, pour les boutons */
 function chIcon(st) {
   const v = [9, 16, 12, 21], x0 = 4, w = 7, gap = 3, b = 23, y = h => b - h;
-  if (st === 'auto') st = S.skin === 'console' ? 'seg' : 'round';
+  if (st === 'auto') st = SKIN_CHART[S.skin] || 'round';
   if (st === 'line' || st === 'area') {
     const pts = v.map((h, i) => [x0 + i * (w + gap) + w / 2, y(h)]), d = monoPath(pts);
     return `<svg viewBox="0 0 44 26" aria-hidden="true">${st === 'area' ? `<path class="ma" d="${d}L${pts[3][0]},${b}L${pts[0][0]},${b}Z"/>` : ''}<path class="ml" d="${d}"/>${pts.map((p, i) => `<circle class="md${i === 3 ? ' pk' : ''}" cx="${p[0]}" cy="${p[1]}" r="2"/>`).join('')}</svg>`;
@@ -9626,7 +10636,7 @@ function setVal(k, raw) {
   setTouched();
 }
 function setReset() {
-  S.set = Object.assign({}, SET0); S.cmp = true; S.content = 'music'; S.thr = 30; S.noSkip = false; S.skinAuto = true;
+  S.set = Object.assign({}, SET0); S.cmp = true; S.content = 'music'; S.thr = 30; S.noSkip = false; S.skinAuto = false; S.skin = 'nuit';
   if (!platNow()) S.skin = 'nuit';
   savePrefs(); computeGlobal(); applySkin(); autoSkin(false);
   if (D) { renderHead(); renderNotif(); }
@@ -10296,7 +11306,7 @@ function go(k) {
   if (r1 <= D.firstDay || r0 > D.lastDay) return;
   S.anchor = clamp(a, D.firstDay, D.lastDay); S.calYear = null; render();
 }
-function applySkin() { document.body.dataset.skin = S.skin; applySet(); const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = getComputedStyle(document.body).getPropertyValue('--panel').trim() || '#121212'; }
+function applySkin() { document.body.dataset.skin = S.skin; document.body.dataset.tone = SKIN_LIGHT.has(S.skin) ? 'light' : 'dark'; applySet(); const tc = document.querySelector('meta[name=theme-color]'); if (tc) { const cs = getComputedStyle(document.body); tc.content = (cs.getPropertyValue('--tc') || cs.getPropertyValue('--panel')).trim() || '#121212'; } }
 function wire() {
   const onRadio = (name, fn) => $$(`input[name=${name}]`).forEach(r => r.addEventListener('change', () => { if (r.checked) { fn(r.value); savePrefs(); } }));
   onRadio('gran', v => { S.gran = v; S.calYear = null; render(); });
@@ -10312,6 +11322,8 @@ function wire() {
   sb.addEventListener('click', e => { e.stopPropagation(); const o = !fl.classList.contains('open'); fl.classList.toggle('open', o); sb.setAttribute('aria-expanded', String(o)); });
   document.addEventListener('click', e => { if (fl.classList.contains('open') && !fl.contains(e.target) && !sb.contains(e.target)) { fl.classList.remove('open'); sb.setAttribute('aria-expanded', 'false'); } if (!e.target.closest('.srch')) $('#sugg').hidden = true; });
   const setSkin = s => { if (s === 'auto') { skinAutoOn(); return; } S.skin = s; S.skinAuto = false; savePrefs(); applySkin(); renderView(); skSync(); setTouched(); if (!$('#dataModal').hidden) $('#skName').textContent = 'Thème : ' + SKIN_NAMES[S.skin]; };
+  /* les trois sélecteurs de thème (barre de côté, réglages, fenêtre Données) : construits depuis la liste des thèmes */
+  $$('.skins').forEach(g => { const lab = g.classList.contains('lab'); g.innerHTML = SKINS.map(k => `<button class="sk" data-s="${k}" aria-pressed="${k === S.skin}"${lab ? '' : ` title="${esc(SKIN_NAMES[k])}" aria-label="Thème ${esc(SKIN_NAMES[k])}"`}><i></i>${lab ? `<span>${esc(SKIN_NAMES[k])}<small>${esc(SKIN_SUB[k])}</small></span>` : ''}</button>`).join(''); });
   $$('.sk').forEach(b => b.addEventListener('click', () => setSkin(b.dataset.s)));
   $('#skCycle').addEventListener('click', () => { setSkin(SKINS[(SKINS.indexOf(S.skin) + 1) % SKINS.length]); toast('Thème : ' + SKIN_NAMES[S.skin]); });
   $$('[data-act=data]').forEach(b => b.addEventListener('click', openData));
@@ -10335,7 +11347,7 @@ function wire() {
   $('#rcGo').addEventListener('click', () => openRecap(S.gran, S.anchor));
   $('#rcPrev').addEventListener('click', () => rcGo(-1));
   $('#rcNext').addEventListener('click', () => rcGo(1));
-  wireStories(); wireGuide(); wireGroup(); wireIcon(); wireAk(); wireSc(); wireInstall(); wireLink(); wireAcct(); wireMe(); wireFun(); wireArtist(); wireFind(); wireSugg(); wireSettings(); wireWelcome(); wireUpd(); wireWrapped(); wireTour();
+  wireStories(); wireGuide(); wireGroup(); wireIcon(); wireAk(); wireSc(); wireYp(); wireInstall(); wireLink(); wireAcct(); wireMe(); wireFun(); wireArtist(); wireFind(); wireSugg(); wireSettings(); wireWelcome(); wireUpd(); wireWrapped(); wireTour();
   if (SA) $$('.sao').forEach(e => { e.hidden = false; });
   document.addEventListener('click', e => { if (e.target.closest('#howBody a[href^="#guide"]')) closeAll(); });
   $('#rcPng').addEventListener('click', async () => { if (!RC || !RC.R) return; const b = await posterPng(RC.R); if (b) saveFile(`sillon-recap-${tagOf(RC.g, RC.a)}.png`, b); });
