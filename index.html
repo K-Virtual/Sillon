@@ -215,7 +215,11 @@ body[data-tone=light] .ib{background:rgba(255,255,255,.8);color:#121212}
 .cv.gm b{font-size:26cqi}
 
 /* shelves */
-.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(156px,186px);gap:4px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -12px;padding:0 0 8px;scrollbar-width:thin}
+/* une bande qui défile coupe tout ce qui dépasse : on lui laisse de la place autour (haut, bas, côtés) pour les cartes qui se soulèvent
+   et leurs ombres. --ro : le décalage qui aligne les pochettes sous le titre ; --rp : la place laissée sur les côtés */
+.row{--ro:-12px;--rp:14px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(156px,186px);gap:4px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;margin:-14px calc(var(--ro) - var(--rp)) -16px;padding:14px var(--rp) 26px;scroll-padding:0 var(--rp)}
+/* records et paliers : de vraies cartes (4 px de marge chacune), calées pile sous le titre */
+.row.recs,.row.pals{--ro:-4px;scroll-padding-left:calc(var(--rp) - var(--ro))}
 .row.grid{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));overflow:visible}
 .tile{display:flex;flex-direction:column;gap:4px;padding:12px;border:0;border-radius:8px;background:none;text-align:left;scroll-snap-align:start;transition:background .2s}
 .tile:hover{background:var(--card)}
@@ -1021,20 +1025,22 @@ code.cp{display:inline-block;max-width:100%;padding:4px 8px;border-radius:6px;ba
   .hero.sm{min-height:0}
   .actions{padding:16px;gap:12px 10px}
   .actions .play{width:48px;height:48px}
-  .actions .seg.gran{flex:1 1 calc(100% - 72px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px}
+  /* ces bandes défilent : elles vont jusqu'au bord et laissent la place aux ombres des boutons */
+  .actions .seg.gran{flex:1 1 calc(100% - 72px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 16px 20px 3px;margin:-8px -16px -20px -3px}
   .actions .sp{display:none}
   .actions .seg.gran label{flex:none}
   .actions .seg span{padding:4px 12px;font-size:13px}
   /* la deuxième ligne tient toujours d'un seul tenant, réglages compris */
-  .actions .seg:not(.gran){flex:1 1 0;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 2px}
+  .actions .seg:not(.gran){flex:1 1 0;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 3px 18px;margin:-5px -1px -15px}
   .actions .seg:not(.gran) label{flex:none}
   .skins.lab{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rchead .btn{padding:6px 12px}
   .pad{padding:14px 16px 32px;gap:32px}
   .hero+.pad{padding-top:20px}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .row{grid-auto-columns:minmax(138px,150px);margin:0 -8px}
+  .row{grid-auto-columns:minmax(138px,150px);--ro:-8px;--rp:8px}
   .row.recs{grid-auto-columns:minmax(168px,196px)}
+  .row.recs,.row.pals{margin-right:-16px}
   .rec{padding:16px}
   .rec b{font-size:22px}
   .tile{padding:8px}
@@ -1891,7 +1897,7 @@ body[data-skin=bento] .pad>.blk.cols>div{background:var(--tile);border-radius:va
 body[data-skin=bento] .pad>.blk.card,body[data-skin=bento] .card{background:var(--tile);border-radius:var(--r)}
 body[data-skin=bento] .blk .card{background:var(--card)}
 body[data-skin=bento] .blk h2{font-weight:800;letter-spacing:-.035em}
-body[data-skin=bento] .row{margin:0 -8px}
+body[data-skin=bento] .row{--rp:9px}
 /* les petites cases : chiffres, records, paliers ; une pleine d'encre, une bleue, le reste en gris doux */
 body[data-skin=bento] .kpis{gap:10px}
 body[data-skin=bento] .kpi,body[data-skin=bento] .rec,body[data-skin=bento] .pal,body[data-skin=bento] .fun,body[data-skin=bento] .slotc,body[data-skin=bento] .game,body[data-skin=bento] .sgcard{border-radius:20px;background:var(--card)}
@@ -2091,7 +2097,8 @@ body[data-skin=brutal] .arbg{display:none}
   body[data-skin=brutal] .bnav a[aria-current=page]{background:#000;color:#fff}
 }
 /* ---------- cartes et bannières du reste du site ---------- */
-body[data-skin=brutal] .pad>.chips,body[data-skin=brutal] .pad>.small,body[data-skin=brutal] .pad>.podium,body[data-skin=brutal] .pad>.akb,body[data-skin=brutal] .pad>.scroll,body[data-skin=brutal] .pad>.more,body[data-skin=brutal] .pad>.actrow,body[data-skin=brutal] .pad>.gintro,body[data-skin=brutal] .pad>.row,body[data-skin=brutal] .pad>.game,body[data-skin=brutal] .pad>.grstart,body[data-skin=brutal] .pad>.how2,body[data-skin=brutal] .pad>.gpick,body[data-skin=brutal] .pad>.gfiche,body[data-skin=brutal] .pad>.meid,body[data-skin=brutal] .pad>#meVer,body[data-skin=brutal] .pad>.sggrid{margin:22px 28px 0}
+body[data-skin=brutal] .pad>.chips,body[data-skin=brutal] .pad>.small,body[data-skin=brutal] .pad>.podium,body[data-skin=brutal] .pad>.akb,body[data-skin=brutal] .pad>.scroll,body[data-skin=brutal] .pad>.more,body[data-skin=brutal] .pad>.actrow,body[data-skin=brutal] .pad>.gintro,body[data-skin=brutal] .pad>.game,body[data-skin=brutal] .pad>.grstart,body[data-skin=brutal] .pad>.how2,body[data-skin=brutal] .pad>.gpick,body[data-skin=brutal] .pad>.gfiche,body[data-skin=brutal] .pad>.meid,body[data-skin=brutal] .pad>#meVer,body[data-skin=brutal] .pad>.sggrid{margin:22px 28px 0}
+body[data-skin=brutal] .pad>.row{margin:8px calc(32px + var(--ro) - var(--rp)) -18px}
 body[data-skin=brutal] .hero+.pad,body[data-skin=brutal] .actions+.pad,body[data-skin=brutal] .demo+.pad{padding-top:0}
 body[data-skin=brutal] .pad>.chips{margin-top:4px}
 body[data-skin=brutal] .wrban{margin:0;padding:14px 28px}
@@ -2107,7 +2114,8 @@ body[data-skin=brutal] .gpick a[aria-current=true]{background:#ffff00}body[data-
 body[data-skin=brutal] .pod b,body[data-skin=brutal] .gpick b{font-weight:400}
 body[data-skin=brutal] .akb .ib{border:2px solid #000}
 body[data-skin=brutal] .gcard .cv{background:#fff}body[data-skin=brutal] .gcard .cv b,body[data-skin=brutal] .gcard .cv i{color:#000;font-weight:400}body[data-skin=brutal] .gcard.on .cv{background:#ffff00}body[data-skin=brutal] .gcard:hover .cv{background:#000}body[data-skin=brutal] .gcard:hover .cv b,body[data-skin=brutal] .gcard:hover .cv i{color:#ffff00}
-@media (max-width:720px){body[data-skin=brutal] .pad>.chips,body[data-skin=brutal] .pad>.small,body[data-skin=brutal] .pad>.podium,body[data-skin=brutal] .pad>.akb,body[data-skin=brutal] .pad>.scroll,body[data-skin=brutal] .pad>.more,body[data-skin=brutal] .pad>.actrow,body[data-skin=brutal] .pad>.gintro,body[data-skin=brutal] .pad>.row,body[data-skin=brutal] .pad>.game,body[data-skin=brutal] .pad>.grstart,body[data-skin=brutal] .pad>.how2,body[data-skin=brutal] .pad>.gpick,body[data-skin=brutal] .pad>.gfiche,body[data-skin=brutal] .pad>.meid,body[data-skin=brutal] .pad>#meVer,body[data-skin=brutal] .pad>.sggrid{margin:18px 14px 0}body[data-skin=brutal] .wrban{padding:14px}}
+@media (max-width:720px){body[data-skin=brutal] .pad>.row{margin:4px calc(16px + var(--ro) - var(--rp)) -18px}}
+@media (max-width:720px){body[data-skin=brutal] .pad>.chips,body[data-skin=brutal] .pad>.small,body[data-skin=brutal] .pad>.podium,body[data-skin=brutal] .pad>.akb,body[data-skin=brutal] .pad>.scroll,body[data-skin=brutal] .pad>.more,body[data-skin=brutal] .pad>.actrow,body[data-skin=brutal] .pad>.gintro,body[data-skin=brutal] .pad>.game,body[data-skin=brutal] .pad>.grstart,body[data-skin=brutal] .pad>.how2,body[data-skin=brutal] .pad>.gpick,body[data-skin=brutal] .pad>.gfiche,body[data-skin=brutal] .pad>.meid,body[data-skin=brutal] .pad>#meVer,body[data-skin=brutal] .pad>.sggrid{margin:18px 14px 0}body[data-skin=brutal] .wrban{padding:14px}}
 @media (max-width:720px){body[data-skin=brutal] .actions .seg span{padding:4px 9px;font-size:12px}}
 body[data-skin=brutal]{--fk:142cqi}
 body[data-skin=brutal] .pring{border-radius:50%!important}
@@ -2240,7 +2248,7 @@ body[data-skin=neobrutal] .kpi:nth-child(6n+5),body[data-skin=neobrutal] .rec:nt
 body[data-skin=neobrutal] .kpi:nth-child(6n),body[data-skin=neobrutal] .rec:nth-child(6n),body[data-skin=neobrutal] .pal:nth-child(6n){background:var(--c6)}
 body[data-skin=neobrutal] .kpi .k,body[data-skin=neobrutal] .kpi .d,body[data-skin=neobrutal] .rec span,body[data-skin=neobrutal] .rec small,body[data-skin=neobrutal] .pal small{color:#222}
 body[data-skin=neobrutal] .kpi .d b.up{color:#0a6b2f}
-body[data-skin=neobrutal] .row{padding-bottom:14px}
+body[data-skin=neobrutal] .row.recs,body[data-skin=neobrutal] .row.pals{--ro:-7px}
 body[data-skin=neobrutal] .rec,body[data-skin=neobrutal] .pal{margin:0 7px}
 body[data-skin=neobrutal] button.rec:hover,body[data-skin=neobrutal] button.pal:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
 body[data-skin=neobrutal] .palnx{background:#fff}
@@ -2794,6 +2802,8 @@ body[data-skin=mini] .palbar i{border-radius:0;background:#111}
 /* pochettes et listes */
 body[data-skin=mini] .cv{border-radius:2px}
 body[data-skin=mini] .cv.r{border-radius:50%}
+body[data-skin=mini] .row{--ro:0px}
+@media (max-width:720px){body[data-skin=mini] .row{margin-right:-18px;padding-right:18px}}
 body[data-skin=mini] .tile{border-radius:0;padding:0 0 12px;margin-right:16px}
 body[data-skin=mini] .tile:hover{background:transparent}
 body[data-skin=mini] .tile:hover>b{text-decoration:underline;text-underline-offset:3px}
@@ -3012,6 +3022,7 @@ body[data-skin=edito] .kpi .v{font-family:var(--serif);font-weight:900;letter-sp
 body[data-skin=edito] .kpi .d{font-family:var(--serif);font-style:italic}
 body[data-skin=edito] .kpi .d b.up{color:#0a6b2f}
 body[data-skin=edito] .kpi .d b.dn{color:var(--acc)}
+body[data-skin=edito] .row.recs,body[data-skin=edito] .row.pals{--ro:0px}
 body[data-skin=edito] .rec,body[data-skin=edito] .pal{border-radius:0;background:#fff;box-shadow:inset 0 3px 0 #121212;padding:16px 16px 14px 0;margin:0 16px 0 0}
 body[data-skin=edito] .rec span{font:700 11px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
 body[data-skin=edito] .rec b,body[data-skin=edito] .palk{font-family:var(--serif);font-weight:900}
@@ -3410,6 +3421,8 @@ body[data-skin=abstrait] .hero .htx{pointer-events:none}body[data-skin=abstrait]
 /* à la souris, les cartes se penchent vers le curseur */
 body[data-skin=abstrait] .pod,body[data-skin=abstrait] .tile,body[data-skin=abstrait] .rec,body[data-skin=abstrait] .pal,body[data-skin=abstrait] .game,body[data-skin=abstrait] .sgcard,body[data-skin=abstrait] .rcm,body[data-skin=abstrait] .rcz,body[data-skin=abstrait] .wrc,body[data-skin=abstrait] .rcs5,body[data-skin=abstrait] .idc,body[data-skin=abstrait] .gpick a,body[data-skin=abstrait] .kpi,body[data-skin=abstrait] .fun,body[data-skin=abstrait] .slotc{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .15s}
 body[data-skin=abstrait] .t3{transform:perspective(900px) rotateX(var(--tx,0)) rotateY(var(--ty,0)) translateY(-3px)!important;transition-duration:.12s;box-shadow:var(--edge),0 30px 50px rgba(0,0,0,.5)}
+/* dans une bande qui défile, une ombre plus courte : la grande serait coupée net */
+body[data-skin=abstrait] .row .t3{box-shadow:var(--edge),0 10px 22px rgba(0,0,0,.42)}
 body[data-skin=abstrait] .ht{font:700 clamp(38px,5.6vw,80px)/.98 var(--f-head);letter-spacing:-.035em;text-shadow:0 8px 30px rgba(0,0,0,.4)}
 body[data-skin=abstrait] .kick{color:var(--acc)}
 body[data-skin=abstrait] .hero .hcv{border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.55),var(--edge)}
@@ -4054,14 +4067,15 @@ body[data-skin=abstrait] .fin .fimg{border-radius:22px;box-shadow:0 30px 70px rg
 /* ================= version, nouveautés et services (page À propos) ================= */
 /* à chaque mise à jour : changer SILLON_V, ajouter 1 à SILLON_BUILD et ajouter une ligne en haut de SILLON_LOG.
    X refonte, Y grosse mise à jour (le chiffre du milieu), M mise à jour ou Z correctifs (le dernier chiffre), I première version */
-const SILLON_V = '2.10.0';
+const SILLON_V = '2.10.1';
 /* +1 à chaque version, même petite : c'est lui qui dit qu'une version en ligne est plus récente (les numéros ont été refaits en 2.8.6) */
-const SILLON_BUILD = 33;
+const SILLON_BUILD = 34;
 /* les anciens numéros (avant 2.8.6), pour reconnaître la dernière version que t'avais vue */
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 /* X = refonte, Y = grosse mise à jour (le chiffre du milieu) ; sinon le dernier chiffre bouge : M = mise à jour (des nouveautés), Z = correctifs */
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
+  ['2.10.1', 'Z', ['Suggestions : elles remarchent. Depuis le 1er décembre, Last.fm réserve ses données aux comptes Pro et refuse la clé du site, ce qui bloquait toute la page. Les artistes et les albums viennent maintenant de Deezer, sans rien à régler. Seuls les micro-genres manquent, et si un service tombe en panne, la page dit lequel.', 'Thème 3D Abstract : les lettres du disque sont à l\'endroit, sur l\'accueil, les pages artistes et les stories. Et la 3D prend la place que le texte lui laisse : plus rien ne passe derrière les mots, même avec un nom d\'artiste très long.', 'Cadrage, dans les dix thèmes : les cartes qui se soulèvent au survol ne sont plus coupées, les rangées tombent pile sous leur titre, et sur téléphone elles vont jusqu\'au bord.']],
   ['2.10.0', 'Y', ['Les récaps sont refaits de A à Z. Sur la page : ton dernier mois en grand, tes mois en pochettes, tes semaines en barres, et « Compare deux périodes » (deux mois, deux saisons ou deux années) pour voir qui gagne et ce qui a bougé dans ton top.', 'Dans les stories : la course de ton top 5 jour après jour, le match contre la période d\'avant, l\'album qui a dominé chaque jour, ton heure sur un cadran, ton son n°\u202f1 sur sa platine et ton aura aux couleurs de tes artistes. Sur la version en ligne, le bouton son joue des extraits de tes titres (30 secondes, donnés par Deezer).', 'À la fin, quatre images au choix à partager (résumé, jour par jour, top 5, n°\u202f1), au format story ou publication, dans le style de ton thème.', '3D Abstract passe en vraie 3D : un objet par page (vinyle, dés, boule de cristal, planète…) qui tourne et que tu peux attraper, et d\'autres dans les stories et les images. Nouveau style de graphiques aussi, « Volume », avec des barres en cylindres.', 'Le site est plus fluide, surtout sur téléphone : l\'import se fait en arrière-plan, la page s\'affiche sans attendre tous les calculs, et le reste se remplit par petits bouts.', 'Les thèmes sont finis : cartes, bannière, jeux, réglages et récaps suivent enfin le style de chacun, et les défauts sont réparés (vinyle carré et bouton coupé en Brutalism, colonnes décalées en Art déco, blocs collés, textes peu lisibles…).']],
   ['2.9.1', 'M', ['Les icônes de Sillon suivent les nouveaux thèmes : une par thème, dans son style (Spotify, Bento Grid, Brutalism, Neo-brutalism, Y2K, Cyberpunk, Minimalisme, Éditorial, Art déco et 3D Abstract), plus celle faite avec la pochette de ton artiste n°\u202f1. Ça se choisit toujours dans Toi > L\'appli, ou dans la fenêtre d\'installation (sur la version en ligne).', 'Si t\'avais l\'icône d\'un ancien thème, elle change toute seule : Clair passe en Minimalisme, Console en Cyberpunk, les autres sur Spotify. Sur l\'écran d\'accueil, l\'ancienne reste tant que tu n\'ajoutes pas Sillon à nouveau.']],
   ['2.9.0', 'Y', ['Les thèmes repartent de zéro. Spotify reste le thème de base, et neuf nouveaux arrivent, chacun avec ses couleurs, ses polices et ses formes : Bento Grid, Brutalism, Neo-brutalism, Y2K, Cyberpunk, Minimalisme, Éditorial, Art déco et 3D Abstract.', 'Les anciens thèmes (Clair, Wrapped, Console, Pomme, Écarlate, Violet) et le thème automatique selon ta plateforme sont partis. Si tu avais Clair, tu passes en Minimalisme, Console en Cyberpunk, et les autres en Spotify.', 'Avec le style « Auto », les graphiques suivent le thème : barres droites, segments rétro, courbe ou aire.']],
@@ -4098,8 +4112,8 @@ const SILLON_LOG = [
 ];
 const AB_SVC = [
   ['Spotify Web API', 'Connexion à ton compte, tes derniers morceaux, les pochettes exactes quand tu es connecté, et la playlist des suggestions.', 'Version GitHub'],
-  ['Deezer API', 'Pochettes pour tout le monde, genres des artistes, artistes proches, extraits de 30 secondes (suggestions, pages artistes et son des stories), sons les plus connus, nombre de titres des albums et albums pas encore écoutés sur les pages artistes.', 'Version GitHub'],
-  ['Last.fm API', 'Micro-genres, artistes similaires, albums à découvrir.', 'Version GitHub, avec une clé'],
+  ['Deezer API', 'Pochettes pour tout le monde, genres des artistes, artistes et albums de la page Suggestions, extraits de 30 secondes (suggestions, pages artistes et son des stories), sons les plus connus, nombre de titres des albums et albums pas encore écoutés sur les pages artistes.', 'Version GitHub'],
+  ['Last.fm API', 'Micro-genres de la page Suggestions. Depuis le 1er décembre 2026, Last.fm les réserve aux comptes Pro : sans abonnement, tout vient de Deezer.', 'Version GitHub, avec la clé d\'un compte Pro'],
   ['Apple iTunes Search API', 'Pochettes de secours pour les images que tu télécharges ou partages, et pour les couleurs des pages artistes.', 'Version GitHub'],
   ['Firebase', 'Authentication (connexion anonyme, et connexion Google si tu la choisis) et Cloud Firestore : groupes, liaison entre appareils et sauvegarde.', 'Version GitHub'],
   ['GitHub Pages', 'Hébergement du site.', 'Version GitHub'],
@@ -7085,8 +7099,8 @@ const AR_PLAY = '<svg class="ic" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"
 async function arDiscLoad(a) {
   const name = D.artists[a], id = await dzId(name); if (!id) return { top: [], rel: [], albs: [] };
   const [top, rel, albs] = await Promise.all([
-    sgCached('dz:top50:' + id, 7, async () => { const r = await dz(`/artist/${id}/top?limit=50`); return arr1(r && r.data).map(x => ({ t: String(x.title || ''), pv: String(x.preview || ''), img: String((x.album && (x.album.cover_medium || x.album.cover)) || ''), al: String((x.album && x.album.title) || '') })).filter(x => x.t); }),
-    dzRelated(id),
+    sgCached('dz:top50:' + id, 7, async () => { const r = await dzAsk(`/artist/${id}/top?limit=50`); return arr1(r && r.data).map(x => ({ t: String(x.title || ''), pv: String(x.preview || ''), img: String((x.album && (x.album.cover_medium || x.album.cover)) || ''), al: String((x.album && x.album.title) || '') })).filter(x => x.t); }),
+    dzRelated(id).catch(() => []),
     dzAlbums(id).catch(() => [])
   ]);
   return { top: top || [], rel: rel || [], albs: albs || [] };
@@ -12315,7 +12329,7 @@ function renderAbout() {
     'Sillon garde les titres, artistes, albums, dates, durées et appareils. Les adresses IP de l\'export sont ignorées.',
     'Une écoute compte à partir de 30 secondes. En dessous, c\'est un morceau zappé.',
     SA ? 'Tes données restent dans ce navigateur. Si tu relies tes appareils, une copie chiffrée passe par Firebase : personne d\'autre ne peut la lire, même pas la personne qui a mis le site en ligne.' : 'Tes données sont gardées dans ton espace privé Claude, lié à ton compte.',
-    ...(SA ? ['Si tu rejoins un groupe, ses membres voient un résumé de tes stats : pseudo, photo, chiffres clés, temps d\'écoute par mois, de la semaine, par heure et par jour, tes 50 artistes et 20 titres les plus écoutés, ceux de ta semaine, et le son que tu choisis de faire écouter. Jamais ton historique complet.', 'Pour les pochettes, les genres et les suggestions, des noms d\'albums et d\'artistes sont envoyés à Deezer (et à Last.fm pour les suggestions), le temps de la recherche. Pour les images que tu télécharges, une pochette peut aussi être demandée à Apple (iTunes). Jamais ton historique.'] : [])
+    ...(SA ? ['Si tu rejoins un groupe, ses membres voient un résumé de tes stats : pseudo, photo, chiffres clés, temps d\'écoute par mois, de la semaine, par heure et par jour, tes 50 artistes et 20 titres les plus écoutés, ceux de ta semaine, et le son que tu choisis de faire écouter. Jamais ton historique complet.', 'Pour les pochettes, les genres et les suggestions, des noms d\'albums et d\'artistes sont envoyés à Deezer (et à Last.fm, si le site a une clé qui marche), le temps de la recherche. Pour les images que tu télécharges, une pochette peut aussi être demandée à Apple (iTunes). Jamais ton historique.'] : [])
   ])}</section>
   <section class="blk"><div class="bh"><div><h2>Services et API</h2><p class="sub">Ce que Sillon utilise en dehors de ton navigateur</p></div></div>
     <table class="abtab"><thead><tr><th>Service</th><th>À quoi il sert</th><th>Version</th></tr></thead><tbody>${AB_SVC.map(([n, d, v]) => `<tr><td>${esc(n)}</td><td>${esc(d)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>
@@ -12373,14 +12387,21 @@ function wireMe() {
   renderMeTop(); versionNotice();
 }
 
-/* ================= suggestions : micro-genres (Last.fm), artistes et albums à découvrir, extraits (Deezer) ================= */
+/* ================= suggestions : artistes et albums à découvrir, extraits (Deezer), et micro-genres si Last.fm répond ================= */
 const SG = { busy: false, data: null, err: '', prog: '', tag: null, tags: {}, audio: null, play: null, ver: -1, pl: null, autoPl: false };
 const SGC = lsMap('sillon-sugg');
-const lfKey = () => (SA && window.SILLON && window.SILLON.lastfmKey ? String(window.SILLON.lastfmKey).trim() : '');
+/* Last.fm : depuis le 1er décembre 2026, ses données sont réservées aux comptes Pro (erreur 33). Quand il refuse la clé de config.js,
+   Sillon s'en souvient une semaine et passe tout de suite par Deezer, au lieu d'insister à chaque visite. */
+const lfRaw = () => (SA && window.SILLON && window.SILLON.lastfmKey ? String(window.SILLON.lastfmKey).trim() : '');
+const LF_NO = new Set([4, 9, 10, 14, 26, 33]); // clé refusée, suspendue ou sans abonnement
+function lfNo() { try { const x = JSON.parse(localStorage.getItem('sillon-lf-non') || 'null'); return x && x.k === hsh(lfRaw()) && Date.now() - x.t < 7 * 864e5 ? x.c : 0; } catch (e) { return 0; } }
+function lfRefused(c) { try { localStorage.setItem('sillon-lf-non', JSON.stringify({ c, k: hsh(lfRaw()), t: Date.now() })); } catch (e) {} }
+const lfKey = () => (lfNo() ? '' : lfRaw());
 const SG_STOP = new Set(['seen live', 'favorites', 'favourites', 'favorite', 'favourite', 'my favorite', 'love', 'loved', 'awesome', 'beautiful', 'amazing', 'cool', 'good', 'great', 'best', 'male vocalists', 'female vocalists', 'male vocalist', 'female vocalist', 'singer-songwriter', 'spotify', 'all', 'music', 'under 2000 listeners', 'albums i own', 'check out', 'favorite artists', 'favourite artists', 'vocalists', 'artists', 'sexy', 'fip', 'radio', 'live', 'cover', 'covers', 'instrumental', 'usa', 'american', 'british', 'uk', 'france', 'french', 'english', 'canadian', 'german', 'belgian', 'swiss', 'quebec', 'paris', 'new york', 'london', '00s', '10s', '20s', '90s', '80s', '70s', '60s', '2000s', '2010s', '2020s', '1990s', '1980s', '1970s', 'oldies', 'classic']);
 const sgAge = (k, days) => { const c = SGC.load()[k]; return c && Date.now() - c.t < days * 864e5 ? c.v : undefined; };
 const sgPut = (k, v) => { SGC.load()[k] = { t: Date.now(), v }; SGC.dirty = true; return v; };
-async function sgCached(k, days, fn) { const v = sgAge(k, days); if (v !== undefined) return v; return sgPut(k, await fn()); }
+/* vide : au bout de combien de jours on redemande quand la réponse gardée était vide */
+async function sgCached(k, days, fn, vide) { let v = sgAge(k, days); if (vide && v !== undefined && (v === 0 || Array.isArray(v) && !v.length)) v = sgAge(k, vide); if (v !== undefined) return v; return sgPut(k, await fn()); }
 function lfJsonp(url) {
   return new Promise(res => {
     const cb = '__sillonLf' + (++dzN), sc = document.createElement('script');
@@ -12390,12 +12411,31 @@ function lfJsonp(url) {
     sc.src = url + '&callback=' + cb; document.head.appendChild(sc);
   });
 }
+/* null : Last.fm ne connaît pas. S'il ne répond pas, un deuxième essai, puis une erreur : une panne ne se garde jamais en mémoire */
 async function lf(method, params) {
   const url = 'https://ws.audioscrobbler.com/2.0/?' + new URLSearchParams(Object.assign({ method, api_key: lfKey(), format: 'json', autocorrect: '1' }, params));
-  let j = null;
-  try { const r = await fetch(url); j = await r.json(); } catch (e) { j = await lfJsonp(url); }
-  if (j && j.error) { if (j.error === 6) return null; const e = new Error(j.message || 'lastfm'); e.lf = j.error; throw e; }
-  return j;
+  for (let i = 0; ; i++) {
+    let j = null;
+    try { const r = await fetch(url); j = await r.json(); } catch (e) { j = await lfJsonp(url); }
+    if (j && !j.error) return j;
+    const c = j ? +j.error || -1 : -1;
+    if (c === 6) return null;
+    if (i || LF_NO.has(c)) { const e = new Error((j && j.message) || 'lastfm'); e.lf = c; throw e; }
+    await sleep(1200);
+  }
+}
+/* pareil pour Deezer : trois essais, avec une pause quand il trouve que ça va trop vite. dzKo compte les échecs d'affilée :
+   s'il est coupé (bloqueur de pub, panne), on n'insiste pas pour chaque artiste */
+let dzKo = 0;
+async function dzAsk(path) {
+  for (let i = 0; ; i++) {
+    const r = await dz(path), c = r ? (r.error ? +r.error.code || -1 : 0) : -1;
+    if (!c) { dzKo = 0; return r; }
+    if (c === 800) { dzKo = 0; return null; }
+    if (c !== 4) dzKo++;
+    if (i >= 2 || dzKo > 6) { const e = new Error('deezer'); e.dz = c; throw e; }
+    await sleep(c === 4 ? 5200 : 500 * (i + 1));
+  }
 }
 const arr1 = x => (Array.isArray(x) ? x : x ? [x] : []);
 /* ---------- briques ---------- */
@@ -12403,11 +12443,12 @@ const lfSimilar = name => sgCached('lf:sim:' + normT(name), 14, async () => { co
 const lfTags = name => sgCached('lf:tags:' + normT(name), 14, async () => { const j = await lf('artist.gettoptags', { artist: name }); return arr1(j && j.toptags && j.toptags.tag).slice(0, 10).map(t => [String(t.name).toLowerCase().trim(), +t.count || 0]).filter(t => t[0] && t[1] >= 5); });
 const lfAlbums = name => sgCached('lf:alb:' + normT(name), 14, async () => { const j = await lf('artist.gettopalbums', { artist: name, limit: 12 }); return arr1(j && j.topalbums && j.topalbums.album).map(a => ({ t: String(a.name || ''), pc: +a.playcount || 0, img: ((arr1(a.image).find(i => i.size === 'extralarge') || arr1(a.image).pop() || {})['#text']) || '' })).filter(a => a.t && a.t !== '(null)'); });
 const lfTagTop = tag => sgCached('lf:tag:' + tag, 7, async () => { const [a, b] = await Promise.all([lf('tag.gettopartists', { tag, limit: 60 }), lf('tag.gettopalbums', { tag, limit: 40 })]); return { a: arr1(a && a.topartists && a.topartists.artist).map(x => String(x.name)), l: arr1(b && b.albums && b.albums.album).map(x => ({ t: String(x.name || ''), ar: String((x.artist && x.artist.name) || ''), img: ((arr1(x.image).find(i => i.size === 'extralarge') || arr1(x.image).pop() || {})['#text']) || '' })) }; });
-const dzId = name => sgCached('dz:id:' + normT(name), 60, async () => { const r = await dz('/search/artist?limit=3&q=' + encodeURIComponent(name)); const L = arr1(r && r.data); const x = L.find(a => normT(a.name) === normT(name)) || L[0]; return x ? x.id : 0; });
-const dzRelated = id => sgCached('dz:rel:' + id, 14, async () => { const r = await dz(`/artist/${id}/related?limit=25`); return arr1(r && r.data).map(a => String(a.name)); });
-const dzAlbums = id => sgCached('dz:alb:' + id, 14, async () => { const r = await dz(`/artist/${id}/albums?limit=60`); return arr1(r && r.data).filter(a => a.record_type === 'album').map(a => ({ t: String(a.title || ''), pc: +a.fans || 0, img: a.cover_medium || '', y: String(a.release_date || '').slice(0, 4) })); });
-async function dzTop(name) { const id = await dzId(name); if (!id) return null; const r = await dz(`/artist/${id}/top?limit=1`); const t = arr1(r && r.data)[0]; return t ? { title: String(t.title || ''), preview: t.preview || '', img: (t.album && (t.album.cover_medium || t.album.cover)) || '', link: t.link || '' } : null; }
-async function sgPool(items, n, fn) { const out = new Array(items.length); let i = 0; await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; try { out[k] = await fn(items[k], k); } catch (e) { if (e && e.lf) throw e; out[k] = null; } await sleep(150); } })); return out; }
+const dzId = name => sgCached('dz:id:' + normT(name), 60, async () => { const r = await dzAsk('/search/artist?limit=3&q=' + encodeURIComponent(name)); const L = arr1(r && r.data); const x = L.find(a => normT(a.name) === normT(name)) || L[0]; return x ? x.id : 0; }, 2);
+const dzRelated = id => sgCached('dz:rel:' + id, 14, async () => { const r = await dzAsk(`/artist/${id}/related?limit=25`); return arr1(r && r.data).map(a => String(a.name)); }, 2);
+const dzAlbums = id => sgCached('dz:alb:' + id, 14, async () => { const r = await dzAsk(`/artist/${id}/albums?limit=60`); return arr1(r && r.data).filter(a => a.record_type === 'album').map(a => ({ t: String(a.title || ''), pc: +a.fans || 0, img: a.cover_medium || '', y: String(a.release_date || '').slice(0, 4) })); }, 2);
+async function dzTop(name) { const id = await dzId(name); if (!id) return null; const r = await dzAsk(`/artist/${id}/top?limit=1`); const t = arr1(r && r.data)[0]; return t ? { title: String(t.title || ''), preview: t.preview || '', img: (t.album && (t.album.cover_medium || t.album.cover)) || '', link: t.link || '' } : null; }
+/* une demande qui rate laisse un trou (null) sans arrêter les autres ; seule une clé Last.fm refusée arrête tout */
+async function sgPool(items, n, fn) { const out = new Array(items.length); let i = 0; await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; try { out[k] = await fn(items[k], k); } catch (e) { if (e && LF_NO.has(e.lf)) throw e; out[k] = null; } await sleep(150); } })); return out; }
 /* ---------- calcul ---------- */
 function sgKnown() {
   const A = new Set(), L = new Map();
@@ -12417,20 +12458,29 @@ function sgKnown() {
 }
 const sgAlbKnown = (K, artist, title) => { const s = K.L.get(normT(artist)); if (!s) return false; const t = normT(title).replace(/\s*(deluxe|edition|remaster(ed)?|version|expanded).*$/, ''); for (const x of s) if (x === t || (t.length > 4 && (x.startsWith(t) || t.startsWith(x)))) return true; return false; };
 async function sgBuild() {
-  const K = sgKnown(), key = lfKey(), seeds = T.ordAff.slice(0, key ? 25 : 14), wsum = seeds.reduce((s, a) => s + T.aAff[a], 0) || 1;
-  const w = a => T.aAff[a] / wsum, nm = a => D.artists[a];
-  const cand = new Map(), tagW = new Map();
+  const K = sgKnown(), nm = a => D.artists[a], cand = new Map(), tagW = new Map(); let key = lfKey(), seeds = [], w = () => 0;
+  const from = n => { seeds = T.ordAff.slice(0, n); const sum = seeds.reduce((s, a) => s + T.aAff[a], 0) || 1; w = a => T.aAff[a] / sum; };
   const add = (name, v, via) => { const k = normT(name); if (!k || K.A.has(k)) return; let o = cand.get(k); if (!o) cand.set(k, o = { name, v: 0, via: new Map() }); o.v += v; o.via.set(via, (o.via.get(via) || 0) + v); };
-  SG.prog = 'Je regarde tes artistes…'; renderSugg();
+  SG.prog = 'Je regarde tes artistes…'; renderSugg(); dzKo = 0;
   if (key) {
-    const sims = await sgPool(seeds.slice(0, 15), 3, a => lfSimilar(nm(a)));
-    sims.forEach((L, i) => (L || []).forEach(([n, m]) => add(n, m * w(seeds[i]), nm(seeds[i]))));
-    SG.prog = 'Je cherche tes micro-genres…'; renderSugg();
-    const tags = await sgPool(seeds, 3, a => lfTags(nm(a)));
-    tags.forEach((L, i) => (L || []).forEach(([t, c]) => { if (SG_STOP.has(t) || /^\d{2,4}s?$/.test(t) || t.length > 28) return; tagW.set(t, (tagW.get(t) || 0) + c / 100 * w(seeds[i])); }));
-  } else {
+    from(25);
+    try {
+      const sims = await sgPool(seeds.slice(0, 15), 3, a => lfSimilar(nm(a)));
+      sims.forEach((L, i) => (L || []).forEach(([n, m]) => add(n, m * w(seeds[i]), nm(seeds[i]))));
+      if (cand.size) {
+        SG.prog = 'Je cherche tes micro-genres…'; renderSugg();
+        const tags = await sgPool(seeds, 3, a => lfTags(nm(a)));
+        tags.forEach((L, i) => (L || []).forEach(([t, c]) => { if (SG_STOP.has(t) || /^\d{2,4}s?$/.test(t) || t.length > 28) return; tagW.set(t, (tagW.get(t) || 0) + c / 100 * w(seeds[i])); }));
+      }
+    } catch (e) { if (!e || !LF_NO.has(e.lf)) throw e; lfRefused(e.lf); cand.clear(); tagW.clear(); }
+    /* Last.fm refuse ou ne donne rien : Deezer prend le relais, sans rien demander à personne */
+    if (!cand.size) key = '';
+  }
+  if (!key) {
+    from(14);
     const ids = await sgPool(seeds, 3, a => dzId(nm(a)));
     const rel = await sgPool(ids, 3, id => (id ? dzRelated(id) : []));
+    if (seeds.length && rel.every((L, i) => ids[i] === null || L === null)) throw new Error('deezer');
     rel.forEach((L, i) => (L || []).forEach((n, j) => add(n, (1 - j / 26) * w(seeds[i]), nm(seeds[i]))));
   }
   const top = [...cand.values()].sort((a, b) => b.v - a.v).slice(0, 12);
@@ -12439,7 +12489,7 @@ async function sgBuild() {
   const artists = top.map((c, i) => ({ name: c.name, via: [...c.via].sort((x, y) => y[1] - x[1]).slice(0, 2).map(x => x[0]), tr: tops[i] }));
   SG.prog = 'Je fouille les albums que tu as ratés…'; renderSugg();
   const aSeeds = seeds.slice(0, 10);
-  const albs = await sgPool(aSeeds, 3, async a => { if (key) return lfAlbums(nm(a)); const id = await dzId(nm(a)); return id ? (await dzAlbums(id)).sort((x, y) => y.pc - x.pc) : []; });
+  const albs = await sgPool(aSeeds, 3, async a => { if (key) { const L = await lfAlbums(nm(a)).catch(e => { if (e && LF_NO.has(e.lf)) throw e; }); if (L && L.length) return L; } const id = await dzId(nm(a)); return id ? (await dzAlbums(id)).sort((x, y) => y.pc - x.pc) : []; });
   const missed = [];
   albs.forEach((L, i) => { const a = aSeeds[i]; const x = (L || []).find(al => al.img && !sgAlbKnown(K, nm(a), al.t) && !/greatest hits|best of|live at|anniversary/i.test(al.t)); if (x) missed.push({ t: x.t, ar: nm(a), rank: T.ordAff.indexOf(a) + 1, img: x.img }); });
   const tagsArr = [...tagW].sort((a, b) => b[1] - a[1]).slice(0, 14), tmax = tagsArr.length ? tagsArr[0][1] : 1;
@@ -12481,7 +12531,8 @@ function sgAlbumCard(x, why) {
   const [svc, url] = sgSvcLink(x.ar + ' ' + x.t);
   return `<a class="sgcard sgalb" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(x.t + ' de ' + x.ar + ', écouter sur ' + svc)}"><div class="sgimg"><span class="cv"><img src="${esc(x.img)}" alt="" loading="lazy"></span></div><b>${esc(x.t)}</b><small>${esc(why(x))}</small></a>`;
 }
-const SG_LF_HELP = `<details class="how2 sglf"><summary>Pour des micro-genres plus précis</summary><p>Les suggestions marchent déjà avec Deezer. Avec une clé Last.fm gratuite, Sillon ajoute tes micro-genres (comme « cloud rap » ou « shoegaze ») et des artistes similaires plus fins. C'est à faire une fois, par la personne qui a mis le site en ligne :</p><ol><li>Crée un compte sur last.fm si tu n'en as pas.</li><li>Va sur <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">last.fm/api/account/create</a>, donne un nom (Sillon) et une description, puis valide.</li><li>Copie la valeur « API key » (pas le « Shared secret »).</li><li>Dans config.js sur GitHub, ajoute la ligne <code>lastfmKey: 'ta-cle',</code> juste sous <code>spotifyClientId</code>.</li></ol></details>`;
+/* pourquoi il n'y a plus de micro-genres, dit simplement, seulement si la clé de config.js est refusée */
+function sgLfNote() { const c = lfNo(); return c ? `<p class="small sglf">${c === 33 ? 'Tes micro-genres venaient de Last.fm, qui réserve ses données aux comptes Pro depuis le 1er décembre 2026.' : 'Last.fm refuse la clé écrite dans config.js, donc pas de micro-genres.'} Tout le reste vient maintenant de Deezer.</p>` : ''; }
 function renderSugg() {
   const b = $('#sgBody'); if (!b) return;
   $('#sgLead').textContent = 'Des artistes et des albums que tu n\'as jamais écoutés, choisis d\'après ce que tu écoutes vraiment.';
@@ -12501,7 +12552,7 @@ function renderSugg() {
   ${d.missed.length ? `<section class="blk"><div class="bh"><div><h2>Les albums que tu as ratés</h2><p class="sub">Des albums de tes artistes préférés que tu n'as jamais lancés</p></div></div>
     <div class="sggrid">${d.missed.map(x => sgAlbumCard(x, y => `${y.ar}, ton n°${NS}${y.rank}`)).join('')}</div></section>` : ''}
   <div class="sgfoot"><p class="small">Sources : ${d.lf ? 'Last.fm et ' : ''}Deezer. Les extraits durent 30 secondes.</p><button class="btn" data-sg="refresh">Actualiser</button></div>
-  ${d.lf ? '' : SG_LF_HELP}`;
+  ${d.lf ? '' : sgLfNote()}`;
   if (SG.play) sgPlayState(SG.play);
   if (SG.autoPl && !SG.busy) { SG.autoPl = false; sgPlaylist(); }
 }
@@ -12509,14 +12560,14 @@ async function sgRun() {
   if (SG.busy) return;
   SG.busy = true; SG.err = ''; SG.prog = ''; dzFg++;
   try { SG.data = await sgBuild(); }
-  catch (e) { console.warn('suggestions', e); SG.err = e && e.lf === 10 ? 'La clé Last.fm de config.js n\'est pas bonne : vérifie que tu as copié « API key », pas « Shared secret ».' : e && e.lf === 29 ? 'Last.fm demande de ralentir. Réessaie dans une minute.' : 'Les suggestions ne répondent pas : vérifie ta connexion internet, puis réessaie.'; }
+  catch (e) { console.warn('suggestions', e); SG.err = navigator.onLine === false ? 'Tu es hors ligne : les suggestions reviennent dès que tu retrouves internet.' : 'Deezer ne répond pas pour l\'instant, et les suggestions viennent de là. Réessaie dans une minute ; si ça continue, regarde si un bloqueur de pub ne coupe pas deezer.com.'; }
   finally { SG.busy = false; dzFg--; if (S.view === 'suggestions') renderSugg(); }
 }
 async function sgAct(a, el) {
   if (a === 'import') return openData();
   if (a === 'retry') { SG.err = ''; SG.ver = -1; return renderSugg(); }
   if (a === 'playlist') return sgPlaylist();
-  if (a === 'refresh') { const m = SGC.load(); for (const k of Object.keys(m)) if (!k.startsWith('dz:id:')) delete m[k]; SGC.dirty = true; SGC.save(); SG.tags = {}; SG.ver = -1; SG.data = null; return renderSugg(); }
+  if (a === 'refresh') { try { localStorage.removeItem('sillon-lf-non'); } catch (e) {} const m = SGC.load(); for (const k of Object.keys(m)) if (!k.startsWith('dz:id:')) delete m[k]; SGC.dirty = true; SGC.save(); SG.tags = {}; SG.ver = -1; SG.data = null; return renderSugg(); }
 }
 function wireSugg() {
   const B = $('#sgBody'); if (!B) return;
@@ -12525,7 +12576,7 @@ function wireSugg() {
     const t = e.target.closest('[data-tag]');
     if (t) {
       const tag = t.dataset.tag; SG.tag = SG.tag === tag ? null : tag; renderSugg();
-      if (SG.tag && !SG.tags[tag]) { try { SG.tags[tag] = await sgTag(tag); } catch (er) { SG.tags[tag] = { err: 'Ce genre ne répond pas pour l\'instant.' }; } if (S.view === 'suggestions') renderSugg(); }
+      if (SG.tag && !SG.tags[tag]) { try { SG.tags[tag] = await sgTag(tag); } catch (er) { if (er && LF_NO.has(er.lf)) lfRefused(er.lf); SG.tags[tag] = { err: 'Ce genre ne répond pas pour l\'instant.' }; } if (S.view === 'suggestions') renderSugg(); }
       return;
     }
     const b = e.target.closest('[data-sg]'); if (b) sgAct(b.dataset.sg, b);
@@ -13496,9 +13547,9 @@ else if(k<2.5){vec3 T=refract(-V,N,.80);c=env(R,.02)*(.24+.9*fr)+env(T,.35)*mix(
 else if(k<3.5){float r=length(vO.xz);vec3 t=normalize((uM*vec4(-vO.z,0.,vO.x,0.)).xyz+1e-5);vec3 h1=normalize(L1+V),h2=normalize(L2+V);float s1=pow(max(0.,1.-pow(dot(t,h1),2.)),130.),s2=pow(max(0.,1.-pow(dot(t,h2),2.)),170.);
 float gr=.78+.22*sin(r*230.),tr=smoothstep(.006,.0,abs(fract(r*5.+.12)-.5)*.2);
 vec3 b=vec3(.007,.007,.011)+env(R,.4)*(.022+.42*fr)+(vec3(.95,.97,1.1)*s1*.66+vec3(.7,.72,1.)*s2*.46)*gr*step(.36,r)*(1.-.7*tr)+film(r*2.2+dot(t,V)*.7)*s1*.13*gr;
-if(r<.345&&abs(vK.y)>.5){vec2 q=vec2(vO.x,-vO.z*sign(vK.y))/.69+.5;vec3 l=uX.w>0.?pow(texture2D(uS,uX.xy+q*uX.z).rgb,vec3(2.2)):mix(uA,uB,q.y);b=l*(.34+.62*max(dot(N,L1),0.)+.25*max(dot(N,L2),0.))+env(R,.3)*(.03+.3*fr);b*=smoothstep(.030,.036,r);}
+if(r<.345&&abs(vK.y)>.5){vec2 q=vec2(vO.x,vO.z*sign(vK.y))/.69+.5;vec3 l=uX.w>0.?pow(texture2D(uS,uX.xy+q*uX.z).rgb,vec3(2.2)):mix(uA,uB,q.y);b=l*(.34+.62*max(dot(N,L1),0.)+.25*max(dot(N,L2),0.))+env(R,.3)*(.03+.3*fr);b*=smoothstep(.030,.036,r);}
 c=b;}
-else if(k<4.5){if(abs(vK.z)>.9){vec3 l=uX.w>0.?pow(texture2D(uS,uX.xy+(vU*.96+.02)*uX.z).rgb,vec3(2.2)):mix(uA,uB,vU.y);c=l*(.36+.62*max(dot(N,L1),0.)+.34*max(dot(N,L2),0.))*(vK.z>0.?1.:.42)+env(R,.12)*(.05+.55*fr);}else c=satin(mix(uA,vec3(1.),.35),N,V,R,fr);}
+else if(k<4.5){if(abs(vK.z)>.9){vec3 l=uX.w>0.?pow(texture2D(uS,uX.xy+(vec2(vK.z>0.?vU.x:1.-vU.x,vU.y)*.96+.02)*uX.z).rgb,vec3(2.2)):mix(uA,uB,vU.y);c=l*(.36+.62*max(dot(N,L1),0.)+.34*max(dot(N,L2),0.))*(vK.z>0.?1.:.42)+env(R,.12)*(.05+.55*fr);}else c=satin(mix(uA,vec3(1.),.35),N,V,R,fr);}
 else if(k<5.5){vec3 q=abs(vK);float n;vec2 p;if(q.x>q.y&&q.x>q.z){p=vO.yz;n=vK.x>0.?1.:6.;}else if(q.y>q.z){p=vO.xz;n=vK.y>0.?2.:5.;}else{p=vO.xy;n=vK.z>0.?3.:4.;}float s=face(p,n);c=satin(mix(uA,uB,s),N,V,R,fr*(1.-s));}
 else if(k<7.5){float s=smoothstep(.0,.012,abs(fract(vU.x*4.+.125)-.25)-.125);c=satin(mix(uA,uB,s),N,V,R,fr);}
 else{float r=length(vO.xz),q=.5+.5*sin(r*21.)*sin(r*57.+1.);c=satin(mix(uA,uB,smoothstep(1.28,1.96,r))*(.55+.75*q),N,V,R,fr)+film(r*1.4)*.05;c*=1.-.8*(1.-smoothstep(.0,.02,abs(r-1.66)));}
@@ -13650,14 +13701,41 @@ function d3Resize() {
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   D3.W = w; D3.H = h; return true;
 }
+/* où se pose l'objet quand rien ne gêne : à droite du titre ; sur téléphone, au-dessus du titre, à 116 px du haut (la feuille de style
+   lui garde la place) ; page artiste : à côté de la pochette. un : la taille d'un pixel dans la scène */
+function d3Place(W, H, st) {
+  const ar = D3.view === 'artiste', wide = W > 640, half = 10 * Math.tan(14 * Math.PI / 180), hw = half * W / H, un = 2 * half / H;
+  return { wide, un, cx: st ? .3 * W * un : hw * (wide ? (ar ? .64 : .56) : ar ? .58 : .3), cy: st ? (D3.view === 'classements' ? .388 : .352) * H * un : wide ? .02 : ar ? .62 : half - 116 * un, sc: st ? .083 * W * un : wide ? Math.min(1.12, hw / 6.4) : ar ? Math.min(.92, hw / 4.4) : 40 * un };
+}
+/* la place prise par l'objet principal de chaque page : [centre x, centre y, demi-largeur, demi-hauteur], en tailles d'objet */
+const D3_BOX = { stats: [.06, -.06, 1.92, 1.76], artiste: [.06, -.06, 1.92, 1.76], apropos: [.06, -.06, 1.92, 1.76], profil: [.19, .02, 1.92, 1.57], recaps: [.46, -.27, 2.9, 1.29], classements: [.23, -.06, 2.92, 1.87], predictions: [.12, -.25, 1.47, 1.57], suggestions: [.69, -.35, 3.53, 1.9], jeux: [.73, -.2, 3.17, 1.78], groupe: [.51, -.63, 3.38, 1.58], guide: [.08, -.04, 1.7, 1.51], toi: [.38, -.1, 2.69, 2.08] };
+/* la scène prend la place que le texte lui laisse : on mesure chaque ligne du bandeau, puis on pousse l'objet vers le bord (ou on le
+   réduit un peu) jusqu'à ce qu'il n'en touche plus aucune ; pareil, une par une, pour les petites formes autour */
+function d3Fit() {
+  const cv = D3.cv, box = cv && cv.parentElement && $('.htx', cv.parentElement); D3.fit = { x: 0, y: 0, f: 1 }; for (const o of D3.objs) { o.d = null; o.off = false; }
+  if (!box || D3.sto || !d3Resize() || D3.W <= 640) return;
+  const { W, H } = D3, q0 = cv.getBoundingClientRect(), T = [], walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), rg = document.createRange();
+  for (let n; (n = walk.nextNode());) if (n.data.trim()) { rg.selectNodeContents(n); for (const q of rg.getClientRects()) if (q.width > 2) T.push([q.left - q0.left - 14, q.top - q0.top - 6, q.right - q0.left + 14, q.bottom - q0.top + 6]); }
+  const hit = (x, y, rx, ry) => T.some(([a, b, c, d]) => { const u = (Math.max(a, Math.min(x, c)) - x) / rx, v = (Math.max(b, Math.min(y, d)) - y) / ry; return u * u + v * v < 1; });
+  const P = d3Place(W, H), k = P.sc / P.un, X = W / 2 + P.cx / P.un, Y = H / 2 - P.cy / P.un, [ox, oy, rx, ry] = D3_BOX[D3.view] || D3_BOX.toi; let B = null;
+  for (let f = 1; f > .42; f -= .05) for (let dx = 0; ; dx += 8) {
+    const x = X + dx + ox * k * f, out = Math.max(0, x + rx * k * f - W); if (out > rx * k * f * .7) break;
+    for (let dy = 0; dy <= H * .5; dy += 8) { const y = Y - dy - oy * k * f, up = Math.max(0, ry * k * f - y), c = (1 - f) * 300 + dx * .5 + out * .8 + dy * .8 + up * 1.4; if (B && c >= B.c) continue; if (!hit(x, y, rx * k * f, ry * k * f)) B = { c, x: dx, y: dy, f }; }
+  }
+  /* pas de place du tout (un nom d'artiste interminable) : le texte d'abord, l'objet s'efface */
+  if (B) D3.fit = { x: B.x * P.un, y: B.y * P.un, f: B.f }; else { B = { x: 0, y: 0, f: 1 }; for (const o of D3.objs) if (!o.free) o.off = true; }
+  for (const o of D3.objs) if (o.free) {
+    const z = 10 / (10 - o.p[2] * P.sc * B.f), m = k * B.f * z, r = o.s * m * (o.g === 'ring' ? 1.25 : 1) + 8, x = X + B.x + o.p[0] * m, y = Y - B.y - o.p[1] * m; if (!hit(x, y, r, r)) continue;
+    let b = null; for (let dx = -40; dx <= 200; dx += 8) for (let dy = -120; dy <= 120; dy += 8) { const c = Math.abs(dx) + Math.abs(dy); if (b && c >= b.c || y + dy > H + r * .3) continue; if (!hit(x + dx, y + dy, r, r)) b = { c, dx, dy }; }
+    if (b) o.d = [b.dx / m, -b.dy / m]; else o.off = true;
+  }
+}
 /* s : une image à part (d3Shot) ; sinon, la scène de la page ou de l'écran de story */
 function d3Draw(s) {
   const gl = D3.gl; if (!gl || (!s && (!D3.cv.isConnected || !d3Resize()))) return;
-  const { W, H, objs } = s || D3, u = D3.u, t = s ? s.t : D3.t, mx = s ? 0 : D3.px, my = s ? 0 : D3.py, asp = W / H, wide = W > 640, dist = 10, f = 1 / Math.tan(14 * Math.PI / 180), half = dist / f;
-  /* l'objet se pose à droite du titre ; la caméra bouge un peu avec la souris */
-  /* sur téléphone : au-dessus du titre, à 116 px du haut (la feuille de style lui garde la place) ; page artiste : à côté de la pochette */
-  const ar = D3.view === 'artiste', un = 2 * half / H, st = !s && D3.sto;
-  const cx = st ? (.3 * W) * un : half * asp * (wide ? (ar ? .64 : .56) : ar ? .58 : .3), cy = st ? (D3.view === 'classements' ? .388 : .352) * H * un : wide ? .02 : ar ? .62 : half - 116 * un, sc = st ? .083 * W * un : wide ? Math.min(1.12, half * asp / 6.4) : ar ? Math.min(.92, half * asp / 4.4) : 40 * un;
+  const { W, H, objs } = s || D3, u = D3.u, t = s ? s.t : D3.t, mx = s ? 0 : D3.px, my = s ? 0 : D3.py, asp = W / H, dist = 10, f = 1 / Math.tan(14 * Math.PI / 180);
+  const st = !s && D3.sto, P0 = d3Place(W, H, st), un = P0.un, F = s || st ? null : D3.at, cx = P0.cx + (F ? F.x : 0), cy = P0.cy + (F ? F.y : 0), sc = P0.sc * (F ? F.f : 1);
+  /* la caméra bouge un peu avec la souris */
   const grow = s || REDUCED() ? 1 : 1 - Math.pow(1 - Math.min(1, D3.in / .9), 3);
   const ex = mx * .9, ey = my * .55, cam = [ex, ey, dist];
   const P = new Float32Array([f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, -(40 + 1) / 39, -1, 0, 0, -2 * 40 / 39, 0]), VP = d3Mul(P, d3Mul(d3Rot(ey / dist, -ex / dist, 0), d3Move(-ex, -ey, -dist)));
@@ -13668,11 +13746,12 @@ function d3Draw(s) {
   const root = d3Mul(d3Move(cx, cy, 0), d3Mul(turn(D3.rx + tilt + my * -.16, D3.ry + mx * .28), d3Size(sc * (.72 + .28 * grow))));
   const far = d3Mul(d3Move(cx, cy, 0), d3Mul(turn(D3.rx * .3 + my * -.1, D3.ry * .35 + mx * .2), d3Size(sc * (1.5 - .5 * grow))));
   for (const o of objs) {
+    if (o.off || o.of && o.of.off) continue;
     const m = d3Mesh(o.g); let M;
     if (o.at) M = d3Mul(d3Move((o.at[0] - .5) * W * un, (.5 - o.at[1]) * H * un + Math.sin(t * .9 + o.ph) * o.f * (s ? 0 : 1), 0), d3Mul(d3Rot(o.r[0] + o.v[0] * t, o.r[1] + o.v[1] * t, o.r[2]), d3Size(o.at[2] * W * un * (.6 + .4 * grow))));
     else if (o.of) { const q = o.of.M; if (!q) continue; const s = o.of.s * sc * (o.of.g === 'pill' ? 1.5 : 1.25); M = d3Mul(d3Move(q[12] + .5 * sc, q[13] - .55 * sc, -2.4 * sc), d3Size(s * 1.5)); }
     else {
-      let [x, y, z] = o.p, ry = o.r[1] + o.v[1] * t;
+      let [x, y, z] = o.p, ry = o.r[1] + o.v[1] * t; if (o.e) { x += o.e[0]; y += o.e[1]; }
       if (o.orb) { const a = o.orb[0] + (o.tw || .26) * t, r = o.orb[1]; let X = Math.sin(a) * r, Z = Math.cos(a) * r, Y = 0; if (o.tilt) { const [tx, tz] = o.tilt; Y = -Z * Math.sin(tx); Z *= Math.cos(tx); const X2 = X * Math.cos(tz) - Y * Math.sin(tz); Y = X * Math.sin(tz) + Y * Math.cos(tz); X = X2; } x += X; y += Y; z += Z; if (o.g === 'card') ry += a; }
       if (o.f) y += Math.sin(t * .9 + o.ph) * o.f;
       const R = o.spin ? d3Mul(d3Rot(o.r[0], 0, o.r[2]), d3Rot(0, ry, 0)) : d3Rot(o.r[0] + o.v[0] * t, ry, o.r[2] + o.v[2] * t);
@@ -13687,20 +13766,25 @@ function d3Draw(s) {
   }
   gl.depthMask(true);
 }
+/* le passage d'une place à l'autre se fait en douceur (e : la part du chemin faite d'un coup) */
+function d3Ease(e) {
+  const F = D3.fit || (D3.fit = { x: 0, y: 0, f: 1 }), A = D3.at || (D3.at = { x: F.x, y: F.y, f: F.f }); A.x += (F.x - A.x) * e; A.y += (F.y - A.y) * e; A.f += (F.f - A.f) * e;
+  for (const o of D3.objs) if (o.d || o.e) { const d = o.d || [0, 0], q = o.e || (o.e = d.slice()); q[0] += (d[0] - q[0]) * e; q[1] += (d[1] - q[1]) * e; }
+}
 const d3Live = () => S.skin === 'abstrait' && D3.gl && D3.cv.isConnected && D3.seen && !document.hidden && !D3.frozen && (STO ? !!D3.sto && D3.cv.parentElement.classList.contains('on') : !D3.sto);
 function d3Loop(now) {
   D3.raf = 0; if (!d3Live()) return;
   const raw = (now - D3.last) / 1000, dt = Math.min(.05, Math.max(0, raw)); D3.last = now;
-  if (REDUCED()) { D3.in = 9; d3Draw(); return; }
+  if (REDUCED()) { D3.in = 9; d3Ease(1); d3Draw(); return; }
   D3.raf = requestAnimationFrame(d3Loop);
-  D3.t += dt; D3.in += dt; D3.px += (D3.mx - D3.px) * Math.min(1, dt * 5); D3.py += (D3.my - D3.py) * Math.min(1, dt * 5);
+  D3.t += dt; D3.in += dt; d3Ease(D3.in < .15 ? 1 : Math.min(1, dt * 5)); D3.px += (D3.mx - D3.px) * Math.min(1, dt * 5); D3.py += (D3.my - D3.py) * Math.min(1, dt * 5);
   if (!D3.drag) { D3.ry += D3.vy; D3.rx += D3.vx; D3.vy *= Math.exp(-dt * 2.6); D3.vx *= Math.exp(-dt * 4); D3.rx *= Math.exp(-dt * .8); }
   d3Draw();
   /* si l'appareil peine (moins de 25 images par seconde), on baisse la finesse, puis on se contente d'une image fixe ;
      pendant que la page se remplit encore, ça ne compte pas */
   if (raw > .001 && raw < .5 && !LZ.q.length) { D3.slow += raw > .040 ? 1 : -1; D3.slow = Math.max(-30, D3.slow); if (D3.slow > 24) { D3.slow = -30; if (D3.q > .55) D3.q *= .75; else { D3.frozen = true; cancelAnimationFrame(D3.raf); D3.raf = 0; } } }
 }
-function d3Kick(once) { if (!D3.gl) return; if (once && !d3Live()) { if (D3.cv.isConnected && S.skin === 'abstrait') { D3.in = 9; d3Draw(); } return; } if (!D3.raf && d3Live()) { D3.last = performance.now(); D3.raf = requestAnimationFrame(d3Loop); } }
+function d3Kick(once) { if (!D3.gl) return; if (once && !d3Live()) { if (D3.cv.isConnected && S.skin === 'abstrait') { D3.in = 9; d3Ease(1); d3Draw(); } return; } if (!D3.raf && d3Live()) { D3.last = performance.now(); D3.raf = requestAnimationFrame(d3Loop); } }
 function d3Stop(lost) {
   cancelAnimationFrame(D3.raf); D3.raf = 0; if (D3.io) D3.io.disconnect(); if (D3.cv) D3.cv.remove(); document.body.classList.remove('has3d');
   if (D3.gl && !lost) { const x = D3.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
@@ -13719,7 +13803,7 @@ function d3Sync() {
   D3.h = sl ? Math.round(190 + (+sl.style.getPropertyValue('--h') || 0) * .44) : +(($('#main').style.getPropertyValue('--hh') || '262').trim()) || 262;
   if (D3.cv.parentElement !== host) { if (sl) host.insertBefore(D3.cv, $('.sin', host)); else host.prepend(D3.cv); if (D3.io) { D3.io.disconnect(); D3.io.observe(D3.cv); } D3.seen = true; }
   const key = (sl ? 'sto' + sl.dataset.i + ':' : '') + v + '|' + D3.h; if (key !== D3.key) { const nw = D3.key.split('|')[0] !== key.split('|')[0]; D3.key = key; D3.view = v; D3.objs = d3Objs(v, D3.h, !!sl); if (nw) { D3.in = 0; D3.ry = -.9; D3.vy = .032; D3.rx = 0; D3.vx = 0; D3.frozen = false; } }
-  d3Covers(v).catch(e => console.warn(e));
+  d3Fit(); d3Covers(v).catch(e => console.warn(e));
   d3Kick(); if (!D3.raf) d3Kick(true);
 }
 /* une photo de la 3D pour les images à partager : dessinée d'un coup à la bonne taille, puis recopiée. Renvoie false sans WebGL. */
@@ -13733,7 +13817,9 @@ function d3Shot(g, W, H, h, list) {
 function d3Ask() { if (S.skin !== 'abstrait' && !D3.gl) return; if (!D3.ask) D3.ask = setTimeout(d3Sync, 40); }
 function wire3d() {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) d3Ask(); });
-  window.addEventListener('resize', () => d3Kick(true));
+  window.addEventListener('resize', () => { if (D3.gl) { d3Fit(); d3Kick(true); } });
+  /* les polices du thème arrivent après coup et changent la longueur des lignes */
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { if (D3.gl) d3Ask(); });
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   let T = null, ev = null, rq = 0;
   const flat = () => { if (T) { T.classList.remove('t3'); T.style.removeProperty('--tx'); T.style.removeProperty('--ty'); T = null; } };
