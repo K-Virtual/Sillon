@@ -29,7 +29,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-ui);overflow-x:clip;-webkit-font-smoothing:antialiased}
 body{--f-ui:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--f-head:var(--f-ui);--f-num:var(--f-ui);--numw:800}
 body[data-skin=nuit]{color-scheme:dark;--bg:#000;--panel:#121212;--card:#181818;--card2:#202020;--elev:#242424;--hover:rgba(255,255,255,.07);--chip:rgba(255,255,255,.08);--chip2:rgba(255,255,255,.15);--ink:#fff;--muted:#b3b3b3;--dim:#8d8d8d;--line:rgba(255,255,255,.1);--acc:#1ed760;--acc2:#3be477;--acc-ink:#000;--bar:#3f6f50;--hS:44%;--hL:32%;--hL2:17%;--tL:22%;--q0:#1f1f1f;--shadow:0 8px 24px rgba(0,0,0,.5)}
-body{--q1:color-mix(in oklab,var(--acc) 22%,var(--q0));--q2:color-mix(in oklab,var(--acc) 42%,var(--q0));--q3:color-mix(in oklab,var(--acc) 62%,var(--q0));--q4:color-mix(in oklab,var(--acc) 82%,var(--q0));--q5:var(--acc);--ghost:color-mix(in srgb,var(--ink) 40%,transparent)}
+body{--soft:color-mix(in oklab,var(--ink) 82%,transparent);--q1:color-mix(in oklab,var(--acc) 22%,var(--q0));--q2:color-mix(in oklab,var(--acc) 42%,var(--q0));--q3:color-mix(in oklab,var(--acc) 62%,var(--q0));--q4:color-mix(in oklab,var(--acc) 82%,var(--q0));--q5:var(--acc);--ghost:color-mix(in srgb,var(--ink) 40%,transparent)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
@@ -227,9 +227,10 @@ body[data-tone=light] .ib{background:rgba(255,255,255,.8);color:#121212}
 .tile>b{font-weight:700;font-size:15px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tile>small{color:var(--muted);font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tile .rk{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;font-weight:700}
-.up{color:var(--acc-t,var(--acc))}.dn{color:#ff8a7a}
-body[data-tone=light] .dn{color:#c0392b}
-body[data-tone=light] .kpi .d b.dn{color:#c0392b}
+/* hausse et baisse : deux couleurs par thème (réglées en haut de chaque fichier de src/themes/), assez foncées ou assez claires pour se lire sur les cartes du thème */
+body{--up:var(--acc-t,var(--acc));--dn:#ff8a7a}
+body[data-tone=light]{--dn:#b3261a}
+.up{color:var(--up)}.dn{color:var(--dn)}
 
 /* tracklist */
 .tl{list-style:none;margin:0 -12px;padding:0}
@@ -255,8 +256,8 @@ body[data-tone=light] .kpi .d b.dn{color:#c0392b}
 .kpi .v{font:var(--numw) clamp(22px,2.3vw,30px)/1.15 var(--f-num);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .kpi .d{font-size:12px;color:var(--muted)}
 .kpi .d b{color:var(--ink)}
-.kpi .d b.up{color:var(--acc-t,var(--acc))}
-.kpi .d b.dn{color:#ff8a7a}
+.kpi .d b.up{color:var(--up)}
+.kpi .d b.dn{color:var(--dn)}
 .live{margin-top:-24px;font-size:14px}
 .live summary{cursor:pointer;color:var(--muted)}
 .live table{width:100%;border-collapse:collapse;margin-top:8px}
@@ -530,7 +531,7 @@ a.sgcard:hover{background:var(--hover)}
 .lkjoin .grf{flex:1 1 180px}
 .lkjoin .field{text-transform:uppercase;letter-spacing:.06em}
 .lkok{margin:8px 0 4px}
-.lkerr{margin:10px 0 0;color:#ff8a7a;font-size:14px}
+.lkerr{margin:10px 0 0;color:var(--dn);font-size:14px}
 .acbox{display:flex;flex-direction:column}
 .acrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 0;border-top:1px solid var(--line)}
 .acrow:first-child{padding-top:0;border-top:0}
@@ -623,6 +624,22 @@ a.sgcard:hover{background:var(--hover)}
   .grtwin .cv{width:60px}
 }
 .gfaq p{margin:8px 0 0;color:var(--muted);max-width:70ch}
+/* écoutes en continu : la fiche du robot (étapes qui se cochent, état, ce qui coince) */
+.gpick a.gprb{grid-column:1/-1}
+.gsteps>li.ok::before{content:"✓"}
+.gsteps>li.ok{background:color-mix(in srgb,var(--up) 12%,var(--card))}
+.gsteps .gact{margin-top:12px}
+.gsteps .gact a.btn{text-decoration:none}
+.gstat p>b:first-child{display:block;font-weight:800}
+.gstat .gact{margin-top:0}
+/* l'état du robot : la couleur des hausses quand ça marche, celle des baisses quand il y a un souci (l'accent est rouge ou rose dans certains thèmes) */
+.gstat.rbok{background:color-mix(in srgb,var(--up) 14%,var(--card))}
+.gstat.rbko{box-shadow:inset 0 0 0 2px var(--dn);background:color-mix(in srgb,var(--dn) 11%,var(--card))}
+.rbmsg{font-weight:600;color:var(--ink)}
+.rbmsg a{color:inherit}
+.gsec>p.rbint{margin:0 0 14px;color:var(--muted)}
+.gsec>p.rbint:last-child{margin:18px 0 0}
+.rbint .btn,.gsteps .btn,.gstat .btn{max-width:100%;white-space:normal}
 
 /* l'icône de Sillon */
 .icocard{display:flex;flex-direction:column;gap:4px}
@@ -744,7 +761,7 @@ body[data-tone=light]{--k1:#2a78d6;--k2:#eb6834;--k3:#1baf7a;--k4:#eda100;--k5:#
 
 
 /* prédictions */
-.kpis.pd .kpi .v{font-size:clamp(24px,2.6vw,34px)}
+.kpis.pd .kpi .v{font-size:min(clamp(24px,2.6vw,34px),23cqi)}
 .kpis.pd .kpi .rg{font-size:12px;color:var(--muted)}
 .odds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .odds li>*{display:grid;grid-template-columns:40px minmax(0,1fr) 64px;gap:12px;align-items:center;width:100%;padding:6px 8px;border:0;border-radius:6px;background:none;text-align:left}
@@ -845,18 +862,18 @@ button.opt:hover:not(:disabled){border-color:var(--chip2)}
 .rcper small{font-size:12px;font-weight:700;opacity:.8}
 .rcper b{font:900 22px/1.15 var(--f-head);letter-spacing:-.02em}
 .rcper span{font-size:14px;opacity:.9}
-.idc{--c1:hsl(var(--hh) 70% 42%);--c2:hsl(calc(var(--hh) + 50) 75% 20%);display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;padding:28px;border-radius:14px;color:var(--idi,#fff);background:var(--idb,radial-gradient(120% 80% at 100% 0%,hsl(calc(var(--hh) - 30) 85% 60% / .5),transparent 60%),linear-gradient(150deg,var(--c1),var(--c2)));box-shadow:var(--idsh,0 20px 50px rgba(0,0,0,.45))}
+.idc{--c1:var(--hd,hsl(var(--hh) 70% 30%));--c2:hsl(calc(var(--hh) + 50) 75% 20%);display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;padding:28px;border-radius:14px;color:var(--idi,#fff);background:var(--idb,radial-gradient(120% 80% at 100% 0%,hsl(calc(var(--hh) - 30) 85% 44% / .46),transparent 60%),linear-gradient(150deg,var(--c1),var(--c2)));box-shadow:var(--idsh,0 20px 50px rgba(0,0,0,.45))}
 .idc .mos{margin:0}
 .idc .mos::after{display:none}
 .idav .cv{width:100%;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .idt{display:flex;flex-direction:column;gap:12px}
-.idt .rk{font-weight:800;font-size:14px;opacity:.85}
+.idt .rk{font-weight:800;font-size:14px;opacity:.92}
 .idt h2{font:900 clamp(30px,5vw,48px)/1 var(--f-head);letter-spacing:-.04em}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
-.badges span{padding:4px 12px;border-radius:999px;background:var(--idg,rgba(255,255,255,.16));color:var(--idgi,inherit);font-weight:700;font-size:13px}
+.badges span{padding:4px 12px;border-radius:999px;background:var(--idg,rgba(0,0,0,.26));color:var(--idgi,inherit);font-weight:700;font-size:13px}
 .idf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
 .idf div{padding:10px 12px;border-radius:8px;background:var(--ids,rgba(0,0,0,.22))}
-.idf dt{font-size:12px;font-weight:700;opacity:.8}
+.idf dt{font-size:12px;font-weight:700;opacity:.88}
 .idf dd{margin:0;font:800 16px/1.25 var(--f-head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .idtop{display:flex;flex-wrap:wrap;gap:10px}
 .idtop button{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border:0;border-radius:999px;background:var(--ids,rgba(0,0,0,.22));color:inherit;font-size:13px;font-weight:600;max-width:100%}
@@ -872,7 +889,7 @@ button.opt:hover:not(:disabled){border-color:var(--chip2)}
 @media (max-width:1100px){.funs{grid-template-columns:repeat(3,minmax(0,1fr))}.fun:nth-child(n+7){display:none}}
 @media (max-width:720px){.funs{grid-template-columns:1fr}.fun:nth-child(n+6){display:none}.fun{padding:12px 14px}.fun .fn{display:block}.fun .fv{font-size:22px}.fun .fu{display:inline;margin-left:2px}.fun .ft{margin-top:4px}}
 .habs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.kpi .v.sm{font-size:clamp(17px,1.7vw,21px)}
+body[data-skin] .kpi .v.sm{font-size:min(clamp(17px,1.7vw,21px),11.4cqi)} /* un texte, pas un chiffre : « Android (62 %) » doit tenir en entier */
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .slotc{display:flex;flex-direction:column;gap:12px;min-width:0;padding:14px 16px;border-radius:8px;background:var(--card)}
 .slotc .slh{margin:0;font-size:13px;font-weight:700;color:var(--ink)}
@@ -891,7 +908,7 @@ button.opt:hover:not(:disabled){border-color:var(--chip2)}
 .slota:hover b,.slot2 button:hover span:not(.n){text-decoration:underline;text-underline-offset:3px}
 .slotfact{max-width:70ch;margin:14px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
 #prSes .kpi .d{margin-top:4px;font-size:12.5px;line-height:1.45}
-#prSes .kpi .d b{color:var(--ink);font-weight:700}
+#prSes .kpi .d b{font-weight:700}
 #prSes .meters{max-width:640px}
 @media (max-width:1000px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.slotc{padding:12px}.slota{grid-template-columns:40px minmax(0,1fr);gap:10px}.slota .cv{width:40px}.slota .nm b{font-size:15px}}
@@ -908,14 +925,14 @@ button.opt:hover:not(:disabled){border-color:var(--chip2)}
 .lg2 span{display:inline-flex;align-items:center;gap:6px}
 .lg2 i{width:12px;height:12px;border-radius:3px}
 .tags small{color:var(--muted)}
-.sty{--c1:hsl(var(--hh) 55% 30%);--c2:hsl(calc(var(--hh) + 40) 60% 14%);position:relative;padding:28px;border-radius:14px;color:var(--idi,#fff);overflow:hidden;background:var(--idb,repeating-linear-gradient(-55deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px),linear-gradient(160deg,var(--c1),var(--c2)));box-shadow:var(--idsh,0 20px 50px rgba(0,0,0,.45))}
+.sty{--c1:color-mix(in oklab,var(--hd,hsl(var(--hh) 55% 30%)) 74%,#000);--c2:hsl(calc(var(--hh) + 40) 60% 14%);position:relative;padding:28px;border-radius:14px;color:var(--idi,#fff);overflow:hidden;background:var(--idb,repeating-linear-gradient(-55deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px),linear-gradient(160deg,var(--c1),var(--c2)));box-shadow:var(--idsh,0 20px 50px rgba(0,0,0,.45))}
 .sth{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
 .sth .rk{font-weight:800;font-size:14px;opacity:.85}
 .sth h2{font:900 clamp(28px,4.6vw,44px)/1.02 var(--f-head);letter-spacing:-.04em}
 .sth .btn{color:inherit;border-color:currentColor}
 .sls{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px}
 .sl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:6px 14px}
-.sl .w{font-weight:800;font-size:15px;opacity:.6}
+.sl .w{font-weight:800;font-size:15px;opacity:.76}
 .sl .w.r{text-align:right}
 .sl .w.on{opacity:1}
 .sl .trk{position:relative;height:8px;border-radius:4px;background:var(--stk,rgba(255,255,255,.2))}
@@ -1192,7 +1209,7 @@ html.wellock{overflow:hidden}
 .gts.on{stroke:var(--ink);stroke-width:1.5}
 svg text.yr{fill:var(--ink);font-weight:700}
 /* Sillon Wrapped */
-.wrban{display:flex;align-items:center;gap:16px;margin:0 0 -12px;padding:14px 14px 14px 16px;border-radius:12px;color:#fff;background:linear-gradient(120deg,hsl(var(--wh,270) 72% 38%),hsl(calc(var(--wh,270) + 70) 78% 26%))}
+.wrban{display:flex;align-items:center;gap:16px;margin:0 0 -12px;padding:14px 14px 14px 16px;border-radius:12px;color:#fff;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),linear-gradient(120deg,hsl(var(--wh,270) 72% 33%),hsl(calc(var(--wh,270) + 70) 78% 22%))}
 .wrban[hidden]{display:none}
 .wmos{flex:none;display:grid;grid-template-columns:repeat(2,28px);gap:2px;border-radius:6px;overflow:hidden}
 .wmos .cv{width:28px;height:28px;border-radius:0;box-shadow:none}
@@ -1333,7 +1350,7 @@ body[data-tone=light] .arbg.on{opacity:.32}
 .arrel small{color:var(--muted);font-size:12px;font-weight:500}
 .arshare{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:22px 26px;border-radius:10px;background:linear-gradient(115deg,color-mix(in oklab,var(--art) 28%,var(--card)),var(--card) 70%)}
 .arshare b{display:block;font:800 20px/1.25 var(--f-head);letter-spacing:-.01em}
-.arshare .sub{margin-top:4px}
+.arshare .sub{margin-top:4px;color:var(--soft)}
 .arnavs{display:flex;gap:8px;min-width:0}
 .arnav{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:230px;min-height:44px;padding:4px 16px 4px 10px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;transition:background .15s}
 .arnav.nx{padding:4px 10px 4px 16px}
@@ -1351,12 +1368,12 @@ body[data-tone=light] .arbg.on{opacity:.32}
 .aryrs b{font:var(--numw) 26px/1.1 var(--f-num);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .aryrs small{color:var(--muted);font-size:13px}
 .aryrs .mv{margin-top:2px;color:var(--muted);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.aryrs .mv.up{color:var(--acc-t,var(--acc))}.aryrs .mv.dn{color:#ff8a7a}
-body[data-tone=light] .aryrs .mv.dn{color:#c0392b}
+.aryrs .mv.up{color:var(--up)}.aryrs .mv.dn{color:var(--dn)}
+.aryrs li.best :is(.yy,small,.mv){color:inherit}
 .arnow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px;padding:12px 14px;border-radius:10px;background:color-mix(in oklab,var(--art) 13%,var(--card))}
 .arnow p{display:flex;flex-direction:column;margin:0;line-height:1.25}
 .arnow p b{font:800 16px/1.2 var(--f-head)}
-.arnow p small{color:var(--muted);font-size:12px}
+.arnow p small{color:var(--soft);font-size:12px}
 .arnowl{flex:1 1 320px;display:flex;gap:8px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .arnowi{flex:none;display:inline-flex;align-items:center;gap:10px;max-width:250px;padding:4px 16px 4px 4px;border:0;border-radius:999px;background:var(--card2);color:var(--ink);text-align:left;cursor:pointer;transition:background .15s}
 .arnowi:hover{background:var(--chip2)}
@@ -1401,14 +1418,14 @@ button.pal:hover{background:var(--card2)}
 /* ===== récaps : la page, les stories, les images =====
    Les thèmes (src/themes/) règlent d'abord ces variables, puis quelques détails :
    --rr arrondi des cartes, --rb contour, --rs ombre, --rfill fond des cartes « spectacle », --rfi / --rfs leur texte */
-body{--rr:14px;--rb:0 solid transparent;--rs:none;--rfi:#fff;--rfs:rgba(255,255,255,.84);--rin:rgba(0,0,0,.24);--ron:#0b0b0b}
+body{--rr:14px;--rb:0 solid transparent;--rs:none;--rfi:#fff;--rfs:rgba(255,255,255,.91);--rin:rgba(0,0,0,.24);--ron:#0b0b0b}
 
 /* le vinyle, partout où il apparaît : toujours rond */
 .vinyl{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0d0d0d 0 2.2%,var(--lab,var(--acc)) 2.6% 15%,#0d0d0d 15.5% 17%,transparent 17.5%),conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.13) 14%,transparent 20% 58%,rgba(255,255,255,.1) 64%,transparent 70%),repeating-radial-gradient(circle,#151515 0 .9%,#222 .9% 1.6%);box-shadow:0 14px 34px rgba(0,0,0,.35)}
 @keyframes spin{to{transform:rotate(1turn)}}
 
 /* ---------- ton dernier mois ---------- */
-.rcf{--lab:hsl(calc(var(--h) + 160) 85% 62%);position:relative;display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);align-items:center;gap:26px 46px;padding:34px 34px 26px;border:var(--rb);border-radius:var(--rr);box-shadow:var(--rs);background:var(--rfill,radial-gradient(90% 120% at 100% 0,hsl(calc(var(--h) + 45) 80% 58% / .5),transparent 62%),radial-gradient(80% 110% at 0 100%,hsl(calc(var(--h) - 45) 80% 30% / .7),transparent 65%),var(--bg));color:var(--rfi);overflow:hidden;isolation:isolate}
+.rcf{--lab:hsl(calc(var(--h) + 160) 85% 62%);position:relative;display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);align-items:center;gap:26px 46px;padding:34px 34px 26px;border:var(--rb);border-radius:var(--rr);box-shadow:var(--rs);background:var(--rfill,radial-gradient(90% 120% at 100% 0,hsl(calc(var(--h) + 45) 80% 46% / .42),transparent 62%),radial-gradient(80% 110% at 0 100%,hsl(calc(var(--h) - 45) 80% 30% / .7),transparent 65%),var(--bg));color:var(--rfi);overflow:hidden;isolation:isolate}
 .rcfart{position:relative;width:100%;aspect-ratio:1.36}
 .rcfart .vinyl{right:0;top:3%;height:94%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .rcf:hover .rcfart .vinyl{transform:translateX(3%) rotate(40deg)}
@@ -1459,7 +1476,7 @@ body{--rr:14px;--rb:0 solid transparent;--rs:none;--rfi:#fff;--rfs:rgba(255,255,
 .wrwall .cv b{display:none}
 .wrc::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--wrv,linear-gradient(8deg,hsl(var(--wh) 76% 17%) 18%,hsl(var(--wh) 76% 24% / .82) 52%,hsl(calc(var(--wh) + 50) 80% 34% / .28)))}
 .wrcy{display:flex;flex-direction:column;gap:4px}
-.wrcy small{font-size:13px;font-weight:700;opacity:.9}
+.wrcy small{font-size:13px;font-weight:700;opacity:.96}
 .wrcy b{font:900 46px/.9 var(--f-head);letter-spacing:-.045em}
 .wrc.big .wrcy b{font-size:clamp(64px,9vw,112px)}
 .wrcy span{margin-top:4px;font-size:14px;line-height:1.4;opacity:.94}
@@ -1513,7 +1530,7 @@ button.rcm:hover>.cv{transform:scale(1.06)}
 
 /* ---------- tes saisons ---------- */
 .rczs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.rcz{position:relative;display:flex;flex-direction:column;gap:12px;min-height:216px;padding:16px;border:var(--rb);border-radius:var(--rr);box-shadow:var(--rs);color:#fff;text-align:left;overflow:hidden;isolation:isolate;background:var(--zfill,linear-gradient(172deg,var(--z1),var(--z2) 74%));transition:transform .18s}
+.rcz{position:relative;display:flex;flex-direction:column;gap:12px;min-height:216px;padding:16px;border:var(--rb);border-radius:var(--rr);box-shadow:var(--rs);color:#fff;text-align:left;overflow:hidden;isolation:isolate;background:var(--zfill,linear-gradient(172deg,var(--z1),var(--z2) 50%));transition:transform .18s}
 .rcz:hover{transform:translateY(-3px)}
 .rcz[data-z="0"]{--z1:#64b5ee;--z2:#123672}.rcz[data-z="1"]{--z1:#ea8fbc;--z2:#17583a}.rcz[data-z="2"]{--z1:#ffc23d;--z2:#a93206}.rcz[data-z="3"]{--z1:#e38f3f;--z2:#5e1e10}
 .rczi{align-self:flex-end;margin:-4px -4px auto 0;width:78px;height:78px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
@@ -1637,7 +1654,7 @@ button.rcm:hover>.cv{transform:scale(1.06)}
 @media (min-width:900px) and (hover:hover){.stoframe{overflow:visible}.stoslides{overflow:hidden;border-radius:18px}.sto .stonav{opacity:.9}.sto .stonav.prev{left:-76px;width:calc(76px + 26%)}.sto .stonav.next{right:-76px;width:calc(76px + 60%)}.stonav .ic{width:46px;height:46px;background:rgba(255,255,255,.16);color:#fff}}
 
 /* un écran */
-.ss{--tone:dark;--ink:#fff;--sub:rgba(255,255,255,.86);--lab:hsl(calc(var(--h) + 160) 85% 62%);--sbox:rgba(0,0,0,.24);--strk:rgba(255,255,255,.24);--sbar:rgba(255,255,255,.44);--shi:#fff;--sr:4px;--fade:var(--bg);position:absolute;inset:0;display:none;background:var(--bg);color:var(--ink);overflow:hidden;isolation:isolate}
+.ss{--tone:dark;--ink:#fff;--sub:rgba(255,255,255,.95);--lab:hsl(calc(var(--h) + 160) 85% 62%);--sbox:rgba(0,0,0,.24);--strk:rgba(255,255,255,.24);--sbar:rgba(255,255,255,.44);--shi:#fff;--sr:4px;--fade:var(--bg);position:absolute;inset:0;display:none;background:var(--bg);color:var(--ink);overflow:hidden;isolation:isolate}
 .ss.on,.ss.out{display:block}
 .ss.on{z-index:2}
 .ss.on.fwd{animation:sIn .44s cubic-bezier(.22,.8,.2,1)}
@@ -1674,8 +1691,8 @@ button.rcm:hover>.cv{transform:scale(1.06)}
 /* les décors */
 .sbg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .blob::before,.blob::after{content:"";position:absolute;width:160cqi;height:160cqi;border-radius:50%}
-.blob::before{right:-80cqi;top:-70cqi;background:radial-gradient(closest-side,hsl(calc(var(--h) + 48) 88% 60% / .6),transparent);animation:bl1 13s ease-in-out infinite alternate}
-.blob::after{left:-90cqi;bottom:-80cqi;background:radial-gradient(closest-side,hsl(calc(var(--h) - 52) 85% 42% / .7),transparent);animation:bl2 16s ease-in-out infinite alternate}
+.blob::before{right:-80cqi;top:-70cqi;background:radial-gradient(closest-side,hsl(calc(var(--h) + 48) 88% 48% / .58),transparent);animation:bl1 13s ease-in-out infinite alternate}
+.blob::after{left:-90cqi;bottom:-80cqi;background:radial-gradient(closest-side,hsl(calc(var(--h) - 52) 85% 32% / .66),transparent);animation:bl2 16s ease-in-out infinite alternate}
 @keyframes bl1{to{transform:translate(-34cqi,30cqi) scale(1.15)}}
 @keyframes bl2{to{transform:translate(38cqi,-26cqi) scale(1.1)}}
 .pic .cv{position:absolute;left:-40%;top:-10%;width:180%;height:120%;aspect-ratio:auto;border-radius:0;filter:blur(56px) saturate(1.3) brightness(.6);animation:none}
@@ -1752,6 +1769,7 @@ button.rcm:hover>.cv{transform:scale(1.06)}
 .ss .mvb.up{background:var(--shi);color:var(--ron)}
 .ss .mvb.nw{background:var(--lab);color:#111}
 .ss .mvb.dn,.ss .mvb.eq{color:var(--ink)}
+body[data-skin=nuit] .ss .mvb:is(.dn,.eq){background:rgba(0,0,0,.3)}
 
 /* les tops */
 .ss ol.big{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2cqh}
@@ -1772,7 +1790,7 @@ button.rcm:hover>.cv{transform:scale(1.06)}
 .c7 .sc em{padding:.3em .4em}
 .cv.no{background:none;box-shadow:inset 0 0 0 1.5px var(--strk)}
 .sc:has(.no) em{background:none;color:var(--sub)}
-.sc.off{opacity:.5}
+.sc.off .cv{opacity:.45}
 .ss.on .sc{animation:pop .42s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i) * 24ms + .3s)}
 .swk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.5cqh}
 .swk li{display:grid;grid-template-columns:3.4em 11cqi minmax(0,1fr);gap:3.6cqi;align-items:center}
@@ -1816,7 +1834,7 @@ button.rcm:hover>.cv{transform:scale(1.06)}
 .ss .funs2 li{display:flex;flex-direction:column;gap:.5cqh}
 .ss .funs2 b{font:900 clamp(30px,10cqi,58px)/1 var(--f-head);letter-spacing:-.035em}
 .ss .funs2 span{font:600 clamp(15px,4.5cqi,22px)/1.25 var(--f-ui);color:var(--sub)}
-.ss .sl .w{font-size:clamp(13px,4cqi,18px)}
+.ss .sl .w{font-size:clamp(13px,4cqi,18px);opacity:.94}.ss .sl .w:not(.on){font-weight:600}
 .ss .sls2{display:flex;flex-direction:column;gap:2.4cqh}
 .ss .sls2 .sl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"l r" "t t";gap:1.2cqh 10px}
 .ss .sls2 .sl .w{grid-area:l}
@@ -1860,6 +1878,7 @@ body[data-tone=light] .ss.fin{--tone:light}
 .fin .fimg{flex:0 1 auto;height:min(66cqh,calc(100cqh - 236px));aspect-ratio:9/16;box-shadow:0 18px 50px rgba(0,0,0,.32)}
 .fin .ftabs{flex-wrap:nowrap;justify-content:center;gap:6px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .fin .ftabs button{padding:4px 12px;font-size:13px}
+.fin .ftabs,.fin .acts{position:relative;z-index:1} /* devant l'ombre de l'image, qui les ternissait */
 .fin .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;position:relative;z-index:6}
 .fin .acts .btn{padding:6px 14px;font-size:13.5px}
 .fin .acts.sec{flex-wrap:nowrap;gap:2px}
@@ -1872,7 +1891,7 @@ body[data-tone=light] .ss.fin{--tone:light}
 @media (prefers-reduced-motion:reduce){.ss *,.ss,.ss *::before,.ss *::after{animation:none!important}.stobars .on i{animation:none;transform:none}}
 .calm .ss *,.calm .ss,.calm .ss *::before,.calm .ss *::after{animation:none!important}
 /* ===== thème Bento Grid : tout est rangé en cases arrondies, blanches sur gris clair, quelques cases pleines (encre, bleu) pour rythmer ===== */
-body[data-skin=bento]{color-scheme:light;--bg:#e4e7ec;--panel:#eef0f4;--card:#f3f5f8;--card2:#e8ebf0;--elev:#fff;--hover:rgba(15,23,42,.05);--chip:#fff;--chip2:rgba(15,23,42,.1);--ink:#0f172a;--muted:#556074;--dim:#6b7588;--line:rgba(15,23,42,.08);--acc:#2f55f4;--acc2:#4568ff;--acc-ink:#fff;--bar:#a9b9fb;--hS:74%;--hL:87%;--hL2:94%;--tL:93%;--q0:#e9ecf1;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.07);--f-ui:"Plus Jakarta Sans","Figtree",system-ui,sans-serif;--f-head:var(--f-ui);--f-num:var(--f-ui);--numw:800;--tile:#fff;--r:24px}
+body[data-skin=bento]{color-scheme:light;--bg:#e4e7ec;--panel:#eef0f4;--card:#f3f5f8;--card2:#e8ebf0;--elev:#fff;--hover:rgba(15,23,42,.05);--chip:#fff;--chip2:rgba(15,23,42,.1);--ink:#0f172a;--muted:#556074;--dim:#5f697c;--line:rgba(15,23,42,.08);--acc:#2f55f4;--acc2:#4568ff;--acc-ink:#fff;--bar:#a9b9fb;--hS:74%;--hL:87%;--hL2:94%;--tL:93%;--q0:#e9ecf1;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.07);--f-ui:"Plus Jakarta Sans","Figtree",system-ui,sans-serif;--f-head:var(--f-ui);--f-num:var(--f-ui);--numw:800;--tile:#fff;--r:24px}
 .sk[data-s=bento] i{background:linear-gradient(90deg,#0f172a 0 48%,transparent 48% 52%,#2f55f4 52%) top/100% 48% no-repeat,linear-gradient(90deg,#fff 0 48%,transparent 48% 52%,#c9d3e3 52%) bottom/100% 48% no-repeat,#e4e7ec}
 /* le cadre : barre de côté et panneau principal en grandes cases */
 body[data-skin=bento] .app{gap:12px;padding:12px}
@@ -1905,7 +1924,7 @@ body[data-skin=bento] .kpis .kpi:first-child,body[data-skin=bento] .recs .rec:fi
 body[data-skin=bento] .kpis .kpi:first-child .k,body[data-skin=bento] .kpis .kpi:first-child .d,body[data-skin=bento] .recs .rec:first-child span,body[data-skin=bento] .recs .rec:first-child small,body[data-skin=bento] .pals .pal:nth-child(2) small{color:rgba(255,255,255,.72)}
 body[data-skin=bento] .kpis .kpi:first-child .d b{color:#fff}
 body[data-skin=bento] .kpis .kpi:nth-child(2),body[data-skin=bento] .recs .rec:nth-child(2){background:var(--acc);color:#fff}
-body[data-skin=bento] .kpis .kpi:nth-child(2) .k,body[data-skin=bento] .kpis .kpi:nth-child(2) .d,body[data-skin=bento] .recs .rec:nth-child(2) span,body[data-skin=bento] .recs .rec:nth-child(2) small{color:rgba(255,255,255,.8)}
+body[data-skin=bento] .kpis .kpi:nth-child(2) .k,body[data-skin=bento] .kpis .kpi:nth-child(2) .d,body[data-skin=bento] .recs .rec:nth-child(2) span,body[data-skin=bento] .recs .rec:nth-child(2) small{color:rgba(255,255,255,.94)}
 body[data-skin=bento] .kpis .kpi:nth-child(2) .d b{color:#fff}
 body[data-skin=bento] .palnx{background:var(--card);box-shadow:inset 0 0 0 2px var(--acc)}
 /* pochettes, listes, boutons, pastilles */
@@ -1942,7 +1961,7 @@ body[data-skin=bento] .actions{background:none}
 /* ---------- cartes et bannières du reste du site ---------- */
 body[data-skin=bento] .hero+.pad{padding-top:12px}
 body[data-skin=bento] .btn.lite{background:var(--ink);border-color:var(--ink);color:#fff}
-body[data-skin=bento] .kpis .kpi:first-child .rg,body[data-skin=bento] .kpis .kpi:nth-child(2) .rg{color:rgba(255,255,255,.8)}
+body[data-skin=bento] .kpis .kpi:first-child .rg,body[data-skin=bento] .kpis .kpi:nth-child(2) .rg{color:rgba(255,255,255,.94)}
 body[data-skin=bento] .idc,body[data-skin=bento] .sty{border-radius:20px;--idsh:none}
 body[data-skin=bento] .idc{--idb:hsl(var(--hh) 84% 88%);--idi:#0f172a;--ids:rgba(255,255,255,.72);--idg:#0f172a;--idgi:#fff}
 body[data-skin=bento] .idf div{border-radius:14px}
@@ -1953,6 +1972,7 @@ body[data-skin=bento] .wrban .btn.pri{background:#fff;border-color:#fff;color:#0
 body[data-skin=bento] .wrban .x{background:rgba(255,255,255,.18);color:#fff}
 body[data-skin=bento] .pod,body[data-skin=bento] .gpick a,body[data-skin=bento] .stl button,body[data-skin=bento] .setl{border-radius:20px}
 body[data-skin=bento] .pod,body[data-skin=bento] .gpick a{background:#fff;box-shadow:var(--shadow)}
+body[data-skin=bento] .gpick a[aria-current=true]{box-shadow:inset 0 0 0 2px var(--acc),var(--shadow)}
 body[data-skin=bento] .pod:first-child{background:var(--ink);color:#fff}body[data-skin=bento] .pod:first-child small{color:rgba(255,255,255,.74)}body[data-skin=bento] .pod:first-child .r{color:#8aa1ff}
 body[data-skin=bento] .gcard .cv{background:hsl(var(--h) 84% 85%)}body[data-skin=bento] .gcard .cv b,body[data-skin=bento] .gcard .cv i{color:#0f172a;text-shadow:none}
 body[data-skin=bento] .pad>.blk:has(>.idc),body[data-skin=bento] .pad>.blk:has(>.sty){padding:0;background:none;box-shadow:none}
@@ -2017,7 +2037,7 @@ body[data-skin=bento] .fin .fimg{border-radius:20px}
   body[data-skin=bento] .rcfs{gap:10px;margin:0 -8px;padding:2px 8px 10px}
 }
 /* ===== thème Brutalism : le web brut. Blanc, noir, bleu lien, gros traits, aucun arrondi, aucune ombre, titres en capitales, texte machine ===== */
-body[data-skin=brutal]{color-scheme:light;--bg:#fff;--panel:#fff;--card:#fff;--card2:#f0f0f0;--elev:#fff;--hover:#ffff00;--chip:#fff;--chip2:#000;--ink:#000;--muted:#333;--dim:#555;--line:#000;--acc:#0000ee;--acc2:#0000aa;--acc-ink:#fff;--bar:#000;--hS:0%;--hL:100%;--hL2:100%;--tL:100%;--q0:#ececec;--shadow:none;--f-ui:"IBM Plex Mono",ui-monospace,"Courier New",monospace;--f-head:"Archivo Black","Arial Black",Impact,sans-serif;--f-num:"Archivo Black","Arial Black",sans-serif;--numw:400;--k1:#0000ee;--k2:#e00000;--k3:#008a00;--k4:#b36b00;--k5:#c2007a;--k6:#007c7c;--k7:#5a2fd0;--k8:#6b6b6b}
+body[data-skin=brutal]{color-scheme:light;--bg:#fff;--panel:#fff;--card:#fff;--card2:#f0f0f0;--elev:#fff;--hover:#ffff00;--chip:#fff;--chip2:#000;--ink:#000;--muted:#333;--dim:#555;--line:#000;--acc:#0000ee;--acc2:#0000aa;--acc-ink:#fff;--bar:#000;--hS:0%;--hL:100%;--hL2:100%;--tL:100%;--q0:#ececec;--shadow:none;--up:#006b00;--dn:#c00000;--f-ui:"IBM Plex Mono",ui-monospace,"Courier New",monospace;--f-head:"Archivo Black","Arial Black",Impact,sans-serif;--f-num:"Archivo Black","Arial Black",sans-serif;--numw:400;--k1:#0000ee;--k2:#e00000;--k3:#008a00;--k4:#b36b00;--k5:#c2007a;--k6:#007c7c;--k7:#5a2fd0;--k8:#6b6b6b}
 .sk[data-s=brutal] i{background:linear-gradient(90deg,#000 0 50%,#fff 50%);box-shadow:0 0 0 2px #000!important}
 .sk[data-s=brutal][aria-pressed=true] i{box-shadow:0 0 0 2px #000,0 0 0 4px #0000ee!important}
 /* pas un seul arrondi, pas une seule ombre */
@@ -2054,7 +2074,6 @@ body[data-skin=brutal] .card,body[data-skin=brutal] .kpi,body[data-skin=brutal] 
 body[data-skin=brutal] .kpis{gap:0}
 body[data-skin=brutal] .kpis .kpi{margin:0 -2px -2px 0}
 body[data-skin=brutal] .kpi .v,body[data-skin=brutal] .rec b,body[data-skin=brutal] .palk{font-family:var(--f-head);font-weight:400}
-body[data-skin=brutal] .kpi .d b.up{color:#008a00}
 body[data-skin=brutal] .rec:hover,body[data-skin=brutal] button.pal:hover{background:#ffff00}
 body[data-skin=brutal] .palbar{border:2px solid #000;background:#fff;height:12px}
 body[data-skin=brutal] .palbar i{background:#000}
@@ -2155,7 +2174,7 @@ body[data-skin=brutal] button.rcm:hover>.cv{transform:none}
 body[data-skin=brutal] .rcmt{left:0;right:0;bottom:0;padding:7px 9px 8px;border-top:3px solid #000;background:#fff;color:#000}
 body[data-skin=brutal] button.rcm:hover .rcmt{background:#ffff00}
 body[data-skin=brutal] .rcmt b{font-weight:400;font-size:min(12cqi,18px);text-transform:uppercase}
-body[data-skin=brutal] .rcmt .up{color:#006b00}body[data-skin=brutal] .rcmt .dn{color:#c00000}
+body[data-skin=brutal] .rcmt .up{color:var(--up)}body[data-skin=brutal] .rcmt .dn{color:var(--dn)}
 body[data-skin=brutal] .rcm>.rcmb{bottom:auto;top:0;height:8px;border-bottom:3px solid #000;box-sizing:content-box;background:#fff}
 body[data-skin=brutal] .rcm>.rcmb u{background:#0000ee}
 body[data-skin=brutal] .rcm .rcb{top:16px}
@@ -2211,8 +2230,10 @@ body[data-skin=brutal] .aurl span::before{border:2px solid var(--ink)}
 body[data-skin=brutal] .ss .vy{z-index:-1}
 body[data-skin=brutal] .fin .fimg{border:3px solid #000}
 body[data-skin=brutal] .stoframe{border:0}
+body[data-skin=brutal] .notif{border:3px solid #000}
+@media (max-width:600px){body[data-skin=brutal] .palk{font-size:24px}}
 /* ===== thème Neo-brutalism : aplats de couleurs vives, gros contour noir, ombres pleines décalées, coins un peu arrondis, grotesque grasse ===== */
-body[data-skin=neobrutal]{color-scheme:light;--bg:#ffd23f;--panel:#fffaf0;--card:#fff;--card2:#f4efe4;--elev:#fff;--hover:rgba(0,0,0,.06);--chip:#fff;--chip2:#111;--ink:#111;--muted:#3b3b3b;--dim:#4f4f4f;--line:#111;--acc:#ff4f8b;--acc2:#ff6b9d;--acc-ink:#111;--bar:#7b61ff;--hS:92%;--hL:72%;--hL2:72%;--tL:72%;--q0:#f1ece0;--shadow:4px 4px 0 #111;--f-ui:"Space Grotesk","Figtree",system-ui,sans-serif;--f-head:"Space Grotesk","Figtree",sans-serif;--f-num:"Space Grotesk",sans-serif;--numw:700;--nb:3px solid #111;--hard:4px 4px 0 #111;--c1:#ff8fb1;--c2:#7ce0b4;--c3:#b9a5ff;--c4:#7fd0ff;--c5:#ffb057;--c6:#fff27a;--k1:#2a78d6;--k2:#eb6834;--k3:#1baf7a;--k4:#c98500;--k5:#d0478a;--k6:#008300;--k7:#6250d6;--k8:#e34948}
+body[data-skin=neobrutal]{color-scheme:light;--bg:#ffd23f;--panel:#fffaf0;--card:#fff;--card2:#f4efe4;--elev:#fff;--hover:rgba(0,0,0,.06);--chip:#fff;--chip2:#111;--ink:#111;--muted:#3b3b3b;--dim:#4f4f4f;--line:#111;--acc:#ff4f8b;--acc2:#ff6b9d;--acc-ink:#111;--bar:#7b61ff;--hS:92%;--hL:72%;--hL2:72%;--tL:72%;--q0:#f1ece0;--shadow:4px 4px 0 #111;--up:#0a5c28;--dn:#a81400;--acc-t:#b5125a;--f-ui:"Space Grotesk","Figtree",system-ui,sans-serif;--f-head:"Space Grotesk","Figtree",sans-serif;--f-num:"Space Grotesk",sans-serif;--numw:700;--nb:3px solid #111;--hard:4px 4px 0 #111;--c1:#ff8fb1;--c2:#7ce0b4;--c3:#b9a5ff;--c4:#7fd0ff;--c5:#ffb057;--c6:#fff27a;--k1:#2a78d6;--k2:#eb6834;--k3:#1baf7a;--k4:#c98500;--k5:#d0478a;--k6:#008300;--k7:#6250d6;--k8:#e34948}
 .sk[data-s=neobrutal] i{background:linear-gradient(135deg,#ff4f8b 50%,#ffd23f 50%);box-shadow:0 0 0 2px #111,2px 2px 0 2px #111}
 /* le cadre : des cartes posées sur un fond jaune, contour noir et ombre pleine */
 body[data-skin=neobrutal] .app{gap:14px;padding:14px}
@@ -2247,7 +2268,10 @@ body[data-skin=neobrutal] .kpi:nth-child(6n+4),body[data-skin=neobrutal] .rec:nt
 body[data-skin=neobrutal] .kpi:nth-child(6n+5),body[data-skin=neobrutal] .rec:nth-child(6n+5),body[data-skin=neobrutal] .pal:nth-child(6n+5){background:var(--c5)}
 body[data-skin=neobrutal] .kpi:nth-child(6n),body[data-skin=neobrutal] .rec:nth-child(6n),body[data-skin=neobrutal] .pal:nth-child(6n){background:var(--c6)}
 body[data-skin=neobrutal] .kpi .k,body[data-skin=neobrutal] .kpi .d,body[data-skin=neobrutal] .rec span,body[data-skin=neobrutal] .rec small,body[data-skin=neobrutal] .pal small{color:#222}
-body[data-skin=neobrutal] .kpi .d b.up{color:#0a6b2f}
+/* hausse et baisse : du vert ou du rouge posé sur une carte rose, verte ou violette ne se lit pas, alors le chiffre se met sur une étiquette blanche */
+body[data-skin=neobrutal] .kpi .d b:is(.up,.dn),body[data-skin=neobrutal] .rcmt :is(.up,.dn){padding:0 6px;border:2px solid #111;border-radius:7px;background:#fff;font-weight:700;line-height:17px}
+body[data-skin=neobrutal] .kpi .d b:is(.up,.dn){display:inline-block}
+@media (min-width:721px){body[data-skin=neobrutal] .rcmt :is(.up,.dn){display:inline-block}} /* sur téléphone, les petites cartes des mois ne montrent pas l'écart */
 body[data-skin=neobrutal] .row.recs,body[data-skin=neobrutal] .row.pals{--ro:-7px}
 body[data-skin=neobrutal] .rec,body[data-skin=neobrutal] .pal{margin:0 7px}
 body[data-skin=neobrutal] button.rec:hover,body[data-skin=neobrutal] button.pal:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
@@ -2316,7 +2340,10 @@ body[data-skin=neobrutal] .pod .r{color:#111}body[data-skin=neobrutal] .pod smal
 body[data-skin=neobrutal] .pod:hover,body[data-skin=neobrutal] .gpick a:hover,body[data-skin=neobrutal] .stl button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
 body[data-skin=neobrutal] .gpick{gap:14px;padding:0 4px 4px 0}
 body[data-skin=neobrutal] .gpick a:nth-child(1){background:var(--c2)}body[data-skin=neobrutal] .gpick a:nth-child(2){background:var(--c1)}body[data-skin=neobrutal] .gpick a:nth-child(3){background:var(--c5)}body[data-skin=neobrutal] .gpick a:nth-child(4){background:var(--c3)}
+body[data-skin=neobrutal] .gpick a:nth-child(5){background:var(--c6)}body[data-skin=neobrutal] .gpick a[aria-current=true]{box-shadow:inset 0 0 0 2px #111,var(--hard)}
 body[data-skin=neobrutal] .gpick small{color:#222}
+body[data-skin=neobrutal] .notif{border:var(--nb);border-radius:14px;box-shadow:5px 5px 0 #111}body[data-skin=neobrutal] .notif .nti{border:2px solid #111;border-radius:10px}
+body[data-skin=neobrutal] .gstat{border:2px solid #111;border-radius:12px;box-shadow:none}
 body[data-skin=neobrutal] .stl{gap:12px;padding:0 4px 4px 0}
 body[data-skin=neobrutal] .stl button[aria-pressed=true]{background:var(--c1);box-shadow:var(--hard)}
 body[data-skin=neobrutal] .akb .ib{border:2px solid #111;background:#fff}
@@ -2357,7 +2384,7 @@ body[data-skin=neobrutal] .rcm::after{display:none}
 body[data-skin=neobrutal] .rcm>.cv{inset:0 0 auto;height:auto}
 body[data-skin=neobrutal] .rcmt{left:0;right:0;bottom:0;padding:7px 11px 10px;border-top:3px solid #111;background:var(--c4);color:#111}
 body[data-skin=neobrutal] .rcm:nth-child(5n+2) .rcmt{background:var(--c2)}body[data-skin=neobrutal] .rcm:nth-child(5n+3) .rcmt{background:var(--c1)}body[data-skin=neobrutal] .rcm:nth-child(5n+4) .rcmt{background:var(--c6)}body[data-skin=neobrutal] .rcm:nth-child(5n) .rcmt{background:var(--c3)}
-body[data-skin=neobrutal] .rcmt .up{color:#0a5c28}body[data-skin=neobrutal] .rcmt .dn{color:#8f1500}
+body[data-skin=neobrutal] .rcmt .up{color:var(--up)}body[data-skin=neobrutal] .rcmt .dn{color:var(--dn)}
 body[data-skin=neobrutal] .rcmt b{font-weight:700}
 body[data-skin=neobrutal] .rcm>.rcmb{height:7px;background:#fff}body[data-skin=neobrutal] .rcm>.rcmb u{background:#111}
 body[data-skin=neobrutal] .rcm.no{border:3px dashed #111;color:#333}
@@ -2415,7 +2442,7 @@ body[data-skin=neobrutal] .fin .acts.sec .btn{background:none;box-shadow:none}
 body[data-skin=neobrutal] .fin .fimg{border:3px solid #111;border-radius:16px;box-shadow:6px 6px 0 #111}
 @media (max-width:720px){body[data-skin=neobrutal] .rcwall{gap:10px}body[data-skin=neobrutal] .rcf{margin-right:5px}}
 /* ===== thème Y2K : l'an 2000 en plastique brillant. Reflets holographiques, chrome, boutons gélules glossy, coins tout ronds, petites étoiles ===== */
-body[data-skin=y2k]{color-scheme:light;--bg:#ecdcff;--panel:#fbf7ff;--card:#fff;--card2:#f6eeff;--elev:#fff;--hover:rgba(140,60,200,.07);--chip:rgba(255,255,255,.8);--chip2:rgba(120,50,180,.18);--ink:#2a1340;--muted:#6a4f86;--dim:#7d6596;--line:rgba(120,50,180,.16);--acc:#d4148c;--acc2:#e8329f;--acc-ink:#fff;--bar:#c39bff;--hS:90%;--hL:80%;--hL2:90%;--tL:92%;--q0:#f1e8fb;--shadow:0 10px 30px rgba(110,40,170,.16);--f-ui:"Nunito","Figtree",system-ui,sans-serif;--f-head:"Unbounded","Figtree",sans-serif;--f-num:"Unbounded",sans-serif;--numw:800;--holo:linear-gradient(120deg,#ff9fe0,#b8a4ff 30%,#8fe6ff 55%,#c6ffe0 75%,#ffc4f2);--chrome:linear-gradient(180deg,#fff 0%,#f2ecff 38%,#b8a9cf 52%,#efe7ff 66%,#fff 100%);--gloss:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 52%)}
+body[data-skin=y2k]{color-scheme:light;--bg:#ecdcff;--panel:#fbf7ff;--card:#fff;--card2:#f6eeff;--elev:#fff;--hover:rgba(140,60,200,.07);--chip:rgba(255,255,255,.8);--chip2:rgba(120,50,180,.18);--ink:#2a1340;--muted:#6a4f86;--dim:#7d6596;--line:rgba(120,50,180,.16);--acc:#d4148c;--acc2:#e8329f;--acc-ink:#fff;--bar:#c39bff;--hS:90%;--hL:80%;--hL2:90%;--tL:92%;--q0:#f1e8fb;--shadow:0 10px 30px rgba(110,40,170,.16);--f-ui:"Nunito","Figtree",system-ui,sans-serif;--f-head:"Unbounded","Figtree",sans-serif;--f-num:"Unbounded",sans-serif;--numw:800;--holo:linear-gradient(120deg,#ff9fe0,#b8a4ff 30%,#8fe6ff 55%,#c6ffe0 75%,#ffc4f2);--chrome:linear-gradient(180deg,#fff 0%,#f2ecff 38%,#b8a9cf 52%,#efe7ff 66%,#fff 100%);--gloss:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 52%);--gloss2:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.2) 24%,rgba(255,255,255,.1) 50%,transparent 51%);--up:#0a6e4c}
 .sk[data-s=y2k] i{background:conic-gradient(from 30deg,#ff9fe0,#b8a4ff,#8fe6ff,#c6ffe0,#ffc4f2,#ff9fe0)}
 /* le fond : un dégradé holographique qui ne bouge pas quand on défile */
 body[data-skin=y2k]{background:radial-gradient(1200px 700px at 10% 0%,#ffd6f3 0,transparent 60%),radial-gradient(900px 700px at 100% 30%,#cfe9ff 0,transparent 60%),radial-gradient(800px 600px at 40% 100%,#e2d4ff 0,transparent 60%),#ecdcff;background-attachment:fixed}
@@ -2447,7 +2474,6 @@ body[data-skin=y2k] .pad{gap:28px}
 body[data-skin=y2k] .blk h2{font:800 22px/1.2 var(--f-head);letter-spacing:-.03em}
 body[data-skin=y2k] .card,body[data-skin=y2k] .kpi,body[data-skin=y2k] .rec,body[data-skin=y2k] .pal,body[data-skin=y2k] .akb,body[data-skin=y2k] .fun,body[data-skin=y2k] .slotc,body[data-skin=y2k] .game,body[data-skin=y2k] .sgcard{border:1.5px solid transparent;border-radius:20px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ff9fe0,#b8a4ff,#8fe6ff) border-box;box-shadow:0 8px 24px rgba(110,40,170,.1)}
 body[data-skin=y2k] .kpi .v,body[data-skin=y2k] .rec b,body[data-skin=y2k] .palk{font-family:var(--f-head);letter-spacing:-.03em}
-body[data-skin=y2k] .kpi .d b.up{color:#0b7a55}
 body[data-skin=y2k] .palbar{height:10px;border-radius:999px;background:#f1e8fb;box-shadow:inset 0 1px 2px rgba(110,40,170,.2)}
 body[data-skin=y2k] .palbar i{background:var(--gloss),var(--holo)}
 /* pochettes : arrondies, avec un reflet de plastique */
@@ -2460,8 +2486,8 @@ body[data-skin=y2k] .tl>li>.tlr{border-radius:16px}
 /* boutons gélules glossy */
 body[data-skin=y2k] .btn,body[data-skin=y2k] .chips button,body[data-skin=y2k] .seg span{border:0;border-radius:999px;background:var(--gloss),linear-gradient(#fff,#f1e7ff);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(120,50,180,.24),0 2px 6px rgba(110,40,170,.14);font-weight:800}
 body[data-skin=y2k] .btn:hover,body[data-skin=y2k] .chips button:hover,body[data-skin=y2k] .seg label:hover span{background:var(--gloss),linear-gradient(#fff,#e7d8ff)}
-body[data-skin=y2k] .btn.pri{background:var(--gloss),linear-gradient(#f04aae,#b80f7a);color:#fff;box-shadow:inset 0 0 0 1px rgba(120,0,70,.4),0 4px 12px rgba(212,20,140,.35)}
-body[data-skin=y2k] .btn.pri:hover{background:var(--gloss),linear-gradient(#f765bb,#c81585)}
+body[data-skin=y2k] .btn.pri{background:var(--gloss2),linear-gradient(#cf1786,#a30a69);color:#fff;box-shadow:inset 0 0 0 1px rgba(120,0,70,.4),0 4px 12px rgba(212,20,140,.35)}
+body[data-skin=y2k] .btn.pri:hover{background:var(--gloss2),linear-gradient(#dc2293,#b30d74)}
 body[data-skin=y2k] .chips button[aria-pressed=true],body[data-skin=y2k] .seg input:checked+span{background:var(--gloss),var(--holo);color:var(--ink);box-shadow:inset 0 0 0 1.5px #fff,0 3px 10px rgba(110,40,170,.25)}
 body[data-skin=y2k] .field{border-radius:999px;background:#fff;box-shadow:inset 0 1px 3px rgba(110,40,170,.18)}
 body[data-skin=y2k] .play{background:var(--gloss),linear-gradient(#f04aae,#b80f7a);color:#fff}
@@ -2469,7 +2495,7 @@ body[data-skin=y2k] .play{background:var(--gloss),linear-gradient(#f04aae,#b80f7
 body[data-skin=y2k] .drawer,body[data-skin=y2k] .modal{border-radius:26px;border:1.5px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(160deg,#fff,#c9b6e6 40%,#fff 60%,#b6d8f0) border-box}
 body[data-skin=y2k] .dh{background:var(--holo);color:var(--ink)}
 body[data-skin=y2k] #tip{border-radius:16px;background:rgba(255,255,255,.95);box-shadow:inset 0 0 0 1.5px #e3cfff,0 12px 30px rgba(110,40,170,.22)}
-body[data-skin=y2k] #toast{border-radius:999px;background:var(--gloss),linear-gradient(#5b2a8f,#2a1340);color:#fff}
+body[data-skin=y2k] #toast{border-radius:999px;background:var(--gloss2),linear-gradient(#5b2a8f,#2a1340);color:#fff}
 body[data-skin=y2k] .sheetbox{border-radius:26px 26px 0 0}
 body[data-skin=y2k] .sheetnav a,body[data-skin=y2k] .sheetme,body[data-skin=y2k] .skins.lab .sk{border-radius:18px;background:#fff}
 body[data-skin=y2k] .sheetnav a[aria-current=page],body[data-skin=y2k] .sheetme[aria-current=page]{background:var(--holo)}
@@ -2495,10 +2521,11 @@ body[data-skin=y2k] .idt h2,body[data-skin=y2k] .sth h2{font-size:clamp(24px,3.4
 body[data-skin=y2k] .idf dd{font-size:14px}
 body[data-skin=y2k] .sty{--idb:radial-gradient(circle at 6% 0,rgba(255,255,255,.8),transparent 30%),linear-gradient(200deg,#c6ffe0,#a5ecff 40%,#d3bcff);--stk:rgba(255,255,255,.7);--stb:#d4148c;--stm:rgba(122,77,255,.5);--sts:0 0 0 3px #fff,0 3px 10px rgba(110,40,170,.3)}
 body[data-skin=y2k] .pod,body[data-skin=y2k] .gpick a,body[data-skin=y2k] .stl button,body[data-skin=y2k] .setl{border:1.5px solid transparent;border-radius:20px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ff9fe0,#b8a4ff,#8fe6ff) border-box;box-shadow:0 8px 24px rgba(110,40,170,.1)}
+body[data-skin=y2k] .stl button[aria-pressed=true] small{color:var(--ink)}
 body[data-skin=y2k] .stl button[aria-pressed=true]{background:var(--gloss),var(--holo);box-shadow:inset 0 0 0 1.5px #fff,0 6px 16px rgba(110,40,170,.2)}
 body[data-skin=y2k] .gcard .cv{background:radial-gradient(circle at 78% 18%,#fff 0 4%,transparent 26%),linear-gradient(135deg,hsl(var(--h) 100% 80%),hsl(calc(var(--h) + 70) 100% 84%))}body[data-skin=y2k] .gcard .cv b,body[data-skin=y2k] .gcard .cv i{color:#2a1340;text-shadow:0 1px 0 rgba(255,255,255,.7)}body[data-skin=y2k] .gcard .cv b{font-size:24cqi}
 body[data-skin=y2k]{--fk:120cqi}
-body[data-skin=y2k] .palk{font-size:17px}body[data-skin=y2k] .kpi .v.sm{font-size:min(17px,13cqi)}body[data-skin=y2k] .slota .nm b{font-size:13.5px}body[data-skin=y2k] .rec b{font-size:19px}
+body[data-skin=y2k] .palk{font-size:17px}body[data-skin=y2k] .kpi .v.sm{font-size:min(17px,10.4cqi)}body[data-skin=y2k] .slota .nm b{font-size:13.5px}body[data-skin=y2k] .rec b{font-size:19px}
 /* ---------- les récaps : plastique brillant, bulles et titres chromés ---------- */
 body[data-skin=y2k]{--rr:24px;--rb:1.5px solid #fff;--rs:0 14px 34px rgba(110,40,170,.18);--rfi:#2a1340;--rfs:#4d2f6c;--rin:rgba(255,255,255,.62);--ink3:linear-gradient(180deg,#3a1a5e 0%,#6b3fa0 45%,#2a1340 52%,#8a5cc4 100%)}
 body[data-skin=y2k] .rcf{--rfill:radial-gradient(circle at 88% 12%,rgba(255,255,255,.85) 0 3%,transparent 20%),radial-gradient(circle at 60% 90%,rgba(255,255,255,.5) 0,transparent 26%),linear-gradient(120deg,hsl(var(--h) 100% 84%),#b8a4ff 34%,#8fe6ff 62%,#c6ffe0 82%,#ffc4f2);--lab:#ff5fc0}
@@ -2512,7 +2539,7 @@ body[data-skin=y2k] .s5b u,body[data-skin=y2k] .s5r u{background:linear-gradient
 body[data-skin=y2k] .rcs5 .s5q{color:#d4148c}
 body[data-skin=y2k] .s5c .cv{border-radius:5px;box-shadow:none}body[data-skin=y2k] .s5c .cv::after{display:none}
 body[data-skin=y2k] .rcb{background:rgba(255,255,255,.92);color:#2a1340}
-body[data-skin=y2k] .rcb-live{background:var(--gloss),linear-gradient(#f04aae,#b80f7a);color:#fff}
+body[data-skin=y2k] .rcb-live{background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.08) 50%,transparent 51%),linear-gradient(#c4127d,#980861);color:#fff}
 body[data-skin=y2k] .rcb-rec{background:var(--holo);color:#2a1340}
 body[data-skin=y2k] .wrc{--wrv:linear-gradient(0deg,#ffe9fa 14%,rgba(249,230,255,.96) 50%,rgba(236,222,255,.62) 70%,transparent 92%);background:hsl(var(--wh) 90% 84%);color:#2a1340}
 body[data-skin=y2k] .wrwall .cv{border-radius:14px}
@@ -2566,13 +2593,15 @@ body[data-skin=y2k] .ss .mvb{background:rgba(255,255,255,.72)}body[data-skin=y2k
 body[data-skin=y2k] .ss .sclk b,body[data-skin=y2k] .ss .rrd{font-weight:800;letter-spacing:-.05em}
 body[data-skin=y2k] .ss .sclk b{font-size:7cqi}
 body[data-skin=y2k] .ss .rrd{font-size:5.4cqi}
-body[data-skin=y2k] .ss ol.big li>i{font-size:6.4cqi;color:#d4148c}
+body[data-skin=y2k] .ss ol.big li>i{font-size:6.4cqi;color:#b00f74}
 body[data-skin=y2k] .ss .funs2 b{font-size:8.2cqi}
 body[data-skin=y2k] .aura{box-shadow:0 0 0 4px #fff,0 18px 50px rgba(110,40,170,.35)}
 body[data-skin=y2k] .aura::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,.35) 16%,transparent 34%)}
 body[data-skin=y2k] .fin .fimg{border-radius:20px;box-shadow:0 0 0 4px #fff,0 18px 44px rgba(110,40,170,.3)}
+body[data-skin=y2k] .gpick a[aria-current=true]{box-shadow:0 0 0 2px #d4148c,0 8px 24px rgba(110,40,170,.16)}
+body[data-skin=y2k] .notif,body[data-skin=y2k] .gstat{border-radius:20px}body[data-skin=y2k] .notif .nti{border-radius:14px}
 /* ===== thème Cyberpunk : la ville la nuit. Noir bleuté, jaune néon, cyan, magenta, coins coupés en biais, titres qui bavent, lignes d'écran ===== */
-body[data-skin=cyber]{color-scheme:dark;--bg:#05040a;--panel:#0a0913;--card:#100f1c;--card2:#161427;--elev:#121022;--hover:rgba(0,240,255,.07);--chip:rgba(0,240,255,.06);--chip2:rgba(0,240,255,.16);--ink:#e9f6ff;--muted:#93a1b8;--dim:#7c89a0;--line:rgba(0,240,255,.2);--acc:#fcee0a;--acc2:#fff45c;--acc-ink:#05040a;--bar:#00e5ff;--hS:85%;--hL:16%;--hL2:8%;--tL:10%;--q0:#13122a;--shadow:0 0 0 1px rgba(0,240,255,.25),0 10px 30px rgba(0,0,0,.6);--f-ui:"Chakra Petch","Figtree",system-ui,sans-serif;--f-head:"Chakra Petch","Figtree",sans-serif;--f-num:"Share Tech Mono","Chakra Petch",ui-monospace,monospace;--numw:400;--cy:#00f0ff;--mg:#ff2a6d;--cut:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));--cut-s:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+body[data-skin=cyber]{color-scheme:dark;--bg:#05040a;--panel:#0a0913;--card:#100f1c;--card2:#161427;--elev:#121022;--hover:rgba(0,240,255,.07);--chip:rgba(0,240,255,.06);--chip2:rgba(0,240,255,.16);--ink:#e9f6ff;--muted:#93a1b8;--dim:#7c89a0;--line:rgba(0,240,255,.2);--acc:#fcee0a;--acc2:#fff45c;--acc-ink:#05040a;--bar:#00e5ff;--hS:85%;--hL:16%;--hL2:8%;--tL:10%;--q0:#13122a;--shadow:0 0 0 1px rgba(0,240,255,.25),0 10px 30px rgba(0,0,0,.6);--up:#3dff9a;--dn:#ff86ab;--f-ui:"Chakra Petch","Figtree",system-ui,sans-serif;--f-head:"Chakra Petch","Figtree",sans-serif;--f-num:"Share Tech Mono","Chakra Petch",ui-monospace,monospace;--numw:400;--cy:#00f0ff;--mg:#ff2a6d;--cut:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));--cut-s:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
 .sk[data-s=cyber] i{background:linear-gradient(135deg,#05040a 0 38%,#fcee0a 38% 62%,#ff2a6d 62% 78%,#00f0ff 78%)}
 /* des lignes d'écran, très légères, par-dessus tout (sauf si tu as demandé moins d'animations, elles restent fixes de toute façon) */
 body[data-skin=cyber]::after{content:"";position:fixed;inset:0;z-index:65;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
@@ -2607,8 +2636,6 @@ body[data-skin=cyber] .sub{font-family:var(--f-ui)}
 body[data-skin=cyber] .card,body[data-skin=cyber] .kpi,body[data-skin=cyber] .rec,body[data-skin=cyber] .pal,body[data-skin=cyber] .akb,body[data-skin=cyber] .fun,body[data-skin=cyber] .slotc,body[data-skin=cyber] .game,body[data-skin=cyber] .sgcard{border-radius:0;clip-path:var(--cut);background:linear-gradient(135deg,rgba(0,240,255,.07),transparent 45%),var(--card);box-shadow:inset 0 0 0 1px rgba(0,240,255,.2)}
 body[data-skin=cyber] .kpi .v,body[data-skin=cyber] .rec b,body[data-skin=cyber] .palk{font-family:var(--f-num);font-weight:400;color:var(--cy);text-shadow:0 0 10px rgba(0,240,255,.45);letter-spacing:0}
 body[data-skin=cyber] .kpi .k,body[data-skin=cyber] .rec span{text-transform:uppercase;letter-spacing:.06em;font-size:12px}
-body[data-skin=cyber] .kpi .d b.up{color:#3dff9a}
-body[data-skin=cyber] .kpi .d b.dn{color:var(--mg)}
 body[data-skin=cyber] .palnx{box-shadow:inset 0 0 0 1px var(--acc)}
 body[data-skin=cyber] .palbar{height:8px;border-radius:0;background:repeating-linear-gradient(90deg,rgba(0,240,255,.18) 0 6px,transparent 6px 8px)}
 body[data-skin=cyber] .palbar i{border-radius:0;background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 8px)}
@@ -2700,7 +2727,7 @@ body[data-skin=cyber] .wrcy b{font-weight:700;color:var(--acc);text-shadow:3px 0
 body[data-skin=cyber] .rcm{clip-path:var(--cut-s)}
 body[data-skin=cyber] .rcm::after{background:linear-gradient(rgba(0,240,255,.1),transparent 30%,rgba(5,4,10,.92))}
 body[data-skin=cyber] .rcmt b{text-transform:uppercase;font-weight:700}body[data-skin=cyber] .rcmt small{font-family:var(--f-num);color:#bfeff7}
-body[data-skin=cyber] .rcmt .up{color:#3dff9a}body[data-skin=cyber] .rcmt .dn{color:#ff86ab}
+body[data-skin=cyber] .rcmt .up{color:var(--up)}body[data-skin=cyber] .rcmt .dn{color:var(--dn)}
 body[data-skin=cyber] .rcmb{background:rgba(0,240,255,.2)}body[data-skin=cyber] .rcmb u{background:var(--cy)}
 body[data-skin=cyber] .rcm.no{border:1px dashed rgba(0,240,255,.35);clip-path:none;text-transform:uppercase}
 body[data-skin=cyber] .rcz{--zc:0,240,255;--zfill:radial-gradient(ellipse 90% 70% at 90% 0,rgba(var(--zc),.3),transparent 70%),#100f1c;color:var(--ink);clip-path:var(--cut);box-shadow:inset 0 0 0 1px rgba(var(--zc),.5)}
@@ -2754,8 +2781,9 @@ body[data-skin=cyber] .ss .rrd{color:var(--cy);font:400 clamp(20px,6.6cqi,36px)/
 body[data-skin=cyber] .aura{box-shadow:0 0 0 1px var(--cy),0 0 60px rgba(var(--nc),.7)}
 body[data-skin=cyber] .aura::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(5,4,10,.6) 0 3px,transparent 3px 9px)}
 body[data-skin=cyber] .fin .fimg{border-radius:0;box-shadow:0 0 0 1px rgba(0,240,255,.5),0 0 40px rgba(255,42,109,.35)}
+body[data-skin=cyber] :is(.gstat,.gsteps>li,.notif,.nti){border-radius:0}body[data-skin=cyber] .notif{box-shadow:inset 0 0 0 1px var(--cy),0 18px 50px rgba(0,0,0,.7)}
 /* ===== thème Minimalisme : l'essentiel. Blanc, noir, gris, des filets d'un pixel, de l'air, pas de fond derrière les blocs, des chiffres fins ===== */
-body[data-skin=mini]{color-scheme:light;--bg:#fff;--panel:#fff;--card:#fff;--card2:#f6f6f6;--elev:#fff;--hover:#f5f5f5;--chip:transparent;--chip2:#e2e2e2;--ink:#111;--muted:#6b6b6b;--dim:#7a7a7a;--line:#e6e6e6;--acc:#111;--acc2:#333;--acc-ink:#fff;--bar:#c8c8c8;--hS:0%;--hL:100%;--hL2:100%;--tL:100%;--q0:#f2f2f2;--shadow:none;--f-ui:"Instrument Sans","Figtree",system-ui,sans-serif;--f-head:"Instrument Sans","Figtree",sans-serif;--f-num:"Instrument Sans",sans-serif;--numw:400}
+body[data-skin=mini]{color-scheme:light;--bg:#fff;--panel:#fff;--card:#fff;--card2:#f6f6f6;--elev:#fff;--hover:#f5f5f5;--chip:transparent;--chip2:#e2e2e2;--ink:#111;--muted:#6b6b6b;--dim:#6e6e6e;--line:#e6e6e6;--acc:#111;--acc2:#333;--acc-ink:#fff;--bar:#c8c8c8;--hS:0%;--hL:100%;--hL2:100%;--tL:100%;--q0:#f2f2f2;--shadow:none;--up:#111;--dn:#111;--f-ui:"Instrument Sans","Figtree",system-ui,sans-serif;--f-head:"Instrument Sans","Figtree",sans-serif;--f-num:"Instrument Sans",sans-serif;--numw:400}
 .sk[data-s=mini] i{background:linear-gradient(135deg,#fff 0 50%,#111 50%)}
 /* le cadre : pas de boîtes, un seul filet entre la barre de côté et le reste */
 body[data-skin=mini] .app{gap:0;padding:0}
@@ -2792,8 +2820,6 @@ body[data-skin=mini] .kpis{gap:0;border-top:1px solid var(--line)}
 body[data-skin=mini] .kpi{background:transparent;border-radius:0;padding:18px 18px 18px 0}
 body[data-skin=mini] .kpi+.kpi{padding-left:18px;box-shadow:inset 1px 0 0 var(--line)}
 body[data-skin=mini] .kpi .v,body[data-skin=mini] .rec b,body[data-skin=mini] .palk{font-weight:400;letter-spacing:-.04em}
-body[data-skin=mini] .kpi .d b.up{color:#111}
-body[data-skin=mini] .kpi .d b.dn{color:#111}
 body[data-skin=mini] .rec,body[data-skin=mini] .pal{background:transparent;border-radius:0;box-shadow:inset 0 1px 0 #111;padding:16px 14px 0 0;margin:0 14px 0 0}
 body[data-skin=mini] .rec:hover,body[data-skin=mini] button.pal:hover{background:transparent;box-shadow:inset 0 2px 0 #111}
 body[data-skin=mini] .palnx{box-shadow:inset 0 1px 0 var(--line)}
@@ -2900,7 +2926,7 @@ body[data-skin=mini] .wrwall,body[data-skin=mini] .wrc.big .wrwall,body[data-ski
 body[data-skin=mini] .wrwall{grid-template-columns:repeat(3,1fr)}body[data-skin=mini] .wrc.big .wrwall{grid-template-columns:repeat(5,1fr)}
 body[data-skin=mini] .wrwall .cv{border-radius:0}
 body[data-skin=mini] .wrcy{padding-top:12px;border-top:1px solid #111}
-body[data-skin=mini] .wrcy small{font-weight:400;color:#6b6b6b}
+body[data-skin=mini] .wrcy small{font-weight:400;color:#6b6b6b;opacity:1}
 body[data-skin=mini] .wrcy b{font-weight:400;letter-spacing:-.06em}
 body[data-skin=mini] .wrc.big .wrcy b{font-size:clamp(60px,8.4vw,112px)}
 body[data-skin=mini] .wrcy span{color:#6b6b6b}
@@ -2978,8 +3004,9 @@ body[data-skin=mini] .ss .wbad span{border:1px solid var(--ink);border-radius:0;
 body[data-skin=mini] .cft i{background:var(--ink);filter:none}
 body[data-skin=mini] .fin .fimg{border-radius:0;box-shadow:0 0 0 1px #e0e0e0}
 @media (max-width:720px){body[data-skin=mini] .rcf{grid-template-columns:1fr;gap:24px}body[data-skin=mini] .rcfart{width:100%}body[data-skin=mini] .rcfs{gap:18px;margin:0 -18px;padding:0 18px 4px}body[data-skin=mini] .rcwall{gap:18px 12px}body[data-skin=mini] .rczs{gap:26px 18px}body[data-skin=mini] .wrrow{gap:26px 16px}}
+body[data-skin=mini] :is(.gstat,.gsteps>li,.notif,.nti){border-radius:0}body[data-skin=mini] .gstat{background:#f4f4f4}body[data-skin=mini] .gsteps>li.ok{background:#f6f6f6}body[data-skin=mini] .notif{box-shadow:0 0 0 1px #111}
 /* ===== thème Éditorial : un magazine. Titres en Didone, italiques, filets doubles, chiffres de une, noir sur blanc avec un rouge de couverture ===== */
-body[data-skin=edito]{color-scheme:light;--bg:#e4e4e1;--panel:#fff;--card:#fff;--card2:#f4f4f2;--elev:#fff;--hover:#f3f3f1;--chip:transparent;--chip2:#121212;--ink:#121212;--muted:#575757;--dim:#6a6a6a;--line:#d8d8d4;--acc:#d6001c;--acc2:#b00017;--acc-ink:#fff;--bar:#2b2b2b;--hS:0%;--hL:100%;--hL2:100%;--tL:100%;--q0:#efefec;--shadow:none;--f-ui:"Libre Franklin","Figtree",system-ui,sans-serif;--f-head:"Playfair Display",Georgia,"Times New Roman",serif;--f-num:"Playfair Display",Georgia,serif;--numw:900;--serif:"Playfair Display",Georgia,serif}
+body[data-skin=edito]{color-scheme:light;--bg:#e4e4e1;--panel:#fff;--card:#fff;--card2:#f4f4f2;--elev:#fff;--hover:#f3f3f1;--chip:transparent;--chip2:#121212;--ink:#121212;--muted:#575757;--dim:#6a6a6a;--line:#d8d8d4;--acc:#d6001c;--acc2:#b00017;--acc-ink:#fff;--bar:#2b2b2b;--hS:0%;--hL:100%;--hL2:100%;--tL:100%;--q0:#efefec;--shadow:none;--up:#0a6b2f;--dn:#c4001a;--f-ui:"Libre Franklin","Figtree",system-ui,sans-serif;--f-head:"Playfair Display",Georgia,"Times New Roman",serif;--f-num:"Playfair Display",Georgia,serif;--numw:900;--serif:"Playfair Display",Georgia,serif}
 .sk[data-s=edito] i{background:linear-gradient(#fff 0 18%,#121212 18% 30%,#fff 30% 38%,#121212 38% 42%,#fff 42% 60%,#d6001c 60% 68%,#fff 68%)}
 /* le cadre */
 body[data-skin=edito] .app{gap:10px;padding:10px}
@@ -3020,8 +3047,6 @@ body[data-skin=edito] .kpi+.kpi{box-shadow:inset 1px 0 0 var(--line)}
 body[data-skin=edito] .kpi .k{font:700 11px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:#575757}
 body[data-skin=edito] .kpi .v{font-family:var(--serif);font-weight:900;letter-spacing:-.03em}
 body[data-skin=edito] .kpi .d{font-family:var(--serif);font-style:italic}
-body[data-skin=edito] .kpi .d b.up{color:#0a6b2f}
-body[data-skin=edito] .kpi .d b.dn{color:var(--acc)}
 body[data-skin=edito] .row.recs,body[data-skin=edito] .row.pals{--ro:0px}
 body[data-skin=edito] .rec,body[data-skin=edito] .pal{border-radius:0;background:#fff;box-shadow:inset 0 3px 0 #121212;padding:16px 16px 14px 0;margin:0 16px 0 0}
 body[data-skin=edito] .rec span{font:700 11px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
@@ -3138,7 +3163,7 @@ body[data-skin=edito] .rcm>.rcmb{position:relative;order:2;height:3px;margin-top
 body[data-skin=edito] .rcmt{position:static;order:3;padding-top:6px}
 body[data-skin=edito] .rcmt b{font:900 19px/1.1 var(--serif);letter-spacing:-.02em}
 body[data-skin=edito] .rcmt small{font:italic 400 14px/1.3 var(--serif);color:#575757}
-body[data-skin=edito] .rcmt .up{color:#0a6b2f}body[data-skin=edito] .rcmt .dn{color:var(--acc)}
+body[data-skin=edito] .rcmt .up{color:var(--up)}body[data-skin=edito] .rcmt .dn{color:var(--dn)}
 body[data-skin=edito] .rcm.no{align-self:start;display:grid;aspect-ratio:1;border:1px solid var(--line)}body[data-skin=edito] .rcm.no b{font:italic 400 15px/1.2 var(--serif)}
 body[data-skin=edito] .rczs{gap:0}
 body[data-skin=edito] .rcz{padding:14px 18px 8px;color:#121212;--zfill:none;border-top:5px solid #121212}body[data-skin=edito] .rcz+.rcz{border-left:1px solid var(--line)}body[data-skin=edito] .rcz:first-child{padding-left:0}
@@ -3186,15 +3211,16 @@ body[data-skin=edito] .ss ol.big small,body[data-skin=edito] .ss .swk i,body[dat
 body[data-skin=edito] .ss .qzb{border:0;border-top:1px solid var(--rl);border-radius:0;padding:1.5cqh 0;font:italic 700 clamp(19px,6.2cqi,30px)/1.1 var(--serif)}
 body[data-skin=edito] .ss .qzo{gap:0;border-bottom:1px solid var(--rl)}
 body[data-skin=edito] .ss .qzb:hover,body[data-skin=edito] .ss .qzb:focus-visible{transform:none;color:var(--kk)}
-body[data-skin=edito] .ss .mvb{border-radius:0;font-weight:700}
+body[data-skin=edito] .ss .mvb{border-radius:0;font-weight:700}body[data-skin=edito] .ss[data-c="1"]:not(.fin) .mvb:is(.dn,.eq){background:rgba(0,0,0,.26)}
 body[data-skin=edito] .ss .funs2 b{font:italic 900 clamp(34px,12cqi,68px)/1 var(--serif)}body[data-skin=edito] .ss .funs2 span{font:400 clamp(16px,4.6cqi,22px)/1.3 var(--serif)}
 body[data-skin=edito] .ss .sclk line{stroke-width:4;stroke-linecap:butt}body[data-skin=edito] .ss .sclk b,body[data-skin=edito] .ss .rrd{font-style:italic}
 body[data-skin=edito] .aura{border-radius:50%;box-shadow:0 0 0 1px var(--rl),0 0 0 6px var(--sb),0 0 0 7px var(--rl)}
 body[data-skin=edito] .cft i{background:var(--shi)}
 body[data-skin=edito] .fin .fimg{border-radius:0;box-shadow:0 0 0 1px #121212}
 @media (max-width:720px){body[data-skin=edito] .rcf{grid-template-columns:1fr;gap:20px}body[data-skin=edito] .rcfart{width:100%}body[data-skin=edito] .rcfs{margin:0;padding:14px 0 4px}body[data-skin=edito] .rcs5{flex-basis:128px}body[data-skin=edito] .rczs{gap:18px 0}body[data-skin=edito] .rcz:nth-child(3){padding-left:0;border-left:0}body[data-skin=edito] .rcz:nth-child(3) .rcb{left:0}body[data-skin=edito] .rcwall{gap:18px 12px}body[data-skin=edito] .rcmt b{font-size:17px}body[data-skin=edito] .rcfst li>b{font-size:26px}body[data-skin=edito] .wrc:not(.big) .wrcy small{padding:3px 6px;font-size:9.5px;letter-spacing:.06em;white-space:nowrap}body[data-skin=edito] .wrc:not(.big) .wrcy b{font-size:44px}}
+body[data-skin=edito] :is(.gstat,.gsteps>li,.notif,.nti){border-radius:0}body[data-skin=edito] .notif{box-shadow:0 0 0 1px #121212,6px 6px 0 rgba(0,0,0,.1)}body[data-skin=edito] .gpick a.gprb{padding-left:0;border-left:0}
 /* ===== thème Art déco : laque noire et vert profond, or, rayons de soleil, doubles filets, coins ornés, capitales espacées ===== */
-body[data-skin=deco]{color-scheme:dark;--bg:#060606;--panel:#0b110f;--card:#101915;--card2:#16221d;--elev:#13201b;--hover:rgba(217,180,74,.08);--chip:rgba(217,180,74,.07);--chip2:rgba(217,180,74,.22);--ink:#f3e9cf;--muted:#cbbb91;--dim:#a8996e;--line:rgba(217,180,74,.26);--acc:#d9b44a;--acc2:#ecca62;--acc-ink:#0a0a0a;--bar:#b8963a;--hS:30%;--hL:14%;--hL2:8%;--tL:9%;--q0:#15201c;--shadow:0 12px 34px rgba(0,0,0,.6);--f-ui:"Josefin Sans","Figtree",system-ui,sans-serif;--f-head:"Limelight","Josefin Sans",serif;--f-num:"Limelight","Josefin Sans",serif;--numw:400;--gold:linear-gradient(180deg,#f8e9a6 0%,#dcb94e 44%,#9a7724 56%,#ead27f 100%);--frame:inset 0 0 0 1px rgba(217,180,74,.6),inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(217,180,74,.28);--corners:linear-gradient(var(--acc),var(--acc)) left 6px top 6px/16px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) left 6px top 6px/2px 16px no-repeat,linear-gradient(var(--acc),var(--acc)) right 6px top 6px/16px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) right 6px top 6px/2px 16px no-repeat,linear-gradient(var(--acc),var(--acc)) left 6px bottom 6px/16px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) left 6px bottom 6px/2px 16px no-repeat,linear-gradient(var(--acc),var(--acc)) right 6px bottom 6px/16px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) right 6px bottom 6px/2px 16px no-repeat}
+body[data-skin=deco]{color-scheme:dark;--bg:#060606;--panel:#0b110f;--card:#101915;--card2:#16221d;--elev:#13201b;--hover:rgba(217,180,74,.08);--chip:rgba(217,180,74,.07);--chip2:rgba(217,180,74,.22);--ink:#f3e9cf;--muted:#cbbb91;--dim:#a8996e;--line:rgba(217,180,74,.26);--acc:#d9b44a;--acc2:#ecca62;--acc-ink:#0a0a0a;--bar:#b8963a;--hS:30%;--hL:14%;--hL2:8%;--tL:9%;--q0:#15201c;--shadow:0 12px 34px rgba(0,0,0,.6);--up:#9fd3a6;--dn:#e8907c;--f-ui:"Josefin Sans","Figtree",system-ui,sans-serif;--f-head:"Limelight","Josefin Sans",serif;--f-num:"Limelight","Josefin Sans",serif;--numw:400;--gold:linear-gradient(180deg,#f8e9a6 0%,#dcb94e 44%,#9a7724 56%,#ead27f 100%);--frame:inset 0 0 0 1px rgba(217,180,74,.6),inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(217,180,74,.28);--corners:linear-gradient(var(--acc),var(--acc)) left 6px top 6px/16px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) left 6px top 6px/2px 16px no-repeat,linear-gradient(var(--acc),var(--acc)) right 6px top 6px/16px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) right 6px top 6px/2px 16px no-repeat,linear-gradient(var(--acc),var(--acc)) left 6px bottom 6px/16px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) left 6px bottom 6px/2px 16px no-repeat,linear-gradient(var(--acc),var(--acc)) right 6px bottom 6px/16px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) right 6px bottom 6px/2px 16px no-repeat}
 .sk[data-s=deco] i{background:repeating-conic-gradient(from -90deg at 50% 100%,#d9b44a 0 9deg,#0b110f 9deg 18deg)}
 /* le cadre */
 body[data-skin=deco] .sbox{border-radius:0;box-shadow:inset 0 0 0 1px rgba(217,180,74,.35),inset 0 0 0 4px var(--panel),inset 0 0 0 5px rgba(217,180,74,.18)}
@@ -3228,8 +3254,6 @@ body[data-skin=deco] .card,body[data-skin=deco] .akb,body[data-skin=deco] .fun,b
 body[data-skin=deco] .kpi,body[data-skin=deco] .rec,body[data-skin=deco] .pal{border-radius:0;background:var(--corners),var(--card);box-shadow:var(--frame);padding:20px 22px}
 body[data-skin=deco] .kpi .k,body[data-skin=deco] .rec span{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:600;color:var(--muted)}
 body[data-skin=deco] .kpi .v,body[data-skin=deco] .rec b,body[data-skin=deco] .palk{font-family:var(--f-head);font-weight:400;color:var(--acc);letter-spacing:.01em}
-body[data-skin=deco] .kpi .d b.up{color:#9fd3a6}
-body[data-skin=deco] .kpi .d b.dn{color:#e8907c}
 body[data-skin=deco] .rec:hover,body[data-skin=deco] button.pal:hover{background:var(--corners),var(--card2)}
 body[data-skin=deco] .palnx{box-shadow:inset 0 0 0 1px var(--acc),inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--acc)}
 body[data-skin=deco] .palbar{height:6px;border-radius:0;background:rgba(217,180,74,.15)}
@@ -3393,8 +3417,9 @@ body[data-skin=deco] .aura{box-shadow:0 0 0 1px var(--acc),0 0 0 7px var(--sb),0
 body[data-skin=deco] .cft i{background:var(--acc)}body[data-skin=deco] .cft i:nth-child(3n){background:#f3e9cf}
 body[data-skin=deco] .fin .fimg{border-radius:0;box-shadow:0 0 0 1px var(--acc),0 0 0 6px #0b110f,0 0 0 7px rgba(217,180,74,.5)}
 @media (max-width:720px){body[data-skin=deco] .rcf{padding:26px 22px 24px}body[data-skin=deco] .rcfs{margin:0 -12px;padding:0 12px 4px}body[data-skin=deco] .rcs5{flex-basis:134px}body[data-skin=deco] .cmp,body[data-skin=deco] .rcwb{padding:18px 16px}body[data-skin=deco] .rcfst li>b{font-size:23px}body[data-skin=deco] .rcmt{left:10px;right:9px}body[data-skin=deco] .rcz{padding:16px}body[data-skin=deco] .wrc:not(.big) .wrcy small{font-size:10px;letter-spacing:.08em;white-space:nowrap}}
+body[data-skin=deco] :is(.gstat,.gsteps>li,.notif,.nti){border-radius:0}body[data-skin=deco] .notif{box-shadow:inset 0 0 0 1px var(--acc),0 18px 50px rgba(0,0,0,.7)}
 /* ===== thème 3D Abstract : des formes en relief qui flottent (sphères, anneau), du verre dépoli, des dégradés irisés, de la profondeur ===== */
-body[data-skin=abstrait]{color-scheme:dark;--bg:#0b0919;--panel:rgba(17,14,38,.84);--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--elev:#1a1636;--hover:rgba(255,255,255,.07);--chip:rgba(255,255,255,.08);--chip2:rgba(255,255,255,.16);--ink:#f2f0ff;--muted:#b7b1d8;--dim:#9a93c2;--line:rgba(255,255,255,.1);--acc:#7cf5ff;--acc2:#a7f9ff;--acc-ink:#0b0919;--bar:#8b7dff;--hS:70%;--hL:30%;--hL2:14%;--tL:14%;--q0:#1c1838;--shadow:0 18px 40px rgba(0,0,0,.45);--f-ui:"Figtree",system-ui,sans-serif;--f-head:"Syne","Figtree",sans-serif;--f-num:"Figtree",sans-serif;--numw:800;--iri:linear-gradient(135deg,#7cf5ff,#a78bfa 52%,#f472b6);--glass:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));--edge:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.08);--tc:#0b0919}
+body[data-skin=abstrait]{color-scheme:dark;--bg:#0b0919;--panel:rgba(17,14,38,.84);--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--elev:#1a1636;--hover:rgba(255,255,255,.07);--chip:rgba(255,255,255,.08);--chip2:rgba(255,255,255,.16);--ink:#f2f0ff;--muted:#b7b1d8;--dim:#9a93c2;--line:rgba(255,255,255,.1);--acc:#7cf5ff;--acc2:#a7f9ff;--acc-ink:#0b0919;--bar:#8b7dff;--hS:70%;--hL:30%;--hL2:14%;--tL:14%;--q0:#1c1838;--shadow:0 18px 40px rgba(0,0,0,.45);--up:#7ef0b2;--dn:#ff9ab8;--f-ui:"Figtree",system-ui,sans-serif;--f-head:"Syne","Figtree",sans-serif;--f-num:"Figtree",sans-serif;--numw:800;--iri:linear-gradient(135deg,#7cf5ff,#a78bfa 52%,#f472b6);--glass:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));--edge:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.08);--tc:#0b0919}
 .sk[data-s=abstrait] i{background:radial-gradient(circle at 34% 30%,#fff 0,#c4b5fd 14%,#7c3aed 46%,#1e1047 70%)}
 /* le décor : trois lueurs, fixées derrière tout le site */
 body[data-skin=abstrait]{background:radial-gradient(60% 50% at 88% 4%,rgba(124,58,237,.5),transparent 70%),radial-gradient(50% 46% at 4% 92%,rgba(20,184,206,.34),transparent 70%),radial-gradient(46% 40% at 62% 78%,rgba(236,72,153,.2),transparent 70%),#0b0919;background-attachment:fixed}
@@ -3433,8 +3458,6 @@ body[data-skin=abstrait] .np{background:rgba(255,255,255,.1);box-shadow:var(--ed
 body[data-skin=abstrait] .blk h2{font:700 24px/1.15 var(--f-head);letter-spacing:-.02em}
 body[data-skin=abstrait] .card,body[data-skin=abstrait] .kpi,body[data-skin=abstrait] .rec,body[data-skin=abstrait] .pal,body[data-skin=abstrait] .akb,body[data-skin=abstrait] .fun,body[data-skin=abstrait] .slotc,body[data-skin=abstrait] .game,body[data-skin=abstrait] .sgcard{border-radius:20px;background:var(--glass);box-shadow:var(--edge),0 16px 36px rgba(0,0,0,.28)}
 body[data-skin=abstrait] .kpi .v,body[data-skin=abstrait] .rec b,body[data-skin=abstrait] .palk{letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#c9c2f2);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-skin=abstrait] .kpi .d b.up{color:#7ef0b2}
-body[data-skin=abstrait] .kpi .d b.dn{color:#ff9ab8}
 body[data-skin=abstrait] .rec:hover,body[data-skin=abstrait] button.pal:hover{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));transform:translateY(-2px)}
 body[data-skin=abstrait] .palnx{box-shadow:inset 0 0 0 1px rgba(124,245,255,.5),0 16px 36px rgba(0,0,0,.28)}
 body[data-skin=abstrait] .palbar{height:8px;border-radius:999px;background:rgba(255,255,255,.08)}
@@ -3501,7 +3524,8 @@ body[data-skin=abstrait] .idt h2,body[data-skin=abstrait] .sth h2{font-size:clam
 /* ---------- les récaps : du verre, des sphères et de la perspective ---------- */
 body[data-skin=abstrait]{--rr:24px;--rfi:#f4f1ff;--rfs:rgba(233,226,255,.84);--rin:rgba(255,255,255,.09);--ron:#0b0919;--rs:0 26px 60px rgba(0,0,0,.42)}
 body[data-skin=abstrait] .rcf{--rfill:radial-gradient(ellipse 70% 90% at 100% 0,hsl(var(--h) 80% 50% / .55),transparent 70%),radial-gradient(ellipse 60% 80% at 0 100%,rgba(34,184,207,.3),transparent 70%),linear-gradient(160deg,#241866,#100b2b);--lab:#7cf5ff}
-body[data-skin=abstrait] .rcf::before{content:"";position:absolute;z-index:-1;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,hsl(var(--h) 95% 82%) 9%,hsl(var(--h) 85% 56%) 34%,hsl(calc(var(--h) + 30) 75% 24%) 70%,hsl(calc(var(--h) + 30) 75% 11%));box-shadow:0 40px 80px rgba(0,0,0,.5)}
+/* la sphère se glisse derrière la pochette : à droite, elle passait sous le titre et l'effaçait quand la couleur était claire */
+body[data-skin=abstrait] .rcf::before{content:"";position:absolute;z-index:-1;left:-78px;top:-84px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,hsl(var(--h) 95% 82%) 9%,hsl(var(--h) 85% 56%) 34%,hsl(calc(var(--h) + 30) 75% 24%) 70%,hsl(calc(var(--h) + 30) 75% 11%));box-shadow:0 40px 80px rgba(0,0,0,.5)}
 body[data-skin=abstrait] .rcf::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:var(--edge)}
 body[data-skin=abstrait] .rcfart{perspective:900px}
 body[data-skin=abstrait] .rcfmos{border-radius:20px;transform:rotateY(16deg) rotateX(5deg);box-shadow:-22px 30px 50px rgba(0,0,0,.5),var(--edge)}
@@ -3565,6 +3589,7 @@ body[data-skin=abstrait] .ss .mvb{background:rgba(255,255,255,.18)}body[data-ski
 body[data-skin=abstrait] .aura{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 40px 80px rgba(0,0,0,.55),0 0 80px hsl(var(--h1) 90% 60% / .45)}
 body[data-skin=abstrait] .aura::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.9) 0 3%,rgba(255,255,255,.28) 14%,transparent 34%),radial-gradient(circle at 60% 70%,transparent 40%,rgba(8,4,30,.6) 78%)}
 body[data-skin=abstrait] .fin .fimg{border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.55),var(--edge)}
+body[data-skin=abstrait] :is(.gstat,.gsteps>li){border-radius:18px}body[data-skin=abstrait] .notif{border-radius:20px;box-shadow:var(--edge),0 24px 60px rgba(0,0,0,.55)}body[data-skin=abstrait] .notif .nti{border-radius:12px}
 </style>
 </head>
 <body data-skin="nuit" class="booting">
@@ -4046,7 +4071,7 @@ body[data-skin=abstrait] .fin .fimg{border-radius:22px;box-shadow:0 30px 70px rg
   <textarea id="copyBox" hidden aria-label="Résumé à copier"></textarea>
   <div class="danger">
     <button class="btn" id="wipe">Effacer mes données</button>
-    <span id="wipeConfirm" hidden>Tout ton historique importé sera supprimé.<span id="wipeGr" hidden> Tes chiffres seront aussi retirés de ton groupe.</span><span id="wipeLk" hidden> Cet appareil sera délié ; tes autres appareils gardent leurs stats.</span> <button class="btn" id="wipeYes">Oui, effacer</button> <button class="btn" id="wipeNo">Annuler</button></span>
+    <span id="wipeConfirm" hidden>Tout ton historique importé sera supprimé.<span id="wipeGr" hidden> Tes chiffres seront aussi retirés de ton groupe.</span><span id="wipeLk" hidden> Cet appareil sera délié ; tes autres appareils gardent leurs stats.</span><span id="wipeRb" hidden> Ton robot continuera sur GitHub, mais cet appareil n'aura plus sa clé.</span> <button class="btn" id="wipeYes">Oui, effacer</button> <button class="btn" id="wipeNo">Annuler</button></span>
   </div>
 </div>
 
@@ -4061,20 +4086,168 @@ body[data-skin=abstrait] .fin .fimg{border-radius:22px;box-shadow:0 30px 70px rg
 <div id="dropHint" hidden>Lâche ton fichier pour l'importer</div>
 <input type="file" id="file" accept=".zip,.json,.csv,.xlsx,.html,application/zip,application/json,text/csv" multiple hidden>
 
+<script type="text/plain" id="robot">
+/* Sillon, le robot des écoutes. Il est rangé dans index.html, et le navigateur ne s'en sert pas : toutes les demi-heures, GitHub
+   l'en sort et le lance (voir .github/workflows/robot.yml). Il demande à Spotify tes 50 derniers morceaux et
+   range les nouveaux, chiffrés, dans la branche « ecoutes » de ce dépôt. Sillon les récupère quand tu l'ouvres.
+   Ton dépôt est public, donc rien n'y est lisible : ni titres, ni heures, ni nombres. Ce journal n'en dit rien non plus.
+   Le code vient de la page « Écoutes en continu » de Sillon, et vit dans le secret SILLON_ROBOT (SILLON_ROBOT_2 à 5 pour d'autres personnes). */
+import { webcrypto } from 'node:crypto';
+import { gzipSync, gunzipSync } from 'node:zlib';
+
+const E = process.env, REPO = E.GITHUB_REPOSITORY || '', BRANCHE = 'ecoutes', JOUR = 864e5, AUTO = E.GITHUB_EVENT_NAME === 'schedule';
+const GH = E.GITHUB_API_URL || 'https://api.github.com', COMPTES = E.SILLON_COMPTES || 'https://accounts.spotify.com', SPOTIFY = E.SILLON_SPOTIFY || 'https://api.spotify.com';
+/* depuis juillet 2026, une autorisation Spotify dure 180 jours, même si on s'en sert tout le temps */
+const DUREE = 180 * JOUR, AVANT = 14 * JOUR;
+const dors = ms => new Promise(r => setTimeout(r, E.SILLON_VITE ? 5 : ms));
+const dit = t => console.log(t), alerte = t => console.log('::warning::' + t), erreur = t => console.log('::error::' + t);
+const [PROPRIO, NOM] = REPO.split('/'), PAGE = `https://${PROPRIO}.github.io/${NOM === PROPRIO + '.github.io' ? '' : NOM + '/'}#guide/robot`;
+
+/* ---------- chiffrement : AES-256-GCM, avec les clés du code. On complète la taille, pour qu'elle ne trahisse pas le nombre d'écoutes ---------- */
+const u8 = s => new TextEncoder().encode(s), b64u = s => new Uint8Array(Buffer.from(s, 'base64url'));
+const cle = s => webcrypto.subtle.importKey('raw', b64u(s), 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function ferme(k, obj, pas) {
+  const z = gzipSync(u8(JSON.stringify(obj)), { level: 9 }), p = new Uint8Array(Math.ceil((z.length + 4) / pas) * pas), iv = webcrypto.getRandomValues(new Uint8Array(12));
+  new DataView(p.buffer).setUint32(0, z.length); p.set(z, 4);
+  return Buffer.concat([iv, new Uint8Array(await webcrypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, p))]);
+}
+async function ouvre(k, buf) {
+  if (!buf || buf.length < 32) return null;
+  try { const p = new Uint8Array(await webcrypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, k, buf.subarray(12))); return JSON.parse(gunzipSync(p.subarray(4, 4 + new DataView(p.buffer).getUint32(0))).toString('utf8')); }
+  catch (e) { return null; }
+}
+
+/* ---------- la branche « ecoutes » : une seule version, remplacée à chaque passage, pour ne pas faire grossir le dépôt ---------- */
+async function gh(methode, chemin, corps, ok404) {
+  for (let i = 0; ; i++) {
+    let r = null, j = null;
+    try {
+      r = await fetch(`${GH}/repos/${REPO}${chemin}`, { method: methode, signal: AbortSignal.timeout(20000), body: corps ? JSON.stringify(corps) : undefined, headers: { Authorization: 'Bearer ' + E.GITHUB_TOKEN, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', 'User-Agent': 'sillon-robot' } });
+      j = r.status === 204 ? {} : await r.json().catch(() => ({}));
+    } catch (e) { r = null; }
+    if (r && r.ok) return j;
+    if (r && r.status === 404 && ok404) return null;
+    const passe = !r || r.status >= 500 || r.status === 429;
+    if (!passe || i >= 5) { const e = new Error(`GitHub ${methode} ${chemin.split('/').slice(0, 3).join('/')} : ${r ? r.status : 'pas de réponse'}`); e.droits = !!r && r.status === 403; e.status = r ? r.status : 0; throw e; }
+    await dors(1000 * 2 ** i);
+  }
+}
+const arbre = new Map(), neufs = new Map(); let existe = false;
+async function lisBranche() {
+  const ref = await gh('GET', `/git/ref/heads/${BRANCHE}`, null, true); if (!ref || !ref.object) return;
+  existe = true; const t = await gh('GET', `/git/trees/${ref.object.sha}?recursive=1`);
+  for (const f of t.tree || []) if (f.type === 'blob') arbre.set(f.path, f.sha);
+}
+async function lis(chemin) { const s = arbre.get(chemin); if (!s) return null; const b = await gh('GET', `/git/blobs/${s}`); return Buffer.from(b.content || '', 'base64'); }
+async function pousse() {
+  if (!neufs.size) return;
+  for (const [p, b] of neufs) arbre.set(p, (await gh('POST', '/git/blobs', { content: b.toString('base64'), encoding: 'base64' })).sha);
+  const t = await gh('POST', '/git/trees', { tree: [...arbre].map(([path, sha]) => ({ path, mode: '100644', type: 'blob', sha })) });
+  const c = await gh('POST', '/git/commits', { message: 'Passage du robot', tree: t.sha, parents: [] });
+  if (existe) await gh('PATCH', `/git/refs/heads/${BRANCHE}`, { sha: c.sha, force: true }); else { await gh('POST', '/git/refs', { ref: `refs/heads/${BRANCHE}`, sha: c.sha }); existe = true; }
+  neufs.clear();
+}
+
+/* ---------- un passage pour une personne ---------- */
+function lisCode(s) {
+  try { const c = JSON.parse(Buffer.from(String(s).trim().replace(/^SR1\./, ''), 'base64url').toString('utf8')); return /^[0-9a-f]{32}$/i.test(c.c) && c.r && b64u(c.k).length === 32 && b64u(c.j).length === 32 && c.t > 0 ? c : null; } catch (e) { return null; }
+}
+const semaine = t => Math.floor((t / JOUR + 3) / 7); // du lundi au dimanche, numérotées depuis 1970
+async function jeton(c, et) {
+  const r = await fetch(COMPTES + '/api/token', { method: 'POST', signal: AbortSignal.timeout(20000), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: et.r, client_id: c.c }) });
+  const j = await r.json().catch(() => ({}));
+  if (r.ok && j.access_token) { et.a = j.access_token; et.x = Date.now() + ((+j.expires_in || 3600) - 60) * 1000; if (j.refresh_token) et.r = j.refresh_token; return ''; }
+  if (j.error === 'invalid_grant') return 'auth';
+  if (j.error === 'invalid_client') return 'app';
+  throw new Error('Spotify ne répond pas (' + r.status + ')');
+}
+async function passage(nom, code) {
+  const c = lisCode(code); if (!c) { erreur(`${nom} : ce code est incomplet. Copie-le à nouveau depuis Sillon : ${PAGE}`); return AUTO ? 0 : 1; }
+  const kd = await cle(c.k), kj = await cle(c.j), dossier = Buffer.from(await webcrypto.subtle.digest('SHA-256', u8('sillon-robot|' + c.k))).toString('hex').slice(0, 16) + '/';
+  /* etat.bin : les jetons (clé du secret GitHub seulement) ; statut.bin et sNNNN.bin : pour Sillon. Un nouveau code (t plus récent) repart de son jeton */
+  let et = await ouvre(kj, await lis(dossier + 'etat.bin')); if (!et || et.t !== c.t) et = { t: c.t, r: c.r, a: '', x: 0, dit: {} };
+  const st = await ouvre(kd, await lis(dossier + 'statut.bin')) || { v: 1, debut: 0, dernier: 0, trous: [], sem: {} };
+  const garde = async () => { neufs.set(dossier + 'etat.bin', await ferme(kj, et, 1024)); await pousse(); };
+  if (et.mort) { alerte(`${nom} : l'autorisation Spotify est finie. À renouveler ici : ${PAGE}`); return 0; }
+  const fin = async (err, texte) => {
+    st.err = err; st.maj = Date.now(); st.t = c.t; if (err === 'auth') et.mort = 1;
+    neufs.set(dossier + 'statut.bin', await ferme(kd, st, 1024)); const deja = et.dit[err]; et.dit[err] = 1; await garde(); erreur(`${nom} : ${texte} ${PAGE}`);
+    /* un seul passage « raté » par problème : c'est ce qui fait partir un mail de GitHub, sans en envoyer un toutes les demi-heures */
+    return deja && AUTO ? 0 : 1;
+  };
+  let j = null;
+  for (let i = 0; !j; i++) {
+    if (!et.a || et.x < Date.now() + 60e3) {
+      const p = await jeton(c, et);
+      if (p === 'auth') return fin('auth', 'Spotify a coupé l\'autorisation (elle dure six mois). Renouvelle-la en une minute :');
+      if (p === 'app') return fin('app', 'Spotify ne reconnaît plus l\'app du site. Vérifie son Client ID, puis renouvelle ici :');
+      await garde(); // tout de suite : Spotify vient de remplacer le jeton, l'ancien ne marche plus
+    }
+    const r = await fetch(SPOTIFY + '/v1/me/player/recently-played?limit=50', { signal: AbortSignal.timeout(20000), headers: { Authorization: 'Bearer ' + et.a } });
+    if (r.status === 401 && !i) { et.x = 0; continue; }
+    if (r.status === 403) return fin('refus', 'Spotify refuse ce compte sur l\'app du site (compte pas ajouté, ou Premium du propriétaire terminé). Détails :');
+    if (r.status === 429 || r.status >= 500) { alerte(`${nom} : Spotify est occupé, on réessaie au prochain passage.`); return 0; }
+    if (!r.ok) throw new Error('Spotify répond ' + r.status);
+    j = await r.json();
+  }
+  /* chaque morceau est comparé à ce qui est déjà rangé : ceux écoutés hors ligne arrivent parfois en retard, avec une heure plus ancienne */
+  const L = (j.items || []).map(x => ({ t: Date.parse(x && x.played_at), m: x && x.track })).filter(x => x.t > 0 && x.m && x.m.name).sort((a, b) => a.t - b.t);
+  const ici = semaine(Date.now()), S = new Map([[ici, []]]); for (const x of L) { const w = semaine(x.t); if (!S.has(w)) S.set(w, []); S.get(w).push(x); }
+  let neufs50 = 0;
+  for (const [w, l] of S) {
+    const f = `${dossier}s${w}.bin`, brut = await lis(f), lu = await ouvre(kd, brut); if (brut && !lu) arbre.set(f + '.abime', arbre.get(f)); // illisible : mis de côté, jamais écrasé
+    const d = lu || { v: 1, m: [], e: [] }, idx = new Map(d.m.map((m, i) => [m[4] || m[0] + '|' + m[1], i])), vus = new Set(d.e.map(e => e[0])), n0 = d.e.length;
+    for (const { t, m } of l) {
+      if (vus.has(t)) continue; vus.add(t); neufs50++;
+      const a = String(((m.artists || [])[0] || {}).name || 'Inconnu'), id = String(m.id || ''), q = id || m.name + '|' + a;
+      if (!idx.has(q)) { const im = String((((m.album || {}).images || [])[0] || {}).url || '').match(/([0-9a-f]{24})$/); idx.set(q, d.m.length); d.m.push([String(m.name), a, String((m.album || {}).name || ''), +m.duration_ms || 180000, id, im ? im[1] : '']); }
+      d.e.push([t, idx.get(q)]);
+    }
+    if (d.e.length > n0) { d.e.sort((a, b) => a[0] - b[0]); st.sem[w] = d.e.length; }
+    /* la semaine en cours est réécrite à chaque passage, même sans rien de neuf : de l'extérieur, on ne voit pas quand tu écoutes */
+    if (d.e.length > n0 || w === ici) neufs.set(f, await ferme(kd, d, 16384));
+  }
+  /* que des nouveautés, et un blanc avant la plus vieille : Spotify n'en montre que 50, il en manque sûrement */
+  if (st.dernier && L.length >= 40 && neufs50 === L.length && L[0].t - st.dernier > 15 * 60e3) st.trous = (st.trous || []).concat([[st.dernier, L[0].t]]).slice(-20);
+  if (L.length) { st.dernier = Math.max(st.dernier, L[L.length - 1].t); if (!st.debut) st.debut = L[0].t; }
+  st.err = ''; st.maj = Date.now(); st.t = c.t; neufs.set(dossier + 'statut.bin', await ferme(kd, st, 1024));
+  const reste = c.t + DUREE - Date.now(), previens = reste < AVANT && !et.dit.avant; if (previens) et.dit.avant = 1; et.dit = previens || et.dit.avant ? { avant: 1 } : {};
+  /* GitHub endort les robots des dépôts où rien ne bouge pendant 60 jours : on relance ce compte à rebours tous les 20 jours */
+  if (Date.now() - (et.reveil || 0) > 20 * JOUR) { const f = (String(E.GITHUB_WORKFLOW_REF || '').match(/workflows\/([^@]+)@/) || [])[1] || 'robot.yml'; try { await gh('PUT', `/actions/workflows/${encodeURIComponent(f)}/enable`); et.reveil = Date.now(); } catch (e) { alerte('Le réveil n\'est pas passé, on réessaie au prochain passage.'); } }
+  await garde();
+  if (previens) { erreur(`${nom} : l'autorisation Spotify se termine dans ${Math.max(1, Math.round(reste / JOUR))} jours. Renouvelle-la en une minute, avant la coupure : ${PAGE}`); return 1; }
+  dit(`${nom} : passage terminé.`); return 0;
+}
+
+const gens = ['', '_2', '_3', '_4', '_5'].map(x => 'SILLON_ROBOT' + x).filter(n => (E[n] || '').trim());
+let rate = 0;
+if (!gens.length) { erreur(`Aucun code. Dans les secrets du dépôt, il doit s'appeler exactement SILLON_ROBOT. Le guide : ${PAGE}`); rate = AUTO ? 0 : 1; }
+else try {
+  await lisBranche();
+  /* on écrit d'abord un petit mot : si GitHub refuse, on le sait avant d'avoir utilisé le jeton de Spotify, qui ne sert qu'une fois */
+  neufs.set('LISEZMOI.txt', Buffer.from('Les écoutes chiffrées de Sillon, rangées ici par le robot. Ne supprime pas cette branche.\n')); await pousse();
+  for (const n of gens) try { rate |= await passage(n, E[n]); } catch (e) { if (e.droits) throw e; alerte(`${n} : ${e.message}. On réessaie au prochain passage.`); rate |= AUTO ? 0 : 1; }
+} catch (e) {
+  if (e.droits) erreur(`GitHub ne laisse pas le robot écrire. Ouvre https://github.com/${REPO}/settings/actions, coche « Read and write permissions » tout en bas, puis relance.`); else alerte(`${e.message}. On réessaie au prochain passage.`);
+  rate = AUTO && !e.droits ? 0 : 1;
+}
+process.exitCode = rate;
+</script>
 <script src="config.js"></script>
 <script>
 {
 /* ================= version, nouveautés et services (page À propos) ================= */
 /* à chaque mise à jour : changer SILLON_V, ajouter 1 à SILLON_BUILD et ajouter une ligne en haut de SILLON_LOG.
    X refonte, Y grosse mise à jour (le chiffre du milieu), M mise à jour ou Z correctifs (le dernier chiffre), I première version */
-const SILLON_V = '2.10.1';
+const SILLON_V = '2.10.2';
 /* +1 à chaque version, même petite : c'est lui qui dit qu'une version en ligne est plus récente (les numéros ont été refaits en 2.8.6) */
-const SILLON_BUILD = 34;
+const SILLON_BUILD = 35;
 /* les anciens numéros (avant 2.8.6), pour reconnaître la dernière version que t'avais vue */
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 /* X = refonte, Y = grosse mise à jour (le chiffre du milieu) ; sinon le dernier chiffre bouge : M = mise à jour (des nouveautés), Z = correctifs */
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
+  ['2.10.2', 'M', ['Écoutes en continu, sur la version en ligne : un petit robot, sur ton GitHub, note tes morceaux Spotify toutes les demi-heures, même quand Sillon est fermé. Fini les trous, et plus besoin de réimporter ton fichier tous les mois. Ça s\'installe en cinq minutes : Guide > Écoutes en continu.', 'Ton dépôt est public, alors le robot chiffre tout avant de l\'enregistrer : sans ta clé, personne ne peut lire tes écoutes. Et comme Spotify coupe les autorisations au bout de six mois, Sillon te prévient deux semaines avant.', 'Lisibilité, dans les dix thèmes : chaque petit texte ressort assez sur son fond, quelle que soit la couleur de ton artiste n°\u202f1. En Neo-brutalism, les hausses et les baisses ont leur étiquette blanche. En Spotify, le texte des stories se lit mieux.', 'Corrigé au passage : un nom d\'artiste invisible dans « Tes sessions » en Bento Grid, le titre du mois effacé par la boule en 3D Abstract, et des textes coupés dans les petites cartes.']],
   ['2.10.1', 'Z', ['Suggestions : elles remarchent. Depuis le 1er décembre, Last.fm réserve ses données aux comptes Pro et refuse la clé du site, ce qui bloquait toute la page. Les artistes et les albums viennent maintenant de Deezer, sans rien à régler. Seuls les micro-genres manquent, et si un service tombe en panne, la page dit lequel.', 'Thème 3D Abstract : les lettres du disque sont à l\'endroit, sur l\'accueil, les pages artistes et les stories. Et la 3D prend la place que le texte lui laisse : plus rien ne passe derrière les mots, même avec un nom d\'artiste très long.', 'Cadrage, dans les dix thèmes : les cartes qui se soulèvent au survol ne sont plus coupées, les rangées tombent pile sous leur titre, et sur téléphone elles vont jusqu\'au bord.']],
   ['2.10.0', 'Y', ['Les récaps sont refaits de A à Z. Sur la page : ton dernier mois en grand, tes mois en pochettes, tes semaines en barres, et « Compare deux périodes » (deux mois, deux saisons ou deux années) pour voir qui gagne et ce qui a bougé dans ton top.', 'Dans les stories : la course de ton top 5 jour après jour, le match contre la période d\'avant, l\'album qui a dominé chaque jour, ton heure sur un cadran, ton son n°\u202f1 sur sa platine et ton aura aux couleurs de tes artistes. Sur la version en ligne, le bouton son joue des extraits de tes titres (30 secondes, donnés par Deezer).', 'À la fin, quatre images au choix à partager (résumé, jour par jour, top 5, n°\u202f1), au format story ou publication, dans le style de ton thème.', '3D Abstract passe en vraie 3D : un objet par page (vinyle, dés, boule de cristal, planète…) qui tourne et que tu peux attraper, et d\'autres dans les stories et les images. Nouveau style de graphiques aussi, « Volume », avec des barres en cylindres.', 'Le site est plus fluide, surtout sur téléphone : l\'import se fait en arrière-plan, la page s\'affiche sans attendre tous les calculs, et le reste se remplit par petits bouts.', 'Les thèmes sont finis : cartes, bannière, jeux, réglages et récaps suivent enfin le style de chacun, et les défauts sont réparés (vinyle carré et bouton coupé en Brutalism, colonnes décalées en Art déco, blocs collés, textes peu lisibles…).']],
   ['2.9.1', 'M', ['Les icônes de Sillon suivent les nouveaux thèmes : une par thème, dans son style (Spotify, Bento Grid, Brutalism, Neo-brutalism, Y2K, Cyberpunk, Minimalisme, Éditorial, Art déco et 3D Abstract), plus celle faite avec la pochette de ton artiste n°\u202f1. Ça se choisit toujours dans Toi > L\'appli, ou dans la fenêtre d\'installation (sur la version en ligne).', 'Si t\'avais l\'icône d\'un ancien thème, elle change toute seule : Clair passe en Minimalisme, Console en Cyberpunk, les autres sur Spotify. Sur l\'écran d\'accueil, l\'ancienne reste tant que tu n\'ajoutes pas Sillon à nouveau.']],
@@ -4117,6 +4290,7 @@ const AB_SVC = [
   ['Apple iTunes Search API', 'Pochettes de secours pour les images que tu télécharges ou partages, et pour les couleurs des pages artistes.', 'Version GitHub'],
   ['Firebase', 'Authentication (connexion anonyme, et connexion Google si tu la choisis) et Cloud Firestore : groupes, liaison entre appareils et sauvegarde.', 'Version GitHub'],
   ['GitHub Pages', 'Hébergement du site.', 'Version GitHub'],
+  ['GitHub Actions', 'Lance le robot des écoutes en continu, si tu l\'installes : tes derniers morceaux, chiffrés, dans le dépôt du site.', 'Version GitHub, en option'],
   ['Google Fonts', 'Les polices des thèmes, chargées seulement pour celui que tu utilises.', 'Les deux versions'],
   ['Claude (Anthropic)', 'Hébergement et stockage de la version Claude, estimation des genres et des discographies, score de compatibilité, morceau en cours via le connecteur Spotify.', 'Version Claude']
 ];
@@ -4125,6 +4299,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const NB = ' ', NS = ' ';
+/* les espaces qui ne se coupent pas en fin de ligne : dans les guillemets et devant : ; ? ! */
+const typo = h => h.replace(/« /g, '«' + NS).replace(/ ([»:])/g, NS + '$1').replace(/ ([;?!])/g, NB + '$1');
 const nf = new Intl.NumberFormat('fr-FR');
 const fmtN = n => nf.format(Math.round(n));
 const pl = (n, s, p) => n >= 2 ? (p || s + 's') : s;
@@ -7365,7 +7541,7 @@ async function importCore(files, old, opt, io) {
     await ingest(f.name, f, ctx);
     ctx.prog(1);
   }
-  const recs = ctx.recs, out = { X: null, rtx: -Infinity, rf: Infinity, rt: -Infinity, n: 0, svcs: [], bytes: null };
+  const recs = ctx.recs, nSp = recs.length, out = { X: null, rtx: -Infinity, rf: Infinity, rt: -Infinity, n: 0, svcs: [], bytes: null };
   if (ctx.ap.ev.length || ctx.ap.dt.length) {
     const r = apFinish(ctx.ap, recs);
     if (r.n) { ctx.svcs.add('apple'); say(`Apple Music : ${fmtN(r.n)} ${pl(r.n, 'écoute')}${r.unk ? `, artiste introuvable pour ${fmtPct(r.unk / r.n)} d'entre elles` : ''}${ctx.ap.ev.length ? '' : ' (heures approximatives : il manque « Apple Music Play Activity.csv »)'}.`); }
@@ -7391,7 +7567,7 @@ async function importCore(files, old, opt, io) {
   } else {
     if (!recs.length) { say('Aucun historique d\'écoute trouvé. Fichiers acceptés : le ZIP de Spotify, d\'Apple, de Google Takeout (YouTube Music) ou de Deezer, ou les fichiers qu\'ils contiennent.'); return out; }
     say('Fusion et suppression des doublons…'); await sleep(20);
-    for (const r of recs) if (r.t > out.rtx) out.rtx = r.t;
+    for (let i = 0; i < nSp; i++) if (recs[i].t > out.rtx) out.rtx = recs[i].t;   /* Spotify seulement : les autres plateformes ne remplacent rien */
     const kept = old ? toRecs(old).filter(r => !(r.f & 128) || r.t > out.rtx) : [];
     const merged = mergeRecs(kept.concat(recs)), added = merged.length - kept.length, dup = Math.max(0, kept.length + recs.length - merged.length);
     X = build(merged, oldestDate(ctx.created, old ? old.created : null));
@@ -7484,7 +7660,7 @@ async function importFiles(files) {
     const noSk = ['ytm', 'deezer'].filter(k => svcs.includes(k)).map(k => SVCS[k].n);
     if (noSk.length) say(`Info : ${noSk.join(' et ')} ne ${noSk.length > 1 ? 'disent' : 'dit'} pas quand tu zappes ni si tu es en aléatoire${svcs.length > noSk.length ? ' : ces stats-là se basent sur tes autres écoutes' : ' : ces stats-là restent vides'}.`);
     updateDataStatus(); renderHead(); howSvc = null; renderHow(); $('#wipe').hidden = false;
-    tourArm();
+    tourArm(); rbReprends();
   } catch (e) { console.error(e); say('Oups : ' + (e && e.message ? e.message : 'import impossible') + '.'); }
 }
 /* ================= exports ================= */
@@ -7545,7 +7721,9 @@ const covT = t => { if (D.tl[t]) return covL(D.tl[t]); const h = cov('t|' + D.tn
 const hueA = a => hsh(norm('a|' + D.artists[a])) % 360;
 function rcov(top, big, hue) { return `<span class="cv rc p${hue % 5}${String(big).length > 7 ? ' sm' : ''}" style="--h:${hue};--h2:${(hue + 70) % 360}" aria-hidden="true"><i>${esc(top)}</i><b>${esc(big)}</b></span>`; }
 let hueReq = 140;
-function setHue(h) { hueReq = h; d3Ask(); $('#main').style.setProperty('--hh', String(Math.round(S.set.hue === 'theme' ? (SKIN_HUE[S.skin] ?? h) : h))); }
+/* --hh : la teinte de la page ; --hd : la même en foncé, à clarté égale pour toutes les teintes (un jaune et un bleu portent alors aussi bien du texte blanc) */
+const hueDeep = h => deepCol(h, 70, 42, 0.12);
+function setHue(h) { hueReq = h; d3Ask(); const n = Math.round(S.set.hue === 'theme' ? (SKIN_HUE[S.skin] ?? h) : h), m = $('#main').style; m.setProperty('--hh', String(n)); m.setProperty('--hd', hueDeep(n)); }
 function tileA(a, sub, extra) { return `<button class="tile" data-open="a:${a}">${covA(a)}<b>${esc(D.artists[a])}</b><small>${esc(sub)}</small>${extra || ''}</button>`; }
 function tileL(l, sub, extra) { return `<button class="tile" data-open="l:${l}">${covL(l)}<b>${esc(D.albums[l])}</b><small>${esc(sub)}</small>${extra || ''}</button>`; }
 function trRow(t, j, val, ch) { return `<li><button class="tlr" data-open="t:${t}"><span class="n">${j}</span>${covT(t)}<span class="nm"><b>${esc(D.tn[t])}</b><small>${esc(D.artists[D.ta[t]])}</small></span><span class="al">${esc(D.albums[D.tl[t]] || '')}</span><span class="v">${val}</span><span class="c">${ch || ''}</span></button></li>`; }
@@ -7863,6 +8041,8 @@ const rcDelta = (mk, w) => mk && mk.d != null && Math.abs(mk.d) >= 0.005 ? `<spa
 const covOf = e => e.albs && e.albs.length ? covL(e.albs[0]) : e.top >= 0 ? covA(e.top).replace('class="cv', 'class="cv sq') : '<span class="cv sq"></span>';
 
 /* ---------- ton dernier mois, et ses écrans en avant-première ---------- */
+/* la couleur du bandeau, plus foncée que celle des stories : il y a du petit texte dessus */
+const rcfCol = h => deepCol(h, 74, 50, 0.105);
 function renderRcFeat(X) {
   const box = $('#rcFeat'); if (!box) return;
   const e = X.M.find(x => rcFull('month', x.k)) || X.M[0];
@@ -7871,7 +8051,7 @@ function renderRcFeat(X) {
   const d = pe && rcFull('month', pe.k) && rcFull('month', e.k) && pe.ms > 0 ? e.ms / pe.ms - 1 : null, cur = X.M[0].k > e.k ? X.M[0] : null, rc = 'month:' + a;
   const st = [[fmtDur(e.ms), 'd\'écoute' + (d != null ? `, <b class="${d >= 0 ? 'up' : 'dn'}">${rcPct(d)}</b> vs ${MOL[(e.k + 11) % 12]}` : '')], [`${fmtN(M.on)}/${fmtN(M.nd)}`, 'jours avec de la musique'], R.X.nA ? [fmtN(R.X.nA), R.X.nA > 1 ? L().nan : L().na1] : [fmtN(R.X.uT), L().t.toLowerCase() + ' différents']];
   box.hidden = false;
-  box.innerHTML = `<div class="rcf" style="--h:${h};--bg:${deepCol(h)}">
+  box.innerHTML = `<div class="rcf" style="--h:${h};--bg:${rcfCol(h)}">
     <div class="rcfart" aria-hidden="true"><span class="vinyl"></span>${e.albs.length >= 4 ? `<span class="rcfmos">${e.albs.map(covL).join('')}</span>` : `<span class="rcfmos one">${covOf(e)}</span>`}</div>
     <div class="rcftx"><small>Ton dernier mois</small><h2>${esc(cap(fmtMon(e.k)))}</h2>
       <ul class="rcfst">${st.map(([v, k]) => `<li><b>${esc(v)}</b><span>${k}</span></li>`).join('')}</ul>
@@ -8570,24 +8750,29 @@ function renderPredictBody(R) {
 }
 /* ================= rappel mensuel + fusion ================= */
 let notifClosed = false, mergeMode = false;
-function syncBase() { const s = Prefs.data.sync || {}; return s.importedAt || Store.savedAt || (D ? (D.lastDay + 1) * DAYMS : Date.now()); }
+function syncBase() { const s = Prefs.data.sync || {}, b = s.importedAt || Store.savedAt || (D ? (D.lastDay + 1) * DAYMS : Date.now()), M = rbMe(); return M && M.maj ? Math.max(b, M.maj) : b; }   /* tant que le robot passe, tes stats sont à jour */
 function syncState() {
   if (DEMO || !booted || !D) return null;
   const s = Prefs.data.sync || {}, now = Date.now(), base = syncBase(), q = now < (s.snooze || 0);
-  if (s.requestedAt && s.requestedAt > base && now - s.requestedAt < 45 * DAYMS) return q ? 'wait-q' : 'wait';
+  if (rbEtat()) return now < (s.rbSnooze || 0) ? 'rob-q' : 'rob';
+  if (s.requestedAt && s.requestedAt > (s.importedAt || 0) && now - s.requestedAt < 45 * DAYMS) return q ? 'wait-q' : 'wait';
   if (S.set.remind && now - base >= S.set.remind * DAYMS) return q ? 'due-q' : 'due';
   if (gapList().length) return s.gapSeen ? 'gap-q' : 'gap';
   return null;
 }
 function renderNotif() {
   const st = syncState(), bell = $('#bell');
-  bell.hidden = !st; bell.classList.toggle('dot', st === 'due' || st === 'wait' || st === 'gap');
-  if (!st || st.endsWith('-q') || notifClosed || !$('#dataModal').hidden) { $('#notif').hidden = true; return; }
+  bell.hidden = !st; bell.classList.toggle('dot', st === 'due' || st === 'wait' || st === 'gap' || st === 'rob');
+  /* sur la fiche du robot, inutile de proposer de l'ouvrir : le problème est déjà écrit en haut */
+  if (!st || st.endsWith('-q') || notifClosed || !$('#dataModal').hidden || st === 'rob' && S.view === 'guide' && S.guideSvc === 'robot') { $('#notif').hidden = true; return; }
   showNotif(st);
 }
 function showNotif(st) {
   const days = Math.floor((Date.now() - syncBase()) / DAYMS);
-  if (st.startsWith('due')) {
+  if (st.startsWith('rob')) {
+    const [t, p] = rbSouci(rbEtat()); $('#ntT').textContent = t; $('#ntP').textContent = p;
+    $('#ntA').innerHTML = '<a class="btn pri" href="#guide/robot" data-nt="rob">Voir quoi faire</a><button class="btn" data-nt="roblater">Plus tard</button>';
+  } else if (st.startsWith('due')) {
     $('#ntT').textContent = 'C\'est l\'heure de mettre tes stats à jour';
     const v = svcOf();
     $('#ntP').textContent = `Ta dernière importation date d'il y a ${fmtN(days)} jours. Redemande ton historique à ${v.n} : il arrive par mail, en général en ${v.wait}.`;
@@ -8595,8 +8780,8 @@ function showNotif(st) {
   } else if (st.startsWith('gap')) {
     const g = gapList(), last = g[g.length - 1], v = SVCS.spotify;
     $('#ntT').textContent = 'Il te manque sûrement des écoutes';
-    $('#ntP').textContent = `${gapTxt(last).replace(/^./, c => c.toUpperCase())}${g.length > 1 ? ` (et ${g.length - 1} ${pl(g.length - 1, 'autre période', 'autres périodes')})` : ''}, tu as écouté plus de 50 morceaux sans ouvrir Sillon. Spotify ne garde que les 50 derniers : ceux d'avant manquent pour l'instant, et ton prochain export Spotify les récupérera. Pour éviter ça, ouvre Sillon avant d'avoir écouté 50 morceaux.`;
-    $('#ntA').innerHTML = `<a class="btn pri" href="${v.url}" target="_blank" rel="noopener" data-nt="req2">Demander mon export</a><button class="btn" data-nt="gapok">Compris</button>`;
+    $('#ntP').textContent = `${gapTxt(last).replace(/^./, c => c.toUpperCase())}${g.length > 1 ? ` (et ${g.length - 1} ${pl(g.length - 1, 'autre période', 'autres périodes')})` : ''}, tu as écouté plus de 50 morceaux sans ouvrir Sillon. Spotify ne garde que les 50 derniers : ceux d'avant manquent pour l'instant, et ton prochain export Spotify les récupérera. ${rbLigne() && !rbMe() ? 'Pour éviter ça, un robot peut noter tes morceaux même quand Sillon est fermé.' : 'Pour éviter ça, ouvre Sillon avant d\'avoir écouté 50 morceaux.'}`;
+    $('#ntA').innerHTML = `<a class="btn pri" href="${v.url}" target="_blank" rel="noopener" data-nt="req2">Demander mon export</a>${rbLigne() && !rbMe() ? '<a class="btn" href="#guide/robot" data-nt="gapok">Installer le robot</a>' : ''}<button class="btn" data-nt="gapok">Compris</button>`;
   } else {
     const v = svcOf();
     $('#ntT').textContent = `Ton export ${v.n} est en route`;
@@ -8610,6 +8795,7 @@ function notifAct(k) {
   if (k === 'req' || k === 'req2') { s.requestedAt = Date.now(); s.snooze = Date.now() + 3 * DAYMS; Prefs.save(); notifClosed = false; renderNotif(); if (!$('#dataModal').hidden) renderSyncBox(); toast('Noté : je te relance quand ton export devrait être arrivé.'); }
   else if (k === 'later') { s.snooze = Date.now() + 3 * DAYMS; Prefs.save(); renderNotif(); toast('Ok, je te le rappelle dans 3 jours.'); }
   else if (k === 'imp') { $('#notif').hidden = true; openData(); }
+  else if (k === 'rob' || k === 'roblater') { s.rbSnooze = Date.now() + (k === 'rob' ? 1 : 3) * DAYMS; Prefs.save(); renderNotif(); if (k === 'roblater') toast('Ok, je te le rappelle dans 3 jours.'); }
   else if (k === 'gapok') { s.gapSeen = Date.now(); Prefs.save(); renderNotif(); }
 }
 function renderSyncBox() {
@@ -8659,6 +8845,7 @@ const SPA = {
     let pk = null; try { pk = JSON.parse(localStorage.getItem('sillon-sp-pkce') || 'null'); localStorage.removeItem('sillon-sp-pkce'); } catch (e) {}
     if (!pk || pk.st !== st) { toast('Connexion Spotify expirée, réessaie.'); return false; }
     const j = await this.token({ grant_type: 'authorization_code', code, redirect_uri: this.redirect(), code_verifier: pk.v });
+    if (pk.rb) { rbRecois(j); return 'robot'; }
     this.tok = { access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in - 60) * 1000, scope: String(j.scope || '') }; this.saveTok();
     if (this.hasScope('playlist-modify-private')) try { localStorage.setItem('sillon-sp-scx', 'playlist-modify-private'); } catch (e) {}
     return true;
@@ -8840,7 +9027,10 @@ function gapAdd(a, b) {
 }
 /* un export qui va jusqu'à t couvre tout ce qui manquait avant t */
 function gapsCover(t) { const s = Prefs.data.sync; if (!gapList().length) return; s.gaps = gapList().filter(g => g.b > t).map(g => ({ a: Math.max(g.a, t), b: g.b })).filter(g => g.b - g.a > 900); }
-async function addRecent(items) {
+/* un ajout d'écoutes à la fois (Spotify, robot) : le suivant repart de l'historique déjà complété */
+let dataFil = Promise.resolve();
+const dataFile = fn => { const p = dataFil.then(fn); dataFil = p.catch(() => {}); return p; };
+const addRecent = items => dataFile(async () => {
   const lastTs = D.n ? D.s[D.n - 1] + Math.round(D.m[D.n - 1] / 1000) : 0, recs = [];
   if (items.length >= 50 && lastTs > 0) {
     let oldest = Infinity; for (const x of items) { const t = Math.round(Date.parse(x && x.played_at) / 1000); if (t < oldest) oldest = t; }
@@ -8855,7 +9045,7 @@ async function addRecent(items) {
   setData(build(mergeRecs(toRecs(D).concat(recs)), D.created), false);
   await Store.save(D);
   return recs.length;
-}
+});
 async function syncSpotify(manual) {
   if (!SA || !SPA.ok()) return;
   try {
@@ -8890,19 +9080,210 @@ function renderSpBox() {
     const nC = Object.values(CC.load()).filter(Boolean).length, ls = +(localStorage.getItem('sillon-sp-sync') || 0);
     b.innerHTML = `<p class="note">Connecté. ${fmtN(nC)} ${pl(nC, 'pochette')} en mémoire${ls ? ', dernière synchro le ' + new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(ls)) : ''}. Tes 50 derniers morceaux s'ajoutent à chaque ouverture, et l'export les remplace quand tu l'importes.</p><div class="sprow"><button class="btn pri" id="spSync">Synchroniser maintenant</button><button class="btn" id="spOut">Déconnecter</button></div>`;
   }
+  b.insertAdjacentHTML('beforeend', rbLigne());
 }
 async function saBoot() {
   lkBoot();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   let ok = false;
   try { ok = await SPA.handleRedirect(); } catch (e) { toast('Connexion Spotify impossible : ' + (e.message || e)); }
-  if (ok) { if (sgPlResume()) toast('Spotify connecté, je crée ta playlist…'); else { toast('Spotify connecté'); openData(); } }
-  if (SPA.ok()) syncSpotify(false);
+  if (ok === 'robot') { toast('Spotify a dit oui. Il reste à donner le code à GitHub.'); location.hash = 'guide/robot'; }
+  else if (ok) { if (sgPlResume()) toast('Spotify connecté, je crée ta playlist…'); else { toast('Spotify connecté'); openData(); } }
+  /* le robot d'abord : ce qu'il a noté est plus ancien que tes 50 derniers morceaux */
+  Promise.race([rbBoot(), sleep(8000)]).then(() => { if (SPA.ok()) syncSpotify(false); });
   new MutationObserver(() => queueCovers()).observe(document.body, { childList: true, subtree: true });
   if (S.live) setLive(true);
   setTimeout(() => grNewsBoot().catch(e => console.warn('groupe', e)), 7000);
 }
 
+/* ================= écoutes en continu : le robot sur ton GitHub, même quand Sillon est fermé (version GitHub) ================= */
+/* le robot (src/robot/robot.mjs, qui voyage dans index.html), lancé par GitHub toutes les demi-heures, range tes morceaux chiffrés dans la branche « ecoutes » du dépôt (public).
+   Sillon garde la clé, dans Prefs.data.sync.robot : { k clé, t date de l'autorisation demandée ici, at dernier changement (le plus récent gagne
+   entre appareils), st date de l'autorisation dont le robot se sert, maj dernier passage, debut, e problème, vu écoutes déjà prises par semaine } */
+const RB_YML = "name: Robot des écoutes\non:\n  schedule:\n    - cron: '13,43 * * * *'\n  workflow_dispatch:\npermissions:\n  contents: write\n  actions: write\nconcurrency: robot-ecoutes\njobs:\n  passage:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - env:\n          GITHUB_TOKEN: ${{ github.token }}\n          SILLON_ROBOT: ${{ secrets.SILLON_ROBOT }}\n          SILLON_ROBOT_2: ${{ secrets.SILLON_ROBOT_2 }}\n          SILLON_ROBOT_3: ${{ secrets.SILLON_ROBOT_3 }}\n          SILLON_ROBOT_4: ${{ secrets.SILLON_ROBOT_4 }}\n          SILLON_ROBOT_5: ${{ secrets.SILLON_ROBOT_5 }}\n        run: |\n          curl -sSfL \"https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/index.html\" | sed -n '/^<script type=\"text\\/plain\" id=\"robot\">$/,/^<\\/script>$/{//!p}' > robot.mjs\n          [ -s robot.mjs ] || { echo \"::error::Le robot n'est pas dans index.html : mets d'abord la dernière version de Sillon en ligne.\"; [ \"$GITHUB_EVENT_NAME\" = schedule ]; exit; }\n          node robot.mjs\n", RB_DUREE = 180 * DAYMS, RB_NOM = 'SILLON_ROBOT';
+const RB = { busy: false, chk: null, chkAt: 0, lu: false, luAt: 0, msg: '', tours: 0, tm: 0, neuf: false };
+const rbMe = () => { const M = SA && Prefs.data.sync && Prefs.data.sync.robot; return M && M.k ? M : null; };
+/* le dépôt, d'après l'adresse du site (pseudo.github.io/depot) ; avec un autre nom de domaine : depot: 'pseudo/depot' dans config.js */
+function rbRepo() {
+  const c = String((window.SILLON && window.SILLON.depot) || '').trim(); if (/^[\w.-]+\/[\w.-]+$/.test(c)) return c;
+  const m = location.hostname.match(/^([\w-]+)\.github\.io$/i); if (!m) return '';
+  const p = location.pathname.split('/').filter(Boolean)[0]; return m[1] + '/' + (p && !/\.html?$/i.test(p) ? p : m[1] + '.github.io');
+}
+const rbCode = () => { try { const x = JSON.parse(localStorage.getItem('sillon-robot-code') || 'null'); return x && x.code ? x : null; } catch (e) { return null; } };
+const rbDir = async k => hexOf(await sha256('sillon-robot|' + k)).slice(0, 16) + '/';
+async function rbOuvre(k, u8) {
+  const key = await crypto.subtle.importKey('raw', unb64u(k), 'AES-GCM', false, ['decrypt']);
+  const p = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8.subarray(0, 12) }, key, u8.subarray(12)));
+  return JSON.parse(new TextDecoder().decode(await gunz(p.slice(4, 4 + new DataView(p.buffer).getUint32(0)))));
+}
+/* un fichier de la branche : null s'il n'existe pas. frais : par l'API de GitHub, à jour tout de suite (l'autre adresse peut avoir 5 minutes de retard) */
+async function rbLis(chemin, frais) {
+  const R = rbRepo(), L = [`https://raw.githubusercontent.com/${R}/ecoutes/${chemin}`, `https://api.github.com/repos/${R}/contents/${chemin}?ref=ecoutes`]; if (frais) L.reverse();
+  let absent = false;
+  for (const u of L) { try { const r = await fetch(u, u.includes('//api.') ? { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' } : { cache: 'no-cache' }); if (r.ok) return new Uint8Array(await r.arrayBuffer()); if (r.status === 404) absent = true; } catch (e) {} }
+  if (absent) return null; throw new Error('GitHub ne répond pas');
+}
+/* la fin de ton dernier vrai export Spotify, en secondes : jusque-là, il est plus précis que le robot */
+function rbExact() {
+  const L = (Prefs.data.sync.sources || []).filter(s => s && /Spotify/.test(s.svc || '') && s.to > 0), lim = L.length ? (Math.max(...L.map(s => s.to)) + 2) * 86400 : Infinity;
+  for (let i = D.n - 1; i >= 0; i--) { const t = D.s[i] + Math.round(D.m[i] / 1000); if (!(D.f[i] & 192) && t < lim && D.tu[D.k[i]]) return t; }
+  return -Infinity;
+}
+/* ajoute les écoutes que Sillon n'a pas encore, même si des plus récentes sont déjà là */
+const rbAjoute = (items, ex) => dataFile(async () => {
+  const L = items.filter(x => x.t > ex); if (!L.length) return 0;
+  const t0 = L.reduce((m, x) => Math.min(m, x.t), Infinity), la = new Map(), recs = [];
+  for (let i = D.n - 1; i >= 0 && D.s[i] > t0 - 43200; i--) { const n = norm(D.tn[D.k[i]]), t = D.s[i] + Math.round(D.m[i] / 1000); if (!la.has(n)) la.set(n, []); la.get(n).push(t); }
+  for (const x of L) { const v = la.get(norm(x.name)); if (v && v.some(t => Math.abs(t - x.t) <= 2)) continue; recs.push({ t: x.t, ms: x.ms, name: x.name, artist: x.artist, album: x.album, uri: x.id, kind: 0, f: 16 | 128, plat: '', cc: '' }); }
+  if (!recs.length) return 0;
+  await softData(build(mergeRecs(toRecs(D).concat(recs)), D.created), false); await Store.save(D);
+  return recs.length;
+});
+/* un trou pendant que le robot veillait n'en est pas un ; ceux qu'il signale lui-même (plus de 50 morceaux entre deux passages) comptent, une fois */
+function rbTrous(st, M, ex) {
+  const s = Prefs.data.sync, T = (st.trous || []).map(([a, b]) => ({ a: Math.round(a / 1000), b: Math.round(b / 1000) })), d0 = st.debut / 1000 - 900, d1 = st.maj / 1000 + 60;
+  if (gapList().length) s.gaps = gapList().filter(g => !(g.a >= d0 && g.b <= d1) || T.some(x => x.a < g.b && x.b > g.a));
+  const su = new Set(M.tr || []); for (const x of T) { const k = x.a + '-' + x.b; if (!su.has(k)) { su.add(k); if (x.b > ex + 900) gapAdd(Math.max(x.a, ex), x.b); } } M.tr = [...su].slice(-20);
+}
+/* va chercher ce que le robot a noté depuis la dernière fois ; renvoie le nombre d'écoutes ajoutées, ou -1 si le robot n'est encore jamais passé */
+async function rbPrends(frais) {
+  const M = rbMe(); if (!M || !rbRepo() || RB.busy) return 0;
+  RB.busy = true; RB.luAt = Date.now();
+  try {
+    const dir = await rbDir(M.k), b = await rbLis(dir + 'statut.bin', frais); if (!b) return -1;
+    const st = await rbOuvre(M.k, b); RB.lu = true;
+    M.maj = st.maj; M.debut = st.debut; M.st = st.t; M.e = st.err || ''; M.n = Object.values(st.sem || {}).reduce((s, x) => s + x, 0);
+    const c = rbCode(); if (c && c.t === st.t && !st.err) try { localStorage.removeItem('sillon-robot-code'); } catch (e) {}
+    let n = 0;
+    if (!DEMO && D) {
+      const ex = rbExact(), vu = M.vu || (M.vu = {}), W = Object.keys(st.sem || {}).filter(w => vu[w] !== st.sem[w] && ((+w + 1) * 7 - 3) * 86400 > ex), items = [], pris = {};
+      for (let i = 0; i < W.length; i += 6) await Promise.all(W.slice(i, i + 6).map(async w => {
+        const u = await rbLis(dir + 's' + w + '.bin', frais); if (!u) return; const d = await rbOuvre(M.k, u); pris[w] = d.e.length;
+        for (const [t, j] of d.e) { const m = d.m[j]; items.push({ t: Math.round(t / 1000), name: m[0], artist: m[1], album: m[2], ms: m[3], id: m[4], im: m[5] }); }
+      }));
+      for (const x of items) if (x.im && x.album) { const k = normT(x.album) + '|' + normT(x.artist); if (!CC.get(k)) CC.set(k, 'https://i.scdn.co/image/ab67616d00001e02' + x.im); } CC.save();
+      n = await rbAjoute(items, ex); Object.assign(vu, pris); for (const w of Object.keys(vu).sort((a, z) => z - a).slice(80)) delete vu[w];
+      rbTrous(st, M, ex);
+    }
+    Prefs.save(); if (n) lkAutoPush(); else if (booted && D) renderNotif();
+    return n;
+  } finally { RB.busy = false; rbVue(); }
+}
+/* après un import, l'historique a changé : on reprend tout ce que le robot a noté après la fin du nouvel export */
+function rbReprends() { const M = rbMe(); if (!M) return; M.vu = {}; rbPrends().catch(e => console.warn('robot', e)); }
+/* à l'ouverture, puis quand tu reviens sur Sillon après une demi-heure */
+async function rbBoot() {
+  document.addEventListener('visibilitychange', () => { const M = rbMe(); if (document.visibilityState === 'visible' && M && M.maj && Date.now() - RB.luAt > 30 * 6e4) rbPrends().catch(() => {}); });
+  if (rbMe()) try { await rbPrends(); } catch (e) { console.warn('robot', e); }
+}
+
+/* ---------- où il en est ---------- */
+const rbFin = M => (M && M.st ? M.st + RB_DUREE : 0), rbJour = t => fmtDay(Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / DAYMS));
+/* '' tout va bien ; auth : Spotify a coupé l'accès ; avant : la fin des six mois approche ; refus, app : Spotify refuse ; muet : plus de passage depuis un jour et demi */
+function rbEtat() {
+  const M = rbMe(); if (!M || !M.maj) return '';
+  if (M.e) return ['auth', 'refus', 'app'].includes(M.e) ? M.e : '';
+  if (rbFin(M) - Date.now() < 14 * DAYMS) return rbFin(M) < Date.now() ? 'auth' : 'avant';
+  return RB.lu && Date.now() - M.maj > 1.5 * DAYMS ? 'muet' : '';
+}
+const rbLien = p => `https://github.com/${rbRepo()}/${p}`;
+/* [titre, explication, bouton principal] pour le rappel et pour la fiche */
+function rbSouci(e) {
+  const M = rbMe(), M2 = M && M.maj ? rbJour(M.maj) : '';
+  if (e === 'auth') return ['Ton robot n\'a plus accès à Spotify', `Spotify coupe les autorisations au bout de six mois. Renouvelle-la en deux minutes : en attendant, tes morceaux ne sont plus notés quand Sillon est fermé.`];
+  if (e === 'avant') return ['Ton robot a bientôt besoin de toi', `L'autorisation Spotify se termine le ${rbJour(rbFin(M))}, c'est la règle des six mois. Renouvelle-la en deux minutes, et il ne ratera rien.`];
+  if (e === 'refus') return ['Spotify refuse ton robot', 'Soit ton compte n\'est pas dans la liste de l\'app Spotify du site (User Management), soit l\'abonnement Premium de la personne qui a créé l\'app est terminé. Dès que c\'est réglé, il repart tout seul.'];
+  if (e === 'app') return ['Spotify ne reconnaît plus l\'app du site', 'Le Client ID a dû changer. Vérifie-le dans config.js, puis renouvelle l\'autorisation du robot.'];
+  return ['Ton robot ne passe plus', `Son dernier passage date du ${M2}. GitHub l'a peut-être mis en pause : ouvre-le, réactive-le si un bandeau te le propose (« Enable workflow »), puis clique sur « Run workflow ».`];
+}
+/* une ligne pour la page Toi et la fenêtre Données */
+function rbLigne() {
+  if (!SA || !SPA.cid || !rbRepo()) return '';
+  const M = rbMe(), e = rbEtat();
+  if (M && M.maj) return `<p class="mesp">${e ? `<b>${esc(rbSouci(e)[0])}.</b>` : `Écoutes en continu : le robot est passé ${esc(lkAgo(M.maj))}.`} <a class="lnk" href="#guide/robot" data-close>${e ? 'Régler ça' : 'Voir'}</a></p>`;
+  return `<p class="mesp">${M || rbCode() ? 'Écoutes en continu : l\'installation du robot n\'est pas finie.' : 'Et quand Sillon est fermé ? Un robot peut noter tes morceaux à ta place.'} <a class="lnk" href="#guide/robot" data-close>${M || rbCode() ? 'Continuer' : 'Voir comment'}</a></p>`;
+}
+function rbVue() { if (!booted || !D) return; if (S.view === 'guide' && S.guideSvc === 'robot') rbFiche(); else if (S.view === 'toi') { const p = $('#meRb'); if (p) p.innerHTML = rbLigne(); } if (!$('#dataModal').hidden) { renderSpBox(); updateDataStatus(); } }
+
+/* ---------- l'autorisation Spotify du robot : à part de celle du site, avec le seul droit de lire tes derniers morceaux ---------- */
+async function rbAutorise() {
+  const v = rndStr(64), st = 'rb' + rndStr(14), ch = await sha256b64url(v);
+  try { localStorage.setItem('sillon-sp-pkce', JSON.stringify({ v, st, rb: 1 })); } catch (e) {}
+  location.href = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({ client_id: SPA.cid, response_type: 'code', redirect_uri: SPA.redirect(), code_challenge_method: 'S256', code_challenge: ch, state: st, scope: 'user-read-recently-played' });
+}
+/* Spotify a dit oui : on fabrique le code du robot. La clé des écoutes reste la même d'une autorisation à l'autre ; celle des jetons n'est que dans le code */
+function rbRecois(j) {
+  if (!j.refresh_token) throw new Error('Spotify n\'a pas donné d\'autorisation durable');
+  const sy = Prefs.data.sync, M = sy.robot || {}, r32 = () => b64u(crypto.getRandomValues(new Uint8Array(32))), k = M.k || r32(), t = Date.now();
+  sy.robot = Object.assign({}, M, { k, t, at: t });
+  try { localStorage.setItem('sillon-robot-code', JSON.stringify({ t, code: 'SR1.' + b64u(te8(JSON.stringify({ c: SPA.cid, r: j.refresh_token, k, j: r32(), t }))) })); } catch (e) {}
+  Prefs.save(); lkAutoPush(); RB.neuf = true;
+}
+
+/* ---------- la fiche, avec les étapes qui se cochent toutes seules ---------- */
+async function rbVerifieGit() {
+  const R = rbRepo(), get = async p => { const r = await fetch(`https://api.github.com/repos/${R}${p}`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' }); if (r.status === 404) return null; if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? 'limite' : 'HTTP ' + r.status); return r.json(); };
+  const [repo, wf] = await Promise.all([get(''), get('/contents/.github/workflows/robot.yml')]);
+  const runs = wf ? await get('/actions/workflows/robot.yml/runs?per_page=1') : null;
+  RB.chk = { br: (repo && repo.default_branch) || 'main', wf: !!wf, run: (runs && runs.workflow_runs && runs.workflow_runs[0]) || null }; RB.chkAt = Date.now();
+}
+async function rbRegarde() { RB.ko = false; try { await rbVerifieGit(); } catch (e) { RB.ko = true; } if (S.view === 'guide' && S.guideSvc === 'robot') rbFiche(); }
+const rbStop = () => { clearTimeout(RB.tm); RB.tm = 0; RB.tours = 0; };
+/* « Vérifier » : lit le statut, et si rien n'est là, dit précisément ce qui coince */
+async function rbVerifie(suite) {
+  if (!suite) rbStop();
+  const dire = t => { RB.msg = t; rbVue(); }, encore = t => { if (RB.tours++ < 12 && S.view === 'guide' && S.guideSvc === 'robot') { dire(t + ' Je regarde à nouveau tout seul.'); RB.tm = setTimeout(() => rbVerifie(true), 10000); } else { rbStop(); dire(t); } };
+  if (!rbMe()) return dire('Commence par autoriser Spotify.');
+  try {
+    const n = await rbPrends(true), M = rbMe(), c = rbCode(), a = c && M.st !== c.t;
+    if (n >= 0 && !a) { rbStop(); RB.neuf = false; const e = rbEtat(); return dire(e ? '' : DEMO ? 'Ça marche. Il reste à importer ton historique : ce que note le robot viendra s\'y ajouter.' : n ? `Ça marche : ${fmtN(n)} ${pl(n, 'écoute ajoutée', 'écoutes ajoutées')}.` : 'Ça marche. Rien de nouveau depuis la dernière fois.'); }
+    await rbVerifieGit(); const k = RB.chk, r = k.run;
+    if (!k.wf) return dire('Il manque le fichier qui lance le robot : c\'est la première étape.');
+    if (!r || c && Date.parse(r.created_at) < c.t) return dire('Le robot n\'a pas encore été lancé avec ton code : c\'est la dernière étape.');
+    if (r.status !== 'completed') return encore('Il est en train de passer, ça prend moins d\'une minute.');
+    if (r.conclusion !== 'success') return dire(`Son passage a raté. <a href="${esc(r.html_url)}" target="_blank" rel="noopener">Ouvre-le sur GitHub</a> : la ligne rouge dit ce qui ne va pas.`);
+    return dire(`Le robot tourne, mais pas avec ton nouveau code. Vérifie que le secret s'appelle exactement ${RB_NOM}, colle le code à nouveau, puis relance-le.`);
+  } catch (e) { dire(e.message === 'limite' ? 'GitHub demande d\'attendre un peu avant de vérifier à nouveau. Réessaie dans quelques minutes.' : 'GitHub ne répond pas. Vérifie ta connexion, puis réessaie.'); }
+}
+function rbFiche() {
+  const M = rbMe(), c = rbCode(), R = rbRepo(), k = RB.chk, vit = !!(M && M.maj), e = rbEtat(), refaire = vit && (e === 'auth' || e === 'avant' || e === 'app' || c), L = (u, t, cl) => `<a class="btn${cl || ''}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`, B = (a, t, cl) => `<button class="btn${cl || ''}" data-rb="${a}">${t}</button>`;
+  const lance = !k ? '' : `https://github.com/${R}/new/${encodeURIComponent(k.br)}?filename=${encodeURIComponent('.github/workflows/robot.yml')}&value=${encodeURIComponent(RB_YML)}`, secret = rbLien('settings/secrets/actions' + (vit ? '/' + RB_NOM : '/new'));
+  const pas = (ok, t, d, act, tip) => `<li${ok ? ' class="ok"' : ''}><div><b>${t}${ok ? '<span class="sr"> (fait)</span>' : ''}</b><p>${d}</p>${tip ? `<p class="gtip">${tip}</p>` : ''}${act ? `<div class="gact">${act}</div>` : ''}</div></li>`;
+  const p2 = pas(!!c, vit ? 'Autorise Spotify à nouveau' : 'Autorise Spotify', 'Le robot a sa propre autorisation, qui sert seulement à lire tes derniers morceaux. Sillon te ramène ici tout de suite après.', B('auth', c ? 'Recommencer' : 'Autoriser Spotify', c ? '' : ' pri'));
+  const p3 = pas(false, vit ? 'Remplace le code sur GitHub' : 'Donne son code à GitHub', vit ? `Copie le nouveau code, ouvre le secret, colle-le dans « Value », puis « Update secret ».` : `Copie le code, puis ouvre les secrets. Dans « Name », mets <code>${RB_NOM}</code>. Dans « Secret », colle le code. Termine par « Add secret ».`,
+    (c ? B('copie', 'Copier le code', ' pri') : '') + (vit ? '' : B('nom', 'Copier le nom')) + L(secret, vit ? 'Ouvrir le secret' : 'Ouvrir les secrets'), c ? 'Ce code donne accès à tes écoutes : ne le montre à personne, et ne le colle nulle part ailleurs.' : 'Le code apparaît ici après l\'étape d\'avant.');
+  const p4 = pas(false, vit ? 'Relance-le' : 'Lance-le une première fois', 'Ouvre le robot, clique sur « Run workflow » à droite, puis sur le bouton vert « Run workflow ». Attends une minute, et vérifie ici. Après, il se lance tout seul.', L(rbLien('actions/workflows/robot.yml'), 'Ouvrir le robot') + B('verif', 'Vérifier', ' pri'));
+  const p1 = pas(!!(k && k.wf), 'Ajoute le robot à ton dépôt', k && k.wf ? 'Le fichier qui le lance est là.' : k ? 'Le bouton ouvre GitHub avec le fichier déjà rempli : ne change rien, clique sur « Commit changes », puis encore une fois sur « Commit changes ».' : RB.ko ? 'GitHub limite les vérifications, et je n\'arrive pas à lire ton dépôt pour l\'instant. Reviens sur cette page dans quelques minutes.' : 'Je regarde ton dépôt…',
+    k && !k.wf ? L(lance, 'Créer le fichier', ' pri') : '');
+  const etat = !vit ? '' : `<div class="gstat ${e ? 'rbko' : 'rbok'}"><p>${e ? `<b>${esc(rbSouci(e)[0])}.</b> ${esc(rbSouci(e)[1])}` : `<b>Le robot marche.</b> Dernier passage ${esc(lkAgo(M.maj))}, ${fmtN(M.n || 0)} ${pl(M.n || 0, 'écoute notée', 'écoutes notées')}${M.debut ? ' depuis le ' + esc(rbJour(M.debut)) : ''}. Autorisation Spotify valable jusqu'au ${esc(rbJour(rbFin(M)))}. Sillon te prévient deux semaines avant, et GitHub aussi par mail si ses notifications sont activées.`}</p><div class="gact">${e === 'muet' ? L(rbLien('actions/workflows/robot.yml'), 'Ouvrir le robot', ' pri') : ''}${B('verif', 'Vérifier maintenant', e ? '' : ' lite')}</div></div>`;
+  const faq = [
+    ['Il ne passe pas pile toutes les 30 minutes', 'Normal : GitHub le lance quand il a de la place, avec parfois un gros retard. Ce n\'est pas grave, il récupère à chaque fois tes 50 derniers morceaux, soit environ deux heures et demie d\'écoute.'],
+    ['Il manque des morceaux', 'Spotify ne donne pas ceux que tu zappes avant la fin, ni les podcasts. Ton export reste donc plus précis : tu peux en importer un de temps en temps, il remplace ce que le robot a noté sur la même période.'],
+    ['Qui peut voir mes écoutes ?', 'Personne. Ton dépôt est public, mais le robot chiffre tout avant de l\'enregistrer, et la clé n\'est que dans ton secret GitHub et sur tes appareils. On voit seulement qu\'un robot passe, pas ce que tu écoutes ni quand.'],
+    ['Un pote veut le sien', `Il ouvre cette page chez lui, fait seulement l'étape 2, et t'envoie son code. Tu l'ajoutes comme le tien, sous le nom <code>${RB_NOM}_2</code> (jusqu'à _5). Son compte doit être dans ton app Spotify. Et avec ce code, tu pourrais lire ses écoutes : il doit être d'accord.`],
+    ['Le bouton n\'a pas rempli le fichier', `Mets <code>.github/workflows/robot.yml</code> comme nom, et colle ce contenu : <button class="lnk" data-rb="yml">Copier le contenu</button>`],
+    ['Comment l\'arrêter ?', `Sur GitHub, <a href="${esc(rbLien('actions/workflows/robot.yml'))}" target="_blank" rel="noopener">ouvre le robot</a>, puis les trois points, « Disable workflow ».${M ? ' <button class="lnk" data-rb="oublie">Et l\'oublier dans Sillon</button> : tes stats déjà récupérées restent.' : ''}`]
+  ];
+  $('#gdBody').innerHTML = typo(!R || !SPA.cid ? `<div class="card"><p>${!R ? 'Le robot a besoin d\'un site sur GitHub Pages. Avec un autre nom de domaine, ajoute la ligne <code>depot: \'ton-pseudo/ton-depot\',</code> dans config.js.' : 'Le robot passe par ton app Spotify : ajoute d\'abord ton Client ID (Données, « Connexion à Spotify »).'}</p></div>`
+    : `${etat}${RB.msg ? `<p class="grmsg rbmsg" role="status">${RB.msg}</p>` : ''}
+    ${vit && !refaire ? '' : `${vit ? '' : `<div class="gfacts">${[['Temps', '5 minutes, une seule fois'], ['Prix', 'Gratuit'], ['Passage', 'Toutes les 30 minutes environ'], ['À renouveler', 'Tous les 6 mois (règle de Spotify)']].map(([a, b]) => `<div class="kpi"><span class="k">${a}</span><span class="v">${b}</span></div>`).join('')}</div>`}
+    <section class="gsec"><h3>${vit ? 'Renouveler l\'autorisation' : 'L\'installer'}</h3>${vit ? '' : '<p class="rbint">C\'est pour la personne qui a mis le site en ligne. Les étapes se cochent toutes seules.</p>'}<ol class="gsteps">${(vit ? '' : p1) + p2 + p3 + p4}</ol></section>`}
+    <section class="gsec gfaq"><h3>Bon à savoir</h3>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}${vit && !refaire ? `<p class="rbint">${B('auth', 'Renouveler l\'autorisation')}</p>` : ''}</section>`);
+  if (R && SPA.cid && !(vit && !refaire) && Date.now() - RB.chkAt > 60000 && !RB.att) { RB.att = true; rbRegarde().finally(() => { RB.att = false; RB.chkAt = Date.now(); }); }
+}
+async function rbCopie(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok); } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;left:-99px;top:0'; document.body.appendChild(a); a.select(); let y = false; try { y = document.execCommand('copy'); } catch (er) {} a.remove(); toast(y ? ok : 'La copie n\'a pas marché. Essaie avec un autre navigateur.'); } }
+async function rbAct(a, el) {
+  if (a === 'auth') return rbAutorise();
+  if (a === 'copie') { const c = rbCode(); if (c) await rbCopie(c.code, 'Code copié. Colle-le dans le secret, sur GitHub.'); return; }
+  if (a === 'nom') return rbCopie(RB_NOM, 'Nom copié.');
+  if (a === 'yml') return rbCopie(RB_YML, 'Contenu copié.');
+  if (a === 'verif') { el.disabled = true; RB.msg = 'Je regarde…'; const m = $('.rbmsg'); if (m) m.textContent = RB.msg; await rbVerifie(); if (el.isConnected) el.disabled = false; return; }
+  if (a === 'oublie') {
+    if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = 'Sûr ? Clique encore une fois'; return; }
+    rbStop(); Prefs.data.sync.robot = { k: '', at: Date.now() }; try { localStorage.removeItem('sillon-robot-code'); } catch (e) {} RB.msg = ''; RB.lu = false; Prefs.save(); lkAutoPush(); renderNotif(); rbFiche(); toast('Robot oublié. Pense à le désactiver aussi sur GitHub.');
+  }
+}
+function wireRobot() { const B = $('#gdBody'); if (B) B.addEventListener('click', e => { const b = e.target.closest('[data-rb]'); if (b && !b.disabled) rbAct(b.dataset.rb, b); }); }
 /* ================= genres ================= */
 const GEN_RULES = [
   [/k-?pop|j-?pop|j-?rock|anime|vocaloid|city pop|asiat|asian/, 'K-pop / J-pop'],
@@ -9177,9 +9558,9 @@ async function pngKit(Wd, Ht, hue) {
   const cv = document.createElement('canvas'); cv.width = Wd; cv.height = Ht;
   const g = cv.getContext('2d'), fu = getComputedStyle(document.body).getPropertyValue('--f-ui').trim() || 'sans-serif';
   try { await Promise.all([document.fonts.load(`900 80px ${fu}`), document.fonts.load(`700 30px ${fu}`), document.fonts.load(`500 26px ${fu}`)]); } catch (e) {}
-  const lg = g.createLinearGradient(0, 0, Wd * 0.55, Ht); lg.addColorStop(0, `hsl(${hue} 70% 46%)`); lg.addColorStop(1, `hsl(${(hue + 50) % 360} 75% 22%)`);
+  const lg = g.createLinearGradient(0, 0, Wd * 0.55, Ht); lg.addColorStop(0, deepCol(hue, 70, 46, 0.14)); lg.addColorStop(1, `hsl(${(hue + 50) % 360} 75% 22%)`);
   g.fillStyle = lg; g.fillRect(0, 0, Wd, Ht);
-  const rg = g.createRadialGradient(Wd, 0, 0, Wd, 0, Wd); rg.addColorStop(0, `hsla(${(hue + 330) % 360},85%,60%,0.5)`); rg.addColorStop(1, 'hsla(0,0%,0%,0)'); g.fillStyle = rg; g.fillRect(0, 0, Wd, Ht);
+  const rg = g.createRadialGradient(Wd, 0, 0, Wd, 0, Wd); rg.addColorStop(0, `hsla(${(hue + 330) % 360},85%,46%,0.46)`); rg.addColorStop(1, 'hsla(0,0%,0%,0)'); g.fillStyle = rg; g.fillRect(0, 0, Wd, Ht);
   const fit = (t, w) => { t = sp(t); if (g.measureText(t).width <= w) return t; while (t.length > 1 && g.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
   const imgs = new Map();
   const loadImg = u => { if (!imgs.has(u)) imgs.set(u, new Promise(res => { const im = new Image(); im.crossOrigin = 'anonymous'; const tm = setTimeout(() => res(null), 4000); im.onload = () => { clearTimeout(tm); res(im); }; im.onerror = () => { clearTimeout(tm); res(null); }; im.src = u; })); return imgs.get(u); };
@@ -9922,7 +10303,7 @@ function lumOf(h, s, l) {
   return 0.2126 * c(f(0)) + 0.7152 * c(f(8)) + 0.0722 * c(f(4));
 }
 /* couleur franche mais assez sombre pour du texte blanc lisible (contraste ≥ 4,5) */
-function deepCol(h, s = 74, lmax = 50) { h = ((h % 360) + 360) % 360; let l = lmax; while (l > 18 && lumOf(h, s, l) > 0.18) l--; return `hsl(${h} ${s}% ${l}%)`; }
+function deepCol(h, s = 74, lmax = 50, lum = 0.135) { h = ((h % 360) + 360) % 360; let l = lmax; while (l > 18 && lumOf(h, s, l) > lum) l--; return `hsl(${h} ${s}% ${l}%)`; }
 const KIND_ME = { day: 'Ma journée', week: 'Ma semaine', month: 'Mon mois', season: 'Ma saison', year: 'Mon année', all: 'Toute mon histoire' };
 const kindMe = R => R.wrap ? 'Mon Sillon Wrapped' : KIND_ME[R.g];
 function posterTitle(R) { return R.g === 'all' ? 'Depuis ' + ymd(D.firstDay)[0] : periodText(R.g, R.r0, R.r1); }
@@ -10617,16 +10998,20 @@ const GUIDE = {
   }
 };
 function guideSteps(list) { return `<ol class="gsteps">${list.map(([t, d, tip]) => `<li><div><b>${t}</b><p>${d}</p>${tip ? `<p class="gtip">${tip}</p>` : ''}</div></li>`).join('')}</ol>`; }
+const GD_HERO = ['Pour les nouveaux', 'Mettre tes stats dans Sillon', 'Choisis ta plateforme : la fiche t\'explique tout, de la demande au fichier à déposer. Quelques minutes de clics, puis on attend le fichier.'];
 function renderGuide() {
-  const k = SVCS[S.guideSvc] ? S.guideSvc : null;
-  $('#gdPick').innerHTML = Object.keys(SVCS).map(x => `<a href="#guide/${x}" aria-current="${x === k ? 'true' : 'false'}"><b>${esc(SVCS[x].n)}</b><small>${esc(GUIDE[x].pick)}</small></a>`).join('');
+  const rb = SA && S.guideSvc === 'robot', k = SVCS[S.guideSvc] ? S.guideSvc : null, H = rb ? ['Sans rien faire', 'Écoutes en continu', 'Un petit robot, sur ton GitHub, note tes morceaux toutes les demi-heures, même quand Sillon est fermé. Fini les trous, et plus besoin de réimporter ton fichier tous les mois.'] : GD_HERO;
+  $('#gdHero .kick').textContent = H[0]; $('#gdHero .ht').textContent = H[1]; $('#gdHero .hl').textContent = typo(H[2]);
+  $('#gdPick').innerHTML = Object.keys(SVCS).map(x => `<a href="#guide/${x}" aria-current="${x === k ? 'true' : 'false'}"><b>${esc(SVCS[x].n)}</b><small>${esc(GUIDE[x].pick)}</small></a>`).join('') + (SA && SPA.cid ? `<a href="#guide/robot" class="gprb" aria-current="${rb}"><b>Écoutes en continu</b><small>${rbMe() && rbMe().maj ? 'Ton robot est installé' : 'En plus, pour ne plus rien rater : un robot à installer en 5 minutes'}</small></a>` : '');
+  if (rb) { if (!$('#notif').hidden) renderNotif(); rbFiche(); return; }
+  rbStop(); RB.msg = '';
   const general = `<section class="gsec"><h3>Bon à savoir</h3><ul class="gcheck"><li>Ton fichier est lu dans ton navigateur : personne d'autre ne voit tes stats, même pas la personne qui t'a partagé le site.${SA ? ' Si tu rejoins un groupe, ses membres voient seulement un résumé.' : ''}</li><li>Tu as changé de plateforme ? Dépose les fichiers des deux : tout s'additionne, sans doublons.</li><li>Le site te rappelle tous les mois de mettre tes stats à jour.</li></ul></section>`;
-  if (!k) { $('#gdBody').innerHTML = `<p class="gintro">Choisis ta plateforme au-dessus : la fiche s'affiche ici.</p>${general}`; return; }
+  if (!k) { $('#gdBody').innerHTML = typo(`<p class="gintro">Choisis ta plateforme au-dessus : la fiche s'affiche ici.</p>${general}`); return; }
   const G = GUIDE[k], v = SVCS[k], s = Prefs.data.sync || {};
   const asked = s.requestedAt && s.svc === k && !(s.importedAt > s.requestedAt);
   const eta = asked ? fmtDay(Math.floor((s.requestedAt + G.eta * DAYMS) / DAYMS)) : '';
   const phone = 'Sur iPhone, le fichier téléchargé est dans l\'app Fichiers, dossier Téléchargements : touche « Parcourir » quand Sillon te demande le fichier. Sur Android, il est dans Téléchargements.';
-  $('#gdBody').innerHTML = `<div class="gfh"><h2>${esc(v.n)}, la fiche</h2>${SA ? '<button class="btn" data-gd="copy">Copier le lien de cette fiche</button>' : ''}</div>
+  $('#gdBody').innerHTML = typo(`<div class="gfh"><h2>${esc(v.n)}, la fiche</h2>${SA ? '<button class="btn" data-gd="copy">Copier le lien de cette fiche</button>' : ''}</div>
     ${asked ? `<div class="gstat"><p>Demande faite le ${esc(fmtDay(Math.floor(s.requestedAt / DAYMS)))}. En général, ça arrive vers le ${esc(eta)}.</p><button class="btn pri" data-gd="import">Importer mon fichier</button></div>` : ''}
     <div class="gfacts">${G.facts.map(([a, b]) => `<div class="kpi"><span class="k">${esc(a)}</span><span class="v">${esc(b)}</span></div>`).join('')}</div>
     <section class="gsec"><h3>Avant de commencer</h3><ul class="gcheck">${G.before.map(x => `<li>${x}</li>`).join('')}</ul></section>
@@ -10635,7 +11020,7 @@ function renderGuide() {
     <section class="gsec"><h3>Étape 3 : le mettre dans Sillon</h3>${guideSteps([['Ouvre Données', 'Sur ordi, le bouton est en bas à gauche. Sur téléphone, c\'est la flèche vers le bas, en haut à droite.'], ['Choisis ton fichier', `Clique sur « Choisir un fichier », ou glisse-le dans le cadre. ${G.imp}`, phone], ['C\'est prêt', 'Sillon lit le fichier et affiche tes stats en quelques secondes.']])}<div class="gact"><button class="btn pri" data-gd="import">Importer mon fichier</button></div></section>
     <section class="gsec gfaq"><h3>Ça coince ?</h3>${G.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
     <section class="gsec"><h3>Pour mettre à jour plus tard</h3><p>${G.update}</p></section>
-    ${general}`;
+    ${general}`);
 }
 function wireGuide() {
   $('#gdBody').addEventListener('click', async e => {
@@ -11682,7 +12067,7 @@ async function icoDraw(id, mask, S = 512) {
   /* ta pochette : celle de ton artiste n° 1 au centre d'un disque noir, sur sa couleur */
   const r = S * (mask ? 0.3 : 0.42);
   const circ = (rr, fill, stroke, w) => { g.beginPath(); g.arc(c, c, rr, 0, Math.PI * 2); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = w; g.stroke(); } };
-  g.fillStyle = deepCol(hue); g.fillRect(0, 0, S, S);
+  g.fillStyle = deepCol(hue, 74, 50, 0.18); g.fillRect(0, 0, S, S);
   circ(r, '#121212');
   circ(r * 0.8, null, '#3d3d3d', S * 0.006); circ(r * 0.6, null, '#3d3d3d', S * 0.006);
   const k = r * 0.96, al = a1 != null ? artAlb(a1) : 0;
@@ -11808,7 +12193,7 @@ async function lkKeysFor(s) {
 async function lkEnc(key, u8) { const iv = crypto.getRandomValues(new Uint8Array(12)); return { iv: b64(iv), c: new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, u8)) }; }
 async function lkDec(key, iv, c) { return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, key, c)); }
 const lkSig = (X, st) => (X ? [X.n, X.n ? X.s[X.n - 1] : 0, X.created || ''].join('|') : '0') + '|' + st;
-const lkStamp = h => (h && h.ppAt || 0) + '/' + (h && h.meAt || 0) + '/' + (h && h.setAt || 0) + '/' + grDevStamp(h && h.grDev) + '/' + (h && h.bk && h.bk.at || 0);
+const lkStamp = h => (h && h.ppAt || 0) + '/' + (h && h.meAt || 0) + '/' + (h && h.setAt || 0) + '/' + grDevStamp(h && h.grDev) + '/' + (h && h.bk && h.bk.at || 0) + '/' + (h && h.robot && h.robot.at || 0);
 const lkLocalSig = () => { const L = lkMe(); return lkSig(DEMO ? null : D, lkStamp(Object.assign({}, Prefs.data.sync, { setAt: S.setAt, bk: L && L.bk }))); };
 /* le secret commun à tes appareils : créé au premier besoin (code de liaison, code de sauvegarde, compte Google) */
 function lkEnsure() {
@@ -11820,7 +12205,7 @@ const BK_RE = /^[A-HJ-NP-Z2-9]{20}$/;
 function lkBlob() {
   const sy = Prefs.data.sync, L = lkMe();
   grDevMark();
-  const head = te8(JSON.stringify({ v: 1, pp: sy.pp || '', ppAt: sy.ppAt || 0, me: sy.me || '', meAt: sy.meAt || 0, src: (sy.sources || []).slice(-12), set: setPack(), setAt: S.setAt || 0, grDev: sy.grDev || {}, bk: L && L.bk && L.bk.at ? { c: L.bk.c, at: L.bk.at } : null }));
+  const head = te8(JSON.stringify({ v: 1, pp: sy.pp || '', ppAt: sy.ppAt || 0, me: sy.me || '', meAt: sy.meAt || 0, src: (sy.sources || []).slice(-12), set: setPack(), setAt: S.setAt || 0, grDev: sy.grDev || {}, bk: L && L.bk && L.bk.at ? { c: L.bk.c, at: L.bk.at } : null, robot: sy.robot && sy.robot.at ? { k: sy.robot.k, t: sy.robot.t || 0, at: sy.robot.at } : null }));
   const body = DEMO ? new Uint8Array(0) : pack(D);
   const out = new Uint8Array(4 + head.length + body.length);
   new DataView(out.buffer).setUint32(0, head.length); out.set(head, 4); out.set(body, 4 + head.length);
@@ -11832,10 +12217,10 @@ function lkParse(u8) {
   const body = u8.slice(4 + n);
   return { head, X: body.length ? unpack(body) : null };
 }
-/* même règle qu'à l'import : un vrai export remplace les écoutes récupérées par Spotify sur sa période */
+/* même règle qu'à l'import : un vrai export Spotify remplace les écoutes récupérées chez Spotify (à l'ouverture, ou par le robot) sur sa période */
 function lkMerge(A, B) {
   const all = toRecs(A).concat(toRecs(B));
-  let rtx = -Infinity; for (const r of all) if (!(r.f & 128) && r.t > rtx) rtx = r.t;
+  let rtx = -Infinity; for (const r of all) if (!(r.f & 192) && r.uri && r.t > rtx) rtx = r.t;
   return build(mergeRecs(all.filter(r => !(r.f & 128) || r.t > rtx)), oldestDate(A.created, B.created));
 }
 function lkApplyHead(h) {
@@ -11852,6 +12237,7 @@ function lkApplyHead(h) {
   }
   const L = lkMe();
   if (L && h.bk && typeof h.bk.c === 'string' && BK_RE.test(h.bk.c) && typeof h.bk.at === 'number' && h.bk.at > ((L.bk && L.bk.at) || 0)) L.bk = { c: h.bk.c, at: h.bk.at };
+  const rb = h.robot, r0 = sy.robot; if (rb && typeof rb.at === 'number' && rb.at > ((r0 && r0.at) || 0) && (rb.k === '' || /^[\w-]{43}$/.test(rb.k))) { sy.robot = r0 && r0.k === rb.k ? Object.assign(r0, { t: rb.t || 0, at: rb.at }) : { k: rb.k, t: rb.t || 0, at: rb.at }; if (rb.k) setTimeout(() => rbPrends().catch(() => {}), 1500); }
   setApplyRemote(h.set, h.setAt || 0);
   renderMeTop(); if (S.view === 'toi') renderMe();
   if (Array.isArray(h.src)) { const by = new Map(); for (const s of (sy.sources || []).concat(h.src)) if (s && s.at) by.set(s.at + '|' + s.n, s); sy.sources = [...by.values()].sort((a, b) => a.at - b.at).slice(-12); }
@@ -12268,7 +12654,7 @@ function renderMe(later) {
   const sp = SA && window.SILLON && window.SILLON.spotifyClientId;
   $('#meData').innerHTML = `<div class="card medata"><p>${esc(DEMO ? 'Pour l\'instant, ce sont des données d\'exemple, inventées.' : `${fmtN(D.n)} morceaux lancés, du ${fmtDay(D.firstDay)} au ${fmtDay(D.lastDay)}.`)}</p>
     <div class="gact"><button class="btn lite" data-me="data">${DEMO ? 'Importer mon fichier' : 'Importer ou fusionner'}</button>${DEMO ? '' : '<button class="btn" data-me="bak">Sauvegarde (.json)</button>'}<button class="btn" data-me="manage">Tout gérer</button><a class="btn" href="#guide">Le guide</a></div>
-    ${sp ? `<p class="mesp">${SPA.ok() ? 'Connecté à Spotify : tes dernières écoutes arrivent toutes seules.' : 'Pas connecté à Spotify.'} <button class="lnk" data-me="spotify">${SPA.ok() ? 'Gérer' : 'Connecter'}</button></p>` : ''}</div>`;
+    ${sp ? `<p class="mesp">${SPA.ok() ? 'Connecté à Spotify : tes dernières écoutes arrivent toutes seules.' : 'Pas connecté à Spotify.'} <button class="lnk" data-me="spotify">${SPA.ok() ? 'Gérer' : 'Connecter'}</button></p>` : ''}<div id="meRb">${rbLigne()}</div></div>`;
   renderVersion();
   const iw = $('#meInstW'), mob = SA && (OS_IOS || OS_AND);
   iw.hidden = !SA;
@@ -12329,7 +12715,7 @@ function renderAbout() {
     'Sillon garde les titres, artistes, albums, dates, durées et appareils. Les adresses IP de l\'export sont ignorées.',
     'Une écoute compte à partir de 30 secondes. En dessous, c\'est un morceau zappé.',
     SA ? 'Tes données restent dans ce navigateur. Si tu relies tes appareils, une copie chiffrée passe par Firebase : personne d\'autre ne peut la lire, même pas la personne qui a mis le site en ligne.' : 'Tes données sont gardées dans ton espace privé Claude, lié à ton compte.',
-    ...(SA ? ['Si tu rejoins un groupe, ses membres voient un résumé de tes stats : pseudo, photo, chiffres clés, temps d\'écoute par mois, de la semaine, par heure et par jour, tes 50 artistes et 20 titres les plus écoutés, ceux de ta semaine, et le son que tu choisis de faire écouter. Jamais ton historique complet.', 'Pour les pochettes, les genres et les suggestions, des noms d\'albums et d\'artistes sont envoyés à Deezer (et à Last.fm, si le site a une clé qui marche), le temps de la recherche. Pour les images que tu télécharges, une pochette peut aussi être demandée à Apple (iTunes). Jamais ton historique.'] : [])
+    ...(SA ? ['Si tu rejoins un groupe, ses membres voient un résumé de tes stats : pseudo, photo, chiffres clés, temps d\'écoute par mois, de la semaine, par heure et par jour, tes 50 artistes et 20 titres les plus écoutés, ceux de ta semaine, et le son que tu choisis de faire écouter. Jamais ton historique complet.', 'Pour les pochettes, les genres et les suggestions, des noms d\'albums et d\'artistes sont envoyés à Deezer (et à Last.fm, si le site a une clé qui marche), le temps de la recherche. Pour les images que tu télécharges, une pochette peut aussi être demandée à Apple (iTunes). Jamais ton historique.', 'Si tu installes le robot des écoutes en continu, GitHub le lance toutes les demi-heures : il lit tes 50 derniers morceaux Spotify et les range chiffrés dans le dépôt du site. La clé n\'est que dans ton secret GitHub et sur tes appareils.'] : [])
   ])}</section>
   <section class="blk"><div class="bh"><div><h2>Services et API</h2><p class="sub">Ce que Sillon utilise en dehors de ton navigateur</p></div></div>
     <table class="abtab"><thead><tr><th>Service</th><th>À quoi il sert</th><th>Version</th></tr></thead><tbody>${AB_SVC.map(([n, d, v]) => `<tr><td>${esc(n)}</td><td>${esc(d)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>
@@ -13882,7 +14268,7 @@ function wire() {
   $('#rcGo').addEventListener('click', () => openRecap(S.gran, S.anchor));
   $('#rcPrev').addEventListener('click', () => rcGo(-1));
   $('#rcNext').addEventListener('click', () => rcGo(1));
-  wireStories(); wire3d(); wireRecaps(); wireGuide(); wireGroup(); wireIcon(); wireAk(); wireSc(); wireYp(); wireInstall(); wireLink(); wireAcct(); wireMe(); wireFun(); wireArtist(); wireFind(); wireSugg(); wireSettings(); wireWelcome(); wireUpd(); wireWrapped(); wireTour();
+  wireStories(); wire3d(); wireRecaps(); wireGuide(); wireRobot(); wireGroup(); wireIcon(); wireAk(); wireSc(); wireYp(); wireInstall(); wireLink(); wireAcct(); wireMe(); wireFun(); wireArtist(); wireFind(); wireSugg(); wireSettings(); wireWelcome(); wireUpd(); wireWrapped(); wireTour();
   if (SA) $$('.sao').forEach(e => { e.hidden = false; });
   document.addEventListener('click', e => { if (e.target.closest('#howBody a[href^="#guide"]')) closeAll(); });
   $('#rcPng').addEventListener('click', async () => { if (!RC || !RC.R) return; const b = await posterPng(RC.R); if (b) saveFile(`sillon-recap-${tagOf(RC.g, RC.a)}.png`, b); });
@@ -13950,9 +14336,9 @@ function wire() {
   $('#exCard').addEventListener('click', async () => { const b = await posterPng(recapData(S.gran, S.anchor)); if (b) saveFile(`sillon-recap-${fileTag()}.png`, b); });
   $('#exBak').addEventListener('click', async () => { if (DEMO) { toast('Rien à sauvegarder : ce sont des données d\'exemple.'); return; } const bytes = await gz(pack(D)); saveFile(`sillon-sauvegarde-${fileTag()}.json`, JSON.stringify({ format: 'sillon-backup', v: 1, savedAt: new Date().toISOString(), data: b64(bytes) })); });
   $('#exCopy').addEventListener('click', async () => { const t = summary(); try { await navigator.clipboard.writeText(t); toast('Résumé copié'); } catch (e) { const box = $('#copyBox'); box.value = t; box.hidden = false; box.select(); toast('Copie bloquée ici : sélectionne le texte et copie-le.'); } });
-  $('#wipe').addEventListener('click', () => { $('#wipeGr').hidden = !(grMe() && fbCfg()); $('#wipeLk').hidden = !lkMe(); $('#wipeConfirm').hidden = false; $('#wipeYes').focus(); });
+  $('#wipe').addEventListener('click', () => { $('#wipeGr').hidden = !(grMe() && fbCfg()); $('#wipeLk').hidden = !lkMe(); $('#wipeRb').hidden = !rbMe(); $('#wipeConfirm').hidden = false; $('#wipeYes').focus(); });
   $('#wipeNo').addEventListener('click', () => { $('#wipeConfirm').hidden = true; });
-  $('#wipeYes').addEventListener('click', async () => { groupForget(); lkStopCode(true); await Store.wipe(); $('#wipeConfirm').hidden = true; Prefs.data.sync = {}; Prefs.save(); setData(makeDemo(), true); updateDataStatus(); $('#impMsg').textContent = 'Tes données ont été effacées.'; $('#wipe').hidden = true; });
+  $('#wipeYes').addEventListener('click', async () => { groupForget(); lkStopCode(true); await Store.wipe(); $('#wipeConfirm').hidden = true; Prefs.data.sync = {}; try { localStorage.removeItem('sillon-robot-code'); } catch (e) {} Prefs.save(); setData(makeDemo(), true); updateDataStatus(); $('#impMsg').textContent = 'Tes données ont été effacées.'; $('#wipe').hidden = true; });
   addEventListener('keydown', e => {
     if (e.key === 'Escape') { if (!$('#drawer').hidden || !$('#dataModal').hidden || !$('#recap').hidden || !$('#sto').hidden) closeAll(); fl.classList.remove('open'); $('#sugg').hidden = true; return; }
     if (e.target.closest('input,textarea,select') || e.altKey || e.ctrlKey || e.metaKey) return;
