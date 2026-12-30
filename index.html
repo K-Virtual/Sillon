@@ -104,6 +104,8 @@ p{margin:0}
 .mini .ib{flex:none}
 .mini .mshort{display:none}
 .tr{display:flex;align-items:center;gap:8px;margin-left:auto}
+/* c'est la date qui rétrécit, pas le logo ni les boutons : sinon celui de ton compte est coupé au bord du téléphone */
+.top .logo.m,.tr:has(>.np[hidden]){flex:none}
 .np{display:inline-flex;align-items:center;gap:8px;max-width:280px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.35);color:#fff;font-size:13px;white-space:nowrap;overflow:hidden}
 body[data-tone=light] .np{background:rgba(255,255,255,.7);color:#121212}
 .np i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.6s ease-in-out infinite}
@@ -343,7 +345,7 @@ details.logd>summary h2{font:800 24px/1.2 var(--f-head);letter-spacing:-.02em}
 details.logd>summary .more::after{content:"Afficher"}
 details.logd[open]>summary .more::after{content:"Masquer"}
 .fl{display:flex;flex-wrap:wrap;gap:4px}
-.fl i{font-style:normal;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--chip)}
+.fl i{font-style:normal;font-size:12px;padding:0 7px;border:1px solid var(--line);border-radius:999px;background:var(--chip)}
 td.t{white-space:nowrap;color:var(--muted)}
 
 /* classements */
@@ -825,7 +827,7 @@ body[data-tone=light] .dh .x{background:rgba(255,255,255,.75);color:#121212}
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .dgrid .num{background:var(--card);border-radius:8px;padding:10px 12px}
 .dgrid .k{display:block;font-size:12px;font-weight:600;color:var(--muted)}
-.dgrid .v{display:block;font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dgrid .v{display:block;font-weight:800;font-size:15px;line-height:1.3;overflow-wrap:break-word}
 .modal{position:fixed;left:50%;top:50%;z-index:70;transform:translate(-50%,-50%);width:min(660px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow-y:auto;padding:24px;border-radius:12px;background:var(--elev);box-shadow:0 24px 70px rgba(0,0,0,.6)}
 .mh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .mh h2{font:800 26px/1.2 var(--f-head);letter-spacing:-.02em}
@@ -902,6 +904,7 @@ code.cp{display:inline-block;max-width:100%;padding:4px 8px;border-radius:6px;ba
   .main{border-radius:0;min-height:100vh;padding-bottom:76px}
   .top{padding:0 16px;height:56px;margin-bottom:-56px}
   .top .logo.m{display:flex}
+  .ttl:empty{display:none}
   .top .logo.m span{display:none}
   .mini .mfull{display:none}
   .mini .mshort{display:inline}
@@ -3865,15 +3868,22 @@ process.exitCode = rate;
 /* ================= version, nouveautés et services (page À propos) ================= */
 /* à chaque mise à jour : changer SILLON_V, ajouter 1 à SILLON_BUILD et ajouter une ligne en haut de SILLON_LOG.
    X refonte, Y grosse mise à jour (le chiffre du milieu), M mise à jour ou Z correctifs (le dernier chiffre), I première version */
-const SILLON_V = '2.11.2';
+const SILLON_V = '2.11.3';
 /* +1 à chaque version, même petite : c'est lui qui dit qu'une version en ligne est plus récente (les numéros ont été refaits en 2.8.6) */
-const SILLON_BUILD = 38;
+const SILLON_BUILD = 39;
 /* les anciens numéros (avant 2.8.6), pour reconnaître la dernière version que t'avais vue */
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 /* X = refonte, Y = grosse mise à jour (le chiffre du milieu) ; sinon le dernier chiffre bouge : M = mise à jour (des nouveautés), Z = correctifs */
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 /* une ligne : [version, genre, jour (AAAA-MM-JJ, celui de la mise en ligne ; pour les deux premières, on n'a que le mois), nouveautés] */
 const SILLON_LOG = [
+  ['2.11.3', 'M', '2026-12-31', [
+    'Nouveau statut « relancé » : quand le même son repart de 0 juste après, avec le bouton retour ou parce que tu le relances, il ne compte plus comme zappé. S\'il avait déjà tourné 30 secondes, c\'est une écoute.',
+    'L\'accueil a un nouveau bloc, « Tes retours à 0 » : combien de sons t\'as relancés, combien comptent comme une écoute, et combien non. Le journal le dit ligne par ligne, et la fiche d\'un son aussi.',
+    'Un son de 2 minutes resté 10 minutes sur la même ligne, c\'est environ 5 écoutes. Quand Sillon connaît la durée du morceau, il l\'estime et l\'affiche à part, avec un ≈. Tes écoutes ne changent pas.',
+    'Sur téléphone, le bouton de ton compte n\'est plus coupé au bord de l\'écran.',
+    'Rien à réimporter : tout se recalcule à l\'ouverture.'
+  ]],
   ['2.11.2', 'M', '2026-12-30', [
     'Les récaps changent de tête, sans rien perdre de leur contenu. Chaque écran est composé comme une pochette de disque : deux ou trois aplats de couleur, un très gros élément, et un titre qui va d\'un bord à l\'autre.',
     'Le match se lit d\'un coup d\'œil, le disque de ton son n°\u202f1 déborde de l\'écran, ta journée record devient une page d\'éphéméride, et ton heure un soleil de 24 rayons.',
@@ -4218,8 +4228,11 @@ function build(recs, created) {
 /* comment chaque morceau s'est fini, une seule règle pour tout le site :
    0 jusqu'au bout, 1 zappé (tu passes à autre chose avant 30 s, peu importe comment), 2 coupé en route (tu changes après 30 s), 3 on ne sait pas.
    On ne sait pas : YouTube, Deezer, le robot et la connexion Spotify (64 et 128) ; un morceau resté à 0 s sans que tu l'aies passé ;
-   une pause d'Apple Music, qui coupe la ligne sans que tu changes de morceau (pas d'identifiant Spotify) ; un podcast, qu'on écoute en plusieurs fois */
-const ZAP_MS = 30000, FIN_OK = 0, FIN_ZAP = 1, FIN_CUT = 2, FIN_NC = 3;
+   une pause d'Apple Music, qui coupe la ligne sans que tu changes de morceau (pas d'identifiant Spotify) ; un podcast, qu'on écoute en plusieurs fois.
+   4 relancé : pas fini, mais le même son repart juste après (bouton retour, relance à la main). Ni zappé ni coupé : ces lignes sortent des parts, où un son relancé
+   dix fois reste un seul lancement, celui de sa dernière ligne. Les trois fins connues sont donc sous FIN_NC (fi < FIN_NC). À 30 s ou plus, un relancé reste une écoute.
+   REL_GAP (s) : une pause dans la deuxième ligne décale son début calculé, d'où la même marge que pour une session */
+const ZAP_MS = 30000, REL_GAP = 900, FIN_OK = 0, FIN_ZAP = 1, FIN_CUT = 2, FIN_NC = 3, FIN_REL = 4;
 function finDe(f, ms, spo, pod) {
   if (f & 192) return FIN_NC;
   if (f & 16) return FIN_OK;
@@ -4238,10 +4251,42 @@ function derive(X) {
     X.mon[i] = lm;
   }
   const today = dn(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
-  X.fin = new Uint8Array(n); for (let i = 0; i < n; i++) { const t = X.k[i]; X.fin[i] = finDe(X.f[i], X.m[i], X.tu[t], X.tk[t]); }
+  X.fin = new Uint8Array(n); X.xtr = null;
+  for (let i = 0; i < n; i++) {
+    const t = X.k[i]; let v = finDe(X.f[i], X.m[i], X.tu[t], X.tk[t]);
+    if ((v === FIN_ZAP || v === FIN_CUT) && i + 1 < n && X.k[i + 1] === t && !X.tk[t] && X.s[i + 1] - X.s[i] - X.m[i] / 1000 <= REL_GAP) v = FIN_REL;
+    X.fin[i] = v;
+  }
   X.firstDay = n ? X.day[0] : today; X.lastDay = n ? X.day[n - 1] : today;
   X.nt = X.tn.length; X.na = X.artists.length; X.nl = X.albums.length;
   seenT = new Uint32Array(X.nt); seenT2 = new Uint32Array(X.nt); seenA = new Uint32Array(X.na); seenL = new Uint32Array(X.nl); stampC = 1;
+}
+/* la vraie durée d'un morceau (ms), que l'export ne donne pas : celle qui revient à LEN_TOL près quand tu vas au bout. Il en faut deux ; le robot et la
+   connexion Spotify la donnent exacte, une seule suffit (180000 : leur valeur quand Spotify n'a rien dit). À égalité, la plus longue. 0 : on ne sait pas */
+const LEN_TOL = 1500;
+function lenOf(a, X) {
+  const v = [];
+  for (const i of a) { const f = X.f[i], m = X.m[i]; if (!(f & 16) || f & 64 || m < ZAP_MS) continue; if (!(f & 128)) v.push(m); else if (m !== 180000) v.push(m, m); }
+  v.sort((x, y) => x - y);
+  let len = 0, best = 2;
+  for (let i = 0, j = 0; j < v.length; j++) { while (v[j] - v[i] > LEN_TOL) i++; if (j - i + 1 >= best) { best = j - i + 1; len = v[(i + j) >> 1]; } }
+  return len;
+}
+const trackLen = (t, X = D) => { const a = []; for (let i = 0; i < X.n; i++) if (X.k[i] === t) a.push(i); return lenOf(a, X); };
+/* les retours à 0 qui ne coupent pas la ligne (la barre ramenée au début) : la ligne est alors plus longue que le morceau. Pour chaque ligne, combien d'écoutes
+   entières elle contient en plus de la première. C'est une estimation : affichée à part, avec un ≈, jamais ajoutée aux écoutes ni au temps.
+   Rien si on ne connaît pas la durée du morceau, si la même longueur revient telle quelle (une version longue du même titre), ou au-delà de 20 fois (un bug de Spotify) */
+function extraOf(X = D) {
+  if (X.xtr) return X.xtr;
+  const n = X.n, K = X.k, M = X.m, F = X.f, out = X.xtr = new Uint8Array(n), lo = new Uint32Array(X.nt).fill(4294967295), hi = new Uint32Array(X.nt), by = new Map();
+  /* on ne regarde de près que les morceaux qui ont une ligne au moins deux fois plus longue qu'une autre */
+  for (let i = 0; i < n; i++) { const t = K[i], v = M[i], f = F[i]; if (v < ZAP_MS || f & 64 || X.tk[t]) continue; if (f & 16 && v < lo[t]) lo[t] = v; if (!(f & 128) && v > hi[t]) hi[t] = v; }
+  for (let i = 0; i < n; i++) { const t = K[i]; if (hi[t] < lo[t] * 1.98 || M[i] < ZAP_MS || F[i] & 64) continue; const a = by.get(t); if (a) a.push(i); else by.set(t, [i]); }
+  for (const a of by.values()) {
+    const len = lenOf(a, X); if (!len) continue;
+    for (const i of a) { const q = F[i] & 128 ? 0 : Math.floor(M[i] / len + 0.02); if (q >= 2 && q <= 20 && !a.some(j => j !== i && F[j] & 16 && Math.abs(M[j] - M[i]) <= LEN_TOL)) out[i] = q - 1; }
+  }
+  return out;
 }
 function pack(X) {
   const te = new TextEncoder();
@@ -4274,7 +4319,7 @@ function unb64(str) { const b = atob(str), u = new Uint8Array(b.length); for (le
 const makeDemo = () => genAll(demoSteps());
 /* en étapes (yield), pour que la première ouverture ne fige pas le téléphone */
 function* demoSteps() {
-  const R = mulberry32(20261122);
+  const R = mulberry32(20261122), R0 = mulberry32(311226);
   const pick = a => a[Math.floor(R() * a.length)];
   const AR = ['Les Néons Calmes','Mira Solène','Orbite Basse','Kael Nova','Velours Électrique','Café Brûlé','Saison Sèche','Nuit Blanche Club','Ilyas Moreno','Lou Marceau','Fréquence 404','Les Sœurs Lumen','Basse Pression','Joon & Clémence','Atlas Mineur','Ruben Okafor','Brume Industrielle','Zélie Saint-Cyr','Pixel Fantôme','Ligne 7 Express','Sacha Delorme','Moteur Tiède','Canopée Sonore','Nadia Ferrant','Hôtel Mirage','Cosmos Vintage','Aube Rouge','Théo Valmont','Rivière Noire','Les Cerfs-Volants','Quartz Liquide','Inès Kader','Bureau des Rêves','Volt Lacroix','Sable Bleu','Margaux et les Ondes'];
   const W = ['Minuit pile','Néon','Kilomètres','Satellite','Après la pluie','Ciel bas','Plein phare','Silence radio','Dernier métro','Lumière froide','Sous l\'eau','Électrique','Marée haute','Coton','Rouge vif','Grand Nord','Les heures creuses','Tunnel','Orage d\'été','Carte postale','Avalanche','Velvet','Gravité','Écho','Halo','Vertige','Polaroïd','Aurore','Bitume','Fièvre','Comète','Lagon','Interférences','Mirage','Fuseau horaire','Pluie fine','Dérive','Zénith','Brouillard','Sirène','Volcan','Origami','Cerise','Asphalte','Sans réseau','Avion de papier','Basse ville','Rêve lucide','Chrome','Golden hour','Night bus','Heatwave','Overdrive','Daydream','Afterglow','Low tide','Paper planes','Static','Starlight','Moonwalk','Pulse','Late again','Hors-piste','Deux heures du mat','Côte Ouest','Désert','Funambule','Planète B','Respire','Ultraviolet','Jusqu\'au matin','Tempête','Paradis perdu','Lignes de fuite','Septembre','Feu de camp','Contre-jour','Ma rue','Sans titre','Fondu au noir'];
@@ -4318,7 +4363,12 @@ function* demoSteps() {
         let z = R() * tot, ai = 0; while (ai < arts.length - 1 && (z -= wts[ai]) > 0) ai++;
         const a = arts[ai], tr = a.tracks[Math.floor(a.tracks.length * Math.pow(R(), 2.1))];
         const skip = R() < 0.17, part = !skip && R() < 0.05;
-        const ms = skip ? 2000 + Math.floor(R() * 33000) : part ? Math.floor(tr.len * 1000 * (0.3 + R() * 0.6)) : tr.len * 1000;
+        let ms = skip ? 2000 + Math.floor(R() * 33000) : part ? Math.floor(tr.len * 1000 * (0.3 + R() * 0.6)) : tr.len * 1000;
+        /* les retours à 0, avec un hasard à part pour ne pas changer le reste : bouton retour (une ligne de plus), ou barre ramenée au début (une seule ligne, trop longue) */
+        if (!skip) {
+          if (R0() < 0.03) { const q = 3000 + Math.floor(R0() * 85000); t += Math.round(q / 1000); recs.push({ t, ms: q, name: tr.name, artist: a.name, album: tr.album, uri: '', kind: 0, f: 1 | (shuffle ? 2 : 0) | (offline ? 4 : 0), plat, cc }); }
+          if (!part && R0() < 0.006) ms = Math.round(ms * (2 + 3 * R0()));
+        }
         t += Math.round(ms / 1000) + 1;
         recs.push({ t, ms, name: tr.name, artist: a.name, album: tr.album, uri: '', kind: 0, f: (skip || part ? 1 : 0) | (shuffle ? 2 : 0) | (offline ? 4 : 0) | (!skip && !part ? 16 : 0), plat, cc });
       }
@@ -4382,7 +4432,7 @@ function aggregate(r0, r1, g, full) {
   const bP = new Float64Array(nb), bM = new Float64Array(nb), bU = new Float64Array(nb), bN = new Float64Array(nb);
   const st = nextStamp(nb + 2);
   let plays = 0, ms = 0, uT = 0, uA = 0, nT = 0, nA = 0, nAll = 0, ext = 0, sh = 0, of = 0;
-  const fin = new Uint32Array(4);
+  const fin = new Uint32Array(5);
   const days = new Set();
   let tP, tM, aP, aM, lP, lM, rh, plt, cc;
   if (full) { tP = new Uint32Array(D.nt); tM = new Float64Array(D.nt); aP = new Uint32Array(D.na); aM = new Float64Array(D.na); lP = new Uint32Array(D.nl); lM = new Float64Array(D.nl); rh = new Float64Array(168); plt = new Float64Array(D.plats.length); cc = new Float64Array(D.ccs.length); }
@@ -4405,6 +4455,16 @@ function aggregate(r0, r1, g, full) {
     }
   }
   return { r0, r1, i0, i1, g, nb, m0, bP, bM, bU, bN, plays, ms, uT, uA, nT, nA, nAll, ext, sh, of, dn: fin[FIN_OK], sk: fin[FIN_ZAP], cu: fin[FIN_CUT], fi: fin[FIN_OK] + fin[FIN_ZAP] + fin[FIN_CUT], active: days.size, tP, tM, aP, aM, lP, lM, rh, plt, cc };
+}
+/* les retours à 0 des lignes i0 à i1 que « ok » garde : n relancés, dont c comptés comme une écoute, et x écoutes entières en plus dans l lignes
+   plus longues que leur morceau (une estimation : elle ne va dans aucun total) */
+function relOf(i0, i1, ok) {
+  const thr = S.thr * 1000, ex = extraOf(); let n = 0, c = 0, x = 0, l = 0;
+  for (let i = i0; i < i1; i++) {
+    const r = D.fin[i] === FIN_REL; if (!r && !ex[i] || !ok(i)) continue;
+    if (ex[i]) { x += ex[i]; l++; } if (r) { n++; if (D.m[i] >= thr) c++; }
+  }
+  return { n, c, x, l };
 }
 function computeGlobal() {
   const pass = makePass(false), thr = S.thr * 1000, n = D.n;
@@ -4862,7 +4922,7 @@ function computeTaste() {
     const a = D.ta[t], l = D.tl[t], m = D.m[i], fi = D.fin[i], age = ref - D.day[i];
     aMs[a] += m;
     /* aN : les écoutes dont on sait comment elles se sont finies */
-    if (fi !== FIN_NC) { aN[a]++; if (fi === FIN_ZAP) aSk[a]++; else if (fi === FIN_CUT) aCu[a]++; }
+    if (fi < FIN_NC) { aN[a]++; if (fi === FIN_ZAP) aSk[a]++; else if (fi === FIN_CUT) aCu[a]++; }
     if (m >= thr) {
       const w = Math.pow(0.5, age / 180);
       aP[a]++; tP[t]++; lP[l]++; aRw[a] += w;
@@ -5162,6 +5222,23 @@ function renderRhythm() {
     svg._click = null; svg._hov = null; bindChart(svg);
   });
 }
+/* « Tes retours à 0 » : combien de sons relancés, combien ont compté comme une écoute, et à part, l'estimation des écoutes cachées dans les lignes trop longues */
+function relBlock(R, mt) {
+  if (!R.n && !R.x) return '';
+  const s = S.thr + NB + 's', k = R.n - R.c, p = t => `<p class="small finl">${t}</p>`;
+  return '<h3 class="h3">Tes retours à 0</h3>' + (R.n && S.thr ? `<div class="meters">${mt('Comptés', fmtPct(R.c / R.n), R.c / R.n)}${mt('Pas comptés', fmtPct(k / R.n), k / R.n)}</div>` : '')
+    + (R.n ? p(`<b>${nMot(R.n, 'son relancé', 'sons relancés')}.</b> ${S.thr ? `Compté : il avait déjà tourné ${s}, c'est une écoute. Pas compté : relancé avant, mais ce n'est pas un zapping non plus.` : 'Chacun compte comme une écoute.'}`) : '')
+    + (R.x ? p(`<b>≈${NS}${nMot(R.x, 'écoute')} de plus</b>, ${pl(R.x, 'cachée')} dans ${R.l >= 2 ? 'des lignes du journal plus longues que leur morceau' : 'une ligne du journal plus longue que son morceau'}, sans doute quand la barre revient au début sans rien couper. C'est une estimation, elle n'est ajoutée nulle part.`) : '');
+}
+/* la même chose en deux phrases, pour la fiche d'un son */
+function relNote(R, t) {
+  const s = S.thr + NB + 's', k = R.n - R.c, w = R.n >= 2 ? fmtN(R.n) + ' fois' : 'une fois', d = R.x ? trackLen(t) : 0;
+  return '<p class="small finl">' + typo([
+    !R.n ? '' : !S.thr ? `Relancé ${w}, toujours compté comme une écoute.` : k && R.c ? `Relancé ${w} : ${fmtN(R.c)} après ${s}, ${pl(R.c, 'comptée')} comme une écoute, et ${fmtN(k)} avant, pas ${pl(k, 'comptée')}.`
+      : `Relancé ${w}, ${R.n >= 2 ? 'toujours ' : ''}${k ? 'avant' : 'après'} ${s} : ${k ? 'pas ' : ''}compté comme une écoute.`,
+    !R.x ? '' : `Écoutes en plus : estimées, car ${R.l >= 2 ? fmtN(R.l) + ' lignes du journal durent' : 'une ligne du journal dure'} bien plus longtemps que le morceau (${plTime(d)}). Elles ne sont pas dans le total.`
+  ].filter(Boolean).join(' ')) + '</p>';
+}
 function renderHabits() {
   const p = P, b = $('#habBody');
   const plats = []; p.plt.forEach((v, i) => { if (v > 0) plats.push([D.plats[i] || 'Inconnu', v]); }); plats.sort((a, c) => c[1] - a[1]);
@@ -5178,14 +5255,15 @@ function renderHabits() {
   if (p.ext) {
     /* un podcast s'écoute en plusieurs fois : là, « coupé en route » ne veut rien dire */
     const pod = isPod(), q = (pod ? p.ext : p.fi) || 1, r = [['Jusqu\'au bout', p.dn / q], ...(pod ? [] : [['Coupés en route', p.cu / q]]), ['Zappés', p.sk / q], ['En aléatoire', p.sh / p.ext], ['Hors ligne', p.of / p.ext]];
-    h += '<h3>Tes réflexes</h3><div class="meters">' + r.map(([n, v]) => mt(n, fmtPct(v), v)).join('') + '</div>' + (pod ? '' : `<p class="small finl">Zappé : tu changes avant 30${NB}s. Coupé en route : tu changes après, c'est quand même une écoute.</p>`);
+    h += '<h3 class="h3">Tes réflexes</h3><div class="meters">' + r.map(([n, v]) => mt(n, fmtPct(v), v)).join('') + '</div>' + (pod ? '' : `<p class="small finl">Zappé : tu changes avant 30${NB}s. Coupé en route : tu changes après, c'est quand même une écoute.</p>`);
+    if (!pod) h += relBlock(relOf(p.i0, p.i1, makePass(true)), mt);
   }
   if (ccs.length > 1 || (ccs.length === 1 && ccs[0][0] !== 'FR' && ccs[0][0] !== '?')) {
     let dn2 = null; try { dn2 = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch (e) {}
     const nm = c => { try { return c && c !== '?' && c !== 'ZZ' && dn2 ? dn2.of(c) : 'Pays inconnu'; } catch (e) { return c; } };
-    h += '<h3>Où tu étais</h3><div class="meters">' + ccs.slice(0, 5).map(([c, v]) => mt(nm(c), fmtPct(v / tot), v / ccs[0][1])).join('') + '</div>';
+    h += '<h3 class="h3">Où tu étais</h3><div class="meters">' + ccs.slice(0, 5).map(([c, v]) => mt(nm(c), fmtPct(v / tot), v / ccs[0][1])).join('') + '</div>';
   }
-  b.innerHTML = h;
+  b.innerHTML = typo(h);
 }
 function renderDisc() {
   const l = L();
@@ -5280,12 +5358,13 @@ function renderLog() {
   let total = 0;
   for (let i = P.i1 - 1; i >= P.i0; i--) { if (!pass(i)) continue; total++; if (rows.length < S.logN) rows.push(i); }
   $('#logTitle').textContent = total ? `${fmtN(total)} ${pl(total, 'morceau', 'morceaux')} dans le journal` : 'Journal vide sur cette période';
-  $('#logSub').textContent = 'Tout ce qui est passé, du plus récent au plus ancien, morceaux zappés compris';
+  $('#logSub').textContent = 'Tout ce qui est passé, du plus récent au plus ancien, morceaux zappés et relancés compris';
   const day = S.gran === 'day', tl = L().t1 === 'titre' ? 'Titre' : 'Épisode';
   const tf = new Intl.DateTimeFormat('fr-FR', day ? { hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short', ...(S.gran === 'all' ? { year: 'numeric' } : {}), hour: '2-digit', minute: '2-digit' });
+  const ex = extraOf(), fin = i => ['', 'zappé', 'coupé en route', '', D.m[i] < S.thr * 1000 ? `relancé avant ${S.thr}${NB}s` : 'relancé'][D.fin[i]];
   /* la durée arrondie d'abord, découpée ensuite : 1 min 59,7 s fait 2:00, pas 1:00 */
   const len = ms => { const s = Math.round(ms / 1000); return s < 60 ? s + NB + 's' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  $('#logTable').innerHTML = rows.length ? `<thead><tr><th>${day ? 'Heure' : 'Date'}</th><th>${tl}</th><th>${cap(L().a1)}</th><th class="n">Écouté</th><th>Détails</th></tr></thead><tbody>` + rows.map(i => { const t = D.k[i], f = D.f[i]; const fl = [['', 'zappé', 'coupé en route', ''][D.fin[i]], f & 2 ? 'aléatoire' : '', f & 4 ? 'hors ligne' : '', f & 8 ? 'session privée' : ''].filter(Boolean); return `<tr><td class="t" data-l="${day ? 'Heure' : 'Date'}">${esc(tf.format(new Date(D.s[i] * 1000)))}</td><td data-l="${tl}">${esc(D.tn[t])}</td><td data-l="${cap(L().a1)}">${esc(D.artists[D.ta[t]])}</td><td class="n" data-l="Écouté">${len(D.m[i])}</td><td data-l="Détails"><span class="fl">${fl.map(x => `<i>${x}</i>`).join('')}</span></td></tr>`; }).join('') + '</tbody>' : '';
+  $('#logTable').innerHTML = rows.length ? `<thead><tr><th>${day ? 'Heure' : 'Date'}</th><th>${tl}</th><th>${cap(L().a1)}</th><th class="n">Écouté</th><th>Détails</th></tr></thead><tbody>` + rows.map(i => { const t = D.k[i], f = D.f[i]; const fl = [fin(i), ex[i] ? `≈${NS}${ex[i] + 1} fois de suite` : '', f & 2 ? 'aléatoire' : '', f & 4 ? 'hors ligne' : '', f & 8 ? 'session privée' : ''].filter(Boolean); return `<tr><td class="t" data-l="${day ? 'Heure' : 'Date'}">${esc(tf.format(new Date(D.s[i] * 1000)))}</td><td data-l="${tl}">${esc(D.tn[t])}</td><td data-l="${cap(L().a1)}">${esc(D.artists[D.ta[t]])}</td><td class="n" data-l="Écouté">${len(D.m[i])}</td><td data-l="Détails"><span class="fl">${fl.map(x => `<i>${x}</i>`).join('')}</span></td></tr>`; }).join('') + '</tbody>' : '';
   const more = $('#logMore'); more.hidden = total <= rows.length; more.textContent = `Afficher plus (${fmtN(total - rows.length)} restants)`;
 }
 function renderLive() {
@@ -5394,9 +5473,10 @@ const FUN = [
   { id: 'eclairs', c: 'monde', r: 44 * 60, s: 'éclair dans le monde', p: 'éclairs dans le monde', t: 'Environ 44 par seconde, quelque part sur Terre.' }
 ];
 let FUN_SH = 0;
-/* durée d'un titre : sa plus longue écoute (jamais plus de 20 min) */
+/* durée d'un titre : la vraie si on la connaît, sinon sa plus longue écoute (jamais plus de 20 min) */
 let FUN_TL = null;
 function funTrackLen(t) {
+  const v = trackLen(t); if (v) return Math.min(v, 12e5);
   if (!FUN_TL || FUN_TL.v !== dataVer) { const a = new Float64Array(D.nt); for (let j = 0; j < D.n; j++) { const k = D.k[j]; if (D.m[j] > a[k]) a[k] = D.m[j]; } FUN_TL = { v: dataVer, a }; }
   const mx = FUN_TL.a[t] || 0;
   return mx >= 30000 ? Math.min(mx, 12e5) : 0;
@@ -5511,7 +5591,7 @@ function artistStatsRange(r0, r1) {
   const st = nextStamp(2), i0 = lb(D.day, r0), i1 = lb(D.day, r1);
   for (let i = i0; i < i1; i++) {
     const t = D.k[i]; if (D.tk[t] !== 0) continue;
-    const a = D.ta[t], m = D.m[i], fi = D.fin[i]; ms[a] += m; if (fi !== FIN_NC) { n[a]++; if (fi === FIN_ZAP) sk[a]++; else if (fi === FIN_CUT) cu[a]++; }
+    const a = D.ta[t], m = D.m[i], fi = D.fin[i]; ms[a] += m; if (fi < FIN_NC) { n[a]++; if (fi === FIN_ZAP) sk[a]++; else if (fi === FIN_CUT) cu[a]++; }
     if (m >= 30000) {
       p[a]++; if (first[a] < 0) first[a] = i;
       if (seenT[t] !== st) { seenT[t] = st; tr[a]++; }
@@ -5715,10 +5795,10 @@ function akCalc(ids, nc, B, mk) {
   for (let i = i0; i < i1; i++) {
     const t = D.k[i]; if (D.tk[t] !== 0) continue;
     const fi = A.N ? D.fin[i] : FIN_NC, su = fi === Md.fin ? 1 : 0;
-    if (fi !== FIN_NC) { gN++; gSK += su; }
+    if (fi < FIN_NC) { gN++; gSK += su; }
     const j = slot[D.ta[t]]; if (j < 0) continue;
     const m = D.m[i], b = B.ix(D.day[i], D.mon[i]), q = j * n + b, mo = yr ? D.mon[i] - m0 : 0, qm = j * NM + mo;
-    if (fi !== FIN_NC) { A.N[q]++; A.SK[q] += su; if (yr) { Am.N[qm]++; Am.SK[qm] += su; } }
+    if (fi < FIN_NC) { A.N[q]++; A.SK[q] += su; if (yr) { Am.N[qm]++; Am.SK[qm] += su; } }
     if (A.MS) { A.MS[q] += m; if (yr) Am.MS[qm] += m; }
     if (m < 30000) continue;
     if (A.P) { A.P[q]++; if (yr) Am.P[qm]++; }
@@ -6171,7 +6251,7 @@ function scCalc(e, lo, hi) {
   const p = new Float64Array(nE), n = new Float64Array(nE), sk = new Float64Array(nE), cu = new Float64Array(nE), days = new Float64Array(nE), tr = new Float64Array(nE), last = new Int32Array(nE).fill(-1), seen = new Uint8Array(D.ta.length);
   for (let i = lb(D.day, lo), i1 = lb(D.day, hi); i < i1; i++) {
     const t = D.k[i]; if (D.tk[t] !== 0) continue; const x = scEnt(e, t); if (e === 'l' && !x) continue;
-    const fi = D.fin[i]; if (fi !== FIN_NC) { n[x]++; if (fi === FIN_ZAP) sk[x]++; else if (fi === FIN_CUT) cu[x]++; }
+    const fi = D.fin[i]; if (fi < FIN_NC) { n[x]++; if (fi === FIN_ZAP) sk[x]++; else if (fi === FIN_CUT) cu[x]++; }
     if (D.m[i] < 30000) continue;
     p[x]++; if (last[x] !== D.day[i]) { last[x] = D.day[i]; days[x]++; } if (!seen[t]) { seen[t] = 1; tr[x]++; }
   }
@@ -6434,6 +6514,9 @@ function openDetail(type, id) {
   const [lkN, link] = type === 't' ? trackLink(id) : svcLink(name + (by ? ' ' + by : ''));
   const dk = type === 'a' ? Prefs.data.disco[norm(name)] : null;
   const cells = [['Écoutes', fmtN(plays)], ['Temps', fmtDur(ms)], ['Rang', rank ? 'n°' + NS + fmtN(rank) : '–'], ['Première', first >= 0 ? fmtDay(D.day[first]) : '–'], ['Dernière', last >= 0 ? fmtDay(D.day[last]) : '–'], ['Plus gros jour', pd >= 0 ? `${pv}× le ${fmtDay(pd)}` : '–']];
+  const R = type === 't' && !D.tk[id] ? relOf(0, D.n, i => D.k[i] === id && pass(i)) : null;
+  if (R && R.n) cells.push(['Relancé', fmtN(R.n) + ' fois']);
+  if (R && R.x) cells.push(['Écoutes en plus', '≈' + NS + fmtN(R.x)]);
   if (type === 'a' && T.aP[id]) cells.push(['Affinité', artistScore(id) + NB + '%']);
   if (dk && dk.titres) cells.push(['Discographie', `${fmtN(Math.min(dk.titres, T.aTr[id]))} / ≈${NS}${fmtN(dk.titres)} titres`]);
   let list = '';
@@ -6443,7 +6526,7 @@ function openDetail(type, id) {
   const dr = $('#drawer');
   dr.innerHTML = `<div class="dh" style="--dh:${hsh(norm(key)) % 360}"><button class="x" data-close aria-label="Fermer">×</button>${type === 'a' ? covA(id) : type === 'l' ? covL(id) : covT(id)}<span class="kind">${esc(kindLabel)}${type === 'a' && artistGenres(id).length ? ', ' + esc(artistGenres(id).slice(0, 3).join(', ')) : ''}</span><h2 id="dTitle">${esc(name)}</h2><p class="meta">${by ? esc(by) + ', ' : ''}${esc(fmtPlays(plays))}${rank ? `, n°${NS}${fmtN(rank)} de tes ${type === 'a' ? l.a.toLowerCase() : l.t.toLowerCase()}` : ''}</p></div>
     <div class="dact"><a class="play" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Ouvrir dans ${lkN}" title="Ouvrir dans ${lkN}">${PLAY}</a><button class="btn" id="dFocus">${S.focus && S.focus.type === type && S.focus.id === id ? 'Retirer le focus' : 'Focus sur l\'accueil'}</button>${type === 'a' ? `<a class="btn lite" href="${esc(arHref(id))}" data-close>Voir sa page</a>` : ''}</div>
-    <div class="dbody"><div class="dgrid">${cells.map(([k, v]) => `<div class="num"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join('')}</div>
+    <div class="dbody"><div class="dgrid">${cells.map(([k, v]) => `<div class="num"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join('')}</div>${R && (R.n || R.x) ? relNote(R, id) : ''}
     <h3 class="h3">Écoutes par mois</h3><div class="fig md"><svg id="svgDet" role="img" aria-label="Écoutes par mois"></svg></div>${list}<div id="plInB"></div></div>`;
   lastFocus = document.activeElement;
   dr.hidden = false; $('#ov').hidden = false; dr.scrollTop = 0;
@@ -7696,7 +7779,7 @@ function ypRows(y) {
   for (let i = i0; i < i1; i++) {
     /* les zappés comptent même quand le réglage « Ignorer les morceaux zappés » les retire du reste, sinon tous les sons seraient « jamais zappés » */
     const t = D.k[i], r = keep.get(t), fi = D.fin[i];
-    if (r && fi !== FIN_NC) { r.ext++; if (fi === FIN_ZAP) r.sk++; else if (fi === FIN_CUT) r.cu++; }
+    if (r && fi < FIN_NC) { r.ext++; if (fi === FIN_ZAP) r.sk++; else if (fi === FIN_CUT) r.cu++; }
     if (!pass(i)) continue;
     if (D.m[i] < thr) continue;
     if (intro < 0) intro = t;
@@ -8785,7 +8868,7 @@ function rbFiche() {
   const etat = !vit ? '' : `<div class="gstat ${e ? 'rbko' : 'rbok'}"><p>${e ? `<b>${esc(rbSouci(e)[0])}.</b> ${esc(rbSouci(e)[1])}` : `<b>Le robot marche.</b> Dernier passage ${esc(lkAgo(M.maj))}, ${fmtN(M.n || 0)} ${pl(M.n || 0, 'écoute notée', 'écoutes notées')}${M.debut ? ' depuis le ' + esc(rbJour(M.debut)) : ''}. Autorisation Spotify valable jusqu'au ${esc(rbJour(rbFin(M)))}. Sillon te prévient deux semaines avant, et GitHub aussi par mail si ses notifications sont activées.`}</p><div class="gact">${e === 'muet' ? L(rbLien('actions/workflows/robot.yml'), 'Ouvrir le robot', ' pri') : ''}${B('verif', 'Vérifier maintenant', e ? '' : ' lite')}</div></div>`;
   const faq = [
     ['Il ne passe pas pile toutes les 30 minutes', 'Normal : GitHub le lance quand il a de la place, avec parfois un gros retard. Ce n\'est pas grave, il récupère à chaque fois tes 50 derniers morceaux, soit environ deux heures et demie d\'écoute.'],
-    ['Il manque des morceaux', 'Spotify ne donne pas ceux que tu zappes, pas toujours ceux que tu coupes avant la fin, et jamais les podcasts. Ton export reste donc plus précis : tu peux en importer un de temps en temps, il remplace ce que le robot a noté sur la même période.'],
+    ['Il manque des morceaux', 'Spotify ne donne pas ceux que tu zappes, pas toujours ceux que tu coupes avant la fin, et jamais les podcasts ni les retours à 0. Ton export reste donc plus précis : tu peux en importer un de temps en temps, il remplace ce que le robot a noté sur la même période.'],
     ['Qui peut voir mes écoutes ?', 'Personne. Ton dépôt est public, mais le robot chiffre tout avant de l\'enregistrer, et la clé n\'est que dans ton secret GitHub et sur tes appareils. On voit seulement qu\'un robot passe, pas ce que tu écoutes ni quand.'],
     ['Un pote veut le sien', `Il ouvre cette page chez lui, fait seulement l'étape 2, et t'envoie son code. Tu l'ajoutes comme le tien, sous le nom <code>${RB_NOM}_2</code> (jusqu'à _5). Son compte doit être dans ton app Spotify. Et avec ce code, tu pourrais lire ses écoutes : il doit être d'accord.`],
     ['Le bouton n\'a pas rempli le fichier', `Mets <code>.github/workflows/robot.yml</code> comme nom, et colle ce contenu : <button class="lnk" data-rb="yml">Copier le contenu</button>`],
@@ -9157,7 +9240,7 @@ function styleOf(r0, r1) {
 function styleCalc(r0, r1) {
   const pass = makePass(false), thr = S.thr * 1000, l = L();
   let night = 0, day = 0, wkMs = 0, wdMs = 0, ext = 0, sh = 0, fresh = 0, plays = 0, same = 0, prevL = -1, prevT = -1, mob = 0, desk = 0, sesN = 0, sesMs = 0, cS = -1, cE = 0, cM = 0;
-  const aMs = new Map(), fin = new Uint32Array(4);
+  const aMs = new Map(), fin = new Uint32Array(5);
   for (let i = lb(D.day, r0), e = lb(D.day, r1); i < e; i++) {
     if (!pass(i)) continue;
     const t = D.k[i], m = D.m[i], h = D.hr[i], d = D.day[i], f = D.f[i];
@@ -11463,6 +11546,8 @@ function renderAbout() {
     'Sillon garde les titres, artistes, albums, dates, durées et appareils. Les adresses IP de l\'export sont ignorées.',
     'Une écoute compte à partir de 30 secondes.',
     'Zappé : tu passes à autre chose avant 30 secondes, avec le bouton « Suivant » ou en cliquant ailleurs. Coupé en route : tu changes après 30 secondes. Ça reste une vraie écoute, juste pas finie.',
+    'Relancé : le même son repart de 0 juste après, avec le bouton retour ou parce que tu le relances. Ce n\'est pas un zapping, et s\'il avait déjà tourné 30 secondes, c\'est une écoute.',
+    'Quand tu ramènes la barre à 0 sans rien couper, l\'export peut garder une seule ligne, plus longue que le morceau : 10 minutes pour un son de 2 minutes. Sillon estime alors combien d\'écoutes elle contient (ici, environ 5) et l\'affiche à part, avec un ≈. Rien n\'est ajouté à tes écoutes.',
     'Tes playlists restent dans ce navigateur. Spotify ne dit pas depuis quelle playlist tu lances un morceau : les stats d\'une playlist comptent toutes tes écoutes de ses morceaux.',
     SA ? 'Tes écoutes restent dans ce navigateur. Si tu relies tes appareils, une copie chiffrée passe par Firebase : personne d\'autre ne peut la lire, même pas la personne qui a mis le site en ligne.' : 'Tes données sont gardées dans ton espace privé Claude, lié à ton compte.',
     ...(SA ? ['Pour les stats globales, chaque appareil envoie une petite fiche sans nom : ton nombre d\'écoutes, ton temps d\'écoute et tes nombres d\'artistes et de titres, ta plateforme, ton thème, le genre d\'appareil, la version de Sillon, les jours où tu l\'ouvres et ses erreurs. Jamais ce que tu écoutes. La personne qui gère le site voit ces fiches, tout le monde voit la somme. Tu peux couper ça dans Toi, Réglages.', 'Pour les pochettes, les genres et les suggestions, des noms d\'albums et d\'artistes sont envoyés à Deezer (et à Last.fm, si le site a une clé qui marche), le temps de la recherche. Pour les images que tu télécharges, une pochette peut aussi être demandée à Apple (iTunes). Jamais ton historique.', 'Si tu installes le robot des écoutes en continu, GitHub le lance toutes les demi-heures : il lit tes 50 derniers morceaux Spotify et les range chiffrés dans le dépôt du site. La clé n\'est que dans ton secret GitHub et sur tes appareils.'] : [])
@@ -12153,7 +12238,7 @@ function plStats(R, per) {
     if (S.noSkip && D.fin[i] === FIN_ZAP) continue;
     if (D.tk[D.k[i]] === 0) ms += D.m[i];
     const j = ix[D.k[i]]; if (j < 0) continue; const o = O[j]; if (D.s[i] < o.min) continue;
-    o.ms += D.m[i]; const f = D.fin[i]; if (f !== FIN_NC) { o.k++; if (f === FIN_ZAP) o.z++; }
+    o.ms += D.m[i]; const f = D.fin[i]; if (f < FIN_NC) { o.k++; if (f === FIN_ZAP) o.z++; }
     if (D.m[i] >= thr) { o.p++; o.last = i; }
   }
   const nul = { p: 0, ms: 0, z: 0, k: 0, last: -1 };
@@ -12533,7 +12618,7 @@ const SET_UI = [
   { g: 'd', k: 'motion', t: 'Animations', d: 'Réduites : plus de transitions, et les stories des récaps n\'avancent plus toutes seules.', o: [['normal', 'Normales'], ['calm', 'Réduites']] },
   { g: 'c', k: 'content', s: 1, t: 'Ce que Sillon compte', o: [['music', 'Musique'], ['pod', 'Podcasts'], ['all', 'Tout']] },
   { g: 'c', k: 'thr', s: 1, t: 'Une écoute compte à partir de', d: 'En dessous, le morceau reste dans le journal, mais ne compte pas comme une écoute.', o: [[0, '0 s'], [30, '30 s'], [60, '60 s']] },
-  { g: 'c', k: 'noSkip', s: 1, t: 'Ignorer les morceaux zappés', d: 'Ceux que tu passes avant 30 s sortent de toutes les stats, temps d\'écoute compris. Les morceaux coupés en route restent.' },
+  { g: 'c', k: 'noSkip', s: 1, t: 'Ignorer les morceaux zappés', d: 'Ceux que tu passes avant 30 s sortent de toutes les stats, temps d\'écoute compris. Les morceaux coupés en route ou relancés restent.' },
   { g: 'c', k: 'ytc', yt: 1, t: 'Clips YouTube', d: 'Avec YouTube Music, compte aussi les clips et les sons des chaînes d\'artistes que tu regardes sur YouTube. Change ton prochain import.' },
   { g: 's', k: 'home', t: 'Page d\'ouverture', d: 'La page qui s\'affiche quand tu ouvres Sillon.', o: [['stats', 'Accueil'], ['recaps', 'Récaps'], ['classements', 'Classements'], ['profil', 'Ta carte'], ['playlists', 'Playlists'], ['global', 'Stats globales', 1]] },
   { g: 's', k: 'gran0', t: 'Période de l\'accueil', d: 'Celle qui s\'affiche à l\'ouverture.', o: [['last', 'La dernière utilisée'], ['day', 'Jour'], ['week', 'Semaine'], ['month', 'Mois'], ['year', 'Année'], ['all', 'Tout']] },
