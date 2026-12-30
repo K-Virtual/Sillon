@@ -3868,15 +3868,21 @@ process.exitCode = rate;
 /* ================= version, nouveautés et services (page À propos) ================= */
 /* à chaque mise à jour : changer SILLON_V, ajouter 1 à SILLON_BUILD et ajouter une ligne en haut de SILLON_LOG.
    X refonte, Y grosse mise à jour (le chiffre du milieu), M mise à jour ou Z correctifs (le dernier chiffre), I première version */
-const SILLON_V = '2.11.3';
+const SILLON_V = '2.11.4';
 /* +1 à chaque version, même petite : c'est lui qui dit qu'une version en ligne est plus récente (les numéros ont été refaits en 2.8.6) */
-const SILLON_BUILD = 39;
+const SILLON_BUILD = 40;
 /* les anciens numéros (avant 2.8.6), pour reconnaître la dernière version que t'avais vue */
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 /* X = refonte, Y = grosse mise à jour (le chiffre du milieu) ; sinon le dernier chiffre bouge : M = mise à jour (des nouveautés), Z = correctifs */
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 /* une ligne : [version, genre, jour (AAAA-MM-JJ, celui de la mise en ligne ; pour les deux premières, on n'a que le mois), nouveautés] */
 const SILLON_LOG = [
+  ['2.11.4', 'M', '2026-12-31', [
+    'Apple Music et Deezer ne sont plus des plateformes dans Sillon : plus de liens « Ouvrir dans… » vers elles, et leurs fichiers ne sont plus reconnus. Si t\'en avais importé avant, tes écoutes et tes playlists restent.',
+    'Deezer continue de fournir les pochettes, les genres, les suggestions et les extraits, sans compte.',
+    'Version en ligne : quand Spotify refuse un compte, Sillon lit la vraie raison et n\'insiste plus à chaque ouverture.',
+    'Version en ligne : si ton compte Spotify est connecté, la personne qui gère le site voit ton pseudo, jamais ce que tu écoutes. Tu peux dire non dans Toi, Réglages, « Compter dans les stats globales ».'
+  ]],
   ['2.11.3', 'M', '2026-12-31', [
     'Nouveau statut « relancé » : quand le même son repart de 0 juste après, avec le bouton retour ou parce que tu le relances, il ne compte plus comme zappé. S\'il avait déjà tourné 30 secondes, c\'est une écoute.',
     'L\'accueil a un nouveau bloc, « Tes retours à 0 » : combien de sons t\'as relancés, combien comptent comme une écoute, et combien non. Le journal le dit ligne par ligne, et la fiche d\'un son aussi.',
@@ -3946,7 +3952,7 @@ const SILLON_LOG = [
 ];
 const AB_SVC = [
   ['Spotify Web API', 'Connexion à ton compte, tes derniers morceaux, tes playlists et tes titres likés (si tu en donnes le droit et que ton compte est dans la liste du site), les pochettes exactes quand tu es connecté, et la création de playlists.', 'Version GitHub'],
-  ['Deezer API', 'Pochettes pour tout le monde, genres des artistes, artistes et albums de la page Suggestions, extraits de 30 secondes (suggestions, pages artistes et son des stories), sons les plus connus, nombre de titres des albums et albums pas encore écoutés sur les pages artistes. Tes playlists Deezer publiques, si tu colles leur lien.', 'Version GitHub'],
+  ['Deezer API', 'Pochettes pour tout le monde, genres des artistes, artistes et albums de la page Suggestions, extraits de 30 secondes (suggestions, pages artistes et son des stories), sons les plus connus, nombre de titres des albums et albums pas encore écoutés sur les pages artistes.', 'Version GitHub'],
   ['Last.fm API', 'Micro-genres de la page Suggestions. Depuis le 1er décembre 2026, Last.fm les réserve aux comptes Pro : sans abonnement, tout vient de Deezer.', 'Version GitHub, avec la clé d\'un compte Pro'],
   ['Apple iTunes Search API', 'Pochettes de secours pour les images que tu télécharges ou partages, et pour les couleurs des pages artistes.', 'Version GitHub'],
   ['Firebase', 'Authentication (connexion anonyme, et connexion Google si tu la choisis) et Cloud Firestore : liaison entre appareils, sauvegarde, stats globales et poste admin.', 'Version GitHub'],
@@ -4086,7 +4092,7 @@ function loadPrefs() {
     if (p.set && p.set.home === 'groupe') p.set.home = 'global';
     if (p.set && typeof p.set === 'object') for (const k in SET0) if (SET_OK[k].includes(p.set[k])) S.set[k] = p.set[k];
     S.skinAuto = typeof p.skinAuto === 'boolean' ? p.skinAuto : (p.skin === undefined || p.skin === 'nuit');
-    if (['spotify', 'apple', 'ytm', 'deezer'].includes(p.plat)) S.plat = p.plat;
+    if (['spotify', 'ytm'].includes(p.plat)) S.plat = p.plat;
     if (typeof p.setAt === 'number') S.setAt = p.setAt;
   } catch (e) {}
   if (S.set.gran0 !== 'last') S.gran = S.set.gran0;
@@ -4108,10 +4114,10 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const spSearchUrl = q => 'https://open.spotify.com/search/' + encodeURIComponent(q);
 /* chacun sa plateforme : les liens « Ouvrir dans… » suivent celle du dernier import. Un morceau qui a son identifiant Spotify garde son lien direct */
-const SVC_GO = { spotify: ['Spotify', 'https://open.spotify.com/search/'], deezer: ['Deezer', 'https://www.deezer.com/search/'], apple: ['Apple Music', 'https://music.apple.com/fr/search?term='], ytm: ['YouTube Music', 'https://music.youtube.com/search?q='] };
+const SVC_GO = { spotify: ['Spotify', 'https://open.spotify.com/search/'], ytm: ['YouTube Music', 'https://music.youtube.com/search?q='] };
 function svcGo() {
   const L = (Prefs.data.sync && Prefs.data.sync.sources) || [], last = L.length ? String(L[L.length - 1].svc || '') : '';
-  return /Spotify/.test(last) ? 'spotify' : /Deezer/.test(last) ? 'deezer' : /Apple/.test(last) ? 'apple' : /YouTube/.test(last) ? 'ytm' : SVC_GO[S.plat] ? S.plat : 'spotify';
+  return /Spotify/.test(last) ? 'spotify' : /YouTube/.test(last) ? 'ytm' : SVC_GO[S.plat] ? S.plat : 'spotify';
 }
 /* [le nom de la plateforme, l'adresse] */
 const svcLink = q => { const [n, u] = SVC_GO[svcGo()]; return [n, u + encodeURIComponent(q)]; };
@@ -4227,8 +4233,8 @@ function build(recs, created) {
 }
 /* comment chaque morceau s'est fini, une seule règle pour tout le site :
    0 jusqu'au bout, 1 zappé (tu passes à autre chose avant 30 s, peu importe comment), 2 coupé en route (tu changes après 30 s), 3 on ne sait pas.
-   On ne sait pas : YouTube, Deezer, le robot et la connexion Spotify (64 et 128) ; un morceau resté à 0 s sans que tu l'aies passé ;
-   une pause d'Apple Music, qui coupe la ligne sans que tu changes de morceau (pas d'identifiant Spotify) ; un podcast, qu'on écoute en plusieurs fois.
+   On ne sait pas : YouTube, le robot et la connexion Spotify (64 et 128) ; un morceau resté à 0 s sans que tu l'aies passé ;
+   une ligne sans identifiant Spotify (ancien import), où une pause suffit à couper le morceau ; un podcast, qu'on écoute en plusieurs fois.
    4 relancé : pas fini, mais le même son repart juste après (bouton retour, relance à la main). Ni zappé ni coupé : ces lignes sortent des parts, où un son relancé
    dix fois reste un seul lancement, celui de sa dernière ligne. Les trois fins connues sont donc sous FIN_NC (fi < FIN_NC). À 30 s ou plus, un relancé reste une écoute.
    REL_GAP (s) : une pause dans la deuxième ligne décale son début calculé, d'où la même marge que pour une session */
@@ -6465,7 +6471,7 @@ async function setLive(on) {
   if (SA) {
     if (!SPA.ok()) { pill.hidden = false; pill.textContent = 'Connecte Spotify dans Données'; return; }
     const tick = async () => {
-      if (document.hidden) return;
+      if (document.hidden || SPA.denied) return;
       try { const j = await SPA.get('/me/player/currently-playing'); const x = j && j.item; onNowPlaying(x && j.is_playing ? { name: x.name, artist: (x.artists || []).map(a => a.name).join(', ') || (x.show && x.show.name) || '', url: x.external_urls && x.external_urls.spotify } : null); } catch (e) {}
     };
     tick(); const h = setInterval(tick, 30000); npUnsub = () => clearInterval(h);
@@ -7049,7 +7055,7 @@ async function importCore(files, old, opt, io) {
   /* réparation (fixData) : pas de fichier, on repasse les données enregistrées dans les règles d'aujourd'hui */
   if (opt.fix) { const A = toRecs(old), B = A.filter(dateOk), C = mergeRecs(B.slice()), X = C.length < A.length ? build(C, old.created) : null; return { X, fou: A.length - B.length, dbl: B.length - C.length, bytes: X ? await gz(pack(X)) : null }; }
   let fi = 0;
-  const ctx = { recs: [], created: null, backup: null, svcs: new Set(), non: new Set(), ytm: [], ytmJson: 0, pls: [], ytp: [], ytl: new Map(), say, prog: fr => io.prog((fi + fr) / files.length) };
+  const ctx = { recs: [], created: null, backup: null, svcs: new Set(), ytm: [], ytmJson: 0, pls: [], ytp: [], ytl: new Map(), say, prog: fr => io.prog((fi + fr) / files.length) };
   for (fi = 0; fi < files.length; fi++) {
     const f = files[fi];
     say('Lecture de ' + f.name + '…'); await sleep(0);
@@ -7081,7 +7087,7 @@ async function importCore(files, old, opt, io) {
     if (recs.length || old) X = build(mergeRecs((old ? toRecs(old) : []).concat(toRecs(X), recs)), oldestDate(X.created, old ? old.created : null));
   } else {
     if (!recs.length && out.pls.length) return out;
-    if (!recs.length) { say(`${ctx.non.size ? `Sillon ne prend plus les fichiers ${[...ctx.non].join(' ni ')}, seulement ceux de Spotify et de YouTube Music.` : 'Aucun historique d\'écoute trouvé. Fichiers acceptés : le ZIP de Spotify ou de Google Takeout (YouTube Music), ou les fichiers qu\'ils contiennent.'}`); return out; }
+    if (!recs.length) { say('Aucun historique d\'écoute trouvé. Fichiers acceptés : le ZIP de Spotify ou de Google Takeout (YouTube Music), ou les fichiers qu\'ils contiennent.'); return out; }
     say('Fusion et suppression des doublons…'); await sleep(20);
     for (let i = 0; i < nSp; i++) if (recs[i].t > out.rtx) out.rtx = recs[i].t;   /* Spotify seulement : les autres plateformes ne remplacent rien */
     const kept = old ? toRecs(old).filter(r => !(r.f & 128) || r.t > out.rtx) : [];
@@ -7099,7 +7105,7 @@ async function importCore(files, old, opt, io) {
 /* Tout ce dont importCore a besoin, recopié dans le worker : une seule version du code, celle de la page.
    Si tu ajoutes une fonction à l'import, ajoute-la ici ; sinon l'import marche quand même, mais dans la page (plus lent). */
 const importDeps = () => ({ ytId, plFid, plFromYt, ingestYtCsv, sleep, norm, clamp, cap, pl, NB, NS, fmtN, nMot, impErr, dateOk, fmtPct, inflateRaw, normPlat, normRecord, mergeRecs, toRecs, build, pack, unpack, gz, gunz, unb64,
-  zipList, textChunks, asText, srcSize, csvEach, svcNon,
+  zipList, textChunks, asText, srcSize, csvEach,
   YT_PRE, ytmFromJson, xun, monIdx, tzOff, looseDate, ytmFromHtml, ytArtist, ck, ytTitle, YT_MARK, YT_SEP, ytMark, ytFirst, ytClip, ytClipTitle, ytmFinish, relN, ytRelease,
   HIST_RX, NOT_HIST_RX, plFromFile, plFromLib, wantEntry, ingestJson, ingest, oldestDate, importCore });
 function importWorkerSrc() {
@@ -7918,7 +7924,7 @@ async function ypCreate(y) {
       /* l'historique Spotify garde l'identifiant du son (22 caractères) : c'est son lien direct */
       const t = R[j].t, id = String(D.tu[t] || '').split(':').pop(), u = D.tk[t] === 0 && /^[A-Za-z0-9]{22}$/.test(id) ? 'spotify:track:' + id : '';
       if (u) { if (!uris.includes(u)) uris.push(u); continue; }
-      /* un son venu d'Apple, de YouTube ou de Deezer : on le cherche sur Spotify (version GitHub seulement) */
+      /* un son sans identifiant Spotify (YouTube, ancien import) : on le cherche sur Spotify (version GitHub seulement) */
       if (SA) {
         try { const f = await sgSpFind(D.artists[D.ta[t]], D.tn[t]); if (f && !uris.includes(f)) uris.push(f); }
         catch (e) { if (e.status === 401 || e.status === 403) throw e; }
@@ -8358,7 +8364,7 @@ function renderSyncBox() {
   if (DEMO || !D) { box.hidden = true; return; }
   box.hidden = false;
   const s = Prefs.data.sync || {}, base = syncBase(), days = Math.floor((Date.now() - base) / DAYMS), next = base + (S.set.remind || 30) * DAYMS, st = syncState() || '';
-  box.innerHTML = `<p><b>Dernière mise à jour il y a ${days <= 0 ? 'moins d\'un jour' : fmtN(days) + ' ' + pl(days, 'jour')}</b><small>${svcFini() ? `Sillon ne prend plus les fichiers ${SVC_NAME[s.svc]} : tes stats restent, mais elles ne se mettent plus à jour` : st.startsWith('wait') ? 'Export demandé le ' + fmtDay(msJour(s.requestedAt)) + ' : dépose-le ici dès qu\'il arrive.' : (S.set.remind ? 'Prochain rappel ' + (next <= Date.now() ? 'maintenant' : 'le ' + fmtDay(msJour(next))) : 'Rappels coupés dans tes réglages') + '. Tes données vont jusqu\'au ' + fmtDay(D.lastDay) + '.'}</small></p>${svcFini() ? '' : `<a class="btn" href="${svcOf().url}" target="_blank" rel="noopener" data-nt="req2">Demander mon export ${esc(svcOf().n)}</a>`}`;
+  box.innerHTML = `<p><b>Dernière mise à jour il y a ${days <= 0 ? 'moins d\'un jour' : fmtN(days) + ' ' + pl(days, 'jour')}</b><small>${svcFini() ? `Tes stats restent, mais Sillon ne prend plus les fichiers de cette plateforme. Pour continuer, dépose un export Spotify ou YouTube Music.` : st.startsWith('wait') ? 'Export demandé le ' + fmtDay(msJour(s.requestedAt)) + ' : dépose-le ici dès qu\'il arrive.' : (S.set.remind ? 'Prochain rappel ' + (next <= Date.now() ? 'maintenant' : 'le ' + fmtDay(msJour(next))) : 'Rappels coupés dans tes réglages') + '. Tes données vont jusqu\'au ' + fmtDay(D.lastDay) + '.'}</small></p>${svcFini() ? '' : `<a class="btn" href="${svcOf().url}" target="_blank" rel="noopener" data-nt="req2">Demander mon export ${esc(svcOf().n)}</a>`}`;
   const g = gapList();
   if (g.length) box.insertAdjacentHTML('beforeend', `<p class="gapl"><b>Écoutes sûrement manquantes</b><small>${g.slice().reverse().map(x => esc(gapTxt(x))).join(' ; ')}. Spotify ne garde que tes 50 derniers morceaux : ton prochain export les récupérera.</small></p>`);
 }
@@ -8459,20 +8465,23 @@ const SPA = {
       const r = await fetch('https://api.spotify.com/v1' + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
       if (r.status === 401 && !k401++) { await this.refresh(); continue; }
       if (r.ok) { if (this.denied && path.startsWith('/me')) this.denied = ''; return r.status === 204 ? null : r.json().catch(() => null); }
-      const j = await r.json().catch(() => ({})), er = (j && j.error) || {}, msg = String(er.message || (typeof er === 'string' && er) || 'HTTP ' + r.status);
-      if (r.status !== 404) dbgNote('spotify', `${r.status} ${fam} : ${msg}${er.reason ? ` (${er.reason})` : ''}`);
+      /* la raison est dans du JSON, ou en texte simple : c'est le cas quand l'app du site n'accepte pas ce compte */
+      let j = (await r.text().catch(() => '')).trim(); try { j = JSON.parse(j); } catch (e) {}
+      const er = (j && j.error) || {}, msg = String(er.message || (typeof er === 'string' && er) || (typeof j === 'string' && !j.startsWith('<') && j.slice(0, 200)) || 'HTTP ' + r.status);
+      const why = r.status !== 403 ? '' : /scope/i.test(msg) ? 'droit' : /premium/i.test(msg) ? 'premium' : /regist|dashboard|allow/i.test(msg) ? 'liste' : path.startsWith('/me') ? 'refus' : '';
+      if (r.status !== 404) dbgNote('spotify', `${r.status} ${fam} : ${SP_DBG[why] ? `${SP_DBG[why]}, ${msg}` : msg}${er.reason ? ` (${er.reason})` : ''}`);
       if (r.status === 429) {
         /* Retry-After n'est pas toujours lisible depuis un navigateur : sans lui, 24 h pour un quota, et des attentes de plus en plus longues sinon */
         const w = +r.headers.get('Retry-After') || 0, quota = er.reason === 'QUOTA_EXCEEDED';
         if (quota || w > 60 || n > 3) throw spPause(spStopSet(fam, Date.now() + (w || (quota ? 86400 : 900)) * 1000));
         await sleep((w || [4, 10, 20, 30][n]) * 1000 + 200); n++; continue;
       }
-      const e = Object.assign(new Error(msg), { status: r.status });
-      if (r.status === 403) { e.why = /scope/i.test(msg) ? 'droit' : /premium/i.test(msg) ? 'premium' : /regist|dashboard|allow/i.test(msg) ? 'liste' : path.startsWith('/me') ? 'refus' : ''; if (e.why && e.why !== 'droit') this.denied = e.why; }
-      throw e;
+      if (why && why !== 'droit') this.denied = why;
+      throw Object.assign(new Error(msg), { status: r.status, why });
     }
   },
-  logout() { this.tok = null; this.denied = ''; this.saveTok(); }
+  /* le pseudo part aussi de la fiche de cet appareil (stats globales) */
+  logout() { this.tok = null; this.denied = ''; this.saveTok(); puEnvoie(true).catch(() => {}); }
 };
 /* Spotify compte les demandes de tout le site ensemble (toi, tes potes, le robot) : trop d'un coup, ou trop dans la journée, et il coupe (429).
    Redemander pendant la coupure la rallonge : on note l'heure de reprise, et rien ne part avant. Il compte par famille d'adresses, nous aussi */
@@ -8492,6 +8501,8 @@ const SP_NON = {
   premium: 'L\'app Spotify de ce site est en pause : le compte qui l\'a créée doit avoir Spotify Premium.',
   refus: 'Spotify refuse ce compte.'
 };
+/* la même chose pour le journal des erreurs, que lit la personne qui gère le site */
+const SP_DBG = { liste: 'pas dans la liste de l\'app Spotify (User Management)', premium: 'app Spotify en pause, son créateur n\'a plus Premium', droit: 'il manque un droit' };
 const SP_DASH = 'https://developer.spotify.com/dashboard';
 const spNonHTML = w => `<b>${esc(SP_NON[w] || SP_NON.refus)}</b> ` + (w === 'premium' ? 'Après un changement d\'abonnement, ça peut prendre quelques heures.' : `Spotify n'en accepte que cinq, en plus de celui qui a créé l'app. La personne qui gère le site peut l'ajouter avec ton nom et le mail de ton compte Spotify. C'est toi ? <a href="${SP_DASH}" target="_blank" rel="noopener">Ouvre ton app Spotify</a>, puis Settings, User Management.`);
 function rndStr(n) { const a = new Uint8Array(n), cs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~'; crypto.getRandomValues(a); return Array.from(a, x => cs[x % cs.length]).join(''); }
@@ -8657,7 +8668,8 @@ function spKo(on) { try { const vu = localStorage.getItem('sillon-sp-ko'); if (o
 async function syncSpotify(manual) {
   if (!SA || !SPA.ok()) return;
   try {
-    if (!SPA.tok.nom || SPA.denied) await SPA.qui();
+    /* refusé : la suite le serait aussi, inutile de demander */
+    if ((!SPA.tok.nom || SPA.denied) && await SPA.qui()) throw new Error(SP_NON[SPA.denied]);
     const last = +(localStorage.getItem('sillon-sp-top') || 0);
     if (manual || Date.now() - last > DAYMS) {
       for (const r of ['short_term', 'medium_term', 'long_term']) { const j = await SPA.get(`/me/top/tracks?limit=50&time_range=${r}`); seedCovers(j && j.items); }
@@ -8681,7 +8693,7 @@ function renderSpBox() {
   if (!SPA.cid || SPA.editing) {
     b.innerHTML = `<p class="note">Pour utiliser ta propre app Spotify : crée-la sur le <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">tableau de bord développeur Spotify</a> (Spotify demande un compte Premium pour ça), coche « Web API » et mets cette adresse de redirection :</p><p><code class="cp">${red}</code></p><div class="sprow"><input class="field" id="spCid" placeholder="Client ID de ton app" autocomplete="off" spellcheck="false" aria-label="Client ID de ton app Spotify"><button class="btn pri" id="spSave">Enregistrer</button>${cfg || SPA.cid ? '<button class="more" id="spCancel">Annuler</button>' : ''}</div>`;
   } else if (!SPA.ok()) {
-    b.innerHTML = (SPA.fromCfg ? `<p class="note">Pas obligatoire : tes stats et les pochettes marchent sans. Ça ajoute tes 50 derniers morceaux à chaque ouverture, et des pochettes encore plus exactes. Il faut que la personne qui gère le site ait ajouté ton compte à son app Spotify (cinq comptes au plus, en plus du sien). Sinon, Spotify refuse la connexion.</p>` : `<p class="note">Client ID enregistré. L'adresse de redirection déclarée dans ton app doit être exactement : <code class="cp">${red}</code></p>`) +
+    b.innerHTML = (SPA.fromCfg ? `<p class="note">Pas obligatoire : tes stats et les pochettes marchent sans. Ça ajoute tes 50 derniers morceaux à chaque ouverture, et des pochettes encore plus exactes. Il faut que la personne qui gère le site ait ajouté ton compte à son app Spotify (cinq comptes au plus, en plus du sien). Sinon, Spotify refuse la connexion.${puOn() ? ' Cette personne verra ton pseudo Spotify, jamais ce que tu écoutes.' : ''}</p>` : `<p class="note">Client ID enregistré. L'adresse de redirection déclarée dans ton app doit être exactement : <code class="cp">${red}</code></p>`) +
       `<div class="sprow"><button class="btn pri" id="spLogin">Connecter Spotify</button><button class="more" id="spReset">${SPA.fromCfg ? 'Utiliser ma propre app Spotify' : 'Changer de Client ID'}</button></div>`;
   } else if (SPA.denied) {
     b.innerHTML = `<p class="note">${spNonHTML(SPA.denied)} En attendant, tout marche, pochettes comprises, sauf tes derniers morceaux automatiques.</p><div class="sprow"><button class="btn pri" id="spAutre">Changer de compte Spotify</button><button class="btn" id="spSync">Réessayer</button><button class="btn" id="spOut">Déconnecter</button></div>`;
@@ -8697,7 +8709,11 @@ async function saBoot() {
   let ok = false;
   try { ok = await SPA.handleRedirect(); } catch (e) { toast('Connexion Spotify impossible : ' + (e.message || e)); }
   if (ok === 'robot') { toast('Spotify a dit oui. Il reste à donner le code à GitHub.'); location.hash = 'guide/robot'; }
-  else if (ok) { const r = sgPlResume(); if (r) toast(r === 'pls' ? 'Spotify connecté, je vais chercher tes playlists…' : 'Spotify connecté, je crée ta playlist…'); else { toast('Spotify connecté'); openData(); } }
+  else if (ok) {
+    const r = sgPlResume(), m = puMem(); m.at = 0; puMemSave(m);   /* la fiche de cet appareil repart avec le nouveau compte */
+    if (SPA.denied) spKo(1);
+    toast(SPA.denied ? SP_NON[SPA.denied] : r === 'pls' ? 'Spotify connecté, je vais chercher tes playlists…' : r ? 'Spotify connecté, je crée ta playlist…' : 'Spotify connecté'); if (!r) openData();
+  }
   /* le robot d'abord : ce qu'il a noté est plus ancien que tes 50 derniers morceaux */
   Promise.race([rbBoot(), sleep(8000)]).then(() => { if (SPA.ok()) syncSpotify(false); });
   new MutationObserver(() => queueCovers()).observe(document.body, { childList: true, subtree: true });
@@ -9107,7 +9123,7 @@ function renderProfile() {
   const hBest = R.hr.indexOf(Math.max(...R.hr)), dBest = R.wd.indexOf(Math.max(...R.wd));
   const g1 = R.gs.known ? `${R.gs.mac[0].g} (${fmtPct(R.gs.mac[0].p)})` : '–';
   const mos = albs.length >= 4 ? `<span class="mos">${albs.map(covL).join('')}</span>` : topA.length ? `<span class="idav">${covA(topA[0])}</span>` : '';
-  const f = [['Genre n°1', g1], [cap(l.a1) + ' n°1', topA.length ? D.artists[topA[0]] : '–'], [cap(l.t1) + ' n°1', topT.length ? D.tn[topT[0]] : '–'], ['Heure préférée', hBest + NS + 'h'], ['Jour préféré', cap(WDL[dBest])], [`Sur ${SVC_NAME[(!DEMO && mainSvc()) || 'spotify']} depuis`, fmtDay(c || D.firstDay)], ['Écoute totale', fmtDur(X.ms)], [cap(l.ad), fmtN(X.uA)]];
+  const f = [['Genre n°1', g1], [cap(l.a1) + ' n°1', topA.length ? D.artists[topA[0]] : '–'], [cap(l.t1) + ' n°1', topT.length ? D.tn[topT[0]] : '–'], ['Heure préférée', hBest + NS + 'h'], ['Jour préféré', cap(WDL[dBest])], [depuisNom(), fmtDay(c || D.firstDay)], ['Écoute totale', fmtDur(X.ms)], [cap(l.ad), fmtN(X.uA)]];
   $('#idCard').style.setProperty('--hh', topA.length ? hueA(topA[0]) : 140);
   $('#idCard').innerHTML = `<div class="idm">${mos}</div><div class="idt"><p class="rk">Carte d'identité musicale${DEMO ? ', exemple fictif' : ''}</p><h2>Profil ${esc(traits[0].k)}</h2><div class="badges">${traits.map(t => `<span title="${esc(cap(t.d))}">${esc(t.k)}</span>`).join('')}</div><dl class="idf">${f.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="idtop">${topA.map((a, j) => `<button data-open="a:${a}" title="${esc(D.artists[a])}">${covA(a)}<small>${j + 1}. ${esc(D.artists[a])}</small></button>`).join('')}</div></div>`;
   lzAdd(renderStyle, () => {
@@ -9146,7 +9162,7 @@ async function idPng() {
   K.T('Profil ' + traits[0].k, 440, 205, `900 52px ${fu}`, W, 560);
   K.T(traits.map(t => t.k).join(', '), 440, 262, `700 28px ${fu}`, W8, 560);
   const c = createdDay(), hBest = R.hr.indexOf(Math.max(...R.hr)), dBest = R.wd.indexOf(Math.max(...R.wd));
-  const f = [['Genre n°1', R.gs.known ? `${R.gs.mac[0].g} (${fmtPct(R.gs.mac[0].p)})` : '–'], ['Écoute totale', fmtDur(X.ms)], ['Heure préférée', hBest + ' h'], ['Jour préféré', cap(WDL[dBest])], [`Sur ${SVC_NAME[(!DEMO && mainSvc()) || 'spotify']} depuis`, fmtDay(c || D.firstDay)], [cap(l.ad), fmtN(X.uA)]];
+  const f = [['Genre n°1', R.gs.known ? `${R.gs.mac[0].g} (${fmtPct(R.gs.mac[0].p)})` : '–'], ['Écoute totale', fmtDur(X.ms)], ['Heure préférée', hBest + ' h'], ['Jour préféré', cap(WDL[dBest])], [depuisNom(), fmtDay(c || D.firstDay)], [cap(l.ad), fmtN(X.uA)]];
   f.forEach(([k, v], j) => { const x = 80 + (j % 2) * 470, y = 470 + Math.floor(j / 2) * 112; K.box(x, y, 450, 96, 16); K.T(k, x + 24, y + 38, `700 24px ${fu}`, W8, 400); K.T(v, x + 24, y + 78, `900 34px ${fu}`, W, 400); });
   K.T('Top ' + l.a.toLowerCase(), 80, 850, `800 28px ${fu}`, W8);
   for (let j = 0; j < topA.length; j++) { const y = 880 + j * 72; await K.cover(80, y, 56, topA[j], true, 'a'); K.T(`${j + 1}. ${D.artists[topA[j]]}`, 156, y + 38, `700 30px ${fu}`, W, 820); }
@@ -9420,14 +9436,13 @@ function renderFullAlbums() {
   box.innerHTML = Ls.slice(0, 10).map(([l, o], j) => `<li><button class="tlr" data-open="l:${l}"><span class="n">${j + 1}</span>${covL(l)}<span class="nm"><b>${esc(D.albums[l])}</b><small>${esc(D.artists[D.la[l]] || '')}</small></span><span class="al">dernière fois le ${esc(fmtDay(o.last))}</span><span class="v">${fmtN(o.n)}${NS}fois</span><span class="c"></span></button></li>`).join('');
 }
 /* ================= import : Spotify et YouTube Music ================= */
-/* Apple Music et Deezer ne se prennent plus depuis la 2.11.1 (leurs lecteurs sont dans la 2.11.0). Ce qui a été importé avant reste, avec son nom. */
 const SVCS = {
   spotify: { n: 'Spotify', url: 'https://www.spotify.com/account/privacy/', wait: 'quelques jours' },
   ytm: { n: 'YouTube Music', url: 'https://takeout.google.com/', wait: 'quelques minutes à quelques heures' }
 };
-const SVC_NAME = { spotify: 'Spotify', ytm: 'YouTube Music', apple: 'Apple Music', deezer: 'Deezer' };
+const SVC_NAME = { spotify: 'Spotify', ytm: 'YouTube Music' };
 /* quelqu'un dont le dernier import vient d'une plateforme qu'on ne prend plus : ses stats restent, sans rappel pour les mettre à jour */
-const svcFini = () => { const k = Prefs.data.sync && Prefs.data.sync.svc; return !!SVC_NAME[k] && !SVCS[k]; };
+const svcFini = () => { const k = Prefs.data.sync && Prefs.data.sync.svc; return !!k && !SVCS[k]; };
 const svcKey = () => { const k = Prefs.data.sync && Prefs.data.sync.svc; return SVCS[k] ? k : 'spotify'; };
 const svcOf = () => SVCS[svcKey()];
 
@@ -9701,8 +9716,6 @@ function wantEntry(name) {
   if (b.endsWith('.zip')) return /music|spotify|takeout|youtube/.test(b);
   return false;
 }
-/* les fichiers des plateformes qu'on ne prend plus : on les reconnaît pour le dire clairement */
-const svcNon = b => /apple[ _-]*(music|media)|play activity|play history daily tracks|recently played tracks/i.test(b) ? 'Apple Music' : /deezer|\.xlsx$/i.test(b) ? 'Deezer' : '';
 async function ingestJson(base, text, ctx) {
   if (/^userdata\.json$/i.test(base)) { try { const u = JSON.parse(text); if (u && u.creationTime) ctx.created = String(u.creationTime).slice(0, 10); } catch (e) {} return; }
   let arr; try { arr = JSON.parse(text); } catch (e) { ctx.say(base + ' : illisible, ignoré'); return; }
@@ -9740,8 +9753,6 @@ async function ingestYtCsv(base, src, ctx) {
 }
 async function ingest(name, src, ctx, depth = 0) {
   const base = name.split('/').pop(), low = base.toLowerCase();
-  const non = svcNon(base);
-  if (non && !/\.(zip|json)$/.test(low)) { ctx.non.add(non); ctx.say(`${base} : fichier ${non}, Sillon ne le prend plus.`); return; }
   if (low.endsWith('.zip') || (!(src instanceof Uint8Array) && /zip/.test(src.type || ''))) {
     if (depth > 2) return;
     const ents = zipList(src instanceof Uint8Array ? src : new Uint8Array(await src.arrayBuffer()));
@@ -9753,9 +9764,7 @@ async function ingest(name, src, ctx, depth = 0) {
       if (rank(e) > 0 && !(/\.csv$/i.test(e.name) && /youtube/i.test(e.name))) ctx.say('Lecture de ' + e.name.split('/').pop() + '…');
       await ingest(e.name, await e.bytes(), ctx, depth + 1);
     }
-    const non2 = got() === g0 ? [...new Set(ents.map(e => svcNon(e.name.split('/').pop())).concat(non).filter(Boolean))] : [];
-    if (non2.length) { non2.forEach(x => ctx.non.add(x)); ctx.say(`${base} : export ${non2.join(' et ')}, Sillon ne le prend plus.`); }
-    else if (got() === g0) {
+    if (got() === g0) {
       const rest = ents.filter(e => !pick.includes(e) && /\.json$/i.test(e.name) && !/(^|\/)\._|__macosx/i.test(e.name) && e.size < 3e8);
       if (rest.length) ctx.say('Recherche d\'un historique dans les autres fichiers…');
       for (const e of rest) { const n0 = got(); await ingest(e.name, await e.bytes(), ctx, depth + 1); if (got() > n0) break; }
@@ -11550,7 +11559,7 @@ function renderAbout() {
     'Quand tu ramènes la barre à 0 sans rien couper, l\'export peut garder une seule ligne, plus longue que le morceau : 10 minutes pour un son de 2 minutes. Sillon estime alors combien d\'écoutes elle contient (ici, environ 5) et l\'affiche à part, avec un ≈. Rien n\'est ajouté à tes écoutes.',
     'Tes playlists restent dans ce navigateur. Spotify ne dit pas depuis quelle playlist tu lances un morceau : les stats d\'une playlist comptent toutes tes écoutes de ses morceaux.',
     SA ? 'Tes écoutes restent dans ce navigateur. Si tu relies tes appareils, une copie chiffrée passe par Firebase : personne d\'autre ne peut la lire, même pas la personne qui a mis le site en ligne.' : 'Tes données sont gardées dans ton espace privé Claude, lié à ton compte.',
-    ...(SA ? ['Pour les stats globales, chaque appareil envoie une petite fiche sans nom : ton nombre d\'écoutes, ton temps d\'écoute et tes nombres d\'artistes et de titres, ta plateforme, ton thème, le genre d\'appareil, la version de Sillon, les jours où tu l\'ouvres et ses erreurs. Jamais ce que tu écoutes. La personne qui gère le site voit ces fiches, tout le monde voit la somme. Tu peux couper ça dans Toi, Réglages.', 'Pour les pochettes, les genres et les suggestions, des noms d\'albums et d\'artistes sont envoyés à Deezer (et à Last.fm, si le site a une clé qui marche), le temps de la recherche. Pour les images que tu télécharges, une pochette peut aussi être demandée à Apple (iTunes). Jamais ton historique.', 'Si tu installes le robot des écoutes en continu, GitHub le lance toutes les demi-heures : il lit tes 50 derniers morceaux Spotify et les range chiffrés dans le dépôt du site. La clé n\'est que dans ton secret GitHub et sur tes appareils.'] : [])
+    ...(SA ? ['Pour les stats globales, chaque appareil envoie une petite fiche : ton nombre d\'écoutes, ton temps d\'écoute et tes nombres d\'artistes et de titres, ta plateforme, ton thème, le genre d\'appareil, la version de Sillon, les jours où tu l\'ouvres et ses erreurs, et ton pseudo Spotify si ton compte est connecté. Jamais ce que tu écoutes. Seule la personne qui gère le site voit ces fiches. Tout le monde voit la somme, sans aucun nom. Tu peux couper ça dans Toi, Réglages.', 'Pour les pochettes, les genres et les suggestions, des noms d\'albums et d\'artistes sont envoyés à Deezer (et à Last.fm, si le site a une clé qui marche), le temps de la recherche. Pour les images que tu télécharges, une pochette peut aussi être demandée à Apple (iTunes). Jamais ton historique.', 'Si tu installes le robot des écoutes en continu, GitHub le lance toutes les demi-heures : il lit tes 50 derniers morceaux Spotify et les range chiffrés dans le dépôt du site. La clé n\'est que dans ton secret GitHub et sur tes appareils.'] : [])
   ])}</section>
   <section class="blk"><div class="bh"><div><h2>Services et API</h2><p class="sub">Ce que Sillon utilise en dehors de ton navigateur</p></div></div>
     <table class="abtab"><thead><tr><th>Service</th><th>À quoi il sert</th><th>Version</th></tr></thead><tbody>${AB_SVC.map(([n, d, v]) => `<tr><td>${esc(n)}</td><td>${esc(d)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>
@@ -11570,7 +11579,6 @@ function renderAbout() {
   ])}</section>
   <section class="blk"><div class="bh"><div><h2>Bon à savoir</h2></div></div>${li([
     'YouTube Music ne donne pas la vraie durée d\'écoute : Sillon l\'estime, donc les morceaux zappés ne sont fiables qu\'avec Spotify.',
-    'Depuis la 2.11.1, Sillon ne prend plus les fichiers d\'Apple Music et de Deezer. Les stats déjà importées restent.',
     ...(SA ? ['La connexion Spotify ne récupère que tes 50 derniers morceaux : pour tout ton historique, il faut l\'export.', 'Sans liaison, chaque appareil garde ses propres données.'] : [])
   ])}</section>
   <section class="blk"><div class="bh"><div><h2>Un souci ?</h2><p class="sub">${SA ? 'Copie le rapport et envoie-le à la personne qui gère le site' : 'Copie le rapport et colle-le à Claude'}. Il ne contient ni tes écoutes, ni tes clés.</p></div></div><div class="gact adl"><button class="btn" data-abrap>Copier le rapport</button><a class="btn" href="#admin">${SA ? 'Poste admin' : 'Commandes de dépannage'}</a></div></section>
@@ -11877,7 +11885,7 @@ async function sgPlaylist() {
      Playlist1.json de l'export « Données de compte ». Et les playlists YouTube Music, dans l'export de Google Takeout.
    Tout reste dans ton navigateur (IndexedDB), sauf ce que Spotify sait déjà.
    Une playlist : { id, nom, desc, own (qui l'a faite), moi, img, n, snap, src ('api', 'mcp', 'f', 'ex'), like (tes titres likés), cp (collée), lien (son identifiant
-   Spotify, pour une collée), ko (contenu refusé : quand) }. src 'dz' : une ancienne, venue de Deezer, qu'on ne prend plus.
+   Spotify, pour une collée), ko (contenu refusé : quand) }. Une origine inconnue (ancienne version) devient 'f' à la lecture.
    Ses morceaux, à part : { id, t titre, a [artistes], al album, im pochette, d durée (ms), at ajouté le (s), pod, nf (Spotify ne le connaît plus) } */
 const PL = { list: null, items: new Map(), hid: {}, at: 0, ver: 0, busy: '', err: '', run: 0, fl: new Map(), ready: null, sort: 'ord', sd: 1, sf: 'all', lq: '', q: '', so: 'ord', dir: 1, fi: 'all', per: 'all', pause: 0, n: 100, d3: -1, tints: new Map(), id: '' };
 const PL_SC = 'playlist-read-private playlist-read-collaborative user-library-read';
@@ -11890,7 +11898,7 @@ let plSaveT = 0;
 function plSave() { if (plSaveT && PL.busy) return; clearTimeout(plSaveT); plSaveT = setTimeout(() => { plSaveT = 0; if (PL.list) Store.idbSet('playlists', { v: 1, at: PL.at, list: PL.list, hid: PL.hid, items: [...PL.items] }).catch(() => {}); }, PL.busy ? 4000 : 400); }
 function plLoad() {
   return PL.ready || (PL.ready = (async () => {
-    try { const o = await Store.idbGet('playlists'); if (o && o.v === 1 && Array.isArray(o.list) && !PL.list) { PL.list = o.list; PL.items = new Map(o.items || []); PL.hid = o.hid || {}; PL.at = o.at || 0; PL.ver++; } } catch (e) {}
+    try { const o = await Store.idbGet('playlists'); if (o && o.v === 1 && Array.isArray(o.list) && !PL.list) { PL.list = o.list.map(p => ['api', 'mcp', 'f', 'ex'].includes(p.src) ? p : { ...p, src: 'f' }); PL.items = new Map(o.items || []); PL.hid = o.hid || {}; PL.at = o.at || 0; PL.ver++; } } catch (e) {}
   })());
 }
 /* oublie tout (« Effacer mes données »), ou seulement ce qui vient de l'API quand tu déconnectes Spotify */
@@ -12051,9 +12059,9 @@ function plFromYt(files, lib, vid) {
   }
   return out;
 }
-/* pour reconnaître la même playlist venue de deux sources : son nom, et sa plateforme (« Chill » sur Deezer n'est pas « Chill » sur Spotify) */
-const plNom = p => (p.like ? '♥' : '') + norm(p.nom) + '|' + (p.src === 'dz' ? 'dz' : p.svc || '');
-/* range les playlists d'un fichier importé (ou venues de Deezer) */
+/* pour reconnaître la même playlist venue de deux sources : son nom, et sa plateforme (« Chill » sur YouTube Music n'est pas « Chill » sur Spotify) */
+const plNom = p => (p.like ? '♥' : '') + norm(p.nom) + '|' + (p.svc || '');
+/* range les playlists d'un fichier importé */
 function plTake(P2) {
   const nom = plNom, had = PL.list || [], api = new Set(had.filter(p => p.src === 'api').map(nom)), neu = P2.filter(x => !api.has(nom(x.p))), names = new Set(neu.map(x => nom(x.p)));
   /* un fichier remplace la même playlist venue du connecteur ou d'un ancien fichier, jamais celle de l'API, plus fraîche */
@@ -12163,7 +12171,7 @@ async function plSync() {
   try {
     const src = SA ? 'api' : 'mcp', L = await (SA ? plApiList() : plMcpList()); if (PL.run !== run) return;
     /* celles d'un fichier ou collées restent, sauf si Spotify donne la même en plus frais (le connecteur, lui, cache des morceaux : le fichier gagne) */
-    const nom = plNom, file = (PL.list || []).filter(p => p.src === 'f' || p.src === 'dz'), fn = new Set(file.map(nom)), an = new Set(L.map(nom)), old = new Map((PL.list || []).map(p => [p.id, p]));
+    const nom = plNom, file = (PL.list || []).filter(p => p.src === 'f'), fn = new Set(file.map(nom)), an = new Set(L.map(nom)), old = new Map((PL.list || []).map(p => [p.id, p]));
     for (const p of L) { const o = old.get(p.id); if (o && o.ko && o.snap === p.snap) p.ko = o.ko; if (o && !p.n) p.n = o.n; }
     PL.list = (SA ? L.concat(file.filter(p => !an.has(nom(p)))) : L.filter(p => !fn.has(nom(p))).concat(file)).sort((a, b) => (b.like || 0) - (a.like || 0));
     const ids = new Set(PL.list.map(p => p.id)); for (const id of [...PL.items.keys()]) if (!ids.has(id)) PL.items.delete(id);
@@ -12341,13 +12349,15 @@ const plFacons = open => plFold('Une playlist à la fois, en copier-coller', plC
 function plHow() {
   const y = svcGo() === 'ytm', st = plStatus(), ok = SPA.ok(), can = plCan(), sa = SA && SPA.cid && !can;
   const sp = PL.busy ? '' : !SA ? `<p>Sillon les demande à Spotify, par ton connecteur Claude. Vingt playlists au plus, et Spotify y cache une partie des morceaux : pour avoir une playlist en entier, copie-colle-la.</p><div class="gact"><button class="btn pri" data-pl="sync">Charger mes playlists</button></div>`
-    : sa && !SPA.denied ? `<p>${ok ? 'Tu es connecté à Spotify, il manque juste le droit de lire tes playlists. Sillon ne modifie rien.' : 'Connecte Spotify : elles arrivent toutes, et se mettent à jour toutes seules. Sillon demande juste le droit de les lire.'}</p><div class="gact"><button class="btn pri" data-pl="ask">${ok ? 'Donner le droit de les lire' : 'Connecter Spotify'}</button></div>${ok ? '' : '<p class="small">Spotify n\'accepte que cinq comptes sur ce site, en plus de celui qui l\'a créé. Le tien n\'y est pas ? Les deux façons juste en dessous marchent pour tout le monde.</p>'}` : '';
+    : sa && !SPA.denied ? `<p>${ok ? 'Tu es connecté à Spotify, il manque juste le droit de lire tes playlists. Sillon ne modifie rien.' : 'Connecte Spotify : elles arrivent toutes, et se mettent à jour toutes seules. Sillon demande juste le droit de les lire.'}${!ok && puOn() ? ' La personne qui gère le site verra ton pseudo Spotify, jamais ce que tu écoutes.' : ''}</p><div class="gact"><button class="btn pri" data-pl="ask">${ok ? 'Donner le droit de les lire' : 'Connecter Spotify'}</button></div>${ok ? '' : '<p class="small">Spotify n\'accepte que cinq comptes sur ce site, en plus de celui qui l\'a créé. Le tien n\'y est pas ? Les deux façons juste en dessous marchent pour tout le monde.</p>'}` : '';
   const A = `${sp}${plFacons(PL.err === 'refus' || SA && !SPA.cid || !!PL.cT)}`, B = PL_YTM();
   return `<div class="card plhow"><h2>Tes playlists, avec tes stats</h2><p class="plload" id="plSt" aria-live="polite">${!SA && PL.err ? esc(PL.err) : st}</p>${typo(y ? B + plFold('Avec Spotify', A) : A + plFold('Avec YouTube Music', B))}</div>`;
 }
 function renderPlaylists() {
   const box = $('#plBody'); if (!box || !D) return;
   setHue(258);
+  /* ce que Spotify a déjà répondu pour ce compte vaut ici aussi : on ne redemande que si tu cliques */
+  if (SA && !PL.busy) { if (PL.err === 'refus' && !SPA.denied) PL.err = ''; else if (!PL.err && SPA.denied && plCan()) PL.err = 'refus'; }
   if (!PL.done) { PL.done = 1; plLoad().then(() => { PL.done = 2; if (S.view === 'playlists') renderPlaylists(); }); }
   if (PL.done === 1 && !DEMO && !PL.list) { box.innerHTML = ''; $('#plLead').textContent = ''; return; }
   $('#plLead').textContent = 'Ouvre-en une : elle s\'affiche comme sur Spotify, avec tes stats sur chaque morceau.';
@@ -12395,7 +12405,7 @@ function plKpis() {
 /* ================= une playlist ================= */
 const PL_SO = { ord: 'Ordre de la playlist', p: 'Les plus écoutés', ms: 'Temps d\'écoute', last: 'Écoutés récemment', z: 'Les plus zappés', at: 'Ajoutés récemment', tit: 'Titre', art: 'Artiste', al: 'Album', d: 'Durée' };
 /* la plateforme d'une playlist : son nom, sa recherche, et l'adresse de la playlist */
-const plOu = p => p.src === 'dz' ? [...SVC_GO.deezer, 'https://www.deezer.com/playlist/' + encodeURIComponent(p.id.slice(2))] : p.svc === 'ytm' ? [...SVC_GO.ytm, 'https://music.youtube.com/library/playlists']
+const plOu = p => p.svc === 'ytm' ? [...SVC_GO.ytm, 'https://music.youtube.com/library/playlists']
   : [...SVC_GO.spotify, p.src === 'ex' ? 'https://open.spotify.com/' : p.lien ? 'https://open.spotify.com/playlist/' + encodeURIComponent(p.lien) : p.like ? 'https://open.spotify.com/collection/tracks' : p.src === 'f' ? spSearchUrl(p.nom) : 'https://open.spotify.com/playlist/' + encodeURIComponent(p.id)];
 const plTime = ms => { const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : `${m}:${String(s % 60).padStart(2, '0')}`; };
 function plHero(p, R) {
@@ -12419,7 +12429,7 @@ function renderPlaylist() {
   const act = `<div class="actions"><a class="ib arback" href="#playlists" aria-label="Toutes tes playlists" title="Toutes tes playlists">${ic('M15 5l-7 7 7 7')}</a><a class="play" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Ouvrir dans ${ou}" title="Ouvrir dans ${ou}">${PLAY}</a>`;
   setHue(p.like ? 318 : PL.tints.has(id) ? PL.tints.get(id) : hsh(norm('pl|' + p.nom)) % 360);
   if (!R) {
-    const can = !plKo(p) && p.src !== 'f' && p.src !== 'dz' && plCan();
+    const can = !plKo(p) && p.src !== 'f' && plCan();
     box.innerHTML = plHero(p, null) + act + '</div><div class="pad">' + (plKo(p) ? typo('<section class="blk"><div class="card plhow"><h2>Spotify garde son contenu pour lui</h2><p>Elle est privée, ou faite par Spotify : il ne la donne pas aux sites comme Sillon.</p><p>Tu peux quand même l\'avoir : copie-colle ses morceaux depuis l\'appli Spotify sur ordi.</p><div class="gact"><a class="btn pri" href="#playlists" data-pladd>Copier-coller la playlist</a></div></div></section>') : !can ? '<section class="blk"><p class="empty">Sillon n\'a pas encore lu cette playlist. <a class="lnk" href="#playlists">Reconnecte Spotify</a> pour la voir ici.</p></section>' : `<section class="blk"><p class="plload"><span class="plspin" aria-hidden="true"></span><span id="plLd">Je lis cette playlist…</span></p></section>`) + '</div>';
     if (can) plFetch(p, n => { const e = $('#plLd'); if (e && S.plId === id) e.textContent = `Je lis cette playlist… ${fmtN(n)}${p.n ? ' sur ' + nMot(p.n, 'morceau', 'morceaux') : ''}`; }).then(() => plPaint(id), e => { if (e && (e.status === 403 && !SPA.denied || e.status === 404)) { p.ko = Date.now(); plSave(); plPaint(id); } else { const x = $('#plLd'); if (x && S.plId === id) x.textContent = !SA ? SP.err(e) : e && e.pause ? `Spotify demande une pause : ${spQuand(e.pause)}, il ne répond plus aux sites comme Sillon.` : SPA.denied ? SP_NON[SPA.denied] : 'Spotify ne répond pas pour l\'instant. Réessaie dans un moment.'; } });
     plTint(p, id); return;
@@ -12478,7 +12488,7 @@ function plDraw() {
   const tm = $('#plTp'); if (tm) tm.innerHTML = plMenuHTML('pl', PL_SO[PL.so], PL.fi !== 'all' && PL_FI.find(x => x[0] === PL.fi)[1]);
   plMoreBtn();
   const h = PL.hid[p.id];
-  $('#plFt').innerHTML = (h && p.svc === 'ytm' ? `Google ne donne pas le nom des morceaux que t'as jamais lancés : il en manque ${fmtN(h)} dans cette liste. ` : h ? `Le connecteur Spotify de Claude cache ${nMot(h, 'morceau', 'morceaux')} de cette playlist, pour des questions de droits. Pour l'avoir en entier, copie-colle-la depuis l'appli Spotify. ` : '') + `${ou} ne dit pas depuis quelle playlist tu lances un morceau : ces stats comptent toutes tes écoutes du morceau, d'où qu'elles viennent.${p.src === 'f' || p.src === 'dz' ? ' <button class="lnk" data-plrm>Retirer cette playlist de Sillon</button>' : ''}`;
+  $('#plFt').innerHTML = (h && p.svc === 'ytm' ? `Google ne donne pas le nom des morceaux que t'as jamais lancés : il en manque ${fmtN(h)} dans cette liste. ` : h ? `Le connecteur Spotify de Claude cache ${nMot(h, 'morceau', 'morceaux')} de cette playlist, pour des questions de droits. Pour l'avoir en entier, copie-colle-la depuis l'appli Spotify. ` : '') + `${ou} ne dit pas depuis quelle playlist tu lances un morceau : ces stats comptent toutes tes écoutes du morceau, d'où qu'elles viennent.${p.src === 'f' ? ' <button class="lnk" data-plrm>Retirer cette playlist de Sillon</button>' : ''}`;
   if (SA) queueCovers();
 }
 function plMoreBtn() { const b = $('#plMore'), r = PL.rows.length - PL.n; if (!b) return; b.hidden = r <= 0; b.textContent = `Voir la suite (${fmtN(r)})`; }
@@ -12571,6 +12581,8 @@ function mainSvc() {
   }
   return Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || null;
 }
+/* « Sur Spotify depuis », ou « Écoutes depuis » quand tout vient d'une plateforme que Sillon ne connaît plus */
+const depuisNom = () => { const k = DEMO ? 'spotify' : mainSvc(); return k || !((Prefs.data.sync && Prefs.data.sync.sources) || []).length ? `Sur ${SVC_NAME[k || 'spotify']} depuis` : 'Écoutes depuis'; };
 const platNow = () => (!DEMO && mainSvc()) || S.plat || (!DEMO && Prefs.data.sync && SVC_NAME[Prefs.data.sync.svc] ? Prefs.data.sync.svc : null);
 function skSync() {
   $$('.sk').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === S.skin)));
@@ -12622,7 +12634,7 @@ const SET_UI = [
   { g: 'c', k: 'ytc', yt: 1, t: 'Clips YouTube', d: 'Avec YouTube Music, compte aussi les clips et les sons des chaînes d\'artistes que tu regardes sur YouTube. Change ton prochain import.' },
   { g: 's', k: 'home', t: 'Page d\'ouverture', d: 'La page qui s\'affiche quand tu ouvres Sillon.', o: [['stats', 'Accueil'], ['recaps', 'Récaps'], ['classements', 'Classements'], ['profil', 'Ta carte'], ['playlists', 'Playlists'], ['global', 'Stats globales', 1]] },
   { g: 's', k: 'gran0', t: 'Période de l\'accueil', d: 'Celle qui s\'affiche à l\'ouverture.', o: [['last', 'La dernière utilisée'], ['day', 'Jour'], ['week', 'Semaine'], ['month', 'Mois'], ['year', 'Année'], ['all', 'Tout']] },
-  { g: 's', k: 'stats', sa: 1, t: 'Compter dans les stats globales', d: 'Tes totaux s\'ajoutent à ceux des autres, sans ton nom, et les erreurs de Sillon remontent à la personne qui gère le site. Jamais ce que tu écoutes.' },
+  { g: 's', k: 'stats', sa: 1, t: 'Compter dans les stats globales', d: 'Tes totaux s\'ajoutent à ceux des autres, sans ton nom. La personne qui gère le site voit aussi les erreurs de Sillon, et ton pseudo Spotify si ton compte est connecté. Jamais ce que tu écoutes.' },
   { g: 's', k: 'remind', t: 'Rappel pour mettre à jour tes stats', d: 'Sillon te prévient quand ton dernier import commence à dater.', o: [[30, 'Tous les mois'], [90, 'Tous les 3 mois'], [0, 'Jamais']] }
 ];
 const SET_G = { g: ['Graphiques', 'Pour les graphiques de l\'accueil, des fiches et des prédictions.'], d: ['Affichage', ''], c: ['Ce qui compte comme une écoute', 'Les mêmes réglages que le bouton de réglages de l\'accueil.'], s: ['Au démarrage', ''] };
@@ -13006,7 +13018,8 @@ function wireWrapped() {
 
 /* ================= tout Sillon : les chiffres de tout le monde réunis, sans aucun nom (version GitHub) ================= */
 /* Chaque appareil envoie une petite fiche (« pouls ») : sa version, sa plateforme, son genre d'appareil, les jours où il ouvre Sillon, ses erreurs, et le total de
-   ses écoutes et de son temps. Jamais un titre, un artiste, un pseudo, ni l'heure d'une écoute. Ça se coupe dans Toi, Réglages.
+   ses écoutes et de son temps, et le pseudo Spotify si le compte est connecté (sn, pour la commande « compte » du poste admin). Jamais un titre, un artiste, un mail,
+   ni l'heure d'une écoute. Ça se coupe dans Toi, Réglages, et le pseudo part dès qu'on déconnecte Spotify.
    pulse/{uid} : lisible par l'appareil lui-même et par la personne qui gère le site (poste admin) ;
    site/total  : la somme, lisible par tous. C'est le navigateur du poste admin qui la calcule : personne d'autre ne peut lire toutes les fiches ;
    site/annonce : un message à tout le monde, écrit depuis le poste admin.
@@ -13035,7 +13048,7 @@ async function puFiche(m) {
   return Object.assign(c, {
     v: 1, ver: SILLON_V, b: SILLON_BUILD, h: i < 0 ? '' : hexOf(await sha256(`sillon-pouls|${D.s[i]}|${D.tn[D.k[i]]}`)).slice(0, 16),
     pl: (!DEMO && mainSvc()) || S.plat || '', dv: innerWidth < 720 || OS_IOS && !/iPad/.test(navigator.userAgent) ? 'tel' : OS_IOS || OS_AND ? 'tablette' : 'ordi', os: puOs(), nav: puNav(), app: isStandalone(), th: S.skin,
-    sp: !SPA.ok() ? 0 : SPA.denied ? 2 : 1, lk: !!lkMe(), rb: !!rbMe(), f: m.f, j: m.j.slice(-60),
+    sp: !SPA.ok() ? 0 : SPA.denied ? 2 : 1, sn: SPA.ok() ? String(SPA.tok.nom || '') : '', lk: !!lkMe(), rb: !!rbMe(), f: m.f, j: m.j.slice(-60),
     er: dbgList().filter(x => x.v === SILLON_V && Date.now() - x.t < 14 * DAYMS).slice(0, 8).map(x => ({ k: x.k, m: x.m, w: x.w || '', n: x.n, t: x.t }))
   });
 }
@@ -13769,7 +13782,7 @@ function admDraw() {
   b.innerHTML = typo(`<section class="blk"><div class="kpis grk">${kp('Personnes', fmtN(G.length), `avec des écoutes, ${nMot(P.length, 'appareil')}`)}${kp('Aujourd\'hui', fmtN(act(1)), `${pl(act(1), 'appareil')} ${pl(act(1), 'ouvert', 'ouverts')}`)}${kp('Sur 7 jours', fmtN(act(7)), `${fmtN(act(30))} sur 30 jours`)}${kp('Nouveaux', fmtN(neufs), `en 7 jours, ${nMot(sans, 'sans import', 'sans import')}`)}
       ${kp('Temps total', esc(puTemps(T.mn)), `${fmtDur((T.p ? T.mn / T.p : 0) * 60000)} par personne`)}${kp('Écoutes', fmtN(T.n), 'depuis toujours')}${kp('Cette semaine', fmtN(T.wn), `${pl(T.wn, 'écoute')}, ${nMot(T.wp || 0, 'personne')}`)}${kp('Erreurs', fmtN(ADM.E.length), ADM.E.length ? pl(ADM.E.length, 'sorte différente', 'sortes différentes') : 'rien à signaler')}</div></section>
     <section class="blk"><div class="bh"><div><h2>Qui passe, jour par jour</h2><p class="sub">Les appareils qui ont ouvert Sillon, sur 30 jours</p></div></div><div class="card"><div class="glbars adj" role="img" aria-label="Appareils par jour sur 30 jours, ${fmtN(mx)} au plus">${V.map((v, i) => `<i${i === 29 ? ' class="moi"' : ''} style="height:${Math.max(v ? 4 : 1, v / mx * 100).toFixed(1)}%" title="${esc(fmtDay(j0 - 29 + i))} : ${v}"></i>`).join('')}</div><p class="adax"><span>${esc(fmtDay(j0 - 29))}</span><span>${fmtN(mx)} au plus</span><span>aujourd'hui</span></p></div></section>
-    <section class="blk"><div class="bh"><div><h2>Avec quoi</h2></div></div><div class="adgrid">${part('Version', x => x.ver)}${part('Musique', x => x.pl || null, k => SVC_NAME[k] || k)}${part('Appareil', x => `${ADM_DV[x.dv] || 'Appareil'} ${x.os}`)}${part('Navigateur', x => x.nav)}${part('Thème', x => x.th, k => SKIN_NAMES[k] || k)}<div class="card adpart"><h3>Fonctions</h3><ul>${fx.map(([k, n]) => `<li><span>${k}</span><b>${fmtN(n)}</b><i aria-hidden="true"><u style="width:${(n / Math.max(1, P.length) * 100).toFixed(1)}%"></u></i></li>`).join('')}</ul></div></div></section>
+    <section class="blk"><div class="bh"><div><h2>Avec quoi</h2></div></div><div class="adgrid">${part('Version', x => x.ver)}${part('Musique', x => x.pl || null, k => SVC_NAME[k] || 'Autre')}${part('Appareil', x => `${ADM_DV[x.dv] || 'Appareil'} ${x.os}`)}${part('Navigateur', x => x.nav)}${part('Thème', x => x.th, k => SKIN_NAMES[k] || k)}<div class="card adpart"><h3>Fonctions</h3><ul>${fx.map(([k, n]) => `<li><span>${k}</span><b>${fmtN(n)}</b><i aria-hidden="true"><u style="width:${(n / Math.max(1, P.length) * 100).toFixed(1)}%"></u></i></li>`).join('')}</ul></div></div></section>
     <section class="blk"><div class="bh"><div><h2>Erreurs</h2><p class="sub">Les 14 derniers jours, sur tous les appareils</p></div>${ADM.E.length ? '<button class="more" data-ad="copie-err">Copier pour Claude</button>' : ''}</div>${ADM.E.length ? `<ul class="aderr">${ADM.E.slice(0, 25).map(e => `<li><b>${esc(e.m)}</b><small>${esc(e.k)}, version ${esc(e.v)}${e.w ? `, page ${esc(VIEW_T[e.w] || e.w)}` : ''}. ${nMot(e.p.size, 'appareil')} (${esc(e.d)}), ${fmtN(e.n)} fois, ${esc(plAgo(e.t || Date.now()))}</small></li>`).join('')}</ul>` : '<p class="small">Aucune erreur remontée.</p>'}</section>
     <section class="blk"><div class="bh"><div><h2>Les services</h2><p class="sub">Vus depuis cet appareil</p></div><button class="more" data-ad="services">Tout tester</button></div><ul class="adsvc" id="adSvc">${admSvcHTML()}</ul></section>
     <section class="blk"><div class="bh"><div><h2>Un message à tout le monde</h2><p class="sub">Il s'affiche en bas de l'écran, une fois par personne, pendant 30 jours</p></div></div><div id="adAnn"></div></section>
@@ -13827,19 +13840,20 @@ const CMD = {
   exemple: ['Montre Sillon comme à quelqu\'un qui arrive. Recharge la page pour revenir', (a, say) => { setData(makeDemo(), true); updateDataStatus(); admNav(); say('Données d\'exemple affichées. Les tiennes sont intactes : recharge la page pour les retrouver.'); }],
   ouvre: ['« ouvre bienvenue », « ouvre visite » ou « ouvre installer »', (a, say) => { const f = { bienvenue: openWelcome, visite: () => { location.hash = 'stats'; setTimeout(tourStart, 700); }, installer: openInstall }[a.split(' ')[0]]; if (!f) { say('Écris : ouvre bienvenue, ouvre visite ou ouvre installer.'); return; } f(); say('Ouvert.'); }],
   annonce: ['« annonce ton texte » l\'affiche à tout le monde, « annonce fin » le retire', async (a, say) => { if (!a) { say(ADM.ann ? `En ligne : ${ADM.ann.t}` : 'Aucune annonce en ligne.'); return; } await admAnnonce(/^(fin|stop)$/i.test(a) ? '' : a); say(/^(fin|stop)$/i.test(a) ? 'Annonce retirée.' : 'Annonce en ligne.'); }, 1],
+  compte: ['Combien de comptes Spotify sont connectés, et leurs pseudos', async (a, say) => admComptes(await puTout(), say), 1],
   total: ['Recalcule les stats globales maintenant', async (a, say) => { await puTout(); admDraw(); say(`${nMot(PU.tot.p, 'personne')}, ${puTemps(PU.tot.mn)}, ${fmtN(PU.tot.n)} écoutes.`); }, 1],
   menage: ['Retire les fiches des appareils partis depuis 6 mois, et les restes des groupes', async (a, say) => admMenage(a, say), 1],
   efface: ['Vide cet écran', () => { ADM.log = []; }]
 };
 /* leur nom, avec ses accents (on peut l'écrire sans) */
 const cmdNom = k => ({ verifie: 'vérifie', repare: 'répare', menage: 'ménage' })[k] || k;
-const admCmdHTML = () => typo(`<section class="blk"><div class="bh"><div><h2>Commandes</h2><p class="sub">Touche une commande, ou écris-la. Elles agissent sur cet appareil${admMoi() ? ', sauf annonce, total et ménage' : ''}.</p></div></div>
+const admCmdHTML = () => typo(`<section class="blk"><div class="bh"><div><h2>Commandes</h2><p class="sub">Touche une commande, ou écris-la. Elles agissent sur cet appareil${admMoi() ? ', sauf annonce, compte, total et ménage' : ''}.</p></div></div>
   <div class="card adcmd"><div class="chips" role="group" aria-label="Commandes">${Object.entries(CMD).filter(([, x]) => !x[2] || admMoi()).map(([k, [d]]) => `<button type="button" data-adc="${k}" title="${esc(d)}">${cmdNom(k)}</button>`).join('')}</div>
   <div class="adlog" id="adLog" role="log" aria-live="polite" tabindex="0" aria-label="Résultat des commandes"></div>
   <form class="adin" data-adcmd><span aria-hidden="true">›</span><input class="field" id="adCmd" list="adCmdL" placeholder="aide" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Écris une commande"><datalist id="adCmdL">${Object.keys(CMD).map(k => `<option value="${cmdNom(k)}">`).join('')}</datalist><button class="btn pri">Lancer</button><button type="button" class="btn" data-ad="copie-log">Copier</button></form></div></section>`);
 function admLogDraw() { const e = $('#adLog'); if (!e) return; e.innerHTML = ADM.log.length ? ADM.log.slice(-400).map(([c, t]) => `<p class="${c}">${esc(t)}</p>`).join('') : '<p class="i">Écris « aide » pour voir ce que tu peux faire.</p>'; e.scrollTop = e.scrollHeight; }
 async function admLance(txt) {
-  const l = String(txt || '').trim(); if (!l) return; const [c0, ...r] = l.split(/\s+/), c = norm(c0).replace(/[^a-z]/g, ''), a = l.slice(c0.length).trim(), X = CMD[c];
+  const l = String(txt || '').trim(); if (!l) return; const [c0, ...r] = l.split(/\s+/), c = norm(c0).replace(/[^a-z]/g, ''), a = l.slice(c0.length).trim(), X = CMD[c] || CMD[c + 's'] || CMD[c.replace(/s$/, '')];   /* avec ou sans « s » */
   const say = t => { for (const x of String(t).split('\n')) ADM.log.push(['', x]); admLogDraw(); };
   ADM.hist.push(l); ADM.hi = ADM.hist.length; ADM.log.push(['c', '› ' + l]); admLogDraw();
   if (!X || X[2] && !admMoi()) { say(`Commande inconnue : ${c0}. Écris « aide ».`); return; }
@@ -13875,6 +13889,16 @@ async function admStockage(say) {
   const q = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate().catch(() => null) : null; if (q) say(`En tout : ${(q.usage / 1e6).toFixed(1)} Mo, sur ${Math.round(q.quota / 1e9)} Go possibles.`);
   const L = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^sillon/.test(k)) L.push([k, (localStorage.getItem(k) || '').length]); } } catch (e) {}
   L.sort((a, b) => b[1] - a[1]); for (const [k, n] of L.slice(0, 14)) say(`${k.padEnd(20)}${(n / 1000).toFixed(1)} Ko`);
+}
+/* les comptes Spotify connectés : un par pseudo, même sur plusieurs appareils. Une fiche d'avant la 2.11.4 n'a pas de pseudo, et Spotify ne donne pas celui d'un compte qu'il refuse */
+function admComptes(P, say) {
+  const nom = x => String(x.sn || '').trim().slice(0, 60), cle = x => nom(x) || x.h || x.id, tri = M => [...M.values()].sort((a, b) => !a - !b || a.localeCompare(b, 'fr', { sensitivity: 'base' }));
+  const C = P.filter(x => x.sp === 1), vus = new Set(C.filter(nom).map(x => x.h).filter(Boolean)), ok = new Map(), non = new Map();
+  for (const x of C) if (nom(x) || !vus.has(x.h)) ok.set(cle(x), nom(x));
+  for (const x of P) if (x.sp === 2) non.set(cle(x), nom(x));
+  say(ok.size ? `${nMot(ok.size, 'compte Spotify connecté', 'comptes Spotify connectés')} :` : 'Aucun compte Spotify connecté pour l\'instant.');
+  for (const n of tri(ok)) say(`  ${n || 'pseudo pas encore reçu (il arrive quand la personne ouvre Sillon en 2.11.4)'}`);
+  if (non.size) { say(`${nMot(non.size, 'compte refusé', 'comptes refusés')} par Spotify :`); for (const n of tri(non)) say(`  ${n || 'pseudo inconnu, Spotify ne le donne pas'}`); }
 }
 /* deux temps : ce qu'on va retirer, puis « menage oui » */
 async function admMenage(a, say) {
