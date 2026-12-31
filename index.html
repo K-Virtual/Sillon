@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-UP2I68dxB1QgIL9MBMn3XkutK/Y1YOhpwgX0OMjWvVE=' 'unsafe-eval' https://www.gstatic.com/firebasejs/ https://apis.google.com https://api.deezer.com https://ws.audioscrobbler.com https://sdk.scdn.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-T8oocXzJAb2HlIRiidqsW8Hcu2k12ZKWwV1BT3B6yfE=' 'unsafe-eval' https://www.gstatic.com/firebasejs/ https://apis.google.com https://api.deezer.com https://ws.audioscrobbler.com https://sdk.scdn.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#121212">
 <title>Sillon : tes stats Spotify, ton Wrapped toute l'année</title>
@@ -2101,6 +2101,13 @@ body[data-skin=abstrait] .lecp{bottom:6px;left:14px;right:14px;height:6px;border
 .ptdk[data-m=deco] .ptom{display:block;position:absolute;inset:0}
 .ptdk[data-m=deco] .ptax{width:2.4%;margin-top:-.6%;background:radial-gradient(circle at 34% 28%,#fff4d2,#dcb650 44%,#6b4c18)}
 @media (pointer:coarse){.ptdk.im .ptfd{display:block;pointer-events:none}}
+.ptgl{display:none;position:absolute;left:28.3333%;top:60.76%;width:43.3333%;height:3.7975%;pointer-events:auto;touch-action:none;cursor:ew-resize;outline:none}.ptdk[data-m=deco].im .ptgl,.v3 [data-o=deco] .ptgl{display:block}.ptdk[data-m=deco].im .ptgl{left:28%;top:62.4%}
+.ptgl::before{content:"";position:absolute;inset:-14% -5% -60%}@media (pointer:coarse){.ptgl::before{inset:-70% -8% -170%}}.ptgl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ptgl .o{fill:#c99a3c;stroke:#6b4c18;stroke-width:.8}.ptgl .l{fill:#0b0d0e}.ptgl .b{stroke:#e2b14e;stroke-width:1.700}.ptgl .r{fill:none;stroke:#000;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 .8px 0 #c99a3c)}
+.ptgl b{position:absolute;left:calc(10% + var(--vol,.65)*80%);top:66%;width:5.600%;height:88%;transform:translate(-50%,-50%);border-radius:1.500px;background:linear-gradient(90deg,transparent 45%,#1b1408 45% 55%,transparent 55%),linear-gradient(90deg,#8a6524,#f4d58c 16%,#efe3c0 26% 74%,#f4d58c 84%,#7a5618);box-shadow:0 2px 3px rgba(0,0,0,.7)}
+.ptgl:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:3px}.v3 .ptgl{transform:translateZ(calc(var(--u3,1px)*4))}.v3 .ptgl>*{opacity:0}
+@media (min-width:821px) and (min-height:521px){body[data-skin=deco] .ptcv{justify-self:center;max-width:clamp(150px,calc(var(--dk)*.52),290px)}}
+body[data-skin=deco] .ptct{border-radius:0;box-shadow:0 0 0 5px #0a1210,0 0 0 6.500px #dcb650,var(--ox,0) var(--oy,14px) 34px 4px rgba(0,0,0,.5)}
 .ptai,.ptbn,.ptnot{display:none}
 .ptdk[data-m=edito] .ptpl{inset:-3%;width:106%;height:106%;background:url(platine-radio.webp) center/100% 100% no-repeat;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 5px rgba(0,0,0,.45)) drop-shadow(0 30px 36px rgba(0,0,0,.55))}
 .ptdk[data-m=edito] :is(.ptai,.ptbn,.ptnot){display:block;position:absolute;pointer-events:none}
@@ -2114,7 +2121,6 @@ body[data-skin=abstrait] .lecp{bottom:6px;left:14px;right:14px;height:6px;border
 .ptdk[data-m=y2k] .ptpl{background:url(platine-lecteur.webp) center/100% 100% no-repeat;border-radius:0;box-shadow:none;filter:none}
 .ptlcd{position:absolute;left:32.3333%;top:4.7321%;width:35.3333%;height:29.1071%;border-radius:1.4%/1.8%}.ptlcd[hidden]{display:none}
 .ptdk[data-m=y2k] :is(.ptref,.ptax,.ptom){display:none}body[data-skin=y2k] .ptdk[data-m=y2k] .ptrot::before{display:none}
-body[data-skin=y2k] .pttb .ptfo2{mix-blend-mode:normal;opacity:.62;animation-name:ptor}.ptbg:has([data-k=dalles])::after,.ptbg:has([data-k=dalles]) .pteq{display:none}
 @keyframes ptnot{0%{opacity:0;transform:translate(0,30%) rotate(-10deg) scale(.6)}14%{opacity:.95}50%{transform:translate(26%,-70%) rotate(9deg)}80%{opacity:.7}100%{opacity:0;transform:translate(-14%,-170%) rotate(-8deg)}}
 @media (prefers-reduced-motion:reduce){.ptnot svg{animation:none!important}}
 @media (max-width:820px) and (min-height:521px),(max-width:1100px) and (max-aspect-ratio:1/1){
@@ -2165,7 +2171,7 @@ body[data-skin=y2k] .pttb .ptfo2{mix-blend-mode:normal;opacity:.62;animation-nam
 @media (prefers-reduced-motion:reduce){.ptpg *,.ptpg{animation:none!important;transition:none!important}}
 .pt3{position:absolute;inset:0;width:100%;height:calc(100% - var(--dw));pointer-events:none;opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}.pt3.la{opacity:1}
 .ptpg.ouvert .pt3{transform:translateY(-6vh) scale(.92);opacity:.2}.ptpg.sec .pt3{transition:none!important}
-.v3 .ptbg :is(.pttb,.pteq){display:none}.v3 .ptdk{opacity:1!important;background:none!important;box-shadow:none!important;filter:none!important}.v3 .ptdk::before,.v3 .ptdk::after{display:none!important}
+.v3 .ptbg .pttb{display:none}.v3 .ptdk{opacity:1!important;background:none!important;box-shadow:none!important;filter:none!important}.v3 .ptdk::before,.v3 .ptdk::after{display:none!important}
 .v3 :is(.ptdk,.ptplan){transform-style:preserve-3d}.v3 :is(.ptst,.ptbg,.ptdk){cursor:grab;-webkit-user-select:none;user-select:none}.v3 .ptst :is(.ptt,.pta,.ptnt){-webkit-user-select:text;user-select:text;cursor:auto}.v3 .ptcv{cursor:auto}.tire,.tire *{cursor:grabbing!important}.v3 .ptgo{transform:translateZ(calc(var(--u3,1px)*var(--zd,15)))}.v3 .ptfd{transform:translateX(-50%) translateZ(calc(var(--u3,1px)*10))}.v3 .ptbub{transform:translate(-50%,24px) translateZ(calc(var(--u3,1px)*60))}
 .v3 .ptdk :is(.ptpl,.ptrim,.ptrot,.ptref,.ptax,.ptsb,.omb),.v3 .ptdk .pths>*,.v3 .ptarm svg>*,.v3 .ptfd b{opacity:0!important}.v3 .ptdk :is(.ptai,.ptbn,.ptnot,.ptom,.ptarmc,.ptlcd){display:none!important}.v3 .ptarm::before{display:none!important}
 .v3 [data-o=edito] .ptfd{left:65.8333%;top:79.6%;width:10%;height:auto;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) translateZ(calc(var(--u3,1px)*32))}.v3 [data-o=edito] .pths{transform:translateZ(calc(var(--u3,1px)*32));pointer-events:none}
@@ -2244,15 +2250,9 @@ body[data-skin=y2k] .ptpg{--f-ty:"Space Mono","Courier New",monospace;--ptw:400;
 --tr:#b3123f;--tb2:#0b4386;--tv:#2c5103;--tn:#46536b;--tpr:7px;--qb:#fff;--qi:#152238;--qs:inset 0 2px 5px rgba(16,36,76,.3),0 0 0 1px #8b9ab2,0 0 0 5px rgba(255,255,255,.55),0 10px 26px rgba(0,0,0,.35);--bt:var(--gel);--bti:#fff;
 --ib:var(--alu);--ibi:#152238;--ibh:linear-gradient(180deg,#fff,#f4f8fc 46%,color-mix(in srgb,var(--f1) 55%,#fff) 52%,#fff);--ibs:inset 0 0 0 1px #8b9ab2,0 2px 5px rgba(0,0,0,.35);--iba:var(--gel);--ibai:#fff;--sm:#f3f6fa;--smi:#152238;--sma:var(--f2);--smr:14px;background:#04070d}
 body[data-skin=y2k] .ptpg .s-y2k{display:block}
-body[data-skin=y2k] .ptbg{background:radial-gradient(60% 80% at 50% 40%,color-mix(in srgb,var(--f2) 62%,transparent),transparent 78%),linear-gradient(var(--f3),var(--f4) 62%,#03050a)}
-body[data-skin=y2k] .ptbg::after{opacity:1;background:linear-gradient(#0000 0 2px,rgba(0,0,0,.42) 2px 3px) 0 0/100% 14px,linear-gradient(90deg,#0000 0 11px,rgba(0,0,0,.42) 11px 14px) 0 0/14px 100%,linear-gradient(114deg,rgba(255,255,255,.07) 0 20%,transparent 20.2%)}
+body[data-skin=y2k] .ptbg{background:radial-gradient(58% 74% at 46% 44%,color-mix(in oklab,var(--c1) 82%,transparent),transparent 78%),radial-gradient(46% 62% at 6% 12%,color-mix(in oklab,var(--c2) 64%,transparent),transparent 74%),linear-gradient(color-mix(in oklab,var(--c1) 34%,#0a0d18),#05070d)}
+body[data-skin=y2k] .ptbg::after{opacity:1;background:radial-gradient(circle at -6% 118%,transparent 0 44vw,rgba(255,255,255,.028) 44.2vw 55vw,transparent 55.2vw 66vw,rgba(255,255,255,.022) 66.2vw 71vw,transparent 71.2vw)}
 body[data-skin=y2k] .ptbg i.ptha{display:none}
-.pteq{display:none}
-body[data-skin=y2k] .pteq{opacity:.5;mix-blend-mode:screen;position:absolute;left:0;right:0;bottom:var(--dw);height:calc(100% - var(--dw) - 76px);display:flex;align-items:flex-end;gap:14px;padding:0 14px;overflow:hidden}
-body[data-skin=y2k] .pteq b{--h:calc(var(--v)*14px);flex:1 1 0;height:var(--h);max-height:100%;background:linear-gradient(0deg,color-mix(in srgb,var(--f1) 34%,transparent),color-mix(in srgb,var(--f1) 70%,transparent))}
-body[data-skin=y2k] .pteq b.pk{background:linear-gradient(0deg,color-mix(in srgb,var(--f1) 70%,transparent),color-mix(in srgb,#fff 82%,transparent))}
-.ptpg.tourne .pteq b{animation:pteq 1.32s calc(var(--n)*-.23s) steps(3) infinite alternate}
-@keyframes pteq{to{transform:translateY(clamp(0px,var(--h) - 14px,42px))}}
 body[data-skin=y2k] .ptpg .y0{fill:#f4f7fb;stroke:rgba(20,40,80,.35)}body[data-skin=y2k] .ptpg .y1{fill:var(--f2);fill-opacity:.4;stroke:rgba(20,40,80,.35);stroke-width:1.5}body[data-skin=y2k] .ptpg .y2{fill:var(--f1);fill-opacity:.6;stroke:rgba(20,40,80,.3)}
 body[data-skin=y2k] .ptpg .y3{fill:#26334b}body[data-skin=y2k] .ptpg .y4{fill:var(--f4);stroke:#eef2f7;stroke-width:3}body[data-skin=y2k] .ptpg .y5{fill:var(--li);font:400 21px var(--f-lcd)}body[data-skin=y2k] .ptpg .y6{fill:#fff;fill-opacity:.6}
 body[data-skin=y2k] .pths .nm{font:400 13px var(--f-head);letter-spacing:-.03em;text-anchor:middle}
@@ -2291,7 +2291,7 @@ body[data-skin=y2k] .lecx.go{background:var(--gel);box-shadow:var(--gels);color:
 @media (max-width:820px) and (min-height:521px),(max-width:1100px) and (max-aspect-ratio:1/1){
 body[data-skin=y2k] .pttx{align-content:start;overflow-y:auto;padding:5px;margin:-5px}body[data-skin=y2k] .pttx>:is(.ptpet,.ptt,.pta,.ptec,.pttm,.ptsp){margin-inline:13px}
 body[data-skin=y2k] .ptpet{margin-top:9px;font-size:18px}body[data-skin=y2k] .ptpet .yp{width:58px;margin:-3px 0 -3px}body[data-skin=y2k] .ptt{font-size:clamp(34px,10.4vw,72px)}body[data-skin=y2k] .pta{margin-top:5px}
-body[data-skin=y2k] .ptsp.ptsp{grid-row:4;margin-top:2px;margin-bottom:-6px;padding:0;background:none;box-shadow:none;gap:10px;font-size:13px;white-space:nowrap}body[data-skin=y2k] .pteq b:nth-last-child(n+15){display:none}body[data-skin=y2k] .pttx::before{grid-row:1/6}
+body[data-skin=y2k] .ptsp.ptsp{grid-row:4;margin-top:2px;margin-bottom:-6px;padding:0;background:none;box-shadow:none;gap:10px;font-size:13px;white-space:nowrap}body[data-skin=y2k] .pttx::before{grid-row:1/6}
 body[data-skin=y2k] .ptac,body[data-skin=y2k] .ptpg:not(.vide) .ptac{grid-row:7;margin-top:28px}body[data-skin=y2k] .ptvl{grid-row:12;margin:4px 0 0}body[data-skin=y2k] .pttm{grid-row:8;margin-top:12px;margin-inline:0}body[data-skin=y2k] .pthm{grid-row:9}body[data-skin=y2k] .ptnt{grid-row:10}body[data-skin=y2k] .ptec{grid-row:11;margin-inline:0}
 body[data-skin=y2k] .ptct{margin-left:12px;box-shadow:-9px 0 0 #232c3d,-10px 0 0 #6b7790,0 0 0 1px rgba(255,255,255,.4),0 10px 24px rgba(0,0,0,.5)}
 body[data-skin=y2k] .ptcd{padding-inline:28px}
@@ -2419,11 +2419,11 @@ body:not([data-skin=edito]) .pttp.r{background:var(--tr)}body:not([data-skin=edi
 body[data-skin=abstrait] .ptpg{--do0:#4f7dff;--do1:#9a5cff;--do2:#ef5da8;--do3:#1fb5cf;--do4:#6b5cff;--dh2:min(88dvh,900px);--ti1:clamp(24px,2.3vw,36px);--f-ty:var(--f-ui);--tr:#a3186b;--tb2:#4338ca;--tv:#0b6470;--tn:#4b4570;--tpr:999px}
 body[data-skin=abstrait] .ptvo{background:radial-gradient(90% 70% at 50% 60%,rgba(38,28,92,.55),rgba(6,4,18,.86))}
 [data-m=arc] .ptfs{inset:58px 0 66px;perspective:calc(var(--as)*5);perspective-origin:50% -12%}
-[data-m=arc] .ptd{--v1:var(--fc);--v2:color-mix(in oklab,var(--fc) 62%,#0b0919);--v3:#efeaff;left:50%;top:calc(50% - var(--as)*.36 - 44px);bottom:auto;width:var(--as);height:var(--as);margin:0 0 0 calc(var(--as)/-2);transform-origin:50% 50%;transform-style:preserve-3d;color:#fff}
+[data-m=arc] .ptd{--v1:var(--fc);--v2:color-mix(in oklab,var(--fc) 62%,#0b0919);--v3:#efeaff;left:var(--ax);top:var(--ay);bottom:auto;width:var(--as);height:var(--as);margin:0;transform-origin:50% 50%;transform-style:preserve-3d;color:#fff}
 [data-m=arc] :is(.ptdo,.ptdp){position:absolute;inset:0;display:block;width:auto;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;transform:none;transform-style:preserve-3d}[data-m=arc] .ptdo::after{display:none}
 .ptdb img{pointer-events:none;-webkit-user-drag:none}.ptfs,.ptar,.ptph{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ptar{position:relative;min-height:0;perspective:calc(var(--as)*5);perspective-origin:50% -12%;touch-action:pan-y;cursor:grab}.ptar.tenu,.ptfs.tenu{cursor:grabbing}
-.ptv{position:absolute;left:50%;top:calc(50% - var(--as)*.3);width:var(--as);height:var(--as);margin-left:calc(var(--as)/-2);transform-style:preserve-3d;will-change:transform;cursor:pointer}.ptv[hidden]{display:none}
+.ptv{position:absolute;left:var(--ax);top:var(--ay);width:var(--as);height:var(--as);transform-style:preserve-3d;will-change:transform;cursor:pointer}.ptv[hidden]{display:none}
 .ptvd{position:absolute;inset:2.5%;border-radius:50%;transform:translate3d(0,calc(-22% - var(--le,0)*24%),-5px);box-shadow:0 0 0 1.500px #0b0919,0 0 0 2.500px rgba(255,255,255,.22)}
 .ptvd>i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#0b0919 0 1.800%,color-mix(in srgb,var(--v3,var(--fc,#a78bfa)) 60%,#fff) 2.200% 15%,#0b0919 15.500% 16.500%,transparent 17%),conic-gradient(from 20deg,rgba(255,255,255,0) 0 7%,rgba(255,255,255,.46) 12%,rgba(255,255,255,0) 19% 52%,rgba(255,255,255,.34) 60%,rgba(255,255,255,0) 69%),repeating-radial-gradient(circle,rgba(0,0,0,.3) 0 .8px,rgba(0,0,0,0) 1.700px 2.900px),conic-gradient(from 80deg,var(--v1,var(--fc,#333)),var(--v2,var(--fc,#222)) 22%,var(--v1,var(--fc,#333)) 45%,var(--v2,var(--fc,#222)) 74%,var(--v1,var(--fc,#333)))}
 .ptv.dv .ptvd>i{animation:ptvt 7s linear infinite}@keyframes ptvt{to{transform:rotate(360deg)}}
@@ -3923,11 +3923,23 @@ process.exitCode = rate;
 <script src="config.js"></script>
 <script>
 {
-const SILLON_V = '2.15.3';
-const SILLON_BUILD = 54;
+const SILLON_V = '2.15.5';
+const SILLON_BUILD = 56;
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
+['2.15.5', 'M', '2027-01-01', [
+'Archives : les pochettes sont nettes. Sillon charge les 15 d\'avant et les 15 d\'après celle que tu regardes, en bonne qualité, et laisse les autres pour plus tard.',
+'Art déco : un curseur de volume posé sur le gramophone, relié à celui de la page. La pochette à sa gauche est plus petite, pour lui laisser la place.',
+'Y2K : le quadrillage derrière le lecteur MP3 a disparu, et avec lui les écoutes par mois qu\'il dessinait. À la place, un fond lisse et discret.',
+'Y2K : les câbles sont vraiment reliés aux écouteurs.',
+'Éditorial : le câble de la radio continue au sol et se perd dans la brume.',
+'La page et ses textes prennent le nom de l\'objet de ton thème : platine, radio, gramophone ou lecteur MP3.',
+]],
+['2.15.4', 'Z', '2026-12-31', [
+'3D Abstract : un nouveau socle sous les tubes des classements. L\'ancien se dessinait à l\'envers, avec son fond bleu par-dessus la façade. C\'est maintenant une plaque laquée avec un filet lumineux, et les mois se lisent bien.',
+'3D Abstract : la bande noire derrière le bas des courbes a disparu.',
+]],
 ['2.15.3', 'Z', '2026-12-31', [
 'Platine : dans les archives de tous les thèmes, tu peux swiper en partant d\'une pochette.',
 'Dans une playlist ouverte, tire la pochette sur le côté à la souris pour passer au son suivant ou revenir au précédent. Un simple clic la pose toujours sur la platine.',
@@ -5243,7 +5255,7 @@ $('#top').classList.toggle('solid', !heroVisible);
 $('#mini').hidden = !(S.view === 'stats' && !heroVisible);
 $('#topTitle').textContent = S.view === 'stats' ? '' : VIEW_T[S.view];
 }
-const VIEW_T = { artiste: 'Artiste', playlists: 'Playlists', playlist: 'Playlist', platine: 'Platine', toi: 'Toi', suggestions: 'Suggestions', apropos: 'À propos', stats: 'Accueil', profil: 'Ta carte', recaps: 'Récaps', classements: 'Classements', predictions: 'Prédictions', guide: 'Guide', global: 'Stats globales', admin: 'Poste admin' };
+const VIEW_T = { artiste: 'Artiste', playlists: 'Playlists', playlist: 'Playlist', get platine() { return ptMot().nom; }, toi: 'Toi', suggestions: 'Suggestions', apropos: 'À propos', stats: 'Accueil', profil: 'Ta carte', recaps: 'Récaps', classements: 'Classements', predictions: 'Prédictions', guide: 'Guide', global: 'Stats globales', admin: 'Poste admin' };
 let heroVisible = true;
 function checkHero() {
 const v = $(`.view[data-view="${S.view}"]`); if (!v) return;
@@ -6672,7 +6684,7 @@ else { const arr = [...yrs].sort((a, b) => b[0] - a[0]), mx = Math.max(1, ...arr
 const key = type === 'a' ? 'a|' + D.artists[id] : type === 'l' ? 'l|' + D.albums[id] + '|' + D.artists[D.la[id]] : D.tl[id] ? 'l|' + D.albums[D.tl[id]] + '|' + D.artists[D.ta[id]] : 't|' + D.tn[id] + '|' + D.artists[D.ta[id]];
 const dr = $('#drawer');
 dr.innerHTML = `<div class="dh" style="--dh:${hsh(norm(key)) % 360}"><button class="x" data-close aria-label="Fermer">×</button>${type === 'a' ? covA(id) : type === 'l' ? covL(id) : covT(id)}<span class="kind">${esc(kindLabel)}${type === 'a' && artistGenres(id).length ? ', ' + esc(artistGenres(id).slice(0, 3).join(', ')) : ''}</span><h2 id="dTitle">${esc(name)}</h2><p class="meta">${by ? esc(by) + ', ' : ''}${esc(fmtPlays(plays))}${rank ? `, n°${NS}${fmtN(rank)} de tes ${type === 'a' ? l.a.toLowerCase() : l.t.toLowerCase()}` : ''}</p></div>
-    <div class="dact"><a class="play" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Ouvrir dans ${lkN}" title="Ouvrir dans ${lkN}">${PLAY}</a><button class="btn" id="dFocus">${S.focus && S.focus.type === type && S.focus.id === id ? 'Retirer le focus' : 'Focus sur l\'accueil'}</button>${type === 'a' ? `<a class="btn lite" href="${esc(arHref(id))}" data-close>Voir sa page</a>` : ''}${type === 't' && !D.tk[id] ? '<button class="btn lite" id="dPt">Mettre sur la platine</button>' : ''}</div>
+    <div class="dact"><a class="play" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Ouvrir dans ${lkN}" title="Ouvrir dans ${lkN}">${PLAY}</a><button class="btn" id="dFocus">${S.focus && S.focus.type === type && S.focus.id === id ? 'Retirer le focus' : 'Focus sur l\'accueil'}</button>${type === 'a' ? `<a class="btn lite" href="${esc(arHref(id))}" data-close>Voir sa page</a>` : ''}${type === 't' && !D.tk[id] ? '<button class="btn lite" id="dPt">' + ptMot().pose + '</button>' : ''}</div>
     <div class="dbody"><div class="dgrid">${cells.map(([k, v]) => `<div class="num"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join('')}</div>${R && (R.n || R.x) ? relNote(R, id) : ''}
     <h3 class="h3">Écoutes par mois</h3><div class="fig md"><svg id="svgDet" role="img" aria-label="Écoutes par mois"></svg></div>${list}<div id="plInB"></div></div>`;
 dr.hidden = false; $('#ov').hidden = false; dr.scrollTop = 0;
@@ -8633,10 +8645,13 @@ return dzPick(d, al, ar) || 0;
 }
 const imgPick = ims => { if (!ims || !ims.length) return 0; const s = ims.slice().sort((a, b) => (a.width || 0) - (b.width || 0)); return (s.find(i => (i.width || 0) >= 250) || s[s.length - 1]).url || 0; };
 function seedCovers(tracks) { noteArtists(tracks); for (const tr of tracks || []) { if (!tr || !tr.album) continue; const k = normT(tr.album.name || '') + '|' + normT(((tr.artists || [])[0] || {}).name || ''); if (!CC.get(k)) { const u = imgPick(tr.album.images); if (u) CC.set(k, u); } } }
-const covPx = (u, px) => px <= 280 ? String(u) : String(u).replace(/\/\d+x\d+-(\d{6})/, `/${px > 560 ? '1000x1000' : '500x500'}-$1`).replace('ab67616d00001e02', 'ab67616d0000b273'), covXl = u => covPx(u, 560);
+const covPx = (u, px) => px <= 72 ? String(u) : String(u).replace(/(ab67616d0000)(?:4851|1e02)/, (m, a) => a + (px > 280 ? 'b273' : '1e02')).replace(/(\/\/mosaic\.scdn\.co\/)(?:60|300)\//, (m, a) => a + (px > 280 ? '640/' : '300/'))
+.replace(/\/\d+x\d+-(\d{6})/, (m, a) => px > 280 ? `/${px > 560 ? '1000x1000' : '500x500'}-${a}` : m), covXl = u => covPx(u, 560);
+const covBas = u => { const v = u.replace('ab67616d0000b273', 'ab67616d00001e02').replace('//mosaic.scdn.co/640/', '//mosaic.scdn.co/300/').replace(/\/(?:1000x1000|500x500)-/, '/250x250-'); return v !== u ? v : ''; };
+const covEcran = n => n * Math.min(3, window.devicePixelRatio || 1);
 document.addEventListener('load', e => {
 const i = e.target; if (!i || i.tagName !== 'IMG' || i._net || i.classList.contains('bl') || (navigator.connection || {}).saveData) return; const c = i.closest('.cv'); if (!c) return;
-const g = covPx(i.src, c.clientWidth * Math.min(3, window.devicePixelRatio || 1)); if (g !== i.src) { i._net = 1; i._petit = i.src; i.src = g; }
+const g = covPx(i.src, covEcran(c.clientWidth)); if (g !== i.src) { i._net = 1; i._petit = i.src; i.src = g; }
 }, true);
 function applyCover(k) {
 const u = CC.get(k); if (!u) return;
@@ -8652,7 +8667,7 @@ el.appendChild(im); if (im.complete) im.classList.add('on');
 let covTimer = 0, covBusy = false;
 let covPause = 0;
 function queueCovers() { if (covTimer || !covOn() || Date.now() < covPause) return; covTimer = setTimeout(() => { covTimer = 0; fillCovers(); }, 300); }
-document.addEventListener('error', e => { const i = e.target; if (!i || i.tagName !== 'IMG' || !i.closest('.cv')) return; if (i._petit) { i.src = i._petit; i._petit = ''; } else i.remove(); }, true);
+document.addEventListener('error', e => { const i = e.target; if (!i || i.tagName !== 'IMG' || !i.closest('.cv')) return; const p = i._petit === undefined ? covBas(i.src) : i._petit; i._petit = ''; i._net = 1; if (p) i.src = p; else i.remove(); }, true);
 async function fillCovers() {
 if (covBusy || !covOn()) return;
 const want = new Map(), vis = [];
@@ -8669,7 +8684,7 @@ covBusy = true;
 let n = 0, fails = 0;
 try {
 for (const k of new Set([...vis, ...want.keys()])) {
-if (n++ >= 40 || !covOn()) break;
+if (n >= 40 || !covOn()) break; if (!$(`.cv[data-ck="${CSS.escape(k)}"]`)) continue;   n++;
 const tid = want.get(k);
 if (tid && SPA.ok() && !SPA.denied && !spStop('catalogue') && spBudget('cov', 200)) {
 try { const tr = await SPA.get('/tracks/' + encodeURIComponent(tid)); noteArtists([tr]); const u = imgPick(tr && tr.album && tr.album.images); if (u) { CC.set(k, u); applyCover(k); continue; } } catch (e) {}
@@ -8735,7 +8750,7 @@ if (!SA) { box.hidden = true; return; }
 box.hidden = false;
 const red = esc(SPA.redirect()), b = $('#spBody'), cfg = SPA.cfgId();
 if (!SPA.cid || SPA.editing) {
-b.innerHTML = `<p class="note">Pour utiliser ta propre app Spotify : crée-la sur le <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">tableau de bord développeur Spotify</a> (Spotify demande un compte Premium pour ça), coche « Web API » et « Web Playback SDK » (le lecteur de la platine), et mets cette adresse de redirection :</p><p><code class="cp">${red}</code></p><div class="sprow"><input class="field" id="spCid" placeholder="Client ID de ton app" autocomplete="off" spellcheck="false" aria-label="Client ID de ton app Spotify"><button class="btn pri" id="spSave">Enregistrer</button>${cfg || SPA.cid ? '<button class="more" id="spCancel">Annuler</button>' : ''}</div>`;
+b.innerHTML = `<p class="note">Pour utiliser ta propre app Spotify : crée-la sur le <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">tableau de bord développeur Spotify</a> (Spotify demande un compte Premium pour ça), coche « Web API » et « Web Playback SDK » (le lecteur qui joue les sons entiers), et mets cette adresse de redirection :</p><p><code class="cp">${red}</code></p><div class="sprow"><input class="field" id="spCid" placeholder="Client ID de ton app" autocomplete="off" spellcheck="false" aria-label="Client ID de ton app Spotify"><button class="btn pri" id="spSave">Enregistrer</button>${cfg || SPA.cid ? '<button class="more" id="spCancel">Annuler</button>' : ''}</div>`;
 } else if (!SPA.ok()) {
 b.innerHTML = (SPA.fromCfg ? `<p class="note">Pas obligatoire : tes stats et les pochettes marchent sans. Ça ajoute tes 50 derniers morceaux à chaque ouverture, et des pochettes encore plus exactes. Il faut que la personne qui gère le site ait ajouté ton compte à son app Spotify (cinq comptes au plus, en plus du sien). Sinon, Spotify refuse la connexion.${puOn() ? ' Cette personne verra ton pseudo Spotify, jamais ce que tu écoutes.' : ''}</p>` : `<p class="note">Client ID enregistré. L'adresse de redirection déclarée dans ton app doit être exactement : <code class="cp">${red}</code></p>`) +
 `<div class="sprow"><button class="btn pri" id="spLogin">Connecter Spotify</button><button class="more" id="spReset">${SPA.fromCfg ? 'Utiliser ma propre app Spotify' : 'Changer de Client ID'}</button></div>`;
@@ -8756,7 +8771,7 @@ if (ok === 'robot') { toast('Spotify a dit oui. Il reste à donner le code à Gi
 else if (ok) {
 const r = sgPlResume(), m = puMem(); m.at = 0; puMemSave(m);
 if (SPA.denied) spKo(1);
-toast(SPA.denied ? SP_NON[SPA.denied] : r === 'pls' ? 'Spotify connecté, je vais chercher tes playlists…' : r === 'pt' ? 'Spotify connecté. Touche le disque pour écouter le son en entier.' : r ? 'Spotify connecté, je crée ta playlist…' : 'Spotify connecté'); if (!r) openData();
+toast(SPA.denied ? SP_NON[SPA.denied] : r === 'pls' ? 'Spotify connecté, je vais chercher tes playlists…' : r === 'pt' ? 'Spotify connecté. Appuie sur « Lancer » pour écouter le son en entier.' : r ? 'Spotify connecté, je crée ta playlist…' : 'Spotify connecté'); if (!r) openData();
 }
 Promise.race([rbBoot(), sleep(8000)]).then(() => { if (SPA.ok()) syncSpotify(false); });
 new MutationObserver(() => queueCovers()).observe(document.body, { childList: true, subtree: true });
@@ -11313,7 +11328,7 @@ b.innerHTML = `
 'Quand tu ramènes la barre à 0 sans rien couper, l\'export peut garder une seule ligne, plus longue que le morceau : 10 minutes pour un son de 2 minutes. Sillon estime alors combien d\'écoutes elle contient (ici, environ 5) et l\'affiche à part, avec un ≈. Rien n\'est ajouté à tes écoutes.',
 'Tes playlists restent dans ce navigateur. Spotify ne dit pas depuis quelle playlist tu lances un morceau : les stats d\'une playlist comptent toutes tes écoutes de ses morceaux.',
 SA ? 'Tes écoutes restent dans ce navigateur. Si tu relies tes appareils, une copie chiffrée passe par Firebase : personne d\'autre ne peut la lire, même pas la personne qui a mis le site en ligne.' : 'Tes données sont gardées dans ton espace privé Claude, lié à ton compte.',
-...(SA ? ['Pour les stats globales, chaque appareil envoie une petite fiche : ton nombre d\'écoutes, ton temps d\'écoute et tes nombres d\'artistes et de titres, ta plateforme, ton thème, le genre d\'appareil, la version de Sillon, les jours où tu l\'ouvres et ses erreurs, et ton pseudo Spotify si ton compte est connecté. Jamais ce que tu écoutes. Seule la personne qui gère le site voit ces fiches. Tout le monde voit la somme, sans aucun nom. Tu peux couper ça dans Toi, Réglages.', 'Pour les pochettes, les genres, les suggestions et les extraits, des noms d\'albums, d\'artistes et de sons sont envoyés à Deezer (et à Last.fm, si le site a une clé qui marche), le temps de la recherche. Pour les images que tu télécharges, une pochette peut aussi être demandée à Apple (iTunes). Jamais ton historique.', 'La platine joue les sons entiers avec le lecteur de Spotify : il se charge seulement quand tu l\'ouvres, et seulement si t\'as donné le droit. Elle demande aussi à Spotify ce qui joue sur tes appareils, pour poser le bon disque : Sillon ne le garde pas et ne l\'envoie nulle part. Sillon ne compte pas lui-même ce que tu y joues : un son n\'arrive dans tes stats que si Spotify le note dans ton historique.', 'Si tu installes le robot des écoutes en continu, GitHub le lance toutes les demi-heures : il lit tes 50 derniers morceaux Spotify et les range chiffrés dans le dépôt du site. La clé n\'est que dans ton secret GitHub et sur tes appareils.'] : [])
+...(SA ? ['Pour les stats globales, chaque appareil envoie une petite fiche : ton nombre d\'écoutes, ton temps d\'écoute et tes nombres d\'artistes et de titres, ta plateforme, ton thème, le genre d\'appareil, la version de Sillon, les jours où tu l\'ouvres et ses erreurs, et ton pseudo Spotify si ton compte est connecté. Jamais ce que tu écoutes. Seule la personne qui gère le site voit ces fiches. Tout le monde voit la somme, sans aucun nom. Tu peux couper ça dans Toi, Réglages.', 'Pour les pochettes, les genres, les suggestions et les extraits, des noms d\'albums, d\'artistes et de sons sont envoyés à Deezer (et à Last.fm, si le site a une clé qui marche), le temps de la recherche. Pour les images que tu télécharges, une pochette peut aussi être demandée à Apple (iTunes). Jamais ton historique.', 'La page d\'écoute joue les sons entiers avec le lecteur de Spotify : il se charge seulement quand tu l\'ouvres, et seulement si t\'as donné le droit. Elle demande aussi à Spotify ce qui joue sur tes appareils, pour montrer le bon son : Sillon ne le garde pas et ne l\'envoie nulle part. Sillon ne compte pas lui-même ce que tu y joues : un son n\'arrive dans tes stats que si Spotify le note dans ton historique.', 'Si tu installes le robot des écoutes en continu, GitHub le lance toutes les demi-heures : il lit tes 50 derniers morceaux Spotify et les range chiffrés dans le dépôt du site. La clé n\'est que dans ton secret GitHub et sur tes appareils.'] : [])
 ])}</section>
   <section class="blk"><div class="bh"><div><h2>Services et API</h2><p class="sub">Ce que Sillon utilise en dehors de ton navigateur</p></div></div>
     <table class="abtab"><thead><tr><th>Service</th><th>À quoi il sert</th><th>Version</th></tr></thead><tbody>${AB_SVC.map(([n, d, v]) => `<tr><td>${esc(n)}</td><td>${esc(d)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>
@@ -12245,7 +12260,6 @@ addEventListener('scroll', () => { if (S.view !== 'playlist') return; const b = 
 const SG_IC = {
 oui: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 10.700 11 3.500c1.600 0 2.700 1.100 2.700 2.700l-.4 3.300h5.200c1.500 0 2.500 1.300 2.200 2.700l-1.200 5.700a2.700 2.700 0 0 1-2.600 2.100H7.500zM3.500 10.700h4V20h-4z"/></svg>',
 non: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 13.300 11 20.500c1.600 0 2.700-1.100 2.700-2.700l-.4-3.300h5.200c1.500 0 2.500-1.300 2.200-2.700l-1.200-5.700A2.700 2.700 0 0 0 16.900 4H7.500zM3.500 13.300h4V4h-4z"/></svg>',
-plat: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="13" r="7.500"/><circle cx="10.500" cy="13" r="2"/><path d="M20.500 3.500v8l-3.200 5"/></svg>'
 };
 const sgPv = x => x && x.x ? SND.x.get(sndK(x.t, x.a)) || 'dz:' + sndK(x.t, x.a) : '';
 const sgAvB = (k, nom) => { const v = avisDe(k); return `<button type="button" class="sgv" data-av="1" data-k="${esc(k)}" aria-pressed="${v > 0}" title="Plus comme ça" aria-label="Plus comme ça : ${esc(nom)}">${SG_IC.oui}</button><button type="button" class="sgv" data-av="-1" data-k="${esc(k)}" title="Pas pour moi" aria-label="Pas pour moi : ${esc(nom)}">${SG_IC.non}</button>`; };
@@ -12268,7 +12282,7 @@ const sgSonWhy = x => x.avec ? `avec ${x.avec}, que t'écoutes déjà` : x.rg ==
 function sgSonLi(x, d) {
 const connu = d.K.A.has(x.ka) ? arIndex(x.a) : -1, nm = connu >= 0 ? `<a href="${esc(arHref(connu))}">${esc(D.artists[connu])}</a>` : `<a href="${esc(svcLink(x.a)[1])}" target="_blank" rel="noopener">${esc(x.a)}</a>`;
 return `<li class="sgs" data-c="${esc(x.k)}"><span class="sgsc">${covU(dzImg(x.im, 'cover'), 't|' + x.t + '|' + x.a, x.t)}${x.x ? extBtn('sgpl', sgPv(x), x.t, x.a, `« ${x.t} » ${deN(x.a)}`) : ''}</span><span class="nm"><b>${esc(x.t)}</b><small>${nm}${sgSonWhy(x) ? ` · ${esc(sgSonWhy(x))}` : ''}</small></span>
-    <span class="sgact"><button type="button" class="sgv" data-sgpt="${esc(x.k)}" title="Mettre sur la platine" aria-label="Mettre sur la platine : ${esc(x.t)}">${SG_IC.plat}</button>${sgAvB('s:' + x.k, x.t)}</span></li>`;
+    <span class="sgact"><button type="button" class="sgv" data-sgpt="${esc(x.k)}" title="${ptMot().pose}" aria-label="${ptMot().pose} : ${esc(x.t)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ptMot().ic}</svg></button>${sgAvB('s:' + x.k, x.t)}</span></li>`;
 }
 const sgJours = j => j < 1 ? 'aujourd\'hui' : j < 2 ? 'hier' : j < 21 ? `il y a ${j} jours` : `il y a ${Math.round(j / 7)} semaines`;
 function sgLfNote() { const c = lfNo(); return c ? `<p class="small sglf">${c === 33 ? 'Tes micro-genres venaient de Last.fm, qui réserve ses données aux comptes Pro depuis le 1er décembre 2026.' : 'Last.fm refuse la clé écrite dans config.js, donc pas de micro-genres.'} Tout le reste vient maintenant de Deezer.</p>` : ''; }
@@ -12285,7 +12299,7 @@ return d.sons.length ? sgBlk('Des sons pour toi', 'Jamais lancés, chez tes arti
 neufs: d => d.neufs && d.neufs.length ? sgBlk('Ça vient de sortir', 'Chez tes artistes, et pas encore dans tes écoutes', `<div class="sggrid">${d.neufs.map(x => sgAlbumCard(x, y => `${{ a: 'Album', e: 'EP', s: 'Single' }[y.ty] || 'Sortie'} ${deN(y.ar)}, ${sgJours(y.j)}`)).join('')}</div>`) : '',
 creuser: d => d.creuser && d.creuser.length ? sgBlk('À creuser', 'Des artistes que t\'as à peine effleurés, et qui te vont bien', `<div class="sggrid">${d.creuser.map(x => `<a class="sgcard sgcr" href="${esc(arHref(x.a))}"><div class="sgimg">${covA(x.a)}</div><b>${esc(D.artists[x.a])}</b><small>${esc((x.n < 2 ? 'Une seule écoute' : `${x.n} écoutes`) + (x.inv >= 3 ? `, et ${fmtN(x.inv)} fois en invité` : x.via && d.nomDe ? `, proche de ${d.nomDe(x.via)}` : x.qui >= 0 ? `, souvent lancé près de ${D.artists[x.qui]}` : ''))}</small></a>`).join('')}</div>`) : '',
 missed: d => d.missed && d.missed.length ? sgBlk('Les albums que tu as ratés', 'Des albums de tes artistes préférés que tu n\'as jamais lancés', `<div class="sggrid">${d.missed.map(x => sgAlbumCard(x, y => `${y.ar}, ton n°${NS}${y.rank}`)).join('')}</div>`) : '',
-oublies: d => d.oublies && d.oublies.length ? sgBlk('Ça fait longtemps', 'Des sons que t\'écoutais beaucoup, et que tu ne lances plus', `<ol class="sgsl">${d.oublies.map(t => `<li class="sgs"><span class="sgsc">${covT(t)}</span><span class="nm"><button type="button" class="sgsb" data-open="t:${t}">${esc(D.tn[t])}</button><small><a href="${esc(arHref(D.ta[t]))}">${esc(D.artists[D.ta[t]])}</a> · ${fmtPlays(GT().n[t])}, plus rien depuis ${esc(fmtMon(monSerial(GT().l[t])))}</small></span><span class="sgact"><button type="button" class="sgv" data-sgt="${t}" title="Mettre sur la platine" aria-label="Mettre sur la platine : ${esc(D.tn[t])}">${SG_IC.plat}</button></span></li>`).join('')}</ol>`) : '',
+oublies: d => d.oublies && d.oublies.length ? sgBlk('Ça fait longtemps', 'Des sons que t\'écoutais beaucoup, et que tu ne lances plus', `<ol class="sgsl">${d.oublies.map(t => `<li class="sgs"><span class="sgsc">${covT(t)}</span><span class="nm"><button type="button" class="sgsb" data-open="t:${t}">${esc(D.tn[t])}</button><small><a href="${esc(arHref(D.ta[t]))}">${esc(D.artists[D.ta[t]])}</a> · ${fmtPlays(GT().n[t])}, plus rien depuis ${esc(fmtMon(monSerial(GT().l[t])))}</small></span><span class="sgact"><button type="button" class="sgv" data-sgt="${t}" title="${ptMot().pose}" aria-label="${ptMot().pose} : ${esc(D.tn[t])}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ptMot().ic}</svg></button></span></li>`).join('')}</ol>`) : '',
 tags(d) {
 const R = d.tags && d.tags.length ? d.tags : null, tg = SG.tag, td = tg && SG.tags[tg]; if (!R) return '';
 return sgBlk('Tes micro-genres', 'D\'après les tags Last.fm de tes artistes, pondérés par ton écoute. Touche-en un pour l\'explorer.', `<div class="sgtags" role="group" aria-label="Tes micro-genres">${R.map(x => `<button data-tag="${esc(x.t)}" aria-pressed="${x.t === tg}" style="--p:${Math.max(0.12, x.p).toFixed(2)}"><span>${esc(x.t)}</span><i aria-hidden="true"></i></button>`).join('')}</div>
@@ -14050,9 +14064,21 @@ if (x && x.t && Array.isArray(x.a)) { x = ptOfRow(x); x.k = plTrk(x); return x; 
 const C = plCnt(); let b = -1; for (let t = 0; t < D.nt; t++) if (D.tk[t] === 0 && (b < 0 || C.p[t] > C.p[b])) b = t;
 return b >= 0 && C.p[b] ? ptOfT(b) : null;
 }
+const PT_MOT = {
+nuit: { nom: 'Platine', le: 'la platine', a: 'à la platine', pose: 'Poser sur la platine', ic: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="10" cy="12" r="5"/><path d="M10 12h.01M17.5 7.5v6.500l-2.500 2.500"/>' },
+edito: { nom: 'Radio', le: 'la radio', a: 'à la radio', pose: 'Passer à la radio', ic: '<path d="M5 20.500V11a7 7 0 0 1 14 0v9.500zM3.500 20.500h17M9 9.500v3M12 8v4.500M15 9.500v3"/><circle cx="12" cy="16.500" r="1.800"/>' },
+deco: { nom: 'Gramophone', le: 'le gramophone', a: 'au gramophone', pose: 'Poser sur le gramophone', ic: '<path d="M3.500 17.500H15.500V21H3.500zM9.500 17.500V13.500M9.500 13.500L13.500 3.500C17.500 3.800 21 7.300 21 11.500zM9.500 13.500L17.800 6.800"/>' },
+y2k: { nom: 'Lecteur MP3', le: 'le lecteur MP3', a: 'au lecteur MP3', pose: 'Lire sur le lecteur MP3', ic: '<rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M9 5.500h6v4.500H9z"/><circle cx="12" cy="15.500" r="2.800"/>' }
+};
+function ptMot() { return PT_MOT[S.skin] || PT_MOT.nuit; }
+function ptNoms() {
+const m = ptMot(); for (const a of $$('a[data-v="platine"]')) { const s = $('span', a), i = $('svg', a); if (s && s.textContent !== m.nom) { s.textContent = m.nom; if (i) i.innerHTML = m.ic; } }
+const b = $('#pt'), h = b && $('h1', b); if (b) b.setAttribute('aria-label', m.nom); if (h) h.textContent = m.nom; const l = $('.lecv'); if (l) { l.title = 'Revenir ' + m.a; l.setAttribute('aria-label', l.title); l.parentNode.setAttribute('aria-label', 'Ce que joue ' + m.le); }
+}
 const ptCovMet = x => $('#ptCt').innerHTML = ptCov(x, true) + (S.skin === 'abstrait' ? '<i></i><i></i><i></i><i></i>' : '');
 function ptCov(x, xl) {
 if (!xl) return plTcov(x);
+if (xl !== true) return plTcov(x).replace(/<img([^>]*)src="([^"]+)"/, (m, a, u) => `<img${a}src="${covPx(u, covEcran(xl))}"`).replace(' loading="lazy"', '');
 let h = plReal() && x.im ? plTcov(x).replace(/src="[^"]*"/, () => `src="${esc(/^https:/.test(x.im) ? x.im : 'https://i.scdn.co/image/' + x.im.replace(/^ab67616d0000(4851|1e02)/, 'ab67616d0000b273'))}"`) : x.k >= 0 ? covT(x.k) : plTcov(x);
 return h.replace('class="cv', 'class="cv xl').replace(/<img([^>]*)src="([^"]+)"/, (m, a, u) => `<img${a}src="${covXl(u)}"`).replace(' loading="lazy"', '');
 }
@@ -14190,9 +14216,9 @@ return `<svg viewBox="-40 -80 80 440" aria-hidden="true"><g class="bd"><g transf
 }
 function ptHTML() {
 const pts = Array.from({ length: 90 }, (_, i) => { const a = i / 90 * Math.PI * 2; return `<circle cx="${(219 + 212.4 * Math.cos(a)).toFixed(1)}" cy="${(219 + 212.4 * Math.sin(a)).toFixed(1)}" r="2.500"/>`; }).join('');
-return `<div class="ptbg" aria-hidden="true"><i class="ptha"></i><div class="pttb" id="ptTb"></div><div class="pteq" id="ptEq"></div></div>
+return `<div class="ptbg" aria-hidden="true"><i class="ptha"></i><div class="pttb" id="ptTb"></div></div>
   <div class="pttop"><a class="pthome" href="#stats"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Accueil</a><button type="button" class="pthome pt3d" id="pt3d" data-pt="vue3d" aria-pressed="false" aria-label="Voir l'objet en 3D"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4.300 7.700L12 12l7.700-4.300M12 12v8.800"/></svg><span>3D</span></button><span class="pt3a" id="pt3a" hidden></span></div>
-  <h1 class="sr">Platine</h1>
+  <h1 class="sr">${ptMot().nom}</h1>
   <div class="ptst" id="ptSt">
     <div class="ptcv" id="ptCv"><div class="ptct" id="ptCt"></div></div><div id="ptAp" hidden aria-hidden="true"></div>
     <div class="ptdk" id="ptDk">
@@ -14209,7 +14235,8 @@ return `<div class="ptbg" aria-hidden="true"><i class="ptha"></i><div class="ptt
       <div class="ptplan" id="ptPlan"><div class="ptrim" aria-hidden="true"></div>
       <div class="ptrot" id="ptRot"><svg viewBox="0 0 438 438" aria-hidden="true"><g class="pdt">${pts}</g><circle cx="219" cy="219" r="204" class="pm1"/><circle cx="219" cy="219" r="150" class="pm2"/><circle cx="219" cy="219" r="104" class="pm2"/><circle cx="219" cy="219" r="58" class="pm3"/></svg><canvas id="ptDisc" hidden></canvas></div>
       <div class="ptref" aria-hidden="true"></div><i class="ptsb" aria-hidden="true"></i><i class="ptax" aria-hidden="true"></i><i class="ptom" aria-hidden="true"></i>
-      <button type="button" class="ptgo" id="ptGo" tabindex="-1" aria-hidden="true"></button></div>
+      <button type="button" class="ptgo" id="ptGo" tabindex="-1" aria-hidden="true"></button>
+      <div class="ptgl" id="ptGl" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 260 30" aria-hidden="true"><path class="o" d="M6 6h7V1.500h234V6h7v18h-7v4.500H13V24H6z"/><path class="l" d="M14.500 3h231v24h-231z"/><path class="b" d="${Array.from({ length: 21 }, (_, i) => `M${(26 + 10.4 * i).toFixed(1)} 16v-${(2 + i * .42).toFixed(1)}`).join('')}"/><path class="r" d="M24 20h212"/></svg><b></b></div></div>
       <canvas class="ptarmc" id="ptArmC" aria-hidden="true" hidden></canvas>
       <div class="ptarm omb" id="ptArmO" aria-hidden="true">${ptBrasSVG(true)}</div>
       <div class="ptarm" id="ptArm">${ptBrasSVG()}<div class="ptpr" id="ptPr" role="slider" tabindex="0" aria-label="Le bras : avancer dans le son" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div></div>
@@ -14350,13 +14377,13 @@ const PT_SPO = '<svg class="ptlogo" viewBox="0 0 512 160" role="img" aria-label=
 const ptLien = x => x.id ? `https://open.spotify.com/${x.pod ? 'episode' : 'track'}/${encodeURIComponent(x.id)}` : spSearchUrl(x.t + ' ' + (x.a[0] || ''));
 function ptInfo() {
 const x = PT.x, b = $('#ptTx'); if (!b) return;
-if (!x) { b.innerHTML = `<h2 class="ptt">Choisis un ${ptNu() ? 'son' : 'disque'}</h2><p class="pta">Ouvre les archives, en bas : tes titres likés et tes playlists y sont rangés. Ou laisse faire le hasard.</p>${ptActHTML()}<div class="ptnt" id="ptNt" aria-live="polite"></div>`; ptTable(); ptActes(); return; }
+if (!x) { b.innerHTML = `<h2 class="ptt">Choisis un son</h2><p class="pta">Ouvre les archives, en bas : tes titres likés et tes playlists y sont rangés. Ou laisse faire le hasard.</p>${ptActHTML()}<div class="ptnt" id="ptNt" aria-live="polite"></div>`; ptTable(); ptActes(); return; }
 const s = ptStat(x), u = ptLien(x);
 b.innerHTML = `${S.skin === 'y2k' ? y2Danse() : ''}<h2 class="ptt" id="ptT">${esc(x.t)}</h2><p class="pta">${esc(x.a.join(', ') || 'Artiste inconnu')}</p>
     <p class="ptec">${ptNu() ? (s.p ? fmtPlays(s.p) + (s.p > 1 && s.f >= 0 ? `, la première le ${fmtDay(D.day[s.f])}` : '') : 'Jamais écouté jusqu\'ici') + '.' : s.p ? `${fmtPlays(s.p)}, ${s.p > 1 ? `gravées sur le disque${NB}: la première au bord, aujourd'hui au centre` : 'gravée sur le disque'}.` : `Jamais écouté jusqu'ici${NB}: le disque est encore vierge.`}</p>
     <div class="pttm" aria-hidden="true"><span id="ptTm"></span><i class="ptln" id="ptLn"><b></b></i></div>${ptActHTML()}${PT_VOL}<div class="ptnt" id="ptNt" aria-live="polite"></div>
     <a class="ptsp" href="${esc(u)}" target="_blank" rel="noopener">${PT_SPO}<span>${x.id ? 'Ouvrir ce son' : 'Chercher ce son'}</span></a>`;
-ptBarre(); ptMur(); ptTable(); ptActes(); ptVolVue(); PT.pv = -1; ptTic(); ptNoteSon();
+ptBarre(); ptTable(); ptActes(); ptVolVue(); PT.pv = -1; ptTic(); ptNoteSon();
 }
 function ptBarre() {
 const l = $('#ptLn'); if (!l) return; let r = null; const k = e => clamp((e.clientX - r.left) / r.width, 0, 1), voir = e => { l.style.setProperty('--p', k(e).toFixed(4)); const d = PTS.dur(), t = $('#ptTm b'); if (d && t) t.textContent = ptMin(k(e) * d); };
@@ -14368,21 +14395,18 @@ l.addEventListener('pointerup', fin); l.addEventListener('pointercancel', fin);
 const PT_VOL = `<div class="ptvl" id="ptVl"><button type="button" class="ptmu" id="ptMu" data-pt="muet" aria-pressed="false" aria-label="Couper le son"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="v1" d="M15.500 9.200a4 4 0 0 1 0 5.600"/><path class="v2" d="M18.300 6.500a8 8 0 0 1 0 11"/><path class="vx" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button><input id="ptVol" type="range" min="0" max="100" step="1" aria-label="Volume"></div>`;
 const ptVolNiv = () => PT.mu ? 0 : PTS.e === 'loin' && PTL.v >= 0 ? PTL.v / 100 : PT.vol;
 function ptVolVue() {
-const i = $('#ptVol'), m = $('#ptMu'), v = ptVolNiv(), dk = $('#ptDk'); if (dk) dk.style.setProperty('--vol', v.toFixed(3)); p3Kick(); if (!i) return;
+const i = $('#ptVol'), m = $('#ptMu'), v = ptVolNiv(), dk = $('#ptDk'), gl = $('#ptGl'); if (dk) dk.style.setProperty('--vol', v.toFixed(3)); if (gl) { gl.setAttribute('aria-valuenow', String(Math.round(v * 100))); gl.setAttribute('aria-valuetext', `${Math.round(v * 100)}${NB}%`); } p3Kick(); if (!i) return;
 if (document.activeElement !== i || PT.mu) i.value = String(Math.round(v * 100)); i.style.setProperty('--v', v.toFixed(3)); i.setAttribute('aria-valuetext', `${Math.round(v * 100)}${NB}%`); m.setAttribute('aria-pressed', String(!!PT.mu)); m.dataset.n = v < .01 ? '0' : v < .5 ? '1' : '2'; m.setAttribute('aria-label', PT.mu ? 'Remettre le son' : 'Couper le son'); m.title = m.getAttribute('aria-label');
 }
 function ptFader() {
 const f = $('#ptFd'); let g = 0, o = null; const v = e => { const r = f.getBoundingClientRect(); PT.mu = 0; if (o) return PTS.regle(clamp(o[0] + (o[2] - e.clientY + e.clientX - o[1]) / 170, 0, 1)); PTS.regle(clamp(1 - (e.clientY - r.top - r.height * .06) / (r.height * .88), 0, 1)); };
 f.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); e.stopPropagation(); g = 1; o = ptObj().rond ? [ptVolNiv(), e.clientX, e.clientY] : null; f.setPointerCapture(e.pointerId); v(e); }); f.addEventListener('pointermove', e => { if (g) v(e); }); for (const k of ['pointerup', 'pointercancel']) f.addEventListener(k, () => { g = 0; });
 }
-function ptMois(x) {
-const T = new Set(x && x.k >= 0 ? [x.k, ...x.ks] : []), V = plVer().r, thr = S.thr * 1000, b = ymd(D.lastDay), m1 = b[0] * 12 + b[1], a = ymd(D.firstDay), n = clamp(m1 - a[0] * 12 - a[1] + 1, 18, 40), O = new Array(n).fill(0);
-if (T.size) for (let i = D.n - 1; i >= 0; i--) if (T.has(V[D.k[i]]) && D.m[i] >= thr) { const q = ymd(tsDay(D.s[i])), j = n - 1 - (m1 - q[0] * 12 - q[1]); if (j < 0) break; O[j]++; }
-return O;
-}
-function ptMur() {
-const e = $('#ptEq'); if (!e) return; if (S.skin !== 'y2k') { e.innerHTML = ''; return; }
-const O = ptMois(PT.x), mx = Math.max(1, ...O), pk = O.indexOf(mx); e.innerHTML = O.map((v, i) => `<b${v && i === pk ? ' class="pk"' : ''} style="--v:${v ? Math.max(1, Math.round(v / mx * 34)) : 1};--n:${(i * 7) % 6}"></b>`).join('');
+function ptGliss() {
+const f = $('#ptGl'); let g = 0; const regle = v => { PT.mu = 0; PTS.regle(clamp(v, 0, 1)); };
+const v = e => { const G = ptObj().glis; if (!G) return; let x; if (p3On()) x = p3Plan(e.clientX, e.clientY, G[2])[0] + 300; else { const b = $('#ptDk').getBoundingClientRect(), u = b.width / 600; x = ptDePlan((e.clientX - b.left) / u, (e.clientY - b.top) / u, 'h')[0]; } regle((x - G[0]) / (G[1] - G[0])); };
+f.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); e.stopPropagation(); g = 1; f.focus({ preventScroll: true }); try { f.setPointerCapture(e.pointerId); } catch (_) {} v(e); }); f.addEventListener('pointermove', e => { if (g) v(e); }); for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) f.addEventListener(k, () => { g = 0; });
+f.addEventListener('keydown', e => { const d = { ArrowRight: .05, ArrowUp: .05, ArrowLeft: -.05, ArrowDown: -.05, PageUp: .2, PageDown: -.2, Home: -1, End: 1 }[e.key]; if (!d || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); regle(Math.round((ptVolNiv() + d) * 100) / 100); });
 }
 function ptAjuste() {
 const t = $('#ptT'), b = $('#ptTx'); if (!t || S.view !== 'platine' || !b.offsetWidth) return;     t.style.fontSize = '';
@@ -14448,7 +14472,7 @@ function ptRender() {
 const b = $('#pt'); feuille('platine', 1); ptFonts(S.skin);
 if (!b.firstElementChild) {
 b.innerHTML = ptHTML(); ptArmWire(); ptPenche(); p3Fils(); ptTiroirWire();
-$('#ptGo').addEventListener('click', ptClic); $('#ptSs').addEventListener('click', () => PT.st === 'repos' || ptObj().cadran ? ptClic() : ptRanger()); ptEtat('repos'); ptBrasMet(); ptFader();
+$('#ptGo').addEventListener('click', ptClic); $('#ptSs').addEventListener('click', () => PT.st === 'repos' || ptObj().cadran ? ptClic() : ptRanger()); ptEtat('repos'); ptBrasMet(); ptFader(); ptGliss();
 b.addEventListener('input', e => { if (e.target.id === 'ptVol') { PT.mu = 0; PTS.regle(e.target.value / 100); } });
 b.addEventListener('click', e => { const a = e.target.closest('[data-pt]'); if (a) ptActe(a.dataset.pt); });
 }
@@ -14512,6 +14536,7 @@ return `<div class="ptvo" id="ptVo" aria-hidden="true"></div><div class="ptdw" i
       <div class="ptfs" id="ptFs"></div>
       <div class="ptsl" id="ptNavs" hidden>${ptCurseur('ptNr', 'Faire défiler les archives')}<span id="ptNk"></span></div>
       <div class="ptfo" id="ptFo" hidden></div>
+      <div id="ptAv" hidden></div>
     </div>
     <button type="button" class="ptdf" id="ptDf" aria-expanded="false" aria-controls="ptDb"><span class="ptla"><b>Archives</b><small id="ptLa"></small></span><i class="ptpo" aria-hidden="true"></i><span class="ptpk" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<i style="--fc:var(--do${i});--i:${i}"></i>`).join('')}</span><span class="ptdt" id="ptDt">Choisir un son</span></button></div>`;
 }
@@ -14554,7 +14579,7 @@ const k = f.r - PTT.cur; if (f.hau < .02 && !f.on || !g.pose(f, k, e.style, rg))
 if (e.hidden) { e.hidden = false; } ptRemplit(f); e.classList.toggle('dv', g.page ? rg === dv : Math.abs(k) < .5); e.tabIndex = (g.ax === 'x' || k > -.5) && f.on ? 0 : -1;
 });
 ptNavMaj();
-if (bouge) ptBouge();
+if (bouge) ptBouge(); else if (!PTT.f) { const c = $('.ptd.dv .ptdp .cv'); if (c && c.clientWidth) PTAV.pp = c.clientWidth; ptAutour(); }
 }
 function ptAvance(d) { PTT.pos = clamp(Math.round(PTT.pos) + d, 0, Math.max(0, PTT.vus - 1)); if (PT_POSE[ptRg().m].page) PTT.pg = Math.floor(PTT.pos / PTT.saut); ptBouge(); }
 function ptGlisse(v, cale) {
@@ -14578,13 +14603,13 @@ b.classList.toggle('ouvert', !!o); if (sec) { b.classList.add('sec'); setTimeout
 d.inert = !o; for (const e of b.children) if (e !== $('#ptDw') && e !== $('#ptVo')) e.inert = !!o;
 const f = $('#ptDf'); f.setAttribute('aria-expanded', String(!!o)); $('#ptDt').textContent = o ? ptRg().fer : 'Choisir un son';
 if (o) { ptTaille(); if (SA) queueCovers(); if (matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(() => { if (PTT.o) (PTT.f ? ptPrise() : $('#ptQ')).focus({ preventScroll: true }); }, 60); }
-else if (d.contains(document.activeElement)) f.focus({ preventScroll: true });
+else { ptAutourFin(); if (d.contains(document.activeElement)) f.focus({ preventScroll: true }); }
 }
 function ptRetour() { if (!PTT.o) return false; if (PTT.f) ptPile0(true); else if (PTT.q) { $('#ptQ').value = ''; ptCherche(''); } else ptTiroir(false); return true; }
 function ptOuvre(f) {
 PTT.f = f; PTT.sel = 0; const arc = ptArcOn(), o = $('#ptFo'), e = f.el, r0 = e.getClientRects().length ? $('.ptdo', e).getBoundingClientRect() : null;
 o.style.setProperty('--fc', `var(--do${f.c})`);
-o.innerHTML = `<div class="ptfh"><button type="button" class="ptfb" id="ptFb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${ptRg().ret}</button><b>${esc(f.nom)}</b><small id="ptFn"></small>${arc ? `<button type="button" class="ptvl2" id="ptLi" aria-pressed="${ptListeVue()}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>Liste</button>` : ''}<label class="pttr"><span class="vh">Trier les sons</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><select id="ptTri"></select></label></div><div class="ptfp"><div class="ptfl"><ol class="ptil" id="ptIl" role="listbox" tabindex="0" aria-label="${esc('Les sons de ' + f.nom)}"></ol></div><div class="ptfr" id="ptFr">${arc ? '<div class="ptar" id="ptAr"></div>' : ''}<div class="ptfw" id="ptFw"></div><div class="ptfv${arc ? ' ptsl' : ''}">${arc ? ptCurseur('ptRs', 'Choisir un vinyle') + '<span id="ptFk"></span>' : `<button type="button" class="ptnv" data-nv="-1" aria-label="Fiche précédente"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="ptFk"></span><button type="button" class="ptnv" data-nv="1" aria-label="Fiche suivante"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`}</div></div></div>`;
+o.innerHTML = `<div class="ptfh"><button type="button" class="ptfb" id="ptFb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${ptRg().ret}</button><b>${esc(f.nom)}</b><small id="ptFn"></small>${arc ? `<button type="button" class="ptvl2" id="ptLi" aria-pressed="${ptListeVue()}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>Liste</button>` : ''}<label class="pttr"><span class="vh">Trier les sons</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><select id="ptTri"></select></label></div><div class="ptfp"><div class="ptfl"><ol class="ptil" id="ptIl" role="listbox" tabindex="0" aria-label="${esc('Les sons de ' + f.nom)}"></ol></div><div class="ptfr" id="ptFr">${arc ? '<div class="ptar" id="ptAr"></div>' : ''}<div class="ptfw" id="ptFw"></div><div class="ptfv${arc ? ' ptsl' : ''}">${arc ? ptCurseur('ptRs', 'Choisir un son') + '<span id="ptFk"></span>' : `<button type="button" class="ptnv" data-nv="-1" aria-label="Fiche précédente"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="ptFk"></span><button type="button" class="ptnv" data-nv="1" aria-label="Fiche suivante"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`}</div></div></div>`;
 o.hidden = false; o.classList.toggle('arc', arc); o.classList.toggle('li', !!ptListeVue()); $('#ptDb').classList.add('lu'); $('#ptFs').inert = true; ptListe(); if (arc) { const g = $('#ptAr'); ptGeste(g, { ax: () => 'x', pas: () => PTV.s * .9, lit: () => PTV.pos, va: ptArcVa }); ptCurseurWire($('#ptRs'), v => ptArcVa(v), v => ptArcVa(v, 1), d => ptArcVa(Math.round(PTV.pos) + d, 1), ptPose); }
 if (r0 && !arc && !REDUCED()) { const r = o.getBoundingClientRect(); o.animate([{ transform: `translate(${(r0.left + r0.width / 2 - r.left - r.width / 2).toFixed(1)}px,${(r0.top + r0.height / 2 - r.top - r.height / 2).toFixed(1)}px) scale(${(r0.width / r.width).toFixed(3)},${(r0.height / r.height).toFixed(3)})`, opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
 ptPrise().focus({ preventScroll: true });
@@ -14618,7 +14643,7 @@ if (!PTT.R.length) return; i = clamp(i, 0, PTT.R.length - 1); if (sens && i === 
 if (!arc && ptArcOn()) { PTV.pos = i; ptArcBouge(); } if (i >= PTT.n - 4) ptSuite(Math.max(80, i - PTT.n + 80)); if (o) o.setAttribute('aria-selected', 'false');
 PTT.sel = i; const e = $('#pti' + i); if (e) { e.setAttribute('aria-selected', 'true'); l.setAttribute('aria-activedescendant', e.id);   const a = e.offsetTop - l.firstElementChild.offsetTop, b = a + 34 + e.offsetHeight - l.clientHeight; if (a < l.scrollTop) l.scrollTop = a; else if (b > l.scrollTop) l.scrollTop = b; }
 $('#ptFk').textContent = `${fmtN(i + 1)} sur ${fmtN(PTT.R.length)}`;
-ptFiche(ptSon(PTT.R[i]), i, sens);
+ptFiche(ptSon(PTT.R[i]), i, sens); ptAutour();
 }
 function ptTampon(x, s, f) {
 const j = s.l >= 0 ? D.lastDay - D.day[s.l] : 0;
@@ -14633,16 +14658,17 @@ return ['Classé', 'n'];
 function ptFiche(x, i, sens) {
 const w = $('#ptFw'), s = ptStat(x), [tp, en] = ptTampon(x, s, PTT.f), me = ++PTT.fiche, tilt = ((hsh(x.t) % 9) - 4) * .5; PTT.x = x; PTT.pal = null;
 const L = [['Titre', x.t], ['Artiste', x.a.join(', ') || 'Inconnu'], ['Écoutes', s.p ? fmtN(s.p) : 'Aucune'], ['1re écoute', s.f >= 0 ? fmtDay(D.day[s.f]).replace(/\s(?=\d{4}$)/, ' ') : 'Jamais']];
-w.innerHTML = `<article class="ptfi${sens ? sens > 0 ? ' av' : ' ar' : ''}">${ptArcOn() ? '' : `<div class="ptph"><span class="ptvi" id="ptVi" aria-hidden="true"></span><div class="ptpc" style="--in:${(-1.6 + tilt * .5).toFixed(2)}deg"><i class="ptcl" aria-hidden="true"></i>${ptCov(x)}</div></div>`}
+w.innerHTML = `<article class="ptfi${sens ? sens > 0 ? ' av' : ' ar' : ''}">${ptArcOn() ? '' : `<div class="ptph"><span class="ptvi" id="ptVi" aria-hidden="true"></span><div class="ptpc" style="--in:${(-1.6 + tilt * .5).toFixed(2)}deg"><i class="ptcl" aria-hidden="true"></i>${ptCov(x, PTAV.px)}</div></div>`}
     <div class="ptcd"><p class="ptno">Fiche n°${NS}${fmtN(i + 1)}</p><dl>${L.map(([a, b], k) => `<div style="--l:${k}"><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><span class="pttp ${en}" style="--in:${(-7 + tilt).toFixed(1)}deg">${esc(tp)}</span></div>
-    <button type="button" class="ptb ptmt" id="ptMt">${PLAY}Poser sur la platine</button></article>`;
-if (ptArcOn()) return;
+    <button type="button" class="ptb ptmt" id="ptMt">${PLAY}${ptMot().pose}</button></article>`;
+if (ptArcOn()) { PTAV.px = PTV.s; return; }
 if (SA) queueCovers();
-const el = $('.ptpc .cv', w), ok = () => PTT.fiche === me && PTT.o; ptPal(x, el, ok).then(p => { if (!p || PTT.fiche !== me) return; PTT.pal = p; const v = $('#ptVi'); if (v) p.c.forEach((c, k) => v.style.setProperty('--v' + (k + 1), ptHex(ptEntre(c, .012, .42)))); });
+const el = $('.ptpc .cv', w); if (el.clientWidth) PTAV.px = el.clientWidth; const ok = () => PTT.fiche === me && PTT.o; ptPal(x, el, ok).then(p => { if (!p || PTT.fiche !== me) return; PTT.pal = p; const v = $('#ptVi'); if (v) p.c.forEach((c, k) => v.style.setProperty('--v' + (k + 1), ptHex(ptEntre(c, .012, .42)))); });
 }
 const ptDisqueF = () => ptArcOn() ? $('.ptv.dv .ptvd', $('#ptAr')) : $('#ptVi');
 const ptPose = () => { if (PTT.x) ptChoisit(PTT.x, ptDisqueF(), ptArcOn() ? ($('.ptv.dv', $('#ptAr')) || {})._pal : PTT.pal, 0, PTT.R.slice(PTT.sel + 1, PTT.sel + 101).map(ptSon).filter(y => y.t && !y.pod)); };
 function ptTiroirWire() {
+new MutationObserver(L => { if (L.some(m => m.target.id !== 'ptAv')) ptAutour(); }).observe($('#ptAv'), { childList: true, subtree: true });
 $('#ptDf').addEventListener('click', () => ptTiroir(!PTT.o));   $('#ptVo').addEventListener('click', () => { if (Date.now() - PTT.le > 350) ptTiroir(false); });
 $('#ptDb').addEventListener('click', e => { if (Date.now() - PTT.le > 350 && (e.target.id === 'ptDb' || e.target.id === 'ptFs') && !($('#ptFs')._m && Date.now() - $('#ptFs')._m < 250)) ptTiroir(false); });
 const q = $('#ptQ'); let qt = 0; q.addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => ptCherche(q.value), 110); });
@@ -14894,10 +14920,10 @@ if (S.view === 'platine' && (PT.vieux || PT.st !== 'repos')) ptReprise(); PTL.vi
 const ptExt = () => SA && !DEMO && !!PT.x && (PTS.x === PT.x && PTS.e ? PTS.e === 'ext' : !(ptDroit() && !PTS.np() && (PTL.out || !PTS.ko)));
 function ptNoteSon(rien) {
 if (!PT.x || !$('#ptNt')) return; const e = PTS.x === PT.x ? PTS.e : '', b = t => `<button type="button" class="ptb" data-pt="droit">${t}</button>`;
-if (!SA) { ptNote('Pas de son dans la version Claude : ici, la platine tourne à vide. La musique, c\'est sur la version en ligne.'); return; }
-if (DEMO) { ptNote('Exemple fictif : ces sons n\'existent pas, la platine tourne à vide. <a href="#guide">Importe tes stats</a> pour écouter les tiens.'); return; }
+if (!SA) { ptNote('Pas de son dans la version Claude : ici, ' + ptMot().le + ' tourne à vide. La musique, c\'est sur la version en ligne.'); return; }
+if (DEMO) { ptNote('Exemple fictif : ces sons n\'existent pas, ' + ptMot().le + ' tourne à vide. <a href="#guide">Importe tes stats</a> pour écouter les tiens.'); return; }
 if (e === 'sdk') { ptNote(''); return; }
-if (e === 'loin') { const a = PTL.app && PTL.app.nom; ptNote(`<p>Ça joue ${a ? `sur <b>${esc(a)}</b>` : 'dans ton appli Spotify'}, et la platine suit.</p>${ptDroit() || PTS.np() ? '' : b('Commander d\'ici')}`); return; }
+if (e === 'loin') { const a = PTL.app && PTL.app.nom; ptNote(`<p>Ça joue ${a ? `sur <b>${esc(a)}</b>` : 'dans ton appli Spotify'}, et ${ptMot().le} suit.</p>${ptDroit() || PTS.np() ? '' : b('Commander d\'ici')}`); return; }
 if (rien) { ptNote(PTS.why === 'reseau' || !navigator.onLine ? 'Pas de réseau : ce son partira dès que t\'es reconnecté.' : 'Ce son ne se lance pas ici. Passe au suivant, ou ouvre-le dans Spotify avec le lien à côté du logo.'); return; }
 const w = PTS.why || PTS.ko;
 if (PTS.np()) ptNote('Les sons entiers demandent Spotify Premium.');
@@ -14998,8 +15024,8 @@ const lecOn = () => SA && !DEMO && !!PT.x && S.view !== 'platine' && (PT.st !== 
 const LEC_SP = '<svg viewBox="0 0 160 160" aria-hidden="true"><path fill="currentColor" d="M79.655 0C35.664 0 0 35.663 0 79.654c0 43.993 35.664 79.653 79.655 79.653c43.996 0 79.656-35.66 79.656-79.653c0-43.988-35.66-79.65-79.657-79.65zm36.53 114.884a4.963 4.963 0 0 1-6.83 1.646c-18.702-11.424-42.246-14.011-69.973-7.676a4.967 4.967 0 0 1-5.944-3.738a4.96 4.96 0 0 1 3.734-5.945c30.343-6.933 56.37-3.948 77.367 8.884a4.965 4.965 0 0 1 1.645 6.83m9.75-21.689c-1.799 2.922-5.622 3.845-8.543 2.047c-21.41-13.16-54.049-16.972-79.374-9.284a6.22 6.22 0 0 1-7.75-4.138a6.22 6.22 0 0 1 4.141-7.745c28.929-8.778 64.892-4.526 89.48 10.583c2.92 1.798 3.843 5.622 2.045 8.538m.836-22.585C101.1 55.362 58.742 53.96 34.231 61.4c-3.936 1.194-8.098-1.028-9.29-4.964a7.453 7.453 0 0 1 4.965-9.294c28.137-8.542 74.912-6.892 104.469 10.655a7.44 7.44 0 0 1 2.606 10.209c-2.092 3.54-6.677 4.707-10.206 2.605z"/></svg>';
 function lecFait() {
 feuille('platine', 1);
-const l = document.createElement('aside'); l.id = 'lec'; l.className = 'lec'; l.hidden = true; l.setAttribute('aria-label', 'Ce que joue la platine');
-l.innerHTML = `<a class="lecv" href="#platine" title="Revenir à la platine" aria-label="Revenir à la platine"><i class="lecd" aria-hidden="true"></i><span class="lecc" id="lecC"></span></a>
+const l = document.createElement('aside'); l.id = 'lec'; l.className = 'lec'; l.hidden = true; l.setAttribute('aria-label', 'Ce que joue ' + ptMot().le);
+l.innerHTML = `<a class="lecv" href="#platine" title="Revenir ${ptMot().a}" aria-label="Revenir ${ptMot().a}"><i class="lecd" aria-hidden="true"></i><span class="lecc" id="lecC"></span></a>
     <div class="lect"><a href="#platine" tabindex="-1"><b id="lecT"></b></a><small id="lecA"></small></div>
     <div class="lecb"><button type="button" class="lecx lk" id="lecLk" data-lec="like" aria-pressed="false" hidden>${PT_IS.coeur}</button><button type="button" class="lecx go" id="lecGo" data-lec="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="pl"/></svg></button><button type="button" class="lecx" id="lecNx" data-lec="suite" aria-label="Son suivant" title="Son suivant">${PT_IS.suite}</button></div>
     <a class="lecs" id="lecS" target="_blank" rel="noopener" title="Ouvrir ce son sur Spotify" aria-label="Ouvrir ce son sur Spotify">${LEC_SP}</a>
@@ -15156,6 +15182,8 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-hm]'
 const m3 = (k, f, r = .4, i = 0, im = 0, o = 0) => ({ k, f, r, i, im, o });
 const p3Bras = () => { const s = p3S(), g = PTG; return d3Mul(d3Move(g.px - 300, g.py - 250, 0), d3Mul(d3Rot(0, 0, PT.ang * Math.PI / 180), d3Mul(d3Move(0, 0, s.hz), d3Mul(d3Rot(PT.lift * s.lev, 0, 0), d3Move(0, 0, -s.hz))))); };
 const p3EnMarche = () => PT.st === 'joue' || PT.st === 'va';
+const P3_FIL = [[-4, -152], [18, -196], [80, -232], [164, -250], [236, -300], [246, -378], [190, -446], [112, -512], [96, -604], [142, -694], [136, -778], [52, -850], [-8, -930], [14, -1016], [54, -1100], [40, -1210]];
+const PT_GLIS = [196, 404, 8, 497];
 const P3_SC = {
 nuit: {
 vue: [36, 0, -9, .97], tel: [25, 0, -5, .92], oy: 240, z: 15, zb: 30, hz: 46, lev: .085, lum: [.40, -.56, 1], cle: [1.62, 1.58, 1.52], env: [.20, 1.05, 1], sol: { z: -84, r: [380, 1250], t: 1, c: [.020, .021, .024], ru: .34, vague: 1 }, lampe: [-250, 156, 20, .12, 1.1, .42],
@@ -15207,13 +15235,14 @@ arriere(() => {
 F.contour(arche(140, 178, 440), 95, 101, 'dos', 1.6); for (let i = 0; i < 7; i++) { const w = Math.sqrt(Math.max(0, 124 ** 2 - (118 - i * 17 < 0 ? 0 : (118 - i * 17)) ** 2)) * 1.5; F.contour(f3Rond(300, 96 + i * 19, Math.max(60, w), 8, 4), 100, 102, 'sombre', .3); }
 F.contour(f3Rond(300, 300, 150, 70, 4), 100, 103, 'clair', .6); for (const [y, w] of [[282, 96], [296, 118], [308, 104], [320, 70]]) F.contour(f3Rond(300, y, w, y === 282 ? 6 : 3, 1.4), 102, 104, 'sombre', 0); F.contour(f3Rond(300, 392, 128, 46, 6), 100, 105, 'boisc', 1.4); for (const x of [262, 338]) F.tour(x, 392, [[10, 103], [10, 109], [8, 111], [0, 111]], 'metal', 1, 32);
 for (const [x, y] of [[176, 190], [424, 190], [176, 426], [424, 426], [300, 58]]) { F.tour(x, y, [[6, 100], [6, 103], [4.6, 104.6], [0, 105]], 'metal', .8, 24); F.contour(f3Rond(x, y, 8, 1.8, .6), 104, 106, 'sombre', 0); }
-F.tube([[300, 392, 100], [300, 392, 122], [306, 420, 140], [330, 474, 150], [390, 492, 168], [470, 494, 210], [520, 494, 300]], 4.6, 'sombre', { res: 12, n: 6 });
+F.tour(300, 392, [[12, 103], [12, 108], [8, 112], [7, 124], [0, 124]], 'noir', 1.4, 40);
 });
+F.tube([[300, 392, -100], [300, 392, -122], [299, 402, -136], [296, 440, -146], [292, 478, -150], ...P3_FIL.map(([x, z], i) => [300 + x, i ? 494 : 491, z])], 4.8, 'fil', { res: 12, n: 6 });
 F.groupe('gros', () => F.dans(d3Move(0, 0, 0), () => { F.contour(Array.from({ length: 72 }, (_, i) => { const a = Math.PI * i / 36, r = 18.6 + .9 * Math.cos(a * 18); return [r * Math.cos(a), r * Math.sin(a)]; }), 11, 32, 'noir', 2.4); F.tour(0, 0, [[14.4, 31], [14.4, 34], [0, 34.6]], 'noir', 1, 48); F.contour(f3Rond(0, -9.4, 3.4, 9, 1.6), 33, 36, 'ivoire', .4); }));
 F.groupe('accord', () => F.dans(d3Move(0, 0, 0), () => { F.contour(Array.from({ length: 60 }, (_, i) => { const a = Math.PI * i / 30, r = 14.6 + .8 * Math.cos(a * 15); return [r * Math.cos(a), r * Math.sin(a)]; }), 18, 42, 'noir', 2.4); F.tour(0, 0, [[10.6, 41], [10.6, 43.6], [0, 44]], 'noir', 1, 40); }));
 F.groupe('aiguille', () => F.dans(d3Move(0, 0, 0), () => F.contour([[-3, 2], [3, 2], [1.6, -50], [-1.6, -50]], 12, 14.4, 'rouge', 0)));
 },
-mats: () => ({ bois: m3(0, [.47, .47, .47], .3, 1), boish: m3(0, [.47, .47, .47], .3, 3), cannele: m3(0, [.62, .62, .62], .3), boisc: m3(0, [.47, .47, .47], .8), panneau: m3(0, [.68, .68, .68], .8, 1, 1), dos: m3(0, [.62, .62, .62], .8, 3), clair: m3(0, [.93, .93, .93], .3), blanc: m3(0, [.96, .96, .96], .9, 0, 1), plaque: m3(0, [.80, .80, .80], .9, 0, 1), ivoire: m3(0, [.97, .97, .97], .9), toile: m3(0, [.5, .5, .5], .9, 2), noir: m3(0, [.17, .17, .17], .3), metal: m3(0, [.74, .74, .74], .3), sombre: m3(0, [.10, .10, .10], .9), rouge: m3(0, [.80, .07, .09], .9) }),
+mats: () => ({ bois: m3(0, [.47, .47, .47], .3, 1), boish: m3(0, [.47, .47, .47], .3, 3), cannele: m3(0, [.62, .62, .62], .3), boisc: m3(0, [.47, .47, .47], .8), panneau: m3(0, [.68, .68, .68], .8, 1, 1), dos: m3(0, [.62, .62, .62], .8, 3), clair: m3(0, [.93, .93, .93], .3), blanc: m3(0, [.96, .96, .96], .9, 0, 1), plaque: m3(0, [.80, .80, .80], .9, 0, 1), ivoire: m3(0, [.97, .97, .97], .9), toile: m3(0, [.5, .5, .5], .9, 2), noir: m3(0, [.17, .17, .17], .3), metal: m3(0, [.74, .74, .74], .3), sombre: m3(0, [.10, .10, .10], .9), rouge: m3(0, [.80, .07, .09], .9), fil: m3(0, [.17, .17, .17], .9, 4) }),
 liste(add) {
 const d = PTS.dur(), p = PT.pr != null && d ? PT.pr / d : PT.st === 'repos' || !d ? 0 : clamp(PTS.pos() / d, 0, 1); P3.ai = PT.drag ? p : (P3.ai || 0) + (p - (P3.ai || 0)) * .12; const q = Math.PI / 180, a = (-76 + P3.ai * 152) * q;
 add('gros', d3Mul(d3Move(-95, 148, 0), d3Rot(0, 0, (-48 + 96 * P3.j) * q))); add('gros', d3Mul(d3Move(95, 148, 0), d3Rot(0, 0, (-140 + ptVolNiv() * 280) * q))); add('aiguille', d3Mul(d3Move(0, 148, 0), d3Rot(0, 0, a))); add('accord', d3Mul(d3Move(0, 148, 0), d3Rot(0, 0, a * 3)));
@@ -15227,7 +15256,7 @@ g.strokeStyle = '#17150f'; g.lineWidth = 1.2; for (const r of [53, 38]) { g.begi
 },
 deco: {
 vue: [47, 0, -15, 1.02], tel: [44, 0, -13, .88], H: 790, oy: 492, z: 17, zb: 60, hz: 62, lev: .10, lum: [-.62, -.30, 1], cle: [1.75, 1.52, 1.16], env: [.14, 1.0, .8], chaud: 1, sol: { z: -110, r: [560, 1350], t: 2, ru: .12, C: [0, 50], T: [2300, 2300], vernis: 1, or: 1 },
-g: { sx: 300, sy: 300, px: 435, py: 135, L: 226, R: 165, r0: 158.6, r1: 67.3, rest: -11 },
+g: { sx: 300, sy: 300, px: 435, py: 135, L: 226, R: 165, r0: 158.6, r1: 67.3, rest: -11 }, glis: PT_GLIS,
 fab(F) {
 const SX = 300, SY = 300, PX = 435, PY = 135, B = 212, coffre = (h, z0, z1, m, b) => F.contour(f3Rond(300, 300, 2 * h, 2 * h, 6, 5), z0, z1, m, b);
 coffre(B + 15, -110, -99, 'laque', 2); coffre(B + 10, -99, -90, 'orm', 1.4); coffre(B + 6, -90, -80, 'laque', 2); coffre(B, -80, -16, 'laque', 2); coffre(B + 5, -18, -12, 'or', 1.2); coffre(B + 9, -12, -2, 'laque', 2.4); coffre(B + 3, -3, 0, 'dessus', .8);
@@ -15240,6 +15269,8 @@ for (const s of [-1, 1]) { F.contour(bande(s * 156 - 1.2, -79, s * 156 + 1.2, -1
 const cadre = (q, e, c) => F.tube([[300 - q + c, 300 - q], [300 + q - c, 300 - q], [300 + q - c, 300 - q + c], [300 + q, 300 - q + c], [300 + q, 300 + q - c], [300 + q - c, 300 + q - c], [300 + q - c, 300 + q], [300 - q + c, 300 + q], [300 - q + c, 300 + q - c], [300 - q, 300 + q - c], [300 - q, 300 - q + c], [300 - q + c, 300 - q + c]].map(p => [...p, .1]), e, 'or', { dur: 1, ferme: 1, res: 6 }); cadre(203, 1.3, 14); cadre(196, .8, 14);
 for (const [cx, cy, a] of [[112, 488, -90], [488, 488, 180], [112, 112, 0]]) for (let i = 0; i < 6; i++) { const q = [0, 8].map(d => (a + 4 + i * 15 + d) * Math.PI / 180); F.contour([[8, 0], [52, 0], [52, 1], [8, 1]].map(([r, j]) => [cx + r * Math.cos(q[j]), cy + r * Math.sin(q[j])]), 0, .9, i % 2 ? 'jade' : 'or', 0); }
 F.tour(SX, SY, [[178, -1], [178, 3], [176, 4], [0, 4]], 'or', .5, 128);
+{ const [x0, x1, , y] = PT_GLIS, cx = (x0 + x1) / 2, w = x1 - x0; F.contour(f3Rond(cx, y, w + 40, 18, 1.5, 3), -1, 1.4, 'or', .5); F.contour(f3Rond(cx, y, w + 26, 27, 1.5, 3), -1, 1.8, 'or', .5); F.contour(f3Rond(cx, y, w + 23, 24, 1, 3), 1, 2.6, 'dessus', .4); F.contour(f3Rond(cx, y + 5, w + 6, 4.6, 2.3), 2, 3, 'orm', .3); F.contour(f3Rond(cx, y + 5, w + 4.6, 3.2, 1.6), 2, 3.3, 'noir', 0); }
+F.groupe('glis', () => F.dans(d3Move(0, 0, 0), () => { F.contour(f3Rond(0, 0, 15, 24, 1.6, 3), 3.4, 9, 'or', 1.2); F.contour(f3Rond(0, 0, 11, 19.5, 1, 3), 8, 12, 'ivoire', 1); F.contour(f3Rond(0, 0, 1.6, 15, .5), 11.4, 12.6, 'noir', 0); }));
 F.tour(136, 462, [[14, -1], [14, 4], [12, 5.5], [0, 5.5]], 'or', .8, 40);
 F.tube([[300 + B, 330, -48], [300 + B + 34, 330, -48], [300 + B + 44, 330, -40], [300 + B + 44, 330, 8], [300 + B + 52, 330, 18], [300 + B + 62, 330, 18]], 3.6, 'or'); F.dans(new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, B, 80, -48, 1]), () => F.tour(0, 0, [[11, 0], [11, 5], [8, 7], [0, 7]], 'or', .8, 36)); F.dans(new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, B + 58, 80, 18, 1]), () => F.tour(0, 0, [[0, 0], [6, 2], [8.5, 14], [7, 30], [4, 36], [0, 37]], 'ivoire', 0, 36));
 F.tour(PX, PY, [[33, -1], [33, 5], [29, 8], [29, 13], [24, 16], [0, 16]], 'or', 1.2, 64); F.tour(PX, PY, [[17, 14], [17, 44], [0, 44]], 'laque', 1, 48); F.tour(PX, PY, [[20, 40], [20, 47], [17, 50], [0, 50]], 'or', 1, 48);
@@ -15253,11 +15284,12 @@ F.tube([[-4, 208, 26], [-4, 216, 21]], 3.4, 'or', { dur: 1 }); F.tube([[-4, 215,
 }));
 },
 mats: () => ({ laque: m3(0, [.0042, .0044, .0050], .2, 1), dessus: m3(0, [.0042, .0044, .0050], .2, 1, 1), or: m3(1, [.95, .62, .21], .20), orm: m3(1, [.86, .55, .19], .36), ivoire: m3(0, [.72, .62, .44], .35, .5), jade: m3(0, [.010, .105, .078], .3, .9), velours: m3(0, [.010, .060, .046], .9), noir: m3(0, [.006, .006, .007], .5) }),
-liste(add) { add('plateau', d3Mul(d3Move(0, 50, 0), d3Rot(0, 0, P3.a * Math.PI * 2))); add('bras', p3Bras()); add('pavillon', d3Move(0, 0, 0)); add('frein', d3Mul(d3Move(-164, 212, 0), d3Rot(0, 0, -.62 * P3.j))); },
-decal(g) { g.fillStyle = '#e2b14e'; g.textAlign = 'center'; g.font = '400 21px Limelight,Georgia,serif'; g.fillText('Sillon', 464, 440); }
+liste(add) { add('plateau', d3Mul(d3Move(0, 50, 0), d3Rot(0, 0, P3.a * Math.PI * 2))); add('bras', p3Bras()); add('pavillon', d3Move(0, 0, 0)); add('frein', d3Mul(d3Move(-164, 212, 0), d3Rot(0, 0, -.62 * P3.j))); add('glis', d3Move(PT_GLIS[0] + (PT_GLIS[1] - PT_GLIS[0]) * ptVolNiv() - 300, PT_GLIS[3] - 247, 0)); },
+decal(g) { g.fillStyle = '#e2b14e'; g.textAlign = 'center'; g.font = '400 21px Limelight,Georgia,serif'; g.fillText('Sillon', 464, 440);
+const [x0, x1, , y] = PT_GLIS; for (let i = 0; i <= 20; i++) { const h = 2 + i * .42; g.fillRect(x0 + (x1 - x0) * i / 20 - (i % 5 ? .7 : 1.2), y + 1 - h, i % 5 ? 1.4 : 2.4, h); } }
 },
 y2k: {
-vue: [33, 0, 21, 1.04], tel: [22, 0, 10, .94], H: 560, oy: 272, z: 1.6, zb: 5, hz: 0, lev: 0, lum: [-.46, -.62, 1], cle: [1.62, 1.62, 1.64], env: [.34, 1.3, 1.1], sol: { z: -42, r: [620, 1250], t: 2, ru: .16, C: [0, 0], T: [1800, 1800], vernis: .55, lum: 1 }, sansBras: 1, nu: 1, ecran: 1,
+vue: [33, 0, 21, 1.04], tel: [22, 0, 10, .94], H: 560, oy: 272, z: 1.6, zb: 5, hz: 0, lev: 0, lum: [-.46, -.62, 1], cle: [1.62, 1.62, 1.64], env: [.34, 1.3, 1.1], sol: { z: -42, r: [520, 1250], t: 2, ru: .22, C: [0, 0], T: [2600, 2600], vernis: .5 }, sansBras: 1, nu: 1, ecran: 1,
 g: { sx: 300, sy: 108, px: 407.6, py: 50.7, L: 130, R: 81, r0: 77.8, r1: 33, rest: 3 }, roue: [300, 362, 94, 36],
 fab(F) {
 const RX = 300, RY = 362, blanc = (P, r, o) => F.tube(P, r, 'blanc', { res: 12, n: 7, ...o });
@@ -15268,17 +15300,18 @@ F.groupe('bouton', () => F.tour(RX, RY, [[36.6, -1], [36.6, 3], [34, 4], [0, 3]]
 F.contour(f3Rond(232, 9, 46, 8, 3), -26, -17, 'blanc', 2); F.contour(f3Rond(262, 508, 64, 5, 2), -31, -19, 'creux', 1);
 F.tube([[380, 505, -26], [380, 513, -26]], 8.6, 'chrome', { dur: 1, res: 24 }); F.tube([[380, 511, -26], [380, 534, -27], [380, 541, -28]], [8, 8, 4.4], 'blanc', { dur: 1, res: 24 });
 blanc([[380, 536, -28], [374, 552, -34], [330, 558, -38.4], [240, 552, -38.4], [130, 548, -38.4], [62, 500, -38.4], [44, 420, -38.4], [50, 340, -37], [60, 300, -33]], 3.5); F.tube([[57, 314, -34], [63, 290, -30]], [5.4, 4.4], 'blanc', { dur: 1, res: 18 });
-blanc([[62, 292, -30], [66, 262, -26], [88, 236, -12], [130, 219, 2], [170, 211, 5.4], [230, 205, 3.6], [310, 207, 3.6], [380, 220, 3.8], [428, 240, 5.4], [462, 268, -2], [486, 306, -14], [496, 336, -20]], 3); blanc([[63, 291, -30], [74, 270, -26], [100, 252, -12], [136, 241, 2], [172, 234, 5.4], [240, 230, 3.6], [320, 236, 3.6], [382, 258, 3.8], [420, 292, 4.2], [440, 340, 4.4], [452, 392, -4], [456, 432, -16]], 3);
-for (const [x, y, a] of [[498, 366, 3.06], [458, 462, 3.02]]) F.dans(d3Mul(d3Move(x - 300, y - 250, -20), d3Mul(d3Rot(0, 0, a), d3Rot(.62, 0, 0))), () => {
+const O = [[498, 366, 3.06], [458, 462, 3.02]].map(([x, y, a]) => { const M = d3Mul(d3Move(x - 300, y - 250, -20), d3Mul(d3Rot(0, 0, a), d3Rot(.3, 0, 0))); return { M, bout: t => { const p = [0, t, t < 46 ? -10 : -8 - (t - 46) * .34]; return [0, 1, 2].map(i => M[i] * p[0] + M[4 + i] * p[1] + M[8 + i] * p[2] + M[12 + i] + [300, 250, 0][i]); } }; });
+blanc([[62, 292, -30], [66, 262, -26], [88, 236, -12], [130, 219, 2], [170, 211, 5.4], [230, 205, 3.6], [310, 207, 3.6], [380, 215, 3.8], [426, 227, 5.2], [458, 243, -2], [480, 266, -11], ...[76, 58].map(O[0].bout)], 3); blanc([[63, 291, -30], [74, 270, -26], [100, 252, -12], [136, 241, 2], [172, 234, 5.4], [240, 230, 3.6], [320, 236, 3.6], [382, 258, 3.8], [414, 285, 4], [434, 320, 4.6], [444, 354, -5], ...[76, 58].map(O[1].bout)], 3);
+for (const o of O) F.dans(o.M, () => {
 F.tour(0, 0, [[0, -15], [11, -13], [21, -5], [25.5, 3], [25, 8], [22.6, 11], [0, 11]], 'blanc', 2.4, 56); F.tour(0, 0, [[21.4, 10], [21.4, 12], [12, 14], [0, 14.6]], 'grille', 1, 48); F.tour(0, 0, [[26, 2.4], [26, 6.6], [21, 6.6]], 'gris', 1, 56);
 for (let k = 0; k < 14; k++) { const q = Math.PI * k / 7; F.tour(17 * Math.cos(q), 17 * Math.sin(q), [[1.7, 12], [1.7, 13.4], [0, 13.4]], 'creux', 0, 10); } for (let k = 0; k < 7; k++) { const q = 2 * Math.PI * k / 7; F.tour(8.4 * Math.cos(q), 8.4 * Math.sin(q), [[1.7, 13], [1.7, 14.9], [0, 14.9]], 'creux', 0, 10); }
-F.tube([[0, 4, -5], [0, 14, -9], [0, 30, -10], [0, 46, -8]], [8.4, 8, 6.6, 5.2], 'blanc', { res: 18 });
+F.tube([[0, 4, -5], [0, 14, -9], [0, 30, -10], [0, 46, -8]], [8.4, 8, 6.8, 5.8], 'blanc', { res: 18 }); F.tube([[0, 44, -8.3], [0, 47.5, -8.5]], 6.5, 'gris', { dur: 1, res: 18 }); F.tube([[0, 47, -8.3], [0, 56, -11.4], [0, 66, -14.8]], [5.2, 4.2, 3.2], 'blanc', { res: 18 });
 });
 },
 mats: () => ({ coque: m3(0, [.76, .050, .225], .26, .34, 1), coqueb: m3(0, [.80, .075, .27], .26, .3), roue: m3(0, [.60, .032, .165], .42, .14, 1), bord: m3(0, [.36, .02, .11], .4, .3), verre: m3(0, [.02, .02, .025], .1, 1), creux: m3(0, [.03, .012, .02], .9), blanc: m3(0, [.84, .85, .88], .3, .42), gris: m3(0, [.50, .52, .56], .4, .3), grille: m3(1, [.62, .64, .68], .34), chrome: m3(1, [.90, .92, .96], .07), ecran: m3(8, [1, 1, 1], .1) }),
 liste(add, un) {
 add('bouton', d3Move(0, 0, p3EnMarche() ? -1.2 : 0)); const C = P3.C;
-for (const [x, y, s, k] of [[-352, -290, 52, 4], [372, -250, 34, 4], [300, -372, 24, 0], [-402, 170, 26, 0], [392, 236, 18, 4]]) un('bille', d3Mul(d3Move(x, y, -42 + s), d3Size(s)), { ...m3(k, k ? C.b.map(v => v * .8 + .1) : C.c.map(v => v * .8 + .05), .12, k ? .3 : 1), o: k ? .06 : 0 });
+for (const [x, y, s, k] of [[372, -250, 34, 4], [300, -372, 24, 0], [-402, 170, 26, 0], [392, 236, 18, 4]]) un('bille', d3Mul(d3Move(x, y, -42 + s), d3Size(s)), { ...m3(k, k ? C.b.map(v => v * .8 + .1) : C.c.map(v => v * .8 + .05), .12, k ? .3 : 1), o: k ? .06 : 0 });
 },
 decal(g) {
 let G = g.createLinearGradient(170, 8, 330, 300); G.addColorStop(0, 'rgba(255,255,255,.34)'); G.addColorStop(1, 'rgba(255,255,255,.03)'); g.fillStyle = G; g.beginPath(); g.moveTo(170, 8); g.lineTo(431, 8); g.lineTo(431, 176); g.quadraticCurveTo(300, 226, 170, 330); g.closePath(); g.fill();
@@ -15384,14 +15417,15 @@ vec3 mat(vec3 b,vec3 N,vec3 V,float sh,float r){vec3 L2=normalize(vec3(-.75,-.25
 vec4 relief(vec2 p){vec4 t=texture2D(uN,p);vec2 e=t.xy*2.-1.;vec3 n=vec3(e,1.-abs(e.x)-abs(e.y));if(n.z<0.)n.xy=(1.-abs(n.yx))*vec2(n.x<0.?-1.:1.,n.y<0.?-1.:1.);return vec4(normalize(n),t.z+t.w/255.);}
 vec3 encre(vec3 N,vec3 V,float nv){vec3 b=uF,an=abs(N);float s=ombre(N),o=creux(N),cu=smoothstep(.0,.012,DERIV);
 if(uK.z>1.5&&uK.z<2.5){vec2 p=vW.xy/4.4,c=floor(p),f=abs(p-c-.5);float x=p.x+p.y,w=FW(x),q=mod(c.x+c.y,2.)*(1.-smoothstep(.40,.44+w,max(f.x,f.y)));b=mix(vec3(.09),vec3(.74),mix(q,.36,smoothstep(.3,.7,w)));}
-else if(uK.z>.5){float d=an.z>.6?vW.x:vW.z,l=an.z>.6?vW.y:an.x>an.y?vW.y:vW.x;if(uK.z>2.5&&an.z>.6){float t=d;d=l;l=t;}float u=d*.085+sin(l*.016+d*.045)*.6+sin(l*.047+d*.21)*.16,w=FW(u),f=abs(fract(u)-.5)*2.,r=floor(u),q=smoothstep(.80-w*1.5,.90+w,f)*smoothstep(-.15,.15,sin(l*.034+r*2.7)+.35);b*=1.-.34*q*(1.-smoothstep(.25,.7,w));}
+else if(uK.z>.5&&uK.z<3.5){float d=an.z>.6?vW.x:vW.z,l=an.z>.6?vW.y:an.x>an.y?vW.y:vW.x;if(uK.z>2.5&&an.z>.6){float t=d;d=l;l=t;}float u=d*.085+sin(l*.016+d*.045)*.6+sin(l*.047+d*.21)*.16,w=FW(u),f=abs(fract(u)-.5)*2.,r=floor(u),q=smoothstep(.80-w*1.5,.90+w,f)*smoothstep(-.15,.15,sin(l*.034+r*2.7)+.35);b*=1.-.34*q*(1.-smoothstep(.25,.7,w));}
 if(uIm>.5&&vN.z>.9){vec4 q=texture2D(uQ,(vW.xy-uCa.xy)/vec2(600.,uCa.w));b=mix(b,q.rgb/max(q.a,.01),q.a);}
 float t=smoothstep(.44,.56,s)*smoothstep(.36,.46,o);vec3 c=b*mix(.42,1.,t);if(uK.y<.5){vec3 h=normalize(uL+V);c=mix(c,vec3(.98),smoothstep(.945,.957,dot(N,h))*cu*t);c=mix(c,vec3(.90),smoothstep(.60,.66,1.-nv)*cu*t*.8);}
 vec2 g=gl_FragCoord.xy*uEn.xy;float m=uEn.z*(.8+.35*sin(vW.x*.031+vW.y*.043+vW.z*.027))*(uF.r>uF.g*2.?.3:1.),d0=(length(uE-vW)-uPr.x)/uPr.y,pe=min(6.,sqrt(1.-nv*nv)/max(nv,.05)),e=0.,k=0.;
 for(int i=0;i<12;i++){float a=float(i)*.5236+.2;vec2 q=vec2(cos(a),sin(a))*uEn.xy;vec4 r=relief(g+q*m);e+=step(d0+(2.2+pe*m*uPr.z*1.3)/uPr.y,r.w);r=relief(g+q*m*.55);k+=step(dot(r.xyz,N),.80)*step(d0-3./uPr.y,r.w);}
 c=mix(c,vec3(.055),max(smoothstep(.05,.24,e/12.),smoothstep(.05,.24,k/12.)));return c*vec3(1.,.985,.95);}
 void main(){float k=uK.x,ru=min(1.,uK.y+DERIV);vec3 N=normalize(vN),V=normalize(uE-vW);float nv=dot(N,V);if(nv<0.&&k!=4.){N=-N;nv=-nv;}nv=clamp(nv,0.,1.);float fr=pow(1.-nv,5.),a=1.;vec3 R=reflect(-V,N),c;
-if(uEn.z>0.&&k<1.5){gl_FragColor=vec4(encre(N,V,nv),1.);return;}
+/* le fil (uK.z : 4) s'efface comme le sol, en s'éloignant : il se perd dans la brume avec lui */
+if(uEn.z>0.&&k<1.5){if(uK.z>3.5)a=1.-smoothstep(uFo.x,uFo.y,length(vW.xz));gl_FragColor=vec4(encre(N,V,nv)*a,a);return;}
 if(k>7.5){
 /* l'écran : son image, une fine trame, et le reflet de la vitre */
 vec3 b=texture2D(uQ,vU).rgb;
@@ -15603,7 +15637,7 @@ function p3Droit() {
 const D = { rx: P3.rx, rz: ((P3.rz + 180) % 360 + 360) % 360 - 180, ox: P3.ox || 0, oy: P3.oy || 0, zm: (P3.zm || 1) - 1 }, me = P3.droit = {}, met = q => { for (const k in D) P3[k] = D[k] * (1 - q) + (k === 'zm' ? 1 : 0); p3Kick(); }; P3.vx = P3.vz = 0; if (REDUCED()) return met(1);
 const t0 = performance.now(), go = t => { if (P3.droit !== me || P3.tire) return; const k = clamp((t - t0) / 520, 0, 1); met(1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go);
 }
-const P3_PRIS = 'a,button:not(.ptgo),input,select,textarea,label,output,.ptcv,.ptarm,.pss,.ptfd,.ptln,.ptt,.pta,.ptec,.ptnt,.ptdw,.ptvo,.ptsm';
+const P3_PRIS = 'a,button:not(.ptgo),input,select,textarea,label,output,.ptcv,.ptarm,.pss,.ptfd,.ptgl,.ptln,.ptt,.pta,.ptec,.ptnt,.ptdw,.ptvo,.ptsm';
 function p3Fils() {
 const b = $('#pt'), dk = $('#ptDk'), T = new Map(); let g = null, pin = 0;
 const libre = e => p3On() && !PTT.o && e.target instanceof Element && !e.target.closest(P3_PRIS) && (e.pointerType !== 'touch' || dk.contains(e.target));
@@ -15647,12 +15681,11 @@ const ptToile = (w, h) => { const c = document.createElement('canvas'); c.width 
 function ptTable() {
 const e = $('#ptTb'), k = S.skin; if (!e) return; if (p3Voulu()) { e.dataset.k = ''; e.innerHTML = ''; return; }
 if (k === 'edito') { e.dataset.k = k; e.innerHTML = ptJournaux(PT.x); return; }
-if (k === 'y2k' && ptMod()) { const id = 'dalles' + (PT.x ? PT.x.id || PT.x.t : '') + (PT.pal ? PT.pal.c.join() : ''); if (e.dataset.k !== 'dalles' || e.dataset.d !== id || !e.firstChild) { const c = ptToile(900, 900), g = c.getContext('2d'), s = { sol: { T: [1500, 1500], C: [0, 0] } }; g.scale(.6, .6); g.translate(750, 750); P3_SOLS.y2k(g, s, PT.x); c.className = 'ptfo2'; e.replaceChildren(c); e.dataset.d = id; } e.dataset.k = 'dalles'; ptFond(); return; }
 const fd = ptMod() && PTM[k].fond; if (fd) { if (e.dataset.k !== fd || !e.firstChild) { e.dataset.k = fd; e.replaceChildren(); ptImage(fd).then(i => { if (e.dataset.k !== fd || e.firstChild) return; i.className = 'ptfo2'; i.alt = ''; e.append(i); ptFond(); }, () => {}); } else ptFond(); return; }
 e.dataset.k = ''; e.innerHTML = '';
 }
 function ptJournaux(x) {
-const s = x ? ptStat(x) : { p: 0 }, T = x ? x.t : 'Aucun disque sur la platine', A = x ? x.a.join(', ') : 'La rédaction attend', mots = T.split(' '), L = ['']; mots.forEach(m => { if ((L[L.length - 1] + ' ' + m).length > 17 && L[L.length - 1] && L.length < 3) L.push(m); else L[L.length - 1] = (L[L.length - 1] + ' ' + m).trim(); });
+const s = x ? ptStat(x) : { p: 0 }, T = x ? x.t : 'Personne à l\'antenne', A = x ? x.a.join(', ') : 'La rédaction attend', mots = T.split(' '), L = ['']; mots.forEach(m => { if ((L[L.length - 1] + ' ' + m).length > 17 && L[L.length - 1] && L.length < 3) L.push(m); else L[L.length - 1] = (L[L.length - 1] + ' ' + m).trim(); });
 const col = (x, y, w, h) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="url(#ptJl)"/></svg>`, F = Math.min(74, 920 / Math.max(8, ...L.map(l => l.length))), yT = 214 + F * .8 * L.length;
 const feuille = (t, haut, corps) => `<g transform="${t}"><rect x="7" y="9" width="640" height="900" fill="#000" opacity=".5"/><rect width="640" height="900" fill="#d9d5ca"/><path d="M320 0V900" stroke="#000" stroke-opacity=".1" stroke-width="5"/><rect width="640" height="900" fill="url(#ptJp)"/>${haut}${corps}</g>`;
 const une = `<g class="i"><path d="M24 30H616M24 142H616M24 148H616M24 176H616"/></g><text x="320" y="118" text-anchor="middle" class="go">Le Sillon</text><g class="pt"><text x="26" y="167">${esc(fmtDay(D.lastDay))}</text><text x="614" y="167" text-anchor="end">Édition du soir</text></g>${L.map((l, i) => `<text x="320" y="${214 + F * .8 * (i + .72)}" text-anchor="middle" class="ti" font-size="${F.toFixed(0)}">${esc(l)}</text>`).join('')}<text x="320" y="${yT + 26}" text-anchor="middle" class="so">${esc(A)}${s.p ? `${NB}: ${fmtPlays(s.p)}` : ''}</text>`;
@@ -15680,7 +15713,9 @@ vec3 N=normalize(vN),V=normalize(uE-vP),R=reflect(-V,N),b=vD.rgb,c;float nv=clam
 if(k<.5){if(uT.z>.5){float m=dot(b,vec3(.3,.5,.2));b=max(mix(vec3(m),b,1.45),0.)*(.40+.42*smoothstep(0.,1.,vS.x/max(vS.y,1.)));c=(satin(b+vO*(.08+b*.4),N,V,R,fr)*ao+env(R,.10)*(.018+.5*fr));}else{if(k>.1){float m=dot(b,vec3(.3,.5,.2));b=max(mix(vec3(m),b,1.08),0.)*.72;}else b=mix(b*.42,mix(b,uB,.16),smoothstep(0.,1.,y));c=satin(b+vO*(.10+b*.35),N,V,R,fr)*ao+env(R,.12)*(.03+.5*fr);}}
 else if(k<1.5){vec3 f=mix(film(nv*1.1+vP.y*.0045+vP.x*.003),b*1.3+.05,.62);c=(env(R,.05)*mix(f,vec3(1.),fr)*1.15+f*(.13+.14*(1.-nv))+b*.10*max(dot(N,L1),0.))*mix(.5,1.,ao)+vO*b*.3;}
 else if(k<2.5){float up=step(.8,N.y),e=up>.5?0.:pow(1.-nv,2.6),l=up>.5?smoothstep(.84,1.,uF2>.5?length(vQ):max(abs(vQ.x),abs(vQ.y))):smoothstep(2.6,0.,vS.y-vS.x)*.7+smoothstep(2.,0.,vS.x)*.6;c=env(R,.03)*(up>.5?.05:.10+.8*fr)+b*(.05+.75*e+.55*l)+vO*b*.4;a=clamp(.035+.5*e+.45*l+dot(c,vec3(.10)),0.,.9);}
-else if(k<4.5){c=satin(b,N,V,R,fr)*.7+env(R,.22)*(.03+.42*fr)*(N.z>.8?.35:1.)*(k>4.2?.28:1.);}
+else if(k<4.5){c=satin(b,N,V,R,fr)*.7+env(R,.22)*(.03+.42*fr)*(N.z>.8?.35:1.)*1.;
+if(k>4.25){if(k<4.35){float g=clamp(-vP.z/uF2,0.,1.),x=vS.w/vS.z;vec3 w=vec3(.10,.062,.34)*exp(-2.6*length(vec2(x+.35,(1.-g)*1.1)));if(N.y>.6)c=b*(1.1+.9*g)+w*.55+env(R,.35)*.05*fr;else c=b*mix(1.25,1.9,smoothstep(0.,1.,vS.x/vS.y))+env(R,.3)*.03*fr;c+=vec3(.20,.16,.42)*pow(max(0.,1.-abs(N.y-.7)*2.6),2.)*step(.05,N.z)*.55;}
+else{float x=clamp(vS.w/vS.z*.5+.5,0.,1.);c=mix(mix(vec3(.10,.62,.80),vec3(.33,.21,.92),smoothstep(0.,.5,x)),vec3(.86,.15,.44),smoothstep(.5,1.,x))*.9;}}}
 else if(k<5.5){float t=(vP.y-uF.y)/uF.x;a=(1.-smoothstep(.30,1.10,t))*smoothstep(0.,150.,vS.z-abs(vS.w));c=b*(1.+1.6*exp(-3.*length(vec2((vS.w/vS.z)+.35,t-.45))));a*=.7;if(k>5.1)a*=smoothstep(0.,.09,t);}
 else{float s=fract(vS.x/uF.w),g=smoothstep(.0,.14,s)*smoothstep(1.,.86,s);b=mix(b*.5,b,smoothstep(0.,1.,y));c=satin(b+vO*(.1+b*.35),N,V,R,fr)*ao*(abs(N.y)>.9?1.:.35+.65*g)+env(R,.1)*(.03+.5*fr);}
 c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);c=pow(c,vec3(1./2.2));gl_FragColor=vec4(c*a,a);}`;
@@ -15768,20 +15803,21 @@ gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blend
 gl.uniformMatrix4fv(u.uV, false, new Float32Array([2 / W, 0, 0, 0, 0, 2 / H, 0, 0, -2 * ex / (W * D) + 1 / D, -2 * ey / (H * D) + 1 / D, A, -1 / D, -1, -1, B, 1]));
 gl.uniform3f(u.uE, ex, ey, D); gl.uniform3fv(u.uA, s.cA); gl.uniform3fv(u.uB, s.cB); gl.uniform4f(u.uF, s.ph, H - s.y0, s.ao || 34, s.wire || .1); gl.uniform4f(u.uT, s.t, s.dly || 0, s.rel ? 1 : 0, H - s.y0); gl.uniform4fv(u.uH, s.h);
 if (s.mur) { const M = g3Mesh('mur'); gl.depthMask(false); gl.bindBuffer(gl.ARRAY_BUFFER, M.vb); for (let i = 0; i < 2; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); G3.x.vertexAttribDivisorANGLE(i, 0); } for (let i = 0; i < 3; i++) { gl.disableVertexAttribArray(i + 2); gl.vertexAttrib4f(i + 2, ...s.mur.slice(i * 4, i * 4 + 4)); } gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, M.ib); gl.drawElements(gl.TRIANGLES, M.n, gl.UNSIGNED_SHORT, 0); }
-const propres = () => { for (const R of s.own || []) {
+const propres = om => { for (const R of s.own || []) { if (!R.o === om) continue;
 gl.depthMask(!R.o); gl.disable(gl.CULL_FACE); gl.uniform1f(u.uF2, 0); gl.bindBuffer(gl.ARRAY_BUFFER, s.vb); gl.bufferData(gl.ARRAY_BUFFER, R.V, gl.DYNAMIC_DRAW);
 for (let i = 0; i < 2; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); G3.x.vertexAttribDivisorANGLE(i, 0); }
 for (let i = 0; i < 3; i++) { gl.disableVertexAttribArray(i + 2); gl.vertexAttrib4f(i + 2, ...R.at.slice(i * 4, i * 4 + 4)); }
 gl.drawArrays(gl.TRIANGLES, 0, R.V.length / 6);
 } };
+propres(true);
 for (const [m, off, n, k] of s.run) {
-gl.uniform1f(u.uF2, m === 'cyl' ? 1 : 0);
-const M = g3Mesh(m), see = k > 5.5 || k === 5 || k === 3 || k === 2; gl.depthMask(!see && !s.own); if (k === 2) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); } else gl.disable(gl.CULL_FACE);
+gl.uniform1f(u.uF2, m === 'cyl' ? 1 : s.prof && k > 4.25 && k < 4.5 ? s.prof : 0);
+const M = g3Mesh(m), see = k > 5.5 || k === 5 || k === 3 || k === 2; gl.depthMask(!see && !s.own); if (k === 2 || s.own && k > 4 && k < 5) {   gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); } else gl.disable(gl.CULL_FACE);
 gl.bindBuffer(gl.ARRAY_BUFFER, M.vb); for (let i = 0; i < 2; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); G3.x.vertexAttribDivisorANGLE(i, 0); }
 gl.bindBuffer(gl.ARRAY_BUFFER, s.buf); for (let i = 0; i < 3; i++) { gl.enableVertexAttribArray(i + 2); gl.vertexAttribPointer(i + 2, 4, gl.FLOAT, false, 48, off * 48 + i * 16); G3.x.vertexAttribDivisorANGLE(i + 2, 1); }
 gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, M.ib); G3.x.drawElementsInstancedANGLE(gl.TRIANGLES, M.n, gl.UNSIGNED_SHORT, 0, n);
 }
-propres();
+propres(false);
 gl.depthMask(true); s.g.clearRect(0, 0, w, h); s.g.drawImage(cv, 0, cv.height - h, w, h, 0, 0, w, h);
 }
 function g3Kick() { if (!G3.raf && G3.gl && !document.hidden) { G3.last = performance.now(); G3.raf = requestAnimationFrame(g3Loop); } }
@@ -15834,7 +15870,7 @@ const an = (i, q, k = 1, d = 0) => { const [x, y] = run[i], [a, b] = N[i], [cc, 
 const tri = (A, B, C) => { V.push(...A, ...B, ...C); };
 for (let i = 0; i < n - 1; i++) for (let q = 0; q < SG; q++) { const A = an(i, q), B = an(i + 1, q), C = an(i + 1, q + 1), E = an(i, q + 1); tri(A, B, C); tri(A, C, E); }
 for (const [i, s] of [[0, -1], [n - 1, 1]]) { const bout = (q, h) => { const f = h * Math.PI / 6, A = an(i, q, Math.cos(f), s * r * Math.sin(f)), [a, b] = N[i], cf = Math.cos(f), sf = Math.sin(f) * s; return [A[0], A[1], A[2], A[3] * cf + b * sf, A[4] * cf - a * sf, A[5] * cf]; }; for (let h = 0; h < 3; h++) for (let q = 0; q < SG; q++) { const A = bout(q, h), B = bout(q, h + 1), C = bout(q + 1, h + 1), E = bout(q + 1, h); tri(A, B, C); tri(A, C, E); } }
-const om = i => { const p = recule(run[i][0], run[i][1], z); return [p[0] + (z - zw) * .22 + 5, Math.max(Y + r * 3.4, p[1] - (z - zw) * .26 - 6)]; }; for (let i = 0; i < n - 1; i++) { const [a, b] = om(i), [e, f] = om(i + 1), w = r * 3.4; O.push(a, b - w, zw + 1.5, -1, 0, 0, e, f - w, zw + 1.5, -1, 0, 0, e, f + w, zw + 1.5, 1, 0, 0, a, b - w, zw + 1.5, -1, 0, 0, e, f + w, zw + 1.5, 1, 0, 0, a, b + w, zw + 1.5, 1, 0, 0); }
+const om = i => { const p = recule(run[i][0], run[i][1], z); return [p[0] + (z - zw) * .22 + 5, p[1] - (z - zw) * .26 - 6]; };      for (let i = 0; i < n - 1; i++) { const [a, b] = om(i), [e, f] = om(i + 1), w = r * 3.4; O.push(a, b - w, zw + 1.5, -1, 0, 0, e, f - w, zw + 1.5, -1, 0, 0, e, f + w, zw + 1.5, 1, 0, 0, a, b - w, zw + 1.5, -1, 0, 0, e, f + w, zw + 1.5, 1, 0, 0, a, b + w, zw + 1.5, 1, 0, 0); }
 }
 run = [];
 };
@@ -15853,7 +15889,8 @@ if (!dim) own.unshift({ V: new Float32Array(O), at: [0, -1, 0, -1, 1, 2, 1, 0, 0
 own.push({ V: new Float32Array(V), at: [0, -1, 0, -1, 1, 2, 1, 0, ...c.map(q => q * (dim ? .22 : 1.15)), 0] });
 });
 const fil = o.tk.filter(y => y < o.y0 - 1).map(y => [xm, o.H - Math.round(y) - 1, 0, -1, (o.x1 - o.x0) / 2, 1, 0, 0, 1, .98, 1, 3]);
-g3Put(svg, { W: o.W, H: o.H, y0: o.y0, ph: o.ph, cA: g3Var(svg, '--acc'), cB: g3Rgb('#f472b6'), key: o.key, nb: 1, dly: 0, rel: false, ao: 1, wire: .11, own, fixe: true, grp: [['box', [[xm, Y - Math.max(6, Y - 2), (zw + 3) / 2, -1, (o.x1 - o.x0) / 2 + 4, Math.max(6, Y - 2), (3 - zw) / 2, 3, .020, .012, .056, 4.3]]], ['mur', fil]], mur: [xm, Y - 3, zw, -1, (o.x1 - o.x0) / 2 + 4, o.ph * 1.12, 0, 0, .034, .024, .110, 5] });
+const hw = (o.x1 - o.x0) / 2 + 2, soc = Math.max(9, Y - 2), dk = [.020, .012, .056], pave = (bas, h, av, l, r, c, k) => [xm, bas, (zw + av) / 2, -1, hw + l, h, (av - zw) / 2, r, ...c, k];
+g3Put(svg, { W: o.W, H: o.H, y0: o.y0, ph: o.ph, cA: g3Var(svg, '--acc'), cB: g3Rgb('#f472b6'), key: o.key, nb: 1, dly: 0, rel: false, ao: 1, wire: .11, own, fixe: true, prof: -zw, grp: [['box', [pave(Y - soc, soc - 5, 3, 0, Math.min(6, soc * .25), dk, 4.3), pave(Y - 5.6, 2.2, 3.6, .6, .6, dk, 4.4), pave(Y - 4, 4, 5, 2, 1.9, dk, 4.3)]], ['mur', fil]], mur: [xm, Y - 3, zw, -1, (o.x1 - o.x0) / 2 + 4, o.ph * 1.12, 0, 0, .034, .024, .110, 5] });
 }
 function g3Billes(svg, o) {
 const bil = [], omb = [], fil = [], xm = (o.x0 + o.x1) / 2, zw = -34, n = o.pts.length, F = n < 260 ? 'ball' : 'box';
@@ -15877,7 +15914,7 @@ return b == null ? null : svg.querySelector('[data-i="' + b + '"]');
 };
 }
 const PTM = {
-deco: { f: ['platine-deco.webp', 'platine-deco-bras.webp', 'platine-deco-ombres.webp'], H: 790, fond: 'platine-deco-fond.webp', g: { sx: 300, sy: 300, px: 435, py: 135, L: 226, R: 165, r0: 158.6, r1: 67.3, rest: -11 },
+deco: { f: ['platine-deco.webp', 'platine-deco-bras.webp', 'platine-deco-ombres.webp'], H: 790, fond: 'platine-deco-fond.webp', g: { sx: 300, sy: 300, px: 435, py: 135, L: 226, R: 165, r0: 158.6, r1: 67.3, rest: -11 }, glis: PT_GLIS,
 h: [.951363, .150835, -63.8773, -.13299, .576044, 317.367, 5.02695e-5, -.000217741], hb: [.959727, .152162, -67.0765, -.134159, .581108, 289.952, 5.07117e-5, -.000219656],
 vues: { zone: [296, 255, 516, 527], zb: [316, 275, 496, 507], zo: [296, 255, 516, 527], n: 24, c: 6, a0: -12, a1: 22.983 } },
 nuit: { f: ['platine-nuit.webp', 'platine-nuit-bras.webp'], fond: 'platine-nuit-fond.webp' },
@@ -15905,7 +15942,7 @@ const e = $('#ptLcd'), m = ptMod(); if (!e) return; e.hidden = !(m && m.ok && m.
 }
 const ptH = q => { const m = ptMod(); return m && m[q || 'h'] || null; }, ptU = () => $('#ptDk').offsetWidth / 600;
 const ptProj = (x, y, q) => { const h = ptH(q); if (!h) return [x, y]; const w = h[6] * x + h[7] * y + 1; return [(h[0] * x + h[1] * y + h[2]) / w, (h[3] * x + h[4] * y + h[5]) / w]; };
-function ptDePlan(X, Y) { const h = ptH('hb'); if (!h) return [X, Y]; const a = h[0] - X * h[6], b = h[1] - X * h[7], c = X - h[2], d = h[3] - Y * h[6], e = h[4] - Y * h[7], f = Y - h[5], D = a * e - b * d; return [(c * e - b * f) / D, (a * f - c * d) / D]; }
+function ptDePlan(X, Y, q = 'hb') { const h = ptH(q); if (!h) return [X, Y]; const a = h[0] - X * h[6], b = h[1] - X * h[7], c = X - h[2], d = h[3] - Y * h[6], e = h[4] - Y * h[7], f = Y - h[5], D = a * e - b * d; return [(c * e - b * f) / D, (a * f - c * d) / D]; }
 function ptMat(ox = 0, oy = 0, q) {
 const h = ptH(q); if (!h) return 'none'; const u = ptU(), M = [[h[0], h[1], h[2] * u], [h[3], h[4], h[5] * u], [h[6] / u, h[7] / u, 1]], x = ox * u, y = oy * u;
 const A = M.map(r => [r[0], r[1], r[0] * x + r[1] * y + r[2]]), B = [0, 1].map(i => A[i].map((v, j) => v - (i ? y : x) * A[2][j])), n = v => +v.toPrecision(9);
@@ -15942,7 +15979,7 @@ if (d0 <= r0 || an > 45 && an < 135) ptClic(); else if (an < -45 && an > -135) p
 arm.addEventListener('pointermove', va); for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) arm.addEventListener(k, fin);
 }
 function p3Sol() {
-const s = p3S(), k = S.skin, x = PT.x; if (!s || !s.sol || s.sol.t < 2) return; const id = k + '|' + (k === 'deco' ? '' : x ? (x.id || x.t) + x.k : '-') + '|' + (PT.pal ? (PT.pal.nb ? 'nb' : '') + PT.pal.c.join() : '') + '|' + dataVer; if (P3.solK === id && P3.solT) return; P3.solK = id;
+const s = p3S(), k = S.skin, x = PT.x; if (!s || !s.sol || s.sol.t < 2) return; const id = k + '|' + (k === 'deco' || k === 'y2k' ? '' : x ? (x.id || x.t) + x.k : '-') + '|' + (PT.pal ? (PT.pal.nb ? 'nb' : '') + PT.pal.c.join() : '') + '|' + dataVer; if (P3.solK === id && P3.solT) return; P3.solK = id;
 const N = P3.dk && P3.dk.w < 700 ? 1024 : 2048, c = ptToile(N, N), g = c.getContext('2d'); g.scale(N / s.sol.T[0], N / s.sol.T[1]); g.translate(s.sol.T[0] / 2 - s.sol.C[0], s.sol.T[1] / 2 - s.sol.C[1]); P3_SOLS[k](g, s, x); P3.solT = p3Image(P3.solT, c, N, N, 1);
 }
 const P3_SOLS = {
@@ -15957,6 +15994,7 @@ g.fillStyle = '#17150f'; g.textAlign = 'center'; g.font = '400 118px "Manufactur
 let f = 92; g.textAlign = 'center'; const L = () => { g.font = `700 ${f}px ${H}`; const o = ['']; T.split(' ').forEach(m => { const q = (o[o.length - 1] + ' ' + m).trim(); if (g.measureText(q).width > w - 70 && o[o.length - 1]) o.push(m); else o[o.length - 1] = q; }); return o; }; let l = L(); while ((l.length > 2 || l.some(q => g.measureText(q).width > w - 60)) && f > 30) { f *= .92; l = L(); } l.slice(0, 3).forEach((q, i) => g.fillText(q, w / 2, 186 + f * .92 * (i + .92)));
 const y = 200 + f * .92 * Math.min(3, l.length); g.font = '600 25px ' + U; g.fillText(A.slice(0, 48), w / 2, y + 30); g.font = `italic 500 25px ${H}`; g.fillText(st.p ? fmtPlays(st.p) + ' à ce jour' : 'Jamais écouté jusqu\'ici', w / 2, y + 62); lignes(28, y + 90, 210, h - y - 120); lignes(w - 238, y + 90, 210, h - y - 120); lignes(268, y + 330, w - 536, h - y - 360); g.fillStyle = 'rgba(23,21,15,.86)'; g.fillRect(268, y + 90, w - 536, 220);
 });
+g.lineCap = g.lineJoin = 'round'; for (const [l, a] of [[30, .10], [22, .14], [15, .22], [10, .34]]) { g.strokeStyle = `rgba(0,0,0,${a})`; g.lineWidth = l; g.beginPath(); P3_FIL.forEach(([x, z], i, P) => { const n = P[i + 1]; if (!i) g.moveTo(x + 4, z - 4); if (n) g.quadraticCurveTo(x + 4, z - 4, (x + n[0]) / 2 + 4, (z + n[1]) / 2 - 4); }); g.stroke(); }
 },
 deco(g, s) {
 const W = s.sol.T[0]; g.globalCompositeOperation = 'copy'; g.fillStyle = 'rgb(11,12,13)'; g.fillRect(-W, -W, 2 * W, 2 * W); g.globalCompositeOperation = 'source-over';
@@ -15966,10 +16004,10 @@ const or = '#c98d34', jade = '#0d3f33', part = (r0, r1, a0, a1, c) => { g.fillSt
 for (let i = 0; i < n; i++) { const q = i * p; part(R[0] + 26, R[1] - (i % 2 ? 0 : 60), q + p * .10, q + p * .90, i % 2 ? '#121a19' : jade); part(R[0] + 26, R[1] - (i % 2 ? 0 : 60), q - .0036, q + .0036, or); part(R[1] + 34, R[2], q + p * .30, q + p * .70, '#101514'); part(R[1] + 34, R[2] - 40, q + p * .5 - .0022, q + p * .5 + .0022, or); if (i % 2) part(R[1] - 14, R[1], q + p * .08, q + p * .92, or); else part(R[1] - 74, R[1] - 60, q + p * .08, q + p * .92, or); }
 for (const [r, e] of [[R[0], 7], [R[0] + 16, 2.5], [R[1] + 18, 6], [R[1] + 30, 2], [R[2] + 14, 6]]) part(r - e / 2, r + e / 2, 0, 6.2832, or); g.restore();
 },
-y2k(g, s, x) {
-const O = ptMois(x), mx = Math.max(1, ...O), n = O.length, p = s.sol.T[0] / 40, L = 40, i0 = Math.floor((L - n) / 2), pal = PT.pal, C = pal && !pal.nb ? pal.c.map(c => ptEntre(c, .16, .55)) : [[70, 214, 226], [120, 120, 240], [255, 110, 180]], col = (c, a) => `rgba(${c.map(Math.round).join()},${a})`, X0 = s.sol.C[0] - s.sol.T[0] / 2, Y1 = s.sol.C[1] + s.sol.T[1] / 2;
-g.fillStyle = '#04161b'; g.fillRect(X0, Y1 - s.sol.T[1], s.sol.T[0], s.sol.T[1]);
-for (let i = 0; i < L; i++) for (let j = 0; j < 40; j++) { const v = O[i - i0] || 0, k = v ? Math.max(1, Math.round(v / mx * 30)) : 0, on = j - 4 < k && j >= 4, x = X0 + i * p, y = Y1 - (j + 1) * p; g.fillStyle = on ? col(v === mx ? C[2] || C[0] : C[(i >> 2) % 2] || C[0], .95) : '#0a2f38'; g.beginPath(); g.roundRect ? g.roundRect(x + 2.6, y + 2.6, p - 5.2, p - 5.2, 8) : g.rect(x + 3, y + 3, p - 6, p - 6); g.fill(); g.fillStyle = on ? 'rgba(255,255,255,.34)' : 'rgba(160,235,255,.07)'; g.fillRect(x + 8, y + 6, p - 16, 4); }
+y2k(g, s) {
+const W = s.sol.T[0], pal = PT.pal, C = pal && !pal.nb ? pal.c : [[196, 60, 130], [70, 120, 220], [120, 90, 220]], q = (c, a, b, o = 1) => `rgba(${ptEntre(c, a, b).map((v, i) => Math.round(v * .58 + [20, 24, 42][i] * .42)).join()},${o})`, lueur = (x, y, r, c) => { const G = g.createRadialGradient(x, y, 0, x, y, r); G.addColorStop(0, q(c, .02, .045)); G.addColorStop(.45, q(c, .02, .045, .42)); G.addColorStop(1, q(c, .02, .045, 0)); g.fillStyle = G; g.fillRect(-W / 2, -W / 2, W, W); };
+g.fillStyle = q(C[0], .004, .010); g.fillRect(-W / 2, -W / 2, W, W); lueur(-560, -620, 900, C[1] || C[0]); lueur(20, 60, 860, C[0]);
+g.strokeStyle = 'rgba(255,255,255,.028)'; for (const [r, l] of [[760, 150], [1010, 70], [1300, 210]]) { g.lineWidth = l; g.beginPath(); g.arc(-760, 860, r, 0, 7); g.stroke(); }
 }
 };
 function y2LecDe() { const d = PTS.dur(), p = PT.pr != null ? PT.pr : PT.st === 'repos' ? 0 : PTS.pos(), x = PT.x; return { st: PT.st, p, d, v: ptVolNiv(), t: x ? x.t : 'Aucun son', a: x ? x.a[0] || '' : 'Appuie sur MENU', al: x && x.al || '', rd: !!PTS.rd, im: x ? y2Cov(x) : null }; }
@@ -16058,11 +16096,12 @@ return PT_POSE.cd.met(e, c, PTT.pad + i % PTT.co * PTT.cs, PTT.pad + Math.floor(
 },
 arc: {
 ax: 'x', pas: () => PTT.as * .9,
-taille(s) { PTT.as = Math.round(clamp(Math.min(PTT.H < 260 ? (PTT.H - 46) * .58 : (PTT.H - 158) * .59, PTT.W * (PT_TEL.matches ? .52 : .22)), 76, 270)); PTT.max = ptArcMax(PTT.W, PTT.as); s.setProperty('--as', PTT.as + 'px'); },
+taille(s) { PTT.as = 2 * Math.round(clamp(Math.min(PTT.H < 260 ? (PTT.H - 46) * .58 : (PTT.H - 158) * .59, PTT.W * (PT_TEL.matches ? .52 : .22)), 76, 270) / 2); PTT.max = ptArcMax(PTT.W, PTT.as); ptArcCale(s, PTT.as, PTT.W, PTT.H / 2 - PTT.as * .36 - 44); },
 pose(f, k, e) { if (Math.abs(k) > PTT.max + .8) return 0; ptArcMet(e, k, PTT.as, PTT.max); if (f.hau < 1) e.opacity = (+e.opacity * f.hau).toFixed(2); return 1; }
 }
 };
-const PT_ARC = { R: 4.1, st: 17, z: .66, f: .62, p: .7, t: 1.25 };
+const PT_ARC = { R: 4.1, st: 17, z: .66, f: .62, p: .62, t: 1.25 };
+const ptArcCale = (s, as, W, y) => { for (const [k, v] of [['as', as], ['ax', Math.round((W - as) / 2)], ['ay', Math.round(y)]]) s.setProperty('--' + k, v + 'px'); };
 const ptArcMax = (W, s) => clamp(Math.ceil(W / 2 / s / 1.05), 2, 5);
 function ptArcMet(e, k, s, max) {
 const R = s * PT_ARC.R, a = k * PT_ARC.st * Math.PI / 180, d = Math.max(0, 1 - Math.abs(k)), p = d * d * (3 - 2 * d), b = Math.abs(k);
@@ -16083,7 +16122,7 @@ const p = clamp(g.page ? PTT.pg : PTT.pos, 0, nb - 1), i = Math.round(p); $('[da
 const f = PTT.F[PTT.ord[Math.round(PTT.pos)]]; $('#ptNk').textContent = g.page ? `Page ${i + 1} sur ${nb}` : `${i + 1} sur ${nb}`; ptCurseurMet('ptNr', g.page ? PTT.pg : PTT.pos, nb, g.page ? `Page ${i + 1} sur ${nb}` : f ? f.nom : '');
 }
 const PTV = { P: [], pos: 0, cur: 0, raf: 0, s: 0, max: 4, dt: 0, no: 0 };
-function ptArcTaille() { const a = $('#ptAr'); if (!a || !a.offsetHeight) return; const W = a.offsetWidth, H = a.offsetHeight, tel = W < 620; PTV.s = Math.round(clamp(Math.min(H * .6, W * (tel ? .5 : .2)), 60, 260)); PTV.max = ptArcMax(W, PTV.s); a.style.setProperty('--as', PTV.s + 'px'); ptArcBouge(); }
+function ptArcTaille() { const a = $('#ptAr'); if (!a || !a.offsetHeight) return; const W = a.offsetWidth, H = a.offsetHeight, tel = W < 620; PTV.s = 2 * Math.round(clamp(Math.min(H * .6, W * (tel ? .5 : .2)), 60, 260) / 2); PTV.max = ptArcMax(W, PTV.s); ptArcCale(a.style, PTV.s, W, H / 2 - PTV.s * .3); ptArcBouge(); }
 function ptArcBouge() { if (!PTV.raf && PTT.f && ptArcOn()) PTV.raf = requestAnimationFrame(ptArcTrame); }
 function ptArcNeuf(i) { const a = $('#ptAr'); if (!a) return; if (!PTV.P.length || PTV.P[0].parentNode !== a) { a.innerHTML = Array.from({ length: 13 }, () => `<div class="ptv" hidden></div>`).join(''); PTV.P = $$('.ptv', a); if (window.ResizeObserver) new ResizeObserver(ptArcTaille).observe(a); } PTV.P.forEach(e => { e._i = -1; e.hidden = true; }); PTV.pos = PTV.cur = i; ptArcTaille(); }
 function ptArcTrame() {
@@ -16098,11 +16137,30 @@ if (n) { const t = performance.now(), i = clamp(c, 0, n - 1), q = Math.round(cla
 if (PTV.cur !== PTV.pos) ptArcBouge();
 }
 function ptArcMetSon(e, i, vite) {
-const x = ptSon(PTT.R[i]), n = ++PTV.no; e._n = n; e._pal = null; e.innerHTML = ptVinyle(vite ? cov('t|' + x.t + '|' + (x.a[0] || ''), x.t) : ptCov(x)); const el = $('.ptvc .cv', e), ok = () => e._n === n && PTT.o;
+const x = ptSon(PTT.R[i]), n = ++PTV.no; e._n = n; e._pal = null; e.innerHTML = ptVinyle(vite ? cov('t|' + x.t + '|' + (x.a[0] || ''), x.t) : ptCov(x, PTV.s)); const el = $('.ptvc .cv', e), ok = () => e._n === n && PTT.o;
 const met = p => p.c.forEach((c, k) => e.style.setProperty('--v' + (k + 1), ptHex(ptEntre(c, .03, .42)))); met(ptPalGen(el)); if (vite) return;
 ptImg(el, ok).then(u => u ? ptPalUrl(u) : ptPalGen(el)).then(p => { if (p && ok()) { e._pal = p; met(p); } });
 }
 function ptArcVa(v, cale) { const n = PTT.R.length; PTV.pos = cale ? clamp(Math.round(v), 0, Math.max(0, n - 1)) : clamp(v, -.35, n - .65); ptArcBouge(); }
+const PTAV = { n: 15, m: new Map(), file: [], t: 0, px: 200, vu: '' };
+function ptAutour() { clearTimeout(PTAV.t); PTAV.t = setTimeout(ptAutourVa, 160); }
+const ptAdr = h => { const m = /<img[^>]*src="([^"]+)"/.exec(h); return m ? m[1].replace(/&amp;/g, '&') : ''; };
+function ptAutourVa() {
+const V = [], Q = [], c = PTT.f ? PTT.sel : Math.round(PTT.pos), n = PTT.f ? PTT.R.length : PTT.vus || 0; if (S.view !== 'platine' || !PTT.o || !plReal() || (navigator.connection || {}).saveData) { ptAutourFin(); return; }
+for (let d = 0; d <= PTAV.n; d++) for (const i of d ? [c + d, c - d] : [c]) {
+if (i < 0 || i >= n) continue; const h = PTT.f ? ptCov(ptSon(PTT.R[i]), PTAV.px) : ptCovP(PTT.F[PTT.ord[i]]), u = ptAdr(h);
+if (u) V.push(u); else if (PTT.f) { const m = / data-ck="[^"]*"(?: data-tid="[^"]*")?/.exec(h); if (m) Q.push(`<span class="cv"${m[0]}></span>`); }
+}
+const a = $('#ptAv'), q = Q.join(''); if (a && PTAV.vu !== q) { PTAV.vu = q; a.innerHTML = q; if (q) queueCovers(); }
+const S0 = new Set(V); for (const [u, im] of PTAV.m) if (!S0.has(u)) { im.onload = im.onerror = null; if (!im._ok) im.removeAttribute('src'); PTAV.m.delete(u); }
+PTAV.file = V.filter((u, i) => !PTAV.m.has(u) && V.indexOf(u) === i); ptAutourSuite();
+}
+const ptCovP = f => { if (!f || f.all) return ''; const h = plCov(f.p); return / plm4/.test(h) ? '' : h.replace(/<img([^>]*)src="([^"]+)"/, (m, a, u) => `<img${a}src="${covPx(u, covEcran(PTAV.pp || 200))}"`); };
+function ptAutourSuite() {
+let k = 0; for (const im of PTAV.m.values()) if (!im._ok) k++;
+while (k < 4 && PTAV.file.length) { const im = new Image(), u = PTAV.file.shift(); im.decoding = 'async'; im.onload = im.onerror = () => { im._ok = 1; ptAutourSuite(); }; PTAV.m.set(u, im); im.src = u; k++; }
+}
+function ptAutourFin() { clearTimeout(PTAV.t); PTAV.file = []; for (const im of PTAV.m.values()) { im.onload = im.onerror = null; if (!im._ok) im.removeAttribute('src'); } PTAV.m.clear(); PTAV.vu = ''; const a = $('#ptAv'); if (a) a.innerHTML = ''; }
 function ptGeste(el, o) {
 let g = null, sn = 0, wh = 0, tw = 0;
 el.addEventListener('wheel', e => {
@@ -16124,7 +16182,7 @@ const a = shift(S.gran, S.anchor, k), [r0, r1] = range(S.gran, a);
 if (r1 <= D.firstDay || r0 > D.lastDay) return;
 S.anchor = clamp(a, D.firstDay, D.lastDay); S.calYear = null; render();
 }
-function applySkin() { skinFonts(S.skin); d3Ask(); document.body.dataset.skin = S.skin; document.body.dataset.tone = SKIN_LIGHT.has(S.skin) ? 'light' : 'dark'; applySet(); if (booted) { pgAsk(true); dress(); requestAnimationFrame(checkHero); } const tc = document.querySelector('meta[name=theme-color]'); if (tc) { const cs = getComputedStyle(document.body); tc.content = (cs.getPropertyValue('--tc') || cs.getPropertyValue('--panel')).trim() || '#121212'; } }
+function applySkin() { skinFonts(S.skin); d3Ask(); document.body.dataset.skin = S.skin; ptNoms(); document.body.dataset.tone = SKIN_LIGHT.has(S.skin) ? 'light' : 'dark'; applySet(); if (booted) { pgAsk(true); dress(); requestAnimationFrame(checkHero); } const tc = document.querySelector('meta[name=theme-color]'); if (tc) { const cs = getComputedStyle(document.body); tc.content = (cs.getPropertyValue('--tc') || cs.getPropertyValue('--panel')).trim() || '#121212'; } }
 function wire() {
 const onRadio = (name, fn) => $$(`input[name=${name}]`).forEach(r => r.addEventListener('change', () => { if (r.checked) { fn(r.value); savePrefs(); } }));
 onRadio('gran', v => { S.gran = v; S.calYear = null; render(); });
