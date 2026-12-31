@@ -3868,15 +3868,20 @@ process.exitCode = rate;
 /* ================= version, nouveautés et services (page À propos) ================= */
 /* à chaque mise à jour : changer SILLON_V, ajouter 1 à SILLON_BUILD et ajouter une ligne en haut de SILLON_LOG.
    X refonte, Y grosse mise à jour (le chiffre du milieu), M mise à jour ou Z correctifs (le dernier chiffre), I première version */
-const SILLON_V = '2.11.4';
+const SILLON_V = '2.11.5';
 /* +1 à chaque version, même petite : c'est lui qui dit qu'une version en ligne est plus récente (les numéros ont été refaits en 2.8.6) */
-const SILLON_BUILD = 40;
+const SILLON_BUILD = 41;
 /* les anciens numéros (avant 2.8.6), pour reconnaître la dernière version que t'avais vue */
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 /* X = refonte, Y = grosse mise à jour (le chiffre du milieu) ; sinon le dernier chiffre bouge : M = mise à jour (des nouveautés), Z = correctifs */
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 /* une ligne : [version, genre, jour (AAAA-MM-JJ, celui de la mise en ligne ; pour les deux premières, on n'a que le mois), nouveautés] */
 const SILLON_LOG = [
+  ['2.11.5', 'Z', '2026-12-31', [
+    'Playlists : deux personnes qui ont la même playlist voient maintenant le même nombre de morceaux. Avant, les doublons étaient comptés selon ce que chacun avait écouté.',
+    'Playlists : les écoutes d\'un son s\'additionnent entre ses versions : avec ou sans « feat. », remasterisée, ou sortie sur l\'album de l\'autre artiste d\'un duo. Avant, une seule comptait. Un live ou un remix reste à part.',
+    'La fiche d\'un morceau montre ses autres versions, et une playlist dit depuis quand tes écoutes sont comptées.'
+  ]],
   ['2.11.4', 'M', '2026-12-31', [
     'Apple Music et Deezer ne sont plus des plateformes dans Sillon : plus de liens « Ouvrir dans… » vers elles, et leurs fichiers ne sont plus reconnus. Si t\'en avais importé avant, tes écoutes et tes playlists restent.',
     'Deezer continue de fournir les pochettes, les genres, les suggestions et les extraits, sans compte.',
@@ -6545,7 +6550,7 @@ function openDetail(type, id) {
   }
   $('[data-close]', dr).focus();
   /* dans quelles playlists il est : juste après l'ouverture, la fiche n'attend pas ce calcul */
-  if (type === 't') setTimeout(() => { const e = $('#plInB'); if (e && !dr.hidden && $('#dTitle').textContent === name) { e.innerHTML = plInHTML(id); if (SA) queueCovers(); } }, 40);
+  if (type === 't') setTimeout(() => { const e = $('#plInB'); if (e && !dr.hidden && $('#dTitle').textContent === name) { e.innerHTML = plVerHTML(id) + plInHTML(id); if (SA) queueCovers(); } }, 40);
 }
 function openData() {
   lastFocus = document.activeElement;
@@ -11911,12 +11916,24 @@ function plForget(src) {
 }
 
 /* ---------- les écoutes de chaque morceau depuis toujours, quel que soit le filtre « Musique / Podcasts » de l'accueil ---------- */
-let PLC = null;
-/* p : ses écoutes ; m : son temps ; f, l : la première et la dernière */
+let PLC = null, PLV = null;
+/* le nom d'un morceau sans ses éditions : genre, artiste, titre sans « feat. » ni « remasterisé ». Un nom sans lettre ni chiffre reste tel quel */
+const plNu = s => plN(s) || String(s).trim().toLowerCase(), plCle = (pod, a, t) => (pod ? 'p' : 'm') + plNu(a) + '|' + plNu(t);
+/* l'historique range à part « Titre », « Titre (feat. X) » et « Titre - Remastered ». Ici c'est le même son : r donne, pour chaque morceau, l'édition la plus
+   écoutée (30 s au moins, quels que soient les réglages) ; g, toutes les éditions quand il y en a plusieurs ; N, les titres nettoyés. Un live, un remix ou une version accélérée reste à part */
+function plVer() {
+  if (PLV && PLV.v === dataVer) return PLV;
+  const n = new Uint32Array(D.nt), r = new Int32Array(D.nt), m = new Map(), g = new Map(), A = D.artists.map(plNu), N = D.tn.map(plN);
+  for (let i = 0; i < D.n; i++) if (D.m[i] >= ZAP_MS) n[D.k[i]]++;
+  for (let t = 0; t < D.nt; t++) { const k = (D.tk[t] === 0 ? 'm' : 'p') + A[D.ta[t]] + '|' + (N[t] || plNu(D.tn[t])), o = m.get(k); if (o) o.push(t); else m.set(k, [t]); }
+  for (const L of m.values()) { let b = L[0]; for (const t of L) if (n[t] > n[b]) b = t; for (const t of L) r[t] = b; if (L.length > 1) g.set(b, L); }
+  return (PLV = { v: dataVer, r, g, N });
+}
+/* p : ses écoutes ; m : son temps ; f, l : la première et la dernière. Tout est rangé sur l'édition la plus écoutée, les autres restent à 0 */
 function plCnt() {
   const key = dataVer + '|' + S.thr + '|' + S.noSkip; if (PLC && PLC.key === key) return PLC;
-  const p = new Uint32Array(D.nt), m = new Float64Array(D.nt), f = new Int32Array(D.nt).fill(-1), l = new Int32Array(D.nt).fill(-1), thr = S.thr * 1000;
-  for (let i = 0; i < D.n; i++) { if (S.noSkip && D.fin[i] === FIN_ZAP) continue; const t = D.k[i]; m[t] += D.m[i]; if (D.m[i] < thr) continue; if (f[t] < 0) f[t] = i; l[t] = i; p[t]++; }
+  const p = new Uint32Array(D.nt), m = new Float64Array(D.nt), f = new Int32Array(D.nt).fill(-1), l = new Int32Array(D.nt).fill(-1), thr = S.thr * 1000, V = plVer().r;
+  for (let i = 0; i < D.n; i++) { if (S.noSkip && D.fin[i] === FIN_ZAP) continue; const t = V[D.k[i]]; m[t] += D.m[i]; if (D.m[i] < thr) continue; if (f[t] < 0) f[t] = i; l[t] = i; p[t]++; }
   return (PLC = { key, p, m, f, l });
 }
 
@@ -12207,9 +12224,9 @@ const plN = s => norm(s).normalize('NFD').replace(/\p{M}+/gu, '').replace(/[([]\
 let PLX = null;
 function plIdx() {
   if (PLX && PLX.v === dataVer) return PLX;
-  const id = new Map(), ex = new Map(), nm = new Map(), ti = new Map(), A = D.artists.map(plN), p = plCnt().p;
+  const id = new Map(), ex = new Map(), nm = new Map(), ti = new Map(), A = D.artists.map(plN), p = plCnt().p, N = plVer().N;
   for (let t = 0; t < D.nt; t++) {
-    const kd = D.tk[t] === 0 ? 'm' : 'p', n = plN(D.tn[t]), k = kd + A[D.ta[t]] + '|' + n, o = nm.get(k);
+    const kd = D.tk[t] === 0 ? 'm' : 'p', n = N[t], k = kd + A[D.ta[t]] + '|' + n, o = nm.get(k);
     if (D.tu[t] && !id.has(D.tu[t])) id.set(D.tu[t], t);
     ex.set(kd + D.artists[D.ta[t]].toLowerCase() + '|' + D.tn[t].toLowerCase(), t);
     if (n && (o === undefined || p[t] > p[o])) nm.set(k, t);
@@ -12221,7 +12238,8 @@ function plIdx() {
 /* par son nom exact (l'historique range les écoutes par artiste et titre), puis par son identifiant Spotify, puis par son nom sans
    « feat. » ni « remasterisé » ; le nom, chez chacun de ses artistes et chez celui de l'album */
 const PL_BATEAU = new Set(['intro', 'outro', 'interlude', 'prelude', 'prologue', 'epilogue', 'skit', 'freestyle', 'bonus', 'bonus track', 'untitled', 'sans titre']);   /* trop courants pour deviner */
-function plTrk(x) {
+const plTrk = x => { const t = plTrkBrut(x); return t < 0 ? -1 : plVer().r[t]; };
+function plTrkBrut(x) {
   const I = plIdx(), kd = x.pod ? 'p' : 'm', A = x.aa ? x.a.concat(x.aa) : x.a, n = plN(x.t);
   for (const a of A) { const u = I.ex.get(kd + a.toLowerCase() + '|' + x.t.toLowerCase()); if (u !== undefined) return u; }
   const t = x.id ? I.id.get(x.id) : undefined; if (t !== undefined) return t;
@@ -12229,23 +12247,31 @@ function plTrk(x) {
   if (n && !A.length && !PL_BATEAU.has(n)) { const u = I.ti.get(kd + n); if (u !== undefined) return u; }
   return -1;
 }
-/* les morceaux d'une playlist, reliés à l'historique : j place dans la playlist, k morceau de l'historique (-1 : jamais lancé) */
+/* le même titre, rangé dans l'historique chez un autre de ses artistes : un duo sorti sur l'album de chacun, une compilation (l'export ne donne que l'artiste de l'album) */
+function plAussi(x) {
+  const n = plN(x.t), A = x.aa ? x.a.concat(x.aa) : x.a; if (x.k < 0 || A.length < 2 || !n || PL_BATEAU.has(n)) return [];
+  const I = plIdx(), V = plVer().r, o = []; for (const a of A) { const u = I.nm.get((x.pod ? 'p' : 'm') + plN(a) + '|' + n); if (u !== undefined && V[u] !== x.k) o.push(V[u]); } return o;
+}
+/* les morceaux d'une playlist, reliés à l'historique : j place dans la playlist, k morceau de l'historique (-1 : jamais lancé), ks ceux qui comptent avec lui
+   (`plAussi`). Un morceau de l'historique ne sert qu'à un son : s'il est lui-même dans la playlist, il y garde ses écoutes */
 const PLR = new Map();
 function plRows(id) {
   const it = plItems(id); if (!it) return null;
   const c = PLR.get(id); if (c && c.it === it && c.v === dataVer) return c.R;
-  const R = it.L.map((x, j) => Object.assign({ j, k: plTrk(x) }, x)); PLR.set(id, { it, v: dataVer, R }); return R;
+  const R = it.L.map((x, j) => Object.assign({ j, k: plTrk(x), ks: [] }, x)), pris = new Set(R.map(x => x.k)), M = new Map();
+  for (const x of R) if (x.k >= 0) { let a = M.get(x.k); if (!a) M.set(x.k, a = []); x.ks = a; for (const t of plAussi(x)) if (!pris.has(t)) { pris.add(t); a.push(t); } }
+  PLR.set(id, { it, v: dataVer, R }); return R;
 }
 /* écoutes, temps, zappés et dernière fois de chaque morceau, sur la période choisie. « add » : seulement depuis son ajout à la playlist */
 const PL_PER = [['all', 'Depuis toujours'], ['12m', '12 derniers mois'], ['30j', '30 derniers jours'], ['add', 'Depuis l\'ajout']];
 function plStats(R, per) {
-  const ix = new Int32Array(D.nt).fill(-1), O = [], thr = S.thr * 1000;
-  for (const x of R) { if (x.k < 0) continue; const m = per === 'add' ? x.at : 0; if (ix[x.k] < 0) { ix[x.k] = O.length; O.push({ p: 0, ms: 0, z: 0, k: 0, last: -1, min: m }); } else if (m < O[ix[x.k]].min) O[ix[x.k]].min = m; }
+  const ix = new Int32Array(D.nt).fill(-1), O = [], thr = S.thr * 1000, V = plVer().r;
+  for (const x of R) { if (x.k < 0) continue; const m = per === 'add' ? x.at : 0; if (ix[x.k] < 0) { ix[x.k] = O.length; O.push({ p: 0, ms: 0, z: 0, k: 0, last: -1, min: m }); } else if (m < O[ix[x.k]].min) O[ix[x.k]].min = m; for (const t of x.ks) ix[t] = ix[x.k]; }
   let ms = 0;
   for (let i = per === '12m' ? lb(D.day, D.lastDay - 364) : per === '30j' ? lb(D.day, D.lastDay - 29) : 0; i < D.n; i++) {
     if (S.noSkip && D.fin[i] === FIN_ZAP) continue;
     if (D.tk[D.k[i]] === 0) ms += D.m[i];
-    const j = ix[D.k[i]]; if (j < 0) continue; const o = O[j]; if (D.s[i] < o.min) continue;
+    const j = ix[V[D.k[i]]]; if (j < 0) continue; const o = O[j]; if (D.s[i] < o.min) continue;
     o.ms += D.m[i]; const f = D.fin[i]; if (f < FIN_NC) { o.k++; if (f === FIN_ZAP) o.z++; }
     if (D.m[i] >= thr) { o.p++; o.last = i; }
   }
@@ -12253,10 +12279,13 @@ function plStats(R, per) {
   return { of: x => x.k >= 0 ? O[ix[x.k]] : nul, ms };
 }
 /* le résumé d'une playlist, pour sa vignette : écoutes, morceaux déjà lancés, morceaux en tout (chacun compté une fois) */
-const plKey = x => x.k >= 0 ? 'k' + x.k : x.id || plN(x.a[0] || '') + '|' + plN(x.t);
+/* ce qui fait qu'un morceau est le même qu'un autre dans une playlist : son nom, jamais ton historique. Deux personnes ont donc le même total */
+const plKey = x => x.t && x.a[0] ? plCle(x.pod, x.a[0], x.t) : x.id || plCle(x.pod, '', x.t);
+/* deux noms différents peuvent mener au même morceau de l'historique : ses écoutes ne s'ajoutent qu'une fois */
+const plUne = () => { const vu = new Set(); return k => k < 0 || vu.has(k) ? false : !!vu.add(k); };
 function plSum(p) {
   const R = plRows(p.id), C = plCnt(); if (!R) return null; if (R.sum && R.sumK === C.key) return R.sum;
-  const seen = new Set(); let pp = 0, dj = 0, ms = 0, last = -1; for (const x of R) { const k = plKey(x); if (seen.has(k)) continue; seen.add(k); if (x.k < 0) continue; const n = C.p[x.k]; pp += n; ms += C.m[x.k]; if (n) dj++; if (C.l[x.k] > last) last = C.l[x.k]; }
+  const seen = new Set(), une = plUne(); let pp = 0, dj = 0, ms = 0, last = -1; for (const x of R) { const k = plKey(x); if (seen.has(k)) continue; seen.add(k); if (x.k < 0) continue; const T = [x.k, ...x.ks]; if (T.some(t => C.p[t])) dj++; if (une(x.k)) for (const t of T) { pp += C.p[t]; ms += C.m[t]; if (C.l[t] > last) last = C.l[t]; } }
   R.sumK = C.key; return (R.sum = { p: pp, dj, n: seen.size, ms, last });
 }
 
@@ -12395,8 +12424,8 @@ function plIndex() {
 }
 /* les chiffres de toutes tes playlists lisibles, chaque morceau compté une fois */
 function plKpis() {
-  const L0 = plList(), C = plCnt(), cnt = new Map(), ply = new Map(); for (const p of L0) { const R = plRows(p.id); if (!R) continue; const s = new Set(R.map(plKey)); for (const k of s) if (!p.like) cnt.set(k, (cnt.get(k) || 0) + 1); else if (!cnt.has(k)) cnt.set(k, 0); for (const x of R) if (x.k >= 0) ply.set('k' + x.k, C.p[x.k]); }
-  let dj = 0, dup = 0; for (const [k, n] of cnt) { if (ply.get(k) > 0) dj++; if (n > 1) dup++; }
+  const L0 = plList(), C = plCnt(), cnt = new Map(), ply = new Set(); for (const p of L0) { const R = plRows(p.id); if (!R) continue; const s = new Set(R.map(plKey)); for (const k of s) if (!p.like) cnt.set(k, (cnt.get(k) || 0) + 1); else if (!cnt.has(k)) cnt.set(k, 0); for (const x of R) if (C.p[x.k] || x.ks.some(t => C.p[t])) ply.add(plKey(x)); }
+  let dj = 0, dup = 0; for (const [k, n] of cnt) { if (ply.has(k)) dj++; if (n > 1) dup++; }
   const N = cnt.size, kp = (k, v, d) => `<div class="kpi"><span class="k">${k}</span><span class="v">${v}</span><span class="d">${d}</span></div>`;
   $('#plK').hidden = !N;
   $('#plK').innerHTML = kp('Morceaux', fmtN(N), `dans ${nMot(L0.filter(p => plItems(p.id)).length, 'playlist')}`) + kp('Déjà écoutés', N ? fmtPct(dj / N) : '–', `${fmtN(dj)} ${pl(dj, 'morceau', 'morceaux')}`) + kp('Jamais lancés', fmtN(N - dj), 'ils t\'attendent') + kp('En double', fmtN(dup), 'dans plusieurs playlists');
@@ -12446,11 +12475,11 @@ function renderPlaylist() {
 function plDraw() {
   const p = plGet(S.plId), R = p && plRows(p.id); if (!R || !$('#plL')) return;
   const M = plStats(R, PL.per), T0 = PL.per === 'all' ? M : plStats(R, 'all'), seen = new Set(), U = R.filter(x => { const k = plKey(x); if (seen.has(k)) return false; seen.add(k); return true; });
-  const O = U.map(x => [x, M.of(x), T0.of(x)]), sP = O.reduce((a, o) => a + o[1].p, 0), sM = O.reduce((a, o) => a + o[1].ms, 0), sZ = O.reduce((a, o) => a + o[1].z, 0), sK = O.reduce((a, o) => a + o[1].k, 0), nev = O.filter(o => !o[2].p).length, dj = U.length - nev;
+  const O = U.map(x => [x, M.of(x), T0.of(x)]), une = plUne(), O1 = O.filter(o => une(o[0].k)), sP = O1.reduce((a, o) => a + o[1].p, 0), sM = O1.reduce((a, o) => a + o[1].ms, 0), sZ = O1.reduce((a, o) => a + o[1].z, 0), sK = O1.reduce((a, o) => a + o[1].k, 0), nev = O.filter(o => !o[2].p).length, dj = U.length - nev;
   const old = O.filter(o => o[2].last >= 0 && D.day[o[2].last] < D.lastDay - 182), ar = new Map(); for (const o of O) { const a = o[0].a[0]; if (a) ar.set(a, (ar.get(a) || 0) + 1); }
   const a1 = [...ar].sort((x, y) => y[1] - x[1])[0], kp = (k, v, d) => `<div class="kpi"><span class="k">${k}</span><span class="v${v.length > 9 ? ' lg' : ''}"${v.length > 9 ? ` style="--nch:${v.length}"` : ''}>${v}</span><span class="d">${d}</span></div>`;
   const pn = { all: '', '12m': 'ces 12 derniers mois', '30j': 'ces 30 derniers jours', add: 'depuis leur ajout' }[PL.per];
-  $('#plKp').innerHTML = kp('Écoutes', fmtN(sP), pn || 'depuis toujours') + kp('Temps d\'écoute', fmtDur(sM), M.ms > 0 && PL.per !== 'add' ? `${fmtPct(sM / M.ms)} de toute ta musique` : pn)
+  $('#plKp').innerHTML = kp('Écoutes', fmtN(sP), pn || (D.n ? 'depuis ' + fmtMon(D.mon[0]) : 'depuis toujours')) + kp('Temps d\'écoute', fmtDur(sM), M.ms > 0 && PL.per !== 'add' ? `${fmtPct(sM / M.ms)} de toute ta musique` : pn)
     + kp('Déjà écoutés', `${fmtN(dj)}/${fmtN(U.length)}`, nev ? nMot(nev, 'jamais lancé', 'jamais lancés') : 'pas un seul oublié') + kp('Zappés', sK >= 5 ? fmtPct(sZ / sK) : '–', `avant 30${NB}s`)
     + kp('En sommeil', fmtN(old.length), 'pas écoutés depuis 6 mois') + kp('Artistes', fmtN(ar.size), a1 && a1[1] > 1 ? `surtout ${esc(a1[0])}` : 'tous différents');
   /* trois morceaux qui sortent du lot : le préféré, l'oublié, le mal-aimé */
@@ -12507,10 +12536,19 @@ function plSortBy(k, flip) { if (!PL_SO[k]) return; if (PL.so === k && flip) PL.
 /* ---------- ailleurs sur le site ---------- */
 /* les playlists où se trouve un morceau (dans sa fiche) */
 let PLO = null;
-function plOf(t) {
-  const L = plList(), key = dataVer + '|' + PL.ver + '|' + plEx();
-  if (!PLO || PLO.key !== key) { const m = new Map(); for (const p of L) { const R = plRows(p.id); if (R) for (const k of new Set(R.map(x => x.k))) if (k >= 0) { const o = m.get(k); if (o) o.push(p); else m.set(k, [p]); } } PLO = { key, m }; }
-  return PLO.m.get(t) || [];
+function plDans() {
+  const L = plList(), key = dataVer + '|' + PL.ver + '|' + plEx(); if (PLO && PLO.key === key) return PLO;
+  const m = new Map(), j = new Map(), met = (M, k, v) => { const o = M.get(k); if (o) o.add(v); else M.set(k, new Set([v])); };
+  for (const p of L) for (const x of plRows(p.id) || []) if (x.k >= 0) { met(m, x.k, p); for (const t of x.ks) { met(m, t, p); met(j, x.k, t); met(j, t, x.k); } }
+  return (PLO = { key, m, j });
+}
+const plOf = t => [...(plDans().m.get(plVer().r[t]) || [])];
+/* les autres versions d'un morceau (dans sa fiche), chez lui ou chez l'autre artiste d'un duo : les playlists les comptent ensemble, le reste du site les garde à part */
+function plVerHTML(t) {
+  if (D.tk[t] !== 0) return ''; const V = plVer(), b = V.r[t], L = [b, ...(plDans().j.get(b) || [])].flatMap(x => V.g.get(x) || [x]); if (L.length < 2) return '';
+  const n = new Map(L.map(x => [x, 0])), thr = S.thr * 1000; let N = 0; for (let i = 0; i < D.n; i++) if (n.has(D.k[i]) && D.m[i] >= thr && !(S.noSkip && D.fin[i] === FIN_ZAP)) { N++; n.set(D.k[i], n.get(D.k[i]) + 1); }
+  const A = L.filter(x => x !== t && n.get(x)).sort((x, y) => n.get(y) - n.get(x)); if (!A.length) return '';
+  return `<h3 class="h3">Ses autres versions</h3><p class="small">${fmtPlays(N)} en tout avec celle-ci. Tes playlists les comptent ensemble.</p><ol class="tl nob">${A.slice(0, 8).map((x, j) => `<li><button class="tlr" data-open="t:${x}"><span class="n">${j + 1}</span>${covT(x)}<span class="nm"><b>${esc(D.tn[x])}</b><small>${esc(D.ta[x] === D.ta[t] ? D.albums[D.tl[x]] || D.artists[D.ta[x]] : D.artists[D.ta[x]])}</small></span><span class="al"></span><span class="v">${fmtN(n.get(x))}</span><span class="c"></span></button></li>`).join('')}</ol>`;
 }
 function plInHTML(t) { const L = D.tk[t] === 0 ? plOf(t) : []; return L.length ? `<h3 class="h3">Dans ${L.length > 1 ? `${fmtN(L.length)} de tes playlists` : 'une de tes playlists'}</h3><div class="plin">${L.slice(0, 8).map(p => `<a href="${esc(plHref(p))}" data-close>${plCov(p)}<span>${esc(p.nom)}</span></a>`).join('')}${L.length > 8 ? `<span class="small">et ${nMot(L.length - 8, 'autre')}</span>` : ''}</div>` : ''; }
 function wirePl() {
@@ -13897,7 +13935,7 @@ function admComptes(P, say) {
   for (const x of C) if (nom(x) || !vus.has(x.h)) ok.set(cle(x), nom(x));
   for (const x of P) if (x.sp === 2) non.set(cle(x), nom(x));
   say(ok.size ? `${nMot(ok.size, 'compte Spotify connecté', 'comptes Spotify connectés')} :` : 'Aucun compte Spotify connecté pour l\'instant.');
-  for (const n of tri(ok)) say(`  ${n || 'pseudo pas encore reçu (il arrive quand la personne ouvre Sillon en 2.11.4)'}`);
+  for (const n of tri(ok)) say(`  ${n || 'pseudo pas encore reçu (il arrive quand la personne rouvre Sillon)'}`);
   if (non.size) { say(`${nMot(non.size, 'compte refusé', 'comptes refusés')} par Spotify :`); for (const n of tri(non)) say(`  ${n || 'pseudo inconnu, Spotify ne le donne pas'}`); }
 }
 /* deux temps : ce qu'on va retirer, puis « menage oui » */
