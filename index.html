@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-8OO+A2hk0N/J99oNXeadZWNflme3PGwF9+OybQsDlcc=' 'unsafe-eval' https://www.gstatic.com/firebasejs/ https://apis.google.com https://api.deezer.com https://ws.audioscrobbler.com https://sdk.scdn.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-UP2I68dxB1QgIL9MBMn3XkutK/Y1YOhpwgX0OMjWvVE=' 'unsafe-eval' https://www.gstatic.com/firebasejs/ https://apis.google.com https://api.deezer.com https://ws.audioscrobbler.com https://sdk.scdn.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#121212">
 <title>Sillon : tes stats Spotify, ton Wrapped toute l'année</title>
@@ -2421,6 +2421,7 @@ body[data-skin=abstrait] .ptvo{background:radial-gradient(90% 70% at 50% 60%,rgb
 [data-m=arc] .ptfs{inset:58px 0 66px;perspective:calc(var(--as)*5);perspective-origin:50% -12%}
 [data-m=arc] .ptd{--v1:var(--fc);--v2:color-mix(in oklab,var(--fc) 62%,#0b0919);--v3:#efeaff;left:50%;top:calc(50% - var(--as)*.36 - 44px);bottom:auto;width:var(--as);height:var(--as);margin:0 0 0 calc(var(--as)/-2);transform-origin:50% 50%;transform-style:preserve-3d;color:#fff}
 [data-m=arc] :is(.ptdo,.ptdp){position:absolute;inset:0;display:block;width:auto;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;transform:none;transform-style:preserve-3d}[data-m=arc] .ptdo::after{display:none}
+.ptdb img{pointer-events:none;-webkit-user-drag:none}.ptfs,.ptar,.ptph{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ptar{position:relative;min-height:0;perspective:calc(var(--as)*5);perspective-origin:50% -12%;touch-action:pan-y;cursor:grab}.ptar.tenu,.ptfs.tenu{cursor:grabbing}
 .ptv{position:absolute;left:50%;top:calc(50% - var(--as)*.3);width:var(--as);height:var(--as);margin-left:calc(var(--as)/-2);transform-style:preserve-3d;will-change:transform;cursor:pointer}.ptv[hidden]{display:none}
 .ptvd{position:absolute;inset:2.5%;border-radius:50%;transform:translate3d(0,calc(-22% - var(--le,0)*24%),-5px);box-shadow:0 0 0 1.500px #0b0919,0 0 0 2.500px rgba(255,255,255,.22)}
@@ -3922,11 +3923,15 @@ process.exitCode = rate;
 <script src="config.js"></script>
 <script>
 {
-const SILLON_V = '2.15.2';
-const SILLON_BUILD = 53;
+const SILLON_V = '2.15.3';
+const SILLON_BUILD = 54;
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
+['2.15.3', 'Z', '2026-12-31', [
+'Platine : dans les archives de tous les thèmes, tu peux swiper en partant d\'une pochette.',
+'Dans une playlist ouverte, tire la pochette sur le côté à la souris pour passer au son suivant ou revenir au précédent. Un simple clic la pose toujours sur la platine.',
+]],
 ['2.15.2', 'M', '2026-12-31', [
 '3D Abstract : les tubes des classements sont plus de deux fois plus fins, avec des ombres plus légères. Les courbes se lisent enfin.',
 'Platine : les archives changent avec le thème. Éditorial garde ses dossiers.',
@@ -14652,21 +14657,23 @@ const nv = $('#ptNavs'), nr = $('#ptNr'); nv.addEventListener('click', e => { co
 ptCurseurWire(nr, v => ptGlisse(v), v => ptGlisse(v, 1), d => { if (g().page) ptGlisse(Math.round(PTT.pg) + d, 1); else ptAvance(d); }, ptDevant);
 s.addEventListener('click', e => { if (s._m && Date.now() - s._m < 250) return; const b = e.target.closest('.ptd'); if (!b) return; const i = +b.dataset.f, rg = PTT.ord.indexOf(i); if (g().page) PTT.pos = rg; if (g().page || Math.abs(rg - PTT.cur) < .5) { ptOuvre(PTT.F[i]); return; } PTT.pos = rg; ptBouge(); setTimeout(() => { if (PTT.o && !PTT.f && PTT.pos === rg) ptOuvre(PTT.F[i]); }, REDUCED() ? 0 : 420); });
 s.addEventListener('keydown', e => { const c = g().page ? PTT.co : 1, p = g().page ? PTT.saut : 5, d = { ArrowDown: c, ArrowRight: 1, PageDown: p, ArrowUp: -c, ArrowLeft: -1, PageUp: -p }[e.key]; if (!d) return; e.preventDefault(); ptAvance(d); const f = PTT.F[PTT.ord[PTT.pos]]; if (f) { f.el.hidden = false; f.el.tabIndex = 0; f.el.focus({ preventScroll: true }); } });
-const o = $('#ptFo'); let wh = 0, tw = 0, sw = null;
+const o = $('#ptFo'); let wh = 0, tw = 0, sw = null, sm = 0;
+$('#ptDb').addEventListener('dragstart', e => { if (!e.target.closest || !e.target.closest('input')) e.preventDefault(); });
 o.addEventListener('change', e => { if (e.target.id !== 'ptTri') return; PTT.tri = e.target.value; try { localStorage.setItem('sillon-pt-tri', PTT.tri); } catch (er) {} PTT.sel = 0; ptListe(); });
 o.addEventListener('click', e => {
 if (e.target.closest('#ptFb')) { ptPile0(true); return; }
 if (e.target.closest('#ptLi')) { PTT.vl = !ptListeVue(); try { localStorage.setItem('sillon-pt-liste', PTT.vl ? '1' : '0'); } catch (er) {} o.classList.toggle('li', PTT.vl); $('#ptLi').setAttribute('aria-pressed', String(PTT.vl)); if (PTT.vl) { PTT.n = 0; $('#ptIl').innerHTML = ''; ptSuite(Math.max(80, PTT.sel + 40)); ptChoix(PTT.sel, 0); } ptArcTaille(); return; }
 const av = e.target.closest('[data-av]'); if (av) { ptArcVa(Math.round(PTV.pos) + +av.dataset.av, 1); return; }
-const vi = e.target.closest('.ptv'); if (vi) { if (Date.now() - ($('#ptAr')._m || 0) < 250) return; if (vi._i === PTT.sel && vi._i === Math.round(PTV.pos)) ptPose(); else ptArcVa(vi._i, 1); return; } if (e.target.closest('#ptMt,#ptVi,.ptpc')) { if (!sw || !sw.m) ptPose(); return; }
+const vi = e.target.closest('.ptv'); if (vi) { if (Date.now() - ($('#ptAr')._m || 0) < 250) return; if (vi._i === PTT.sel && vi._i === Math.round(PTV.pos)) ptPose(); else ptArcVa(vi._i, 1); return; } if (e.target.closest('#ptMt,#ptVi,.ptpc')) { if (Date.now() - sm > 250) ptPose(); return; }
 const n = e.target.closest('[data-nv]'); if (n) { ptChoix(PTT.sel + +n.dataset.nv, +n.dataset.nv); return; }
 const l = e.target.closest('[data-i]'); if (l) { const i = +l.dataset.i; if (i !== PTT.sel) ptChoix(i, i > PTT.sel ? 1 : -1); }
 });
 o.addEventListener('dblclick', e => { if (e.target.closest('[data-i]')) ptPose(); });
 o.addEventListener('scroll', e => { const l = e.target; if (l.id === 'ptIl' && l.scrollTop + l.clientHeight > l.scrollHeight - 400) ptSuite(120); }, true);
 o.addEventListener('wheel', e => { if (!e.target.closest('#ptFr') || e.target.closest('#ptAr')) return; e.preventDefault(); const d = e.deltaMode ? e.deltaY * 34 : e.deltaY; if (e.timeStamp - tw > 260) wh = 0; tw = e.timeStamp; wh += d; if (Math.abs(wh) > 50) { const k = wh > 0 ? 1 : -1; wh = 0; ptChoix(PTT.sel + k, k); } }, { passive: false });
-o.addEventListener('pointerdown', e => { sw = e.target.closest('#ptFr') && !e.target.closest('#ptAr,.ptsl') && e.pointerType !== 'mouse' ? { x: e.clientX, y: e.clientY, m: 0 } : null; });
-o.addEventListener('pointermove', e => { if (!sw || sw.m) return; const d = e.clientX - sw.x; if (Math.abs(d) > 42 && Math.abs(d) > Math.abs(e.clientY - sw.y)) { sw.m = 1; const k = d < 0 ? 1 : -1; ptChoix(PTT.sel + k, k); setTimeout(() => { sw = null; }, 300); } });
+o.addEventListener('pointerdown', e => { sw = e.target.closest('#ptFr') && !e.target.closest('#ptAr,.ptsl') && !e.button && (e.pointerType !== 'mouse' || e.target.closest('.ptph')) ? { x: e.clientX, y: e.clientY, m: 0 } : null; });
+o.addEventListener('pointermove', e => { if (!sw || sw.m) return; if (!e.buttons && e.pointerType === 'mouse') { sw = null; return; } const d = e.clientX - sw.x; if (Math.abs(d) > 42 && Math.abs(d) > Math.abs(e.clientY - sw.y)) { sw.m = 1; const k = d < 0 ? 1 : -1; ptChoix(PTT.sel + k, k); } });
+for (const t of ['pointerup', 'pointercancel']) o.addEventListener(t, () => { if (sw && sw.m) sm = Date.now(); sw = null; });
 o.addEventListener('keydown', e => {
 if (e.target.id !== 'ptIl') return; const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1, PageDown: 10, PageUp: -10 }[e.key];
 if (d) { e.preventDefault(); ptChoix(PTT.sel + d, d > 0 ? 1 : -1); } else if (e.key === 'Home') { e.preventDefault(); ptChoix(0, -1); } else if (e.key === 'End') { e.preventDefault(); ptChoix(PTT.R.length - 1, 1); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ptPose(); }
