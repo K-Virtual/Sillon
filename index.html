@@ -28,6 +28,7 @@ body[data-skin=nuit]{color-scheme:dark;--bg:#000;--panel:#121212;--card:#181818;
 body{--soft:color-mix(in oklab,var(--ink) 82%,transparent);--q1:color-mix(in oklab,var(--acc) 22%,var(--q0));--q2:color-mix(in oklab,var(--acc) 42%,var(--q0));--q3:color-mix(in oklab,var(--acc) 62%,var(--q0));--q4:color-mix(in oklab,var(--acc) 82%,var(--q0));--q5:var(--acc);--ghost:color-mix(in srgb,var(--ink) 40%,transparent)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+.side,.top,.bnav,.sheetnav,.seg,.chips,.cv,svg{-webkit-user-select:none;user-select:none}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
 svg:focus:not(:focus-visible),.calwrap:focus:not(:focus-visible){outline:none}
@@ -3363,11 +3364,15 @@ process.exitCode = rate;
 <script src="config.js"></script>
 <script>
 {
-const SILLON_V = '2.12.1';
-const SILLON_BUILD = 45;
+const SILLON_V = '2.12.2';
+const SILLON_BUILD = 46;
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
+['2.12.2', 'Z', '2026-12-31', [
+'Surligner du texte à la souris, pour le copier, ne surligne plus toute la page : la sélection suit les lignes et reste dans le bloc où tu l\'as commencée.',
+'Pour copier le titre d\'un son, pars du vide juste à côté. Les menus, les pochettes et les dessins ne se surlignent plus.'
+]],
 ['2.12.1', 'Z', '2026-12-31', [
 'Grande chasse aux bugs : 75 corrigés, sur toutes les pages. Voici ceux que t\'as pu croiser.',
 'Platine : le bouton Start/Stop répond aussi quand le disque est à l\'arrêt, des gestes rapides ne la bloquent plus, et le son s\'arrête toujours quand tu quittes la page.',
@@ -6403,6 +6408,64 @@ e.preventDefault(); openFind();
 }
 });
 }
+const SEL_BLOC = '.kpi,.card,.cols>*,.blk,.akb,.hero,.podium,.scroll,.foot,article,[role=dialog]';
+let selG = null;
+const selCoin = b => { const r = b.getBoundingClientRect(); return [r.left - b.scrollLeft, r.top - b.scrollTop]; };
+function selBloc(n) {
+let c = n.closest(SEL_BLOC); while (c && !c.getClientRects().length) c = c.parentElement.closest(SEL_BLOC);
+if (!c) for (let e = n; e && !e.matches('.view,.pad,main,body'); e = e.parentElement) if (e.getClientRects().length) c = e;
+return c || $('main');
+}
+function selLignes(b) {
+const L = [], [ox, oy] = selCoin(b), W = b.scrollWidth, r = document.createRange(), w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+for (let n; (n = w.nextNode());) {
+const p = n.parentElement; if (!n.data.trim() || p.closest('.vh')) continue;
+r.selectNodeContents(n); const R = r.getClientRects(); if (!R.length) continue;
+const s = getComputedStyle(p); if (s.userSelect === 'none' || s.webkitUserSelect === 'none' || s.visibility !== 'visible') continue;
+for (const q of R) {
+const m = (q.top + q.bottom) / 2 - oy, h = Math.min(q.height, parseFloat(s.lineHeight) || 1e4) * .4;
+if (q.width > 1 && q.right > ox && q.left < ox + W) L.push([n, q.left - ox, m - h, q.right - ox, m + h]);
+}
+}
+return L;
+}
+function selEndroit(x, y) {
+const [ox, oy] = selCoin(selG.b); let l = null, m = 1e9;
+for (const q of selG.L) { const k = Math.max(q[2] + oy - y, y - q[4] - oy, 0) * 20 + Math.max(q[1] + ox - x, x - q[3] - ox, 0); if (k < m) { m = k; l = q; } }
+if (!l) return null;
+const px = Math.min(Math.max(x, l[1] + ox + .5), l[3] + ox - .5), py = (l[2] + l[4]) / 2 + oy;
+const c = document.caretRangeFromPoint ? document.caretRangeFromPoint(px, py) : document.caretPositionFromPoint ? document.caretPositionFromPoint(px, py) : null;
+const n = c && (c.startContainer || c.offsetNode), i = c && (c.startContainer ? c.startOffset : c.offset);
+if (n === l[0]) return [n, i];
+const r = document.createRange(); let a = 0, z = l[0].data.length;
+while (a < z) { const k = (a + z) >> 1; r.setStart(l[0], k); r.setEnd(l[0], k + 1); const q = r.getBoundingClientRect(); if (q.bottom < py || (q.top <= py && (q.left + q.right) / 2 < x)) a = k + 1; else z = k; }
+return [l[0], a];
+}
+function selRegle() {
+const g = selG, s = getSelection(); if (!g || !g.ok || !s.rangeCount || Math.hypot(g.x - g.x0, g.y - g.y0) < 4) return;
+if (!g.d) {
+g.b = selBloc(g.e);
+g.L = selLignes(g.b); g.d = selEndroit(g.x0, g.y0); if (!g.d) return selFin();
+const b = selBloc(g.d[0].parentElement); if (b !== g.b && g.b.contains(b)) { g.b = b; g.L = selLignes(b); g.d = selEndroit(g.x0, g.y0) || g.d; }
+if (s.anchorNode === g.d[0]) g.d[1] = s.anchorOffset;
+}
+const f = selEndroit(g.x, g.y); if (!f) return;
+if (s.anchorNode === g.d[0] && s.focusNode === f[0]) return;
+s.setBaseAndExtent(g.d[0], g.d[1], f[0], f[1]);
+}
+const selSuit = () => { if (!selG) return; selG.raf = requestAnimationFrame(selSuit); selRegle(); };
+const selFin = () => { if (selG && selG.raf) cancelAnimationFrame(selG.raf); selG = null; };
+addEventListener('mousedown', e => {
+selFin(); if (e.button || e.shiftKey || !(e.target instanceof Element) || e.target.closest('input,textarea,select')) return;
+selG = { e: e.target, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
+}, true);
+addEventListener('selectstart', e => { if (selG && !e.defaultPrevented) selG.ok = true; });
+addEventListener('mousemove', e => {
+if (!selG) return; if (!(e.buttons & 1)) return selFin();
+selG.x = e.clientX; selG.y = e.clientY; if (selG.ok && !selG.raf) selG.raf = requestAnimationFrame(selSuit);
+}, { capture: true, passive: true });
+addEventListener('mouseup', () => { if (selG) { selRegle(); selFin(); } }, true);
+addEventListener('dragstart', selFin, true);
 const oldestDate = (a, b) => !a ? (b || null) : !b ? a : (a < b ? a : b);
 const dateOk = r => r.t > 1.1e9 && r.t < Date.now() / 1000 + 172800;
 const impErr = e => e && e.name === 'Error' && e.message ? e.message : 'fichier abîmé ou incomplet';
