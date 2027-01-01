@@ -1,4 +1,6 @@
 window.SILLON = {
+  responsable: 'Ethan COMEAU',
+  contact: 'ethan.comeau.pro@gmail.com',
   spotifyClientId: '488cb9c6d9aa4415967dae01f84abf16',
   lastfmKey: '1f617172d700693a4b39ba0fec7401e8',
   firebase: {
