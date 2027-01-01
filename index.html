@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-T8oocXzJAb2HlIRiidqsW8Hcu2k12ZKWwV1BT3B6yfE=' 'unsafe-eval' https://www.gstatic.com/firebasejs/ https://apis.google.com https://api.deezer.com https://ws.audioscrobbler.com https://sdk.scdn.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-GAQyPV/ZTuaIC7QBvNFDUOG+rUqGB2mz7bDkRlADO10=' 'unsafe-eval' https://www.gstatic.com/firebasejs/ https://apis.google.com https://api.deezer.com https://ws.audioscrobbler.com https://sdk.scdn.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#121212">
 <title>Sillon : tes stats Spotify, ton Wrapped toute l'année</title>
@@ -3923,11 +3923,21 @@ process.exitCode = rate;
 <script src="config.js"></script>
 <script>
 {
-const SILLON_V = '2.15.5';
-const SILLON_BUILD = 56;
+const SILLON_V = '2.15.7';
+const SILLON_BUILD = 58;
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
+['2.15.7', 'Z', '2027-01-01', [
+'Platine : un deuxième clic sur « Au hasard » l\'éteint. Le son en cours va jusqu\'au bout, puis ta liste d\'avant reprend où elle en était. Sans liste, la musique s\'arrête.',
+'« Suivant » ne rallume plus le hasard tout seul.',
+]],
+['2.15.6', 'Z', '2027-01-01', [
+'Y2K : les écouteurs sont refaits. La tige, la bague, la gaine et le câble sont dans le même axe, et rien ne se décale, même de tout près. La grille a de vrais trous.',
+'Y2K : la fiche en bas du lecteur et le séparateur des deux câbles sont refaits de la même façon.',
+'Objets en 3D : les petits points sombres au bord des pièces rondes ont disparu, et un objet penché n\'est plus coupé quand tu zoomes à fond sur un grand écran.',
+'Platine : si ton appareil refuse la 3D, la page affiche bien l\'image en 2D et le son se lance. Avant, elle pouvait rester vide.',
+]],
 ['2.15.5', 'M', '2027-01-01', [
 'Archives : les pochettes sont nettes. Sillon charge les 15 d\'avant et les 15 d\'après celle que tu regardes, en bonne qualité, et laisse les autres pour plus tard.',
 'Art déco : un curseur de volume posé sur le gramophone, relié à celui de la page. La pochette à sa gauche est plus petite, pour lui laisser la place.',
@@ -14494,7 +14504,7 @@ if (!PT.bt) { const on = (st === 'joue' || st === 'pause') && d > 0; PT.ang = on
 }
 function ptActe(k) {
 if (k === 'ouvre') ptTiroir(true);
-else if (k === 'hasard') ptHasard();
+else if (k === 'hasard') ptHasBouton();
 else if (k === 'suite') { PTS.amorce(); PTS.suivant(); }
 else if (k === 'like') aimBascule(PT.x);
 else if (k === 'sortie') ptSortieOuvre($('#ptSm').hidden);
@@ -14711,7 +14721,7 @@ const ptDroit = () => SPA.ok() && !SPA.denied && PT_SC.split(' ').every(s => SPA
 const ptUri = x => `spotify:${x.pod ? 'episode' : 'track'}:${x.id}`;
 const ptMeme = (a, b) => !!a && !!b && (!!a.id && a.id === b.id || normT(a.t) === normT(b.t) && normT(a.a[0] || '') === normT(b.a[0] || ''));
 const PTS = {
-e: '', x: null, prep: null, veut: 0, why: '', au: null, u: '', mt: null, pl: null, dev: '', st: null, own: '', prec: '', att: 0, sdk: null, ko: '', rd: 0, file: [], nx: 0, rep: 0, pz: 0, ech: 0, koAt: 0, casse: 0, sv: 0, vt: 0, va: 0, pan: null,
+e: '', x: null, prep: null, veut: 0, why: '', au: null, u: '', mt: null, pl: null, dev: '', st: null, own: '', prec: '', att: 0, sdk: null, ko: '', rd: 0, vx: null, file: [], nx: 0, rep: 0, pz: 0, ech: 0, koAt: 0, casse: 0, sv: 0, vt: 0, va: 0, pan: null,
 np(v) { try { if (v === 0) localStorage.removeItem('sillon-pt-np'); else if (v) localStorage.setItem('sillon-pt-np', String(Date.now())); return Date.now() - (+localStorage.getItem('sillon-pt-np') || 0) < 3 * DAYMS; } catch (e) { return false; } },
 amorce() {
 if (!SA || DEMO) return; if (this.pl && this.pl.activateElement) try { this.pl.activateElement(); } catch (e) {}
@@ -14746,11 +14756,11 @@ const x = this.x, loin = this.e === 'loin'; this.veut = 1; this.casse = 0; this.
 if (this.e === 'mut') { this.mt.p = pos; this.mt.at = performance.now(); this.mt.on = 1; return true; }
 if (this.e === 'ext') return this.joueExt(pos);
 try {
-this.own = ''; this.st = null; this.att = performance.now();
-const app = PTL.out || PTL.app, dev = loin ? app && app.id : this.dev, U = [x, ...this.file.filter(y => y.id)].map(ptUri);
+this.own = ''; this.st = null; this.att = performance.now(); this.vx = null;
+const app = PTL.out || PTL.app, dev = loin ? app && app.id : this.dev, U = this.liste();
 const go = () => SPA.req('PUT', '/me/player/play' + (dev ? '?device_id=' + encodeURIComponent(dev) : ''), { uris: U, position_ms: Math.round(pos) });
 for (let n = 0; ; n++) try { await go(); break; } catch (e) { if (e.status !== 404 || n > (loin ? 0 : 3) || this.x !== x) throw e; await sleep(700 * (n + 1)); }
-if (loin) { this.att = 0; if (this.x === x) { this.own = U[0]; this.nx = U.length > 1 ? 1 : 0; this.st = { p: pos, d: x.d || 0, on: this.veut, at: performance.now() }; PTL.app = app; PTL.vif = Date.now(); ptGuette(1300); } return true; }
+if (loin) { this.att = 0; if (this.x === x) { this.own = U[0]; this.nx = U.length > 1 ? 1 : 0; this.st = { p: pos, d: x.d || 0, on: this.veut, at: performance.now() }; PTL.app = app; PTL.vif = Date.now(); ptGuette(1300); if (this.vx) this.refait(); } return true; }
 for (let n = 0; n < 80 && !this.own && !this.casse && this.x === x && this.veut; n++) await sleep(100);
 if (this.own || this.x !== x || !this.veut) { if (this.own) ptAppareils(300000); return true; }
 this.why = this.casse ? 'son' : 'lent';
@@ -14779,7 +14789,7 @@ leve() { if (this.e !== 'loin') this.pause(); },
 async reprend() {
 this.veut = 1; extArret(); if (this.e === 'mut') { this.mt.at = performance.now(); this.mt.on = 1; return true; }
 this.va = performance.now(); if (this.e === 'ext') return this.joueExt(this.pos());
-if (this.e === 'loin') { if (this.st && this.st.on) return true; if (!await ptCmd('PUT', '/me/player/play')) return false; if (this.st) { this.st.on = 1; this.st.at = performance.now(); } return true; }
+if (this.e === 'loin') { if (this.st && this.st.on) return true; if (this.vx) return this.joue(this.pos()); if (!await ptCmd('PUT', '/me/player/play')) return false; if (this.st) { this.st.on = 1; this.st.at = performance.now(); } return true; }
 if (this.e !== 'sdk' || !await this.pl.getCurrentState().catch(() => null)) return false; if (this.veut) await this.pl.resume(); return true;
 },
 cherche(ms) {
@@ -14794,7 +14804,16 @@ clearTimeout(this.sv); this.sv = setTimeout(() => { if (PT.x === x && this.x ===
 }
 if (this.rd && this.file.length) ptBoude(x); this.avance();
 },
-avance() { clearTimeout(this.sv); const y = this.file.shift(); if (y) ptChoisit(y, $('.ptpk'), null, 1); else ptHasard(); },
+liste() { return [this.x, ...this.file.filter(y => y.id)].map(ptUri); },
+arrete(F) {
+const L = this.file.filter(y => y.id).map(ptUri); this.rd = 0; this.file = F; this.ech = 0; if (this.e !== 'sdk' && this.e !== 'loin') return;
+if (L.length) { this.vx = new Set(L); this.nx = 0; } if (this.e === 'loin') this.refait();
+},
+async refait() {
+if (!this.vx || !this.own || !this.st || !this.st.on) return; this.vx = null; const a = PTL.app, n = this.file.length;
+if (await ptCmd('PUT', '/me/player/play' + (a && a.id ? '?device_id=' + encodeURIComponent(a.id) : ''), { uris: this.liste(), position_ms: Math.round(this.pos()) }) && this.e === 'loin') this.nx = n ? 1 : 0;
+},
+avance() { clearTimeout(this.sv); const y = this.file.shift(); if (y) ptChoisit(y, $('.ptpk'), null, 1); else ptHasard(!this.rd); },
 fini() { this.veut = 0; if (this.rd || this.file.length) this.avance(); else ptFin(); },
 async panne() {
 const x = this.x, run = PT.run, pos = this.pos(); if (!x || x !== PT.x) return; if (this.pan === x) { ptRate(++PT.run); return; } this.pan = x; dbgNote('platine', 'son coupé en route : ' + this.e);
@@ -14802,7 +14821,7 @@ this.prec = this.own || this.prec; this.own = ''; if (this.e === 'sdk' && this.p
 if (u) { this.e = 'ext'; if (this.au) this.au._u = ''; if (await this.joueExt(pos < 28000 ? pos : 0, 1)) { this.va = performance.now(); ptNoteSon(); return; } } if (ptIci(run)) ptRate(++PT.run);
 },
 veille() { if (this.e !== 'ext' || !this.veut || !this.au) return; const t = this.au.currentTime, n = performance.now(); if (t !== this.vt || this.au.ended) { this.vt = t; this.va = n; } else if (n - this.va > 7000 && !document.hidden) { this.va = n; this.panne(); } },
-coupe() { const e = this.e; if (this.pl) this.pl.disconnect(); this.pl = null; this.dev = ''; this.sdk = null; this.ko = ''; this.prep = null; this.own = ''; this.rd = 0; this.file = []; AIM.clear(); PTL.dev = []; PTL.app = null; clearTimeout(PTL.tm); this.np(0); if (e === 'sdk' || e === 'loin') { this.e = ''; this.veut = 0; if (PT.st !== 'repos') ptFin(); } },
+coupe() { const e = this.e; if (this.pl) this.pl.disconnect(); this.pl = null; this.dev = ''; this.sdk = null; this.ko = ''; this.prep = null; this.own = ''; this.rd = 0; this.vx = null; this.file = []; AIM.clear(); PTL.dev = []; PTL.app = null; clearTimeout(PTL.tm); this.np(0); if (e === 'sdk' || e === 'loin') { this.e = ''; this.veut = 0; if (PT.st !== 'repos') ptFin(); } },
 regle(v) { if (this.e === 'loin') { PTL.v = Math.round(v * 100); PTL.vt = Date.now(); } else { PT.vol = v; try { localStorage.setItem('sillon-pt-vol2', String(v || .01)); } catch (e) {} } this.volume(); },
 volume() { volMet(); ptVolVue(); if (this.e === 'loin') ptCmdT('vt', () => ptCmd('PUT', '/me/player/volume?volume_percent=' + Math.round(ptVolNiv() * 100))); },
 dur() { return this.e === 'mut' ? this.mt.d : this.e === 'ext' ? (this.au && this.au._u === this.u && this.au.duration > 1 ? this.au.duration : 30) * 1000 : this.e === 'sdk' || this.e === 'loin' ? (this.st && this.st.d) || (this.x && this.x.d) || 0 : 0; },
@@ -14823,11 +14842,16 @@ const moi = this.e === 'sdk';
 if (s && !s.paused && this.att && !(moi && this.veut)) { const tot = performance.now() - this.att < 20000; this.att = 0; if (tot) { this.pl.pause().catch(() => {}); return; } }
 if (!s) { if (moi && this.own) ptParti(); return; }
 const w = s.track_window || {}, t = w.current_track || {}, u = t.uri || '?', o = { p: s.position, d: s.duration || +t.duration_ms || 0, on: s.paused ? 0 : 1 };
-const suite = () => { this.nx = (w.next_tracks || []).length && !(s.disallows && s.disallows.skipping_next) ? 1 : 0; };
-if (!moi) { if (o.on && PT.st !== 'va' && t.name) { suite(); this.prend('sdk', ptLigne(t), u, o, t.linked_from && t.linked_from.uri); } return; }
+const lie = t.linked_from && t.linked_from.uri;
+if (this.vx && u !== this.own && (this.vx.has(u) || this.vx.has(lie))) {
+if (o.on) this.pl.pause().catch(() => {}); if (!moi || !this.own || !this.veut) return; const V = this.vx, tot = this.st && this.st.d - this.pos() > 3000; clearTimeout(this.pz); this.pz = 0;
+setTimeout(() => { if (this.vx === V) this.vx = null; }, 10000); if (tot) this.avance(); else this.fini(); return;
+}
+const suite = () => { this.nx = !this.vx && (w.next_tracks || []).length && !(s.disallows && s.disallows.skipping_next) ? 1 : 0; };
+if (!moi) { if (o.on && PT.st !== 'va' && t.name) { suite(); this.prend('sdk', ptLigne(t), u, o, lie); } return; }
 if (!this.own) { if (!o.on || !this.veut || u === this.prec && u !== ptUri(this.x)) return; this.own = u; this.att = 0; }
 suite(); const joue = PT.st === 'joue', reste = this.st ? this.st.d - this.pos() : 1e9;
-if (u !== this.own) { if (t.name) this.prend('sdk', ptLigne(t), u, o, t.linked_from && t.linked_from.uri); return; }
+if (u !== this.own) { if (t.name) this.prend('sdk', ptLigne(t), u, o, lie); return; }
 clearTimeout(this.pz); this.pz = 0; const av = this.st; this.st = { ...o, at: performance.now() };
 if (!o.on && this.veut && (o.p === 0 || reste < 900)) { if (this.nx) { this.st = Object.assign(av || this.st, { on: 0 }); this.pz = setTimeout(() => this.fini(), 1600); } else this.fini(); return; }
 if (!o.on && joue && this.veut) { this.veut = 0; ptLevePause(); } else if (o.on && PT.st === 'pause') { this.veut = 1; ptRaccord(1); }
@@ -14877,7 +14901,7 @@ if (!loin && !on) return; PTL.app = d ? { id: d.id || '', nom: String(d.name || 
 if (d && d.volume_percent >= 0 && !PT.mu && !(Date.now() - PTL.vt < 3000)) { PTL.v = +d.volume_percent; ptVolVue(); }
 if (loin && u === PTS.own) {
 if (!on && PT.st === 'joue' && o.p < 1500 && PTS.st && PTS.st.d - PTS.pos() < 12000) { PTS.st.on = 0; PTS.fini(); return; }
-const saut = Math.abs(o.p - PTS.pos()) > 1500; PTS.st = { ...o, at: performance.now() }; PTS.veut = on;
+const saut = Math.abs(o.p - PTS.pos()) > 1500; PTS.st = { ...o, at: performance.now() }; PTS.veut = on; if (on) PTS.refait();
 if (on && PT.st !== 'joue') ptRaccord(1); else if (!on && PT.st === 'joue') ptLevePause(); else if (saut && PT.st === 'joue' && o.d && !PT.drag && !PT.chg) ptBras(ptAngP(o.p / o.d), 0, 260);
 ptNoteSon(); return;
 }
@@ -14903,7 +14927,7 @@ function ptSortieGarde() { try { if (PTL.out) localStorage.setItem('sillon-pt-ou
 function ptSortieNon() { const o = PTL.out; PTL.out = null; ptSortieGarde(); if (o) toast(`${o.nom} n'est plus ouvert : la musique sort ici`); }
 async function ptSortie(d) {
 PTL.out = d; ptSortieGarde(); PTS.amorce(); PTL.vif = Date.now(); const vit = PT.st === 'joue', tr = id => ptCmd('PUT', '/me/player', { device_ids: [id], play: vit });
-if (d) { if (PTS.e === 'sdk' || PTS.e === 'loin') { if (await tr(d.id)) { if (PTS.st) { PTS.st.p = PTS.pos(); PTS.st.at = performance.now(); } PTS.e = 'loin'; PTL.app = d; ptNoteSon(); ptGuette(900); } } else if (PT.x && PT.st !== 'repos') { PTS.leve(); PTS.prep = null; ptLance(0); } }
+if (d) { if (PTS.e === 'sdk' || PTS.e === 'loin') { if (await tr(d.id)) { if (PTS.st) { PTS.st.p = PTS.pos(); PTS.st.at = performance.now(); } PTS.e = 'loin'; PTL.app = d; ptNoteSon(); ptGuette(900); PTS.refait(); } } else if (PT.x && PT.st !== 'repos') { PTS.leve(); PTS.prep = null; ptLance(0); } }
 else if (PTS.e === 'loin') { try { await ptSdk(); await tr(PTS.dev); } catch (e) { ptNoteSon(); } }
 ptSortieVue();
 }
@@ -14911,7 +14935,8 @@ const ptPoursuit = v => { try { if (v !== undefined) { if (v) localStorage.remov
 const ptRelais = () => { const pc = matchMedia('(hover:hover) and (pointer:fine)').matches; return PTL.dev.find(d => pc ? d.type === 'Computer' : /^(Smartphone|Tablet)$/.test(d.type)) || null; };
 addEventListener('pagehide', () => {
 if (PTS.e !== 'sdk' || !PTS.veut || PT.st !== 'joue' || !ptPoursuit() || !SPA.ok() || Date.now() > SPA.tok.exp) return; const d = ptRelais(); if (!d) return;
-fetch('https://api.spotify.com/v1/me/player', { method: 'PUT', keepalive: true, headers: { Authorization: 'Bearer ' + SPA.tok.access, 'Content-Type': 'application/json' }, body: JSON.stringify({ device_ids: [d.id], play: true }) }).catch(() => {});
+const vx = PTS.vx, B = vx ? { uris: PTS.liste(), position_ms: Math.round(PTS.pos()) } : { device_ids: [d.id], play: true };
+fetch('https://api.spotify.com/v1/me/player' + (vx ? '/play?device_id=' + encodeURIComponent(d.id) : ''), { method: 'PUT', keepalive: true, headers: { Authorization: 'Bearer ' + SPA.tok.access, 'Content-Type': 'application/json' }, body: JSON.stringify(B) }).catch(() => {});
 });
 document.addEventListener('visibilitychange', () => {
 if (document.hidden) { if (PTS.e === 'sdk' && PT.st === 'joue') ptAppareils(60000); return; }
@@ -14951,17 +14976,18 @@ Computer: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y=
 Smartphone: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg>',
 Speaker: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><circle cx="12" cy="14.500" r="3.500"/><path d="M12 6.500h.01"/></svg>'
 };
+const PT_HT = 'Un son choisi au hasard dans ta musique, puis un autre, sans fin';
 const ptActHTML = () => `<div class="ptac" id="ptAc" role="group" aria-label="Ce que tu peux faire">
     <button type="button" class="ptib pp" data-pt="joue" id="ptPl" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="pl"/></svg><span></span></button>
     <button type="button" class="ptib" data-pt="suite" id="ptNx" hidden>${PT_IS.suite}<span>Suivant</span></button>
     <button type="button" class="ptib lk" data-pt="like" id="ptLk" aria-pressed="false" hidden>${PT_IS.coeur}<span></span></button>
-    <button type="button" class="ptib" data-pt="hasard" id="ptHs" aria-pressed="false" title="Un son choisi au hasard dans ta musique, puis un autre, sans fin">${PT_IS.de}<span>Au hasard</span></button>
+    <button type="button" class="ptib" data-pt="hasard" id="ptHs" aria-pressed="false" title="${PT_HT}">${PT_IS.de}<span>Au hasard</span></button>
     <button type="button" class="ptib" data-pt="range" id="ptRg" hidden title="Arrêter, et ramener le bras sur son support">${PT_IS.bras}<span>Ranger</span></button>
     <button type="button" class="ptib" data-pt="sortie" id="ptSo" aria-expanded="false" aria-controls="ptSm" hidden>${PT_IS.sortie}<span>Sortie</span></button>
     <div class="ptsm" id="ptSm" role="group" aria-label="Où sort le son" hidden></div></div>${ptHasHTML()}`;
 function ptActes() {
 if (!$('#ptAc')) return; const x = PT.x, on = PT.st !== 'repos';
-aimPeint($('#ptLk'), x); $('#ptHs').setAttribute('aria-pressed', String(!!(PTS.rd && on))); $('#ptNx').hidden = !(x && D); $('#ptRg').hidden = !(x && on);
+aimPeint($('#ptLk'), x); { const h = $('#ptHs'), m = ptHasOn(); h.setAttribute('aria-pressed', String(m)); h.title = m ? 'Arrêter le hasard : ce son va jusqu\'au bout' : PT_HT; } $('#ptNx').hidden = !(x && D); $('#ptRg').hidden = !(x && on);
 const rg = $('#ptRg'); { const [i, t, n] = ptSans() ? ['stop', 'Arrêter', 'Arrêter la lecture'] : ['bras', 'Ranger', 'Arrêter, et ramener le bras sur son support']; if (rg.lastChild.textContent !== t) { rg.innerHTML = PT_IS[i] + `<span>${t}</span>`; rg.title = n; } }
 const pl = $('#ptPl'), va = PT.st === 'joue' || PT.st === 'va'; pl.hidden = !x; $('path', pl).setAttribute('d', PT_IC[va ? 'pause' : 'play']); $('span', pl).textContent = va ? 'Pause' : PT.st === 'pause' ? 'Reprendre' : 'Lancer'; $('#ptGo').title = va ? 'Mettre en pause' : PT.st === 'pause' ? 'Reprendre' : ptNu() ? 'Lancer le son' : 'Lancer le disque';
 $('#ptSo').hidden = !(ptDroit() && !PTS.np()); if ($('#ptSo').hidden) ptSortieOuvre(false); ptHasVue(); ptAjuste();
@@ -15066,6 +15092,11 @@ for (let k = 0; k < Q.length - 3; k++) for (let i = 0; i < n; i++) { const t = i
 o.push(z.slice()); return o.filter((p, i) => !i || Math.hypot(p[0] - o[i - 1][0], p[1] - o[i - 1][1], p[2] - o[i - 1][2]) > .02);
 }
 const f3Bez = (a, b, c, d, n) => p3Bez(a, b, c, d, n);
+const f3Uni = v => { const l = Math.hypot(...v) || 1; return v.map(q => q / l); };
+function f3Axe(p, d, loc) {
+const w = f3Uni(d), k = Math.abs(w[2]) < .9 ? [0, 0, 1] : [1, 0, 0], x = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], u = f3Uni(x(k, w)), v = x(w, u), o = loc ? [0, 0] : [300, 250];
+return new Float32Array([...u, 0, ...v, 0, ...w, 0, p[0] - o[0], p[1] - o[1], p[2], 1]);
+}
 function f3Atelier() {
 const G = {}; let g = 'fixe', T = null, X = 300, Y = 250;
 const lot = (m, n) => { const L = G[g] || (G[g] = []); let l = L.find(q => q.m === m && q.V.length / 8 + n < 65500); if (!l) L.push(l = { m, V: [], I: [] }); return l; };
@@ -15118,7 +15149,7 @@ plaque(m, o, a, b, n) { const V = []; for (const [s, t] of [[0, 0], [1, 0], [1, 
 return F;
 }
 const PTA_M = { tout: 'Mélange', surs: 'Valeurs sûres', oublies: 'Oubliés', jamais: 'Jamais lancés', pur: 'Hasard pur' }, PTA_Q = [.38, .24, .24, .14], PTA_F = { surs: [0], oublies: [1], jamais: [3] };
-const PTA = { m: 'tout', key: '', U: null, tir: null, ra: [], ba: new Map(), bo: null };
+const PTA = { m: 'tout', key: '', U: null, tir: null, ra: [], ba: new Map(), bo: null, av: null };
 try { const m = localStorage.getItem('sillon-pt-hm'); if (PTA_M[m]) PTA.m = m; } catch (e) {}
 const ptLitLS = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) || v; } catch (e) { return v; } }, ptMetLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 function ptUrne() {
@@ -15168,14 +15199,18 @@ function ptSorti(x) { if (!x || !x.mq || !PTA.tir) return; PTA.tir.delete(x.mq);
 function ptBoude(x) {
 if (!x || !x.mq || PTA.m === 'pur' || PTS.pos() > ZAP_MS) return; const j = Math.floor(Date.now() / DAYMS), na = normT(x.a[0] || ''), B = PTA.bo; B[x.mq] = j; for (const k in B) if (j - B[k] > 21) delete B[k]; ptMetLS('sillon-pt-boude', B); PTA.ba.set(na, Math.max(.3, (PTA.ba.get(na) || 1) * .65));
 }
-function ptHasard() {
-if (!D) return; PTS.amorce(); if (PTS.rd) ptBoude(PT.x); const libre = ptDroit() && !PTS.np() && !(PTS.x && PTS.e === 'ext'), L = ptSuite50(libre ? 50 : 1, PT.x), x = L.shift();
+function ptHasard(seul) {
+if (!D) return; PTS.amorce(); if (PTS.rd) ptBoude(PT.x); const libre = ptDroit() && !PTS.np() && !(PTS.x && PTS.e === 'ext'), L = ptSuite50(libre && !seul ? 50 : 1, PT.x), x = L.shift();
 if (!x) { ptNote(PTA.m === 'tout' || PTA.m === 'pur' ? 'Il n\'y a pas encore de son à tirer au hasard. <a href="#guide">Importe tes écoutes</a>, ou va chercher <a href="#playlists">tes playlists</a>.' : 'Rien dans ce tas-là pour l\'instant. Essaie « Mélange ».'); return; }
-PTS.rd = 1; PTS.file = L; ptChoisit(x, $('.ptpk'), null, 1);
+if (!seul) { if (!PTS.rd) PTA.av = PTS.file; PTS.rd = 1; } PTS.file = L; ptChoisit(x, $('.ptpk'), null, 1);
+}
+const ptHasOn = () => !!(PTS.rd && PT.st !== 'repos' && D);
+function ptHasBouton() {
+if (!ptHasOn()) { ptHasard(); return; } const F = PTA.av || []; PTA.av = null; PTS.arrete(F); ptActes(); ptTic(); toast(F.length ? 'Hasard arrêté : ta liste reprend après ce son' : 'Hasard arrêté : ça s\'arrête après ce son');
 }
 const ptHasHTML = () => `<div class="pthm" id="ptHm" hidden><div class="ptmo" role="group" aria-label="Dans quel tas tirer">${Object.entries(PTA_M).map(([k, t]) => `<button type="button" data-hm="${k}" aria-pressed="${PTA.m === k}">${t}</button>`).join('')}</div><p class="ptpq" id="ptPq"></p></div>`;
 function ptHasVue() {
-const h = $('#ptHm'); if (!h) return; const on = !!(PTS.rd && PT.st !== 'repos' && D); h.hidden = !on; if (!on) return; const F = ptUrne();
+const h = $('#ptHm'); if (!h) return; const on = ptHasOn(); h.hidden = !on; if (!on) return; const F = ptUrne();
 $$('[data-hm]', h).forEach(b => { const f = PTA_F[b.dataset.hm]; b.setAttribute('aria-pressed', String(b.dataset.hm === PTA.m)); b.hidden = !!f && !F[f[0]].length; }); const t = PT.x && PT.x.pq || '', p = $('#ptPq'); if (p.textContent !== t) p.textContent = t;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-hm]'); if (!b) return; PTA.m = b.dataset.hm; try { localStorage.setItem('sillon-pt-hm', PTA.m); } catch (er) {} ptHasard(); ptHasVue(); });
@@ -15292,20 +15327,26 @@ y2k: {
 vue: [33, 0, 21, 1.04], tel: [22, 0, 10, .94], H: 560, oy: 272, z: 1.6, zb: 5, hz: 0, lev: 0, lum: [-.46, -.62, 1], cle: [1.62, 1.62, 1.64], env: [.34, 1.3, 1.1], sol: { z: -42, r: [520, 1250], t: 2, ru: .22, C: [0, 0], T: [2600, 2600], vernis: .5 }, sansBras: 1, nu: 1, ecran: 1,
 g: { sx: 300, sy: 108, px: 407.6, py: 50.7, L: 130, R: 81, r0: 77.8, r1: 33, rest: 3 }, roue: [300, 362, 94, 36],
 fab(F) {
-const RX = 300, RY = 362, blanc = (P, r, o) => F.tube(P, r, 'blanc', { res: 12, n: 7, ...o });
+const RX = 300, RY = 362, blanc = (P, r, o) => F.tube(P, r, 'blanc', { res: 20, n: 8, ...o });
 F.contour(f3Rond(300, 258, 262, 500, 25, 12), -42, -15, 'chrome', 7); F.contour(f3Rond(300, 258, 259, 497, 24, 12), -16, -12.6, 'creux', 0); F.contour(f3Rond(300, 258, 262, 500, 25, 12), -13, 0, 'coque', 3.4);
 F.contour(f3Rond(300, 108, 220, 171, 9, 8), -2, .5, 'bord', .3); F.contour(f3Rond(300, 108, 215, 166, 7, 8), -2, .9, 'verre', .2); F.plaque('ecran', [-106, -223.5, 1.3], [212, 0, 0], [0, 163, 0], [0, 0, 1]);
 F.tour(RX, RY, [[96.4, -1], [96.4, .3], [0, .3]], 'creux', .2, 96); F.tour(RX, RY, [[94.6, -1], [94.6, 1.3], [92, 2.2], [41, 1], [38.6, .4], [0, .4]], 'roue', .8, 128); F.tour(RX, RY, [[38.4, -.6], [38.4, .5], [0, .5]], 'creux', .2, 64);
 F.groupe('bouton', () => F.tour(RX, RY, [[36.6, -1], [36.6, 3], [34, 4], [0, 3]], 'coqueb', 1.2, 72));
 F.contour(f3Rond(232, 9, 46, 8, 3), -26, -17, 'blanc', 2); F.contour(f3Rond(262, 508, 64, 5, 2), -31, -19, 'creux', 1);
-F.tube([[380, 505, -26], [380, 513, -26]], 8.6, 'chrome', { dur: 1, res: 24 }); F.tube([[380, 511, -26], [380, 534, -27], [380, 541, -28]], [8, 8, 4.4], 'blanc', { dur: 1, res: 24 });
-blanc([[380, 536, -28], [374, 552, -34], [330, 558, -38.4], [240, 552, -38.4], [130, 548, -38.4], [62, 500, -38.4], [44, 420, -38.4], [50, 340, -37], [60, 300, -33]], 3.5); F.tube([[57, 314, -34], [63, 290, -30]], [5.4, 4.4], 'blanc', { dur: 1, res: 18 });
-const O = [[498, 366, 3.06], [458, 462, 3.02]].map(([x, y, a]) => { const M = d3Mul(d3Move(x - 300, y - 250, -20), d3Mul(d3Rot(0, 0, a), d3Rot(.3, 0, 0))); return { M, bout: t => { const p = [0, t, t < 46 ? -10 : -8 - (t - 46) * .34]; return [0, 1, 2].map(i => M[i] * p[0] + M[4 + i] * p[1] + M[8 + i] * p[2] + M[12 + i] + [300, 250, 0][i]); } }; });
-blanc([[62, 292, -30], [66, 262, -26], [88, 236, -12], [130, 219, 2], [170, 211, 5.4], [230, 205, 3.6], [310, 207, 3.6], [380, 215, 3.8], [426, 227, 5.2], [458, 243, -2], [480, 266, -11], ...[76, 58].map(O[0].bout)], 3); blanc([[63, 291, -30], [74, 270, -26], [100, 252, -12], [136, 241, 2], [172, 234, 5.4], [240, 230, 3.6], [320, 236, 3.6], [382, 258, 3.8], [414, 285, 4], [434, 320, 4.6], [444, 354, -5], ...[76, 58].map(O[1].bout)], 3);
+const suit = (a, d, t) => [0, 1, 2].map(i => a[i] + d[i] * t), axe = (a, d, f) => F.dans(f3Axe(a, d), f), piece = (prof, m, b = .6, n = 44) => F.tour(0, 0, prof, m, b, n);
+const FI = [380, 505, -26], SY = [57, 318, -32], bas = [0, 1, 0], sd = f3Uni([5, -26, 2.6]), cote = f3Uni([26, 5, 0]);
+axe(FI, bas, () => { piece([[0, -2], [8.6, -2], [8.6, 7], [0, 7]], 'chrome', .8); piece([[0, 6], [7.9, 6], [8.1, 9], [8.1, 22], [7.2, 27], [5.6, 32], [4.6, 36], [4.2, 38.4], [0, 38.4]], 'blanc', .8); });
+blanc([...[20, 28, 36, 43].map(t => suit(FI, bas, t)), [377, 556, -30], [364, 562, -36], [330, 562, -38.4], [240, 556, -38.4], [130, 549, -38.4], [62, 500, -38.4], [44, 420, -38.4], [49, 360, -36], ...[-14, -5, 4, 12].map(t => suit(SY, sd, t))], 3.4);
+axe(SY, sd, () => piece([[0, 0], [3.8, 0], [4.5, 2], [5.6, 8], [6.5, 14], [6.7, 27], [6.1, 29], [0, 29]], 'blanc', .9));
+const brin = k => [16, 24, 32, 40].map(t => suit(suit(SY, sd, t), cote, k * 3.05));
+const TA = [0, 8, -5.6], TD = [0, Math.cos(.17), -Math.sin(.17)], O = [[498, 366, 3.06], [458, 464, 3.02]].map(([x, y, a]) => { const M = d3Mul(d3Move(x - 300, y - 250, -20), d3Mul(d3Rot(0, 0, a), d3Rot(.3, 0, 0))); return { M, bout: t => { const p = suit(TA, TD, t); return [0, 1, 2].map(i => M[i] * p[0] + M[4 + i] * p[1] + M[8 + i] * p[2] + M[12 + i] + [300, 250, 0][i]); } }; }), fin = o => [82, 73, 64, 55, 46].map(o.bout);
+blanc([...brin(-1), [72, 258, -22], [92, 234, -10], [130, 219, 2], [170, 211, 5.4], [230, 205, 3.4], [310, 207, 3.4], [380, 214, 3.8], [424, 225, 5.4], [456, 240, 3], [478, 259, -4], ...fin(O[0])], 2.9);
+blanc([...brin(1), [83, 268, -20], [106, 250, -9], [138, 241, 2], [172, 235, 5.4], [240, 230, 3.4], [320, 236, 3.4], [382, 257, 3.6], [416, 286, 4.6], [434, 320, 5.4], [444, 352, 1], ...fin(O[1])], 2.9);
+const rond = (a, b, c, d, n) => f3Bez(a, b, c, d, n), dos = [...rond([0, -15.5], [13, -15.5], [22, -9], [25, 1.5], 12)], T21 = [[14, 17], [7, 9.4], [1, 0]].flatMap(([n, r]) => Array.from({ length: n }, (_, k) => { const q = (k + .5) / n * 2 * Math.PI; return [r * Math.cos(q), r * Math.sin(q)]; }));
 for (const o of O) F.dans(o.M, () => {
-F.tour(0, 0, [[0, -15], [11, -13], [21, -5], [25.5, 3], [25, 8], [22.6, 11], [0, 11]], 'blanc', 2.4, 56); F.tour(0, 0, [[21.4, 10], [21.4, 12], [12, 14], [0, 14.6]], 'grille', 1, 48); F.tour(0, 0, [[26, 2.4], [26, 6.6], [21, 6.6]], 'gris', 1, 56);
-for (let k = 0; k < 14; k++) { const q = Math.PI * k / 7; F.tour(17 * Math.cos(q), 17 * Math.sin(q), [[1.7, 12], [1.7, 13.4], [0, 13.4]], 'creux', 0, 10); } for (let k = 0; k < 7; k++) { const q = 2 * Math.PI * k / 7; F.tour(8.4 * Math.cos(q), 8.4 * Math.sin(q), [[1.7, 13], [1.7, 14.9], [0, 14.9]], 'creux', 0, 10); }
-F.tube([[0, 4, -5], [0, 14, -9], [0, 30, -10], [0, 46, -8]], [8.4, 8, 6.8, 5.8], 'blanc', { res: 18 }); F.tube([[0, 44, -8.3], [0, 47.5, -8.5]], 6.5, 'gris', { dur: 1, res: 18 }); F.tube([[0, 47, -8.3], [0, 56, -11.4], [0, 66, -14.8]], [5.2, 4.2, 3.2], 'blanc', { res: 18 });
+F.tour(0, 0, [...dos, [25.4, 3], [25.4, 7], [24.4, 10], [22, 11.6], [0, 11.6]], 'blanc', .8, 72); F.tour(0, 0, [[25.2, 2.6], [25.9, 3], [25.9, 5.4], [25.2, 5.8]], 'gris', .3, 72); F.tour(0, 0, [[20.6, 11.4], [20.6, 11.75], [0, 11.75]], 'creux', 0, 48);
+F.contour(Array.from({ length: 64 }, (_, i) => [21.2 * Math.cos(i / 32 * Math.PI), 21.2 * Math.sin(i / 32 * Math.PI)]), 11.4, 13.2, 'grille', .8, T21.map(([x, y]) => Array.from({ length: 14 }, (_, i) => [x + 1.75 * Math.cos(i / 7 * Math.PI), y + 1.75 * Math.sin(i / 7 * Math.PI)])), 11.6);
+F.dans(f3Axe(TA, TD, 1), () => { piece([[0, 0], [7.4, 1], ...rond([8.8, 11], [8, 17], [7.2, 21], [6.9, 30], 8), [6.7, 41], [0, 41]], 'blanc', .5); piece([[0, 40.4], [7.1, 40.4], [7.1, 44.6], [0, 44.6]], 'gris', .8); piece([[0, 44], [6, 44], ...rond([5.9, 46], [4.7, 50], [4, 56], [3.6, 63.6], 8), [0, 63.6]], 'blanc', .4); });
 });
 },
 mats: () => ({ coque: m3(0, [.76, .050, .225], .26, .34, 1), coqueb: m3(0, [.80, .075, .27], .26, .3), roue: m3(0, [.60, .032, .165], .42, .14, 1), bord: m3(0, [.36, .02, .11], .4, .3), verre: m3(0, [.02, .02, .025], .1, 1), creux: m3(0, [.03, .012, .02], .9), blanc: m3(0, [.84, .85, .88], .3, .42), gris: m3(0, [.50, .52, .56], .4, .3), grille: m3(1, [.62, .64, .68], .34), chrome: m3(1, [.90, .92, .96], .07), ecran: m3(8, [1, 1, 1], .1) }),
@@ -15423,7 +15464,8 @@ float t=smoothstep(.44,.56,s)*smoothstep(.36,.46,o);vec3 c=b*mix(.42,1.,t);if(uK
 vec2 g=gl_FragCoord.xy*uEn.xy;float m=uEn.z*(.8+.35*sin(vW.x*.031+vW.y*.043+vW.z*.027))*(uF.r>uF.g*2.?.3:1.),d0=(length(uE-vW)-uPr.x)/uPr.y,pe=min(6.,sqrt(1.-nv*nv)/max(nv,.05)),e=0.,k=0.;
 for(int i=0;i<12;i++){float a=float(i)*.5236+.2;vec2 q=vec2(cos(a),sin(a))*uEn.xy;vec4 r=relief(g+q*m);e+=step(d0+(2.2+pe*m*uPr.z*1.3)/uPr.y,r.w);r=relief(g+q*m*.55);k+=step(dot(r.xyz,N),.80)*step(d0-3./uPr.y,r.w);}
 c=mix(c,vec3(.055),max(smoothstep(.05,.24,e/12.),smoothstep(.05,.24,k/12.)));return c*vec3(1.,.985,.95);}
-void main(){float k=uK.x,ru=min(1.,uK.y+DERIV);vec3 N=normalize(vN),V=normalize(uE-vW);float nv=dot(N,V);if(nv<0.&&k!=4.){N=-N;nv=-nv;}nv=clamp(nv,0.,1.);float fr=pow(1.-nv,5.),a=1.;vec3 R=reflect(-V,N),c;
+/* au bord d'une pièce ronde, le relief lissé regarde un peu derrière elle : on le ramène de profil ; le retourner y mettait des points sombres. Une face vue de dos, elle, se retourne */
+void main(){float k=uK.x,ru=min(1.,uK.y+DERIV);vec3 N=normalize(vN),V=normalize(uE-vW);float nv=dot(N,V);if(nv<0.&&k!=4.){if(FACE){N=normalize(N-V*nv);nv=0.;}else{N=-N;nv=-nv;}}nv=clamp(nv,0.,1.);float fr=pow(1.-nv,5.),a=1.;vec3 R=reflect(-V,N),c;
 /* le fil (uK.z : 4) s'efface comme le sol, en s'éloignant : il se perd dans la brume avec lui */
 if(uEn.z>0.&&k<1.5){if(uK.z>3.5)a=1.-smoothstep(uFo.x,uFo.y,length(vW.xz));gl_FragColor=vec4(encre(N,V,nv)*a,a);return;}
 if(k>7.5){
@@ -15458,7 +15500,7 @@ vec3 f=mix(vec3(.86,.87,.93),film(nv*.9+an*.011)*1.05+.1,uK.z);c=(ciel(R,uK.y+DE
 else{vec3 T=refract(-V,N,.8);c=ciel(R,.02)*(.22+.9*fr)+ciel(T,.35)*mix(uF,vec3(1.),.4)*.26+film(nv*1.5)*(.03+.5*pow(1.-nv,2.2));a=clamp(uK.w+.95*pow(1.-nv,1.8)+dot(c,vec3(.2)),0.,1.);}
 c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);c=pow(c,vec3(1./2.2));gl_FragColor=vec4(c*a,a);}`;
 const p3Lu = (s, prof) => s.replace(/LU\((texture2D\((?:[^()]|\([^()]*\))*\))\)/g, prof ? '$1.r' : 'dot($1.rg,vec2(1.,1./255.))');
-const p3Fs = (gl, prof) => { const d = !!gl.getExtension('OES_standard_derivatives'), s = d ? P3_FS : P3_FS.replace(/^.*\n/, ''); return p3Lu(s.replace(/DERIV/g, d ? 'length(fwidth(vN))*.9' : '0.').replace(/FW\((\w+)\)/g, d ? 'fwidth($1)' : '.15').replace('TRAME', d ? '(1.-smoothstep(.25,.6,fwidth(vU.x*150.)))' : '0.').replace('IMP', '2.2'), prof); };
+const p3Fs = (gl, prof) => { const d = !!gl.getExtension('OES_standard_derivatives'), s = d ? P3_FS : P3_FS.replace(/^.*\n/, ''); return p3Lu(s.replace(/DERIV/g, d ? 'length(fwidth(vN))*.9' : '0.').replace(/FW\((\w+)\)/g, d ? 'fwidth($1)' : '.15').replace('TRAME', d ? '(1.-smoothstep(.25,.6,fwidth(vU.x*150.)))' : '0.').replace('IMP', '2.2').replace('FACE', d ? 'dot(cross(dFdx(vW),dFdy(vW)),V)*dot(cross(dFdx(vW),dFdy(vW)),N)>0.' : 'nv>-.12'), prof); };
 const P3_AIR = [['bille', 1, -236, -580, 56, .05, 1], ['anneau', 1, -520, 330, 74, .05, 1], ['bille', 0, 470, -470, 78, .32, 0], ['bille', 4, -560, -500, 78, .04, 0], ['bille', 0, 640, 470, 58, .32, 0], ['bille', 0, -360, -640, 34, .32, 0]];
 P3_SC.abstrait = {
 vue: [34, 0, -7, .96], tel: [27, 0, -7, .9], oy: 244, z: P3_Z, zb: 28, hz: P3_H, lev: .085, lum: [.372, -.496, 1], cle: [1.5, 1.47, 1.43], env: [.46, 1, 1], podium: 1, lampe: [-232, 142, 16, 1, .24, .07], fab() {}, mats: () => ({}),
@@ -15500,7 +15542,7 @@ P3.p = prog(P3_VS, p3Fs(gl, prof)); P3.o = prog(P3_VS, P3_FO); P3.c = prog(P3_VS
 } catch (e) { const perdu = gl.isContextLost(); console.warn(e); if (perdu) p3Rate(); else P3.bad = true; return false; }
 P3.gl = gl; P3.eu = 1; P3.cv = cv; P3.m = {}; P3.fo = {}; P3.tx = P3.dq = P3.vid = P3.lcd = P3.solT = P3.carre = null; P3.txk = P3.solK = P3.lcdk = P3.crk = ''; P3.re = null; P3.rate = 0; P3.pret = 0; P3.comp = gl.getExtension('KHR_parallel_shader_compile');
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (P3.cv === cv) { P3.gl = null; P3.pret = 0; p3Range(); p3Rate(); } });
-P3.t0 = performance.now(); p3Attend(); return true;
+P3.t0 = performance.now(); p3Attend(); return !!P3.gl;
 }
 function p3Attend() {
 const gl = P3.gl; clearTimeout(P3.ta); if (!gl || P3.pret) return; const L = [P3.p, P3.o, P3.c, P3.n];
@@ -15551,9 +15593,9 @@ const u = dk.offsetWidth / 600; P3.dk = { w, h, x: dk.offsetLeft + dk.offsetWidt
 const p3Angles = () => { const v = P3.v || p3S().vue, d = p3S().debout; return [v[0] + P3.rx, v[1] + (d ? -P3.rz : 0), v[2] + (d ? 0 : P3.rz)]; };
 const p3Tour3 = (a, b, c) => p3S().debout ? d3Mul(d3Rot(a, 0, 0), d3Rot(0, b, 0)) : d3Rot(a, b, c);
 function p3Vue() {
-const { w, h, x, y, u } = P3.dk, [a, b, c] = p3Angles().map(v => v * Math.PI / 180), R = p3Tour3(a, b, c), s = u * P3.v[3] * (P3.zm || 1), ox = 2 * x / w - 1, oy = 1 - 2 * y / h, p = -s / P3_P;
-const M = new Float32Array([2 * s / w, 0, 0, 0, 0, -2 * s / h, 0, 0, ox * p, oy * p, -s / 2600, p, ox, oy, 0, 1]);
-const d = P3_P / s, E = [R[2] * d, R[6] * d, R[10] * d]; P3.R = R; P3.s = s; P3.E = E; P3.V = d3Mul(M, R); return P3.V;
+const { w, h, x, y, u } = P3.dk, [a, b, c] = p3Angles().map(v => v * Math.PI / 180), R = p3Tour3(a, b, c), s = u * P3.v[3] * (P3.zm || 1), ox = 2 * x / w - 1, oy = 1 - 2 * y / h, P = P3.P = Math.max(P3_P, s * 800), p = -s / P;
+const M = new Float32Array([2 * s / w, 0, 0, 0, 0, -2 * s / h, 0, 0, ox * p, oy * p, -s / Math.max(2600, s * 1600), p, ox, oy, 0, 1]);
+const d = P / s, E = [R[2] * d, R[6] * d, R[10] * d]; P3.R = R; P3.s = s; P3.E = E; P3.V = d3Mul(M, R); return P3.V;
 }
 function p3Plan(cx, cy, z) {
 const r = P3.cv.getBoundingClientRect(), { w, h, x, y } = P3.dk, s = P3.s, R = P3.R, X = ((cx - r.left) * w / r.width - x) / s, Y = ((cy - r.top) * h / r.height - y) / s, tr = v => [R[0] * v[0] + R[1] * v[1] + R[2] * v[2], R[4] * v[0] + R[5] * v[1] + R[6] * v[2], R[8] * v[0] + R[9] * v[1] + R[10] * v[2]], e = P3.E, p = tr([X, Y, 0]), d = [p[0] - e[0], p[1] - e[1], p[2] - e[2]], t = (z - e[2]) / d[2];
@@ -15593,7 +15635,7 @@ return { t: r.t, en: [1 / W, 1 / H, m], pr };
 }
 function p3Dessine() {
 const gl = P3.gl; if (!gl || !P3.pret || !P3.cv.isConnected || !p3Taille()) return; const sc = p3S(), C = p3Coul(REDUCED() || P3.in < .1 ? 1 : 1 - Math.exp(-(P3.dt || .016) * 3.4)), V = p3Vue(), O = p3Liste(), W = 520, sol = sc.sol;
-const [a, b, c] = p3Angles(), dk = $('#ptDk'), u0 = P3.dk.u; if (P3.u !== u0) { P3.u = u0; dk.style.setProperty('--u3', u0.toFixed(3) + 'px'); } dk.style.transform = `translate(${(P3.ox || 0).toFixed(1)}px,${((sc.oy - 250) * u0 + (P3.oy || 0)).toFixed(1)}px) perspective(${P3_P}px) ${sc.debout ? `rotateX(${a.toFixed(2)}deg) rotateY(${b.toFixed(2)}deg)` : `rotateY(${b.toFixed(2)}deg) rotateX(${a.toFixed(2)}deg) rotateZ(${c.toFixed(2)}deg)`} scale(${(P3.v[3] * (P3.zm || 1)).toFixed(4)})`;
+const [a, b, c] = p3Angles(), dk = $('#ptDk'), u0 = P3.dk.u; if (P3.u !== u0) { P3.u = u0; dk.style.setProperty('--u3', u0.toFixed(3) + 'px'); } dk.style.transform = `translate(${(P3.ox || 0).toFixed(1)}px,${((sc.oy - 250) * u0 + (P3.oy || 0)).toFixed(1)}px) perspective(${P3.P.toFixed(1)}px) ${sc.debout ? `rotateX(${a.toFixed(2)}deg) rotateY(${b.toFixed(2)}deg)` : `rotateY(${b.toFixed(2)}deg) rotateX(${a.toFixed(2)}deg) rotateZ(${c.toFixed(2)}deg)`} scale(${(P3.v[3] * (P3.zm || 1)).toFixed(4)})`;
 const l = sc.lum, n = Math.hypot(...l), L = l.map(v => v / n), r = [L[2], 0, -L[0]], rn = Math.hypot(...r); r.forEach((v, i) => r[i] = v / rn); const up = [L[1] * r[2] - L[2] * r[1], L[2] * r[0] - L[0] * r[2], L[0] * r[1] - L[1] * r[0]], K = 1 / (sc.port || 480);
 const G = new Float32Array([r[0] * K, up[0] * K, -L[0] / 640, 0, r[1] * K, up[1] * K, -L[1] / 640, 0, r[2] * K, up[2] * K, -L[2] / 640, 0, 0, 0, 0, 1]);
 if (P3.crk !== S.skin) { P3.crk = S.skin; p3Creux(O, W); }
