@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-GPMIe6ShDNiRWoAItJYEAEZJl8AOmLHDXgVfibvFfik=' 'unsafe-eval' https://www.gstatic.com/firebasejs/ https://apis.google.com https://api.deezer.com https://ws.audioscrobbler.com https://sdk.scdn.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-Q5TwQUW0AouqPMQJ4/lhyWzN8prCBgAIGIwmNJ7g944=' 'unsafe-eval' https://www.gstatic.com/firebasejs/ https://apis.google.com https://api.deezer.com https://ws.audioscrobbler.com https://sdk.scdn.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#121212">
 <title>Sillon : tes stats Spotify, ton Wrapped toute l'année</title>
@@ -25,11 +25,27 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sillon">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="police-figtree.woff2" crossorigin>
 <style>
 
+:root{color-scheme:dark}
+body{margin:0;background:#000}
+.boot{display:none}
+.booting .boot{position:fixed;inset:0 0 auto;z-index:5;display:grid;place-content:center;justify-items:center;gap:16px;height:min(80vh,640px);padding:0 24px;color:var(--muted,#b3b3b3);font:600 15px/1.5 var(--f-ui,system-ui,sans-serif);text-align:center;pointer-events:none;opacity:0;animation:bootin .3s .35s forwards}
+.boot p{margin:0}
+.boot svg{width:72px;height:72px;animation:bootour 2.4s linear infinite}
+.boot small{font-weight:500;font-size:14px;opacity:0;animation:bootin .3s 20s forwards}
+.boot .d1{fill:var(--ink,#fff)}.boot .d2{fill:none;stroke:var(--panel,#121212);stroke-opacity:.45}.boot .d3{fill:var(--acc,#1ed760)}.boot .d4{fill:var(--panel,#121212)}
+@keyframes bootin{to{opacity:1}}
+@keyframes bootour{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.boot svg{animation:none}}
+</style>
+</head>
+<body data-skin="nuit" class="booting">
+<div class="boot" id="boot" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="d1" cx="20" cy="20" r="19"/><circle class="d2" cx="20" cy="20" r="15"/><circle class="d2" cx="20" cy="20" r="11.5"/><circle class="d3" cx="20" cy="20" r="6.5"/><circle class="d4" cx="20" cy="20" r="1.5"/></svg><p>Je charge tes écoutes…</p><small>C'est plus long que d'habitude. Si rien ne vient, recharge la page.</small></div>
+<style>
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(police-figtree-ext.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+100-113,U+116-127,U+12A-12B,U+12E-130,U+132-137,U+139-13E,U+141-148,U+14A-14D,U+150-151,U+154-161,U+164-165,U+16A-17E,U+1CD-1CE,U+218-21B,U+237,U+2C7,U+2DD,U+300-304,U+306-308,U+30A-30C,U+326-328,U+1E80-1E85,U+1E9E,U+1EF2-1EF3,U+2020,U+20B9}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(police-figtree.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
@@ -86,14 +102,8 @@ p{margin:0}
 .skins.lab .sk span{display:flex;flex-direction:column;font-weight:700;font-size:14px;line-height:1.25}
 .skins.lab .sk small{font-weight:500;font-size:12px;color:var(--muted)}
 .main{position:relative;background:var(--panel);border-radius:8px;overflow:clip;min-height:calc(100vh - 16px);--hh:140}
-.boot{display:none}.nojs{max-width:62ch;margin:12vh auto;padding:0 24px;font-size:18px;line-height:1.6}.nojs h1{font-size:34px;line-height:1.1;margin:0 0 14px}
-.booting .boot{position:absolute;inset:0 0 auto;display:grid;place-content:center;justify-items:center;gap:16px;height:min(70vh,560px);color:var(--muted);font-weight:600;opacity:0;animation:bootin .3s .35s forwards}
+.nojs{max-width:62ch;margin:12vh auto;padding:0 24px;font-size:18px;line-height:1.6}.nojs h1{font-size:34px;line-height:1.1;margin:0 0 14px}
 .booting .view{visibility:hidden}
-.boot svg{width:72px;height:72px;animation:spin 2.4s linear infinite}
-.boot small{font-weight:500;font-size:14px;text-align:center;opacity:0;animation:bootin .3s 20s forwards}
-.boot .d1{fill:var(--ink)}.boot .d2{fill:none;stroke:var(--panel);stroke-opacity:.45}.boot .d3{fill:var(--acc)}.boot .d4{fill:var(--panel)}
-@keyframes bootin{to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.boot svg{animation:none}}
 .pad.busy{opacity:.25;pointer-events:none}
 .pad{transition:opacity .2s}
 .top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;height:64px;margin-bottom:-64px;padding:0 24px;transition:background-color .25s}
@@ -109,7 +119,8 @@ p{margin:0}
 .top .logo.m,.tr:has(>.np[hidden]){flex:none}
 .np{display:inline-flex;align-items:center;gap:8px;max-width:280px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.35);color:#fff;font-size:13px;white-space:nowrap;overflow:hidden}
 body[data-tone=light] .np{background:rgba(255,255,255,.7);color:#121212}
-.np i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.6s ease-in-out infinite}
+.np i{flex:none;width:12px;height:12px;--b:linear-gradient(var(--acc) 0 0);background:var(--b) 0 100%/3px 100% no-repeat,var(--b) 50% 100%/3px 100% no-repeat,var(--b) 100% 100%/3px 100% no-repeat;animation:npeq 1.1s steps(6) infinite alternate}
+@keyframes npeq{0%{background-size:3px 40%,3px 100%,3px 60%}50%{background-size:3px 90%,3px 45%,3px 100%}100%{background-size:3px 55%,3px 80%,3px 35%}}
 .np a{text-decoration:none;overflow:hidden;text-overflow:ellipsis}
 @keyframes pulse{50%{opacity:.35}}
 .ib{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;flex:none}
@@ -150,6 +161,7 @@ body[data-tone=light] .ib{background:rgba(255,255,255,.8);color:#121212}
 .hero .hcv{width:clamp(120px,17vw,232px);box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .hero .htx{flex:1;display:flex;flex-direction:column;gap:8px}
 .kick{font-weight:700;font-size:14px}
+body:not([data-skin=edito]) .kick.orn{display:none}
 .ht{font:900 clamp(40px,6.6vw,96px)/.95 var(--f-head);letter-spacing:-.045em;overflow-wrap:anywhere}
 .hl{font-size:16px;font-weight:500;opacity:.92;max-width:70ch}
 .since{font-size:14px;opacity:.8;max-width:80ch}
@@ -443,6 +455,7 @@ html.instlock{overflow:hidden}
 .abtab td:first-child{font-weight:700;white-space:nowrap}
 .abtab td:last-child{color:var(--muted);white-space:nowrap}
 .abcred{margin:0;max-width:80ch}
+.lgtx{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:80ch}.lgtx p{margin:0}.lgtx .abtab{max-width:100%}.lgtx .abtab td:last-child{white-space:normal}.lgtx .abtab td:nth-child(2){min-width:170px}#lgBody .blk{scroll-margin-top:84px}.abcred+.abcred{margin-top:10px}
 @media (max-width:720px){.abtab thead{display:none}.abtab tr{display:block;padding:10px 0;border-top:1px solid var(--line)}.abtab td{display:block;border:0;padding:1px 0}.abtab td:first-child,.abtab td:last-child{white-space:normal}}
 .sgtags{display:flex;flex-wrap:wrap;gap:8px}
 .sgtags button{position:relative;overflow:hidden;display:inline-flex;align-items:center;padding:9px 15px 11px;border-radius:99px;border:0;background:var(--chip);color:var(--ink);font:700 14px/1.2 var(--f-ui);cursor:pointer}
@@ -825,6 +838,7 @@ code.cp{display:inline-block;max-width:100%;padding:4px 8px;border-radius:6px;ba
 .svcs{margin-top:12px}
 .svcs button{min-height:36px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
+.danger #wipeConfirm p{margin:0 0 12px;max-width:70ch;line-height:1.5}.danger #wipeConfirm .note{margin:10px 0 0}
 .danger{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-size:14px}
 #copyBox{width:100%;min-height:120px;margin-top:10px;padding:10px;border-radius:6px;background:var(--chip);border:0}
 .appear{display:flex;align-items:center;gap:12px;margin-top:6px}
@@ -1267,10 +1281,13 @@ div.plhow{padding-left:0;padding-right:0}
 .glbars i{flex:1 1 0;min-width:1px;max-width:40px;border-radius:3px 3px 0 0;background:var(--chip2)}
 .glbars i.moi{background:var(--acc)}
 .glnote{max-width:74ch;color:var(--muted)}
+.footl{display:flex;flex-wrap:wrap;gap:2px 20px;margin:4px 0}.footl a{display:inline-flex;align-items:center;min-height:28px}
 .foot #footGl{color:var(--ink);font-weight:600}
 .ann{position:fixed;left:50%;bottom:20px;z-index:78;display:flex;align-items:flex-start;gap:12px;width:max-content;max-width:min(560px,calc(100vw - 24px));padding:14px 12px 14px 18px;border-radius:10px;background:var(--elev);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 16px 40px rgba(0,0,0,.45);transform:translateX(-50%)}
 .ann b{display:block;color:var(--muted);font-size:13px}
 .ann .x{flex:none}
+.acc{z-index:55;max-width:min(600px,calc(100vw - 24px));padding:16px 18px}.acc b{color:var(--ink);font-size:15px}.acc p{margin:6px 0 12px;font-size:14px;line-height:1.5}
+.accb{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px}.accb .btn{justify-content:center;width:100%}
 @media (max-width:720px){.ann{bottom:calc(74px + env(safe-area-inset-bottom))}}
 .adgate{padding:24px}
 .adgate .gsteps{margin:16px 0 0}
@@ -1828,6 +1845,10 @@ body[data-tone=light] .ss.fin{--tone:light}
 .calm .ss *,.calm .ss,.calm .ss *::before,.calm .ss *::after{animation:none!important}
 </style>
 <style id="cs-platine" media="not all">
+@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(police-special-elite.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url(police-space-mono.woff2) format('woff2');unicode-range:U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-309,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url(police-space-mono-700.woff2) format('woff2');unicode-range:U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-309,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Permanent Marker';font-style:normal;font-weight:400;font-display:swap;src:url(police-permanent-marker.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2212}
 @property --c1{syntax:"<color>";inherits:true;initial-value:#2c2c34}
 @property --c2{syntax:"<color>";inherits:true;initial-value:#1d1d24}
 @property --c3{syntax:"<color>";inherits:true;initial-value:#33333c}
@@ -2479,6 +2500,16 @@ body[data-skin=nuit] .ptcr{display:none}body[data-skin=nuit] .ptdo{padding-block
 }
 </style>
 <style id="cs-y2k" media="not all">
+@font-face{font-family:'Krona One';font-style:normal;font-weight:400;font-display:swap;src:url(police-krona-one-ext.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-148,U+14A-151,U+154-17E,U+192,U+1FC-1FD,U+218-219,U+237,U+2C7,U+2DD,U+1E02-1E03,U+1E0A-1E0B,U+1E1E-1E1F,U+1E40-1E41,U+1E56-1E57,U+1E60-1E61,U+1E6A-1E6B,U+1E80-1E85,U+1EF2-1EF3,U+2020}
+@font-face{font-family:'Krona One';font-style:normal;font-weight:400;font-display:swap;src:url(police-krona-one.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Jersey 10';font-style:normal;font-weight:400;font-display:swap;src:url(police-jersey-10-ext.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-130,U+132-133,U+136-137,U+139-13E,U+141-148,U+14A-14D,U+150-151,U+154-15B,U+15E-161,U+164-165,U+16A-17E,U+218-21B,U+237,U+2C7,U+2DD,U+300-304,U+306-308,U+30A-30C,U+326-328,U+1E80-1E85,U+1E9E,U+1EF2-1EF3}
+@font-face{font-family:'Jersey 10';font-style:normal;font-weight:400;font-display:swap;src:url(police-jersey-10.woff2) format('woff2');unicode-range:U+20-7E,U+A0-A3,U+A5,U+A7-AB,U+AE-B0,U+B4,U+B6-B8,U+BA-BB,U+BF-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2212}
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:400;font-display:swap;src:url(police-m-plus-rounded-1c.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+329,U+2002,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:500;font-display:swap;src:url(police-m-plus-rounded-1c-500-ext.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-2BA,U+2BC-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-301,U+303-304,U+308-309,U+323,U+329,U+1D00-1D01,U+1D04-1D07,U+1D0A-1D10,U+1D15,U+1D18-1D1C,U+1D20-1D23,U+1D26-1D2B,U+1D30,U+1D35,U+1D38-1D3A,U+1D40,U+1D48-1D4A,U+1D50,U+1D57,U+1D5A-1D5B,U+1D5D-1D5E,U+1D60-1D61,U+1D7B,U+1D91,U+1D9C,U+1D9E,U+1DA0,U+1DA6,U+1DA8,U+1DAB,U+1DB0,U+1DBB,U+1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A1,U+20A3-20A4,U+20A6-20AB,U+20AD,U+20AF-20B3,U+20B5,U+2113,U+2C71,U+2C7B,U+2C7D,U+A730-A731,U+A78A-A78C}
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:500;font-display:swap;src:url(police-m-plus-rounded-1c-500.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+329,U+2002,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:700;font-display:swap;src:url(police-m-plus-rounded-1c-700-ext.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-2BA,U+2BC-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-301,U+303-304,U+308-309,U+323,U+329,U+1D00-1D01,U+1D04-1D07,U+1D0A-1D10,U+1D15,U+1D18-1D1C,U+1D20-1D23,U+1D26-1D2B,U+1D30,U+1D35,U+1D38-1D3A,U+1D40,U+1D48-1D4A,U+1D50,U+1D57,U+1D5A-1D5B,U+1D5D-1D5E,U+1D60-1D61,U+1D7B,U+1D91,U+1D9C,U+1D9E,U+1DA0,U+1DA6,U+1DA8,U+1DAB,U+1DB0,U+1DBB,U+1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A1,U+20A3-20A4,U+20A6-20AB,U+20AD,U+20AF-20B3,U+20B5,U+2113,U+2C71,U+2C7B,U+2C7D,U+A730-A731,U+A78A-A78C}
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:700;font-display:swap;src:url(police-m-plus-rounded-1c-700.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+329,U+2002,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:800;font-display:swap;src:url(police-m-plus-rounded-1c-800.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+329,U+2002,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 body[data-skin=y2k],body[data-skin=y2k] [data-v=stats]{--f1:#8ecbff;--f2:#1a6fd0;--f3:#0b4386;--f4:#052249;--li:#c4e7ff}
 body[data-skin=y2k][data-fl=f],body[data-skin=y2k] :is([data-v=profil],[data-v=toi]){--f1:#ffa3bb;--f2:#cc1f52;--f3:#841537;--f4:#3a0719;--li:#ffd6e0}
 body[data-skin=y2k][data-fl=o],body[data-skin=y2k] [data-v=recaps]{--f1:#ffc487;--f2:#b94f00;--f3:#7c3300;--f4:#331400;--li:#ffdca6}
@@ -2672,6 +2703,17 @@ body[data-skin=y2k] .rcz.rcz.rcz[data-c="3"]{--f1:#c3abf8;--f2:#6a3ac6;--f3:#401
 body[data-skin=y2k] .gfacts .kpi .v{padding:0;background:none;box-shadow:none;color:var(--ink);text-shadow:none;font:700 17px/1.25 var(--f-ui);white-space:normal;letter-spacing:0;overflow-wrap:anywhere}
 </style>
 <style id="cs-edito" media="not all">
+@font-face{font-family:'Manufacturing Consent';font-style:normal;font-weight:400;font-display:swap;src:url(police-manufacturing-consent.woff2) format('woff2');unicode-range:U+20-29,U+2B-7E,U+A0-B1,U+B4-B8,U+BA-BB,U+BF-FF,U+131,U+152-153,U+300-301,U+303-304,U+308,U+2002,U+2009,U+2018-2019,U+201C-201D,U+2026,U+2044,U+20AC}
+@font-face{font-family:'Libre Caslon Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(police-libre-caslon-condensed-500-ext.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-17E,U+18F,U+192,U+1C4-1CC,U+1EA-1EB,U+1F1-1F3,U+1FA-1FF,U+218-21B,U+237,U+259,U+2BC,U+2C7,U+2DD,U+300-304,U+306-308,U+30B-30C,U+326-328,U+1E0C-1E0D,U+1E24-1E25,U+1E44-1E45,U+1E5A-1E5B,U+1E62-1E63,U+1E6C-1E6D,U+1E80-1E85,U+1E92-1E93,U+1E9E,U+1EF2-1EF3,U+1EF8-1EF9,U+2020}
+@font-face{font-family:'Libre Caslon Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(police-libre-caslon-condensed-500.woff2) format('woff2');unicode-range:U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1FA-1FB,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+30A,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'Libre Caslon Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(police-libre-caslon-condensed-700-ext.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-17E,U+18F,U+192,U+1C4-1CC,U+1EA-1EB,U+1F1-1F3,U+1FA-1FF,U+218-21B,U+237,U+259,U+2BC,U+2C7,U+2DD,U+300-304,U+306-308,U+30B-30C,U+326-328,U+1E0C-1E0D,U+1E24-1E25,U+1E44-1E45,U+1E5A-1E5B,U+1E62-1E63,U+1E6C-1E6D,U+1E80-1E85,U+1E92-1E93,U+1E9E,U+1EF2-1EF3,U+1EF8-1EF9,U+2020}
+@font-face{font-family:'Libre Caslon Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(police-libre-caslon-condensed-700.woff2) format('woff2');unicode-range:U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1FA-1FB,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+30A,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'Libre Caslon Condensed';font-style:italic;font-weight:500;font-display:swap;src:url(police-libre-caslon-condensed-500-italic.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1FA-1FB,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+30A,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;font-display:swap;src:url(police-newsreader-ext.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+134-148,U+14A-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+306-309,U+30B-30C,U+30F,U+311,U+31B,U+323,U+326-328,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;font-display:swap;src:url(police-newsreader.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+1FA-1FB,U+22A-22D,U+2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;font-display:swap;src:url(police-newsreader-italic.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+1FA-1FB,U+22A-22D,U+2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:100 900;font-display:swap;src:url(police-libre-franklin-ext.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1E6-1E7,U+1EA-1EB,U+1F1-1F5,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2BC,U+2BE-2BF,U+2C7-2CC,U+2DD,U+300-301,U+303-304,U+306-309,U+30B-30C,U+30F,U+311,U+31B,U+323,U+326,U+328,U+32E,U+331,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E37,U+1E3A-1E3B,U+1E42-1E49,U+1E4C-1E53,U+1E5A-1E5B,U+1E5E-1E69,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD-20AE,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BC-20BD,U+2113}
+@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:100 900;font-display:swap;src:url(police-libre-franklin.woff2) format('woff2');unicode-range:U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1FA-1FB,U+22A-22D,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
 body[data-skin=edito]{color-scheme:light;--bg:#b9b4a7;--panel:#ece9e0;--card:#ece9e0;--card2:#e2ded2;--elev:#f2efe7;--hover:rgba(27,26,23,.07);--chip:transparent;--chip2:#cbc6b8;--ink:#1b1a17;--muted:#504b42;--dim:#625c51;--line:#bdb7a9;--acc:#a8101b;--acc2:#820b14;--acc-ink:#fff;--bar:#34312b;--hS:0%;--hL:91%;--hL2:91%;--tL:91%;--q0:#e0dccf;--shadow:none;--up:#1b5a2b;--dn:#a3141f;--f-ui:"Libre Franklin","Figtree",system-ui,sans-serif;--f-tx:"Newsreader",Georgia,"Times New Roman",serif;--f-head:"Libre Caslon Condensed","Times New Roman",serif;--f-num:"Libre Caslon Condensed","Times New Roman",serif;--f-go:"Manufacturing Consent","UnifrakturCook","Old English Text MT",serif;--numw:700;--serif:"Libre Caslon Condensed","Times New Roman",serif;--q1:#c5c0b2;--q2:#a19b8d;--q3:#777164;--q4:#4a463d;--q5:#1b1a17;
 --pap:url(data:image/png;base64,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);
 --tr:radial-gradient(circle,#000 8%,#fff 72%) 0 0/3.2px 3.2px,radial-gradient(circle,#000 8%,#fff 72%) 1.6px 1.6px/3.2px 3.2px;--hach:repeating-linear-gradient(-45deg,#1b1a17 0 1.4px,transparent 1.4px 3.6px)}
@@ -2726,7 +2768,7 @@ body[data-skin=edito] #sHero .kick{grid-column:1;white-space:nowrap}body[data-sk
 body[data-skin=edito] .edfl{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;padding:4px 0 5px;border-top:5px solid var(--ink);border-bottom:1px solid var(--ink)}
 body[data-skin=edito] .edfl b{font:700 24px/1 var(--f-num)}body[data-skin=edito] .edfl span{font:800 15px/1 var(--f-ui)}body[data-skin=edito] .edfl i{margin-left:auto;font:400 22px/1 var(--f-go)}
 body[data-skin=edito] .kick{font:600 16px/1.3 var(--f-tx);color:var(--acc)}
-body[data-skin=edito] .ht{font:700 clamp(46px,7.4vw,118px)/.94 var(--f-head);letter-spacing:-.018em;text-wrap:balance}
+body[data-skin=edito] .ht{font:700 clamp(46px,7.4vw,118px)/.94 var(--f-head);letter-spacing:-.018em;text-wrap:balance}body[data-skin=edito] #lgTitle{font-size:clamp(38px,5vw,92px)}body[data-skin=edito] [data-view=apropos] .ht{margin-top:.12em}
 body[data-skin=edito] .hl{margin-top:14px;font:italic 400 clamp(17px,1.5vw,21px)/1.4 var(--f-tx);opacity:1;color:var(--muted)}
 body[data-skin=edito] .hero:not(#sHero)::after{content:"";display:block;margin-top:20px;border-bottom:3px double var(--ink)}
 body[data-skin=edito] .since{font:400 15px/1.4 var(--f-tx);color:var(--muted);opacity:1}
@@ -2754,7 +2796,7 @@ body[data-skin=edito] .ttl{font:700 24px/1 var(--f-head);letter-spacing:0}
 body[data-skin=edito] .mini b{font:700 19px/1.1 var(--f-head)}
 body[data-skin=edito] .ib,body[data-skin=edito] .np{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 body[data-skin=edito] .ib{border-radius:0}body[data-skin=edito] .ib.meb{border-radius:0}body[data-skin=edito] .ib:hover{background:var(--ink);color:var(--panel);transform:none}
-body[data-skin=edito] .np{border-radius:0}body[data-skin=edito] .np i{background:var(--acc)}
+body[data-skin=edito] .np{border-radius:0}
 body[data-skin=edito] .pad{gap:38px;padding:22px 32px 56px}
 body[data-skin=edito] .pad>.blk{border-top:5px solid var(--ink);padding-top:0}
 body[data-skin=edito] .blk h2{font:700 clamp(28px,2.7vw,40px)/1.02 var(--f-head);letter-spacing:-.008em}
@@ -2932,6 +2974,10 @@ body[data-skin=edito] :is(.slv,.rcs5),body[data-skin=edito] .rcz.pb.pb{border:1p
 body[data-skin=edito] .cft i{background:var(--shi)}
 </style>
 <style id="cs-deco" media="not all">
+@font-face{font-family:'Limelight';font-style:normal;font-weight:400;font-display:swap;src:url(police-limelight-ext.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-148,U+14A-151,U+154-17E,U+192,U+1FC-1FD,U+218-219,U+237,U+2C7,U+2DD,U+1E02-1E03,U+1E0A-1E0B,U+1E1E-1E1F,U+1E40-1E41,U+1E56-1E57,U+1E60-1E61,U+1E6A-1E6B,U+1E80-1E85,U+1EF2-1EF3,U+2020}
+@font-face{font-family:'Limelight';font-style:normal;font-weight:400;font-display:swap;src:url(police-limelight.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(police-josefin-sans-ext.woff2) format('woff2');unicode-range:U+0,U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17E,U+18F,U+192,U+19D,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1D3,U+1E6-1E7,U+1EA-1EB,U+1F3,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+272,U+2BC,U+2C7,U+2C9,U+2DD,U+300-301,U+303-304,U+306-309,U+30B-30C,U+30F,U+311,U+31B,U+323,U+326-328,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(police-josefin-sans.woff2) format('woff2');unicode-range:U+0,U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+1FA-1FB,U+22A-22D,U+2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
 body[data-skin=deco]{color-scheme:dark;--bg:#050606;--panel:#0b0e0d;--card:#0e211b;--card2:#15332a;--elev:#12291f;--hover:rgba(220,182,80,.11);--chip:rgba(220,182,80,.1);--chip2:rgba(220,182,80,.3);--ink:#f7eed6;--muted:#d3c6a1;--dim:#b8ab85;--line:rgba(220,182,80,.28);--acc:#dcb650;--acc2:#f3d98a;--acc-ink:#12160c;--bar:#c79c3f;--hS:30%;--hL:14%;--hL2:8%;--tL:9%;--q0:#16211c;--q1:#1f4a3a;--q2:#5f6f3c;--q3:#a98a38;--q4:#e6bd57;--q5:#fff0bd;--shadow:0 14px 36px rgba(0,0,0,.5);--up:#8fd9b4;--dn:#ff9d86;--f-ui:"Josefin Sans","Figtree",system-ui,sans-serif;--f-head:"Limelight","Josefin Sans",serif;--f-num:"Limelight","Josefin Sans",serif;--numw:400;
 --gold:linear-gradient(180deg,#fff0c2,#dcb650 52%,#a87c2c);--or:linear-gradient(90deg,#8a6420,#f6dd94 22%,#c1933a 48%,#ffeeb8 70%,#8a6420);--ivo:#f1e6c8;--ivi:#1a2420;--jade:linear-gradient(#0f3a2d,#0a2a20);
 --gr:0 22px,9px 22px,9px 13px,18px 13px,18px 6px,30px 6px,30px 0,calc(100% - 30px) 0,calc(100% - 30px) 6px,calc(100% - 18px) 6px,calc(100% - 18px) 13px,calc(100% - 9px) 13px,calc(100% - 9px) 22px,100% 22px,100% calc(100% - 22px),calc(100% - 9px) calc(100% - 22px),calc(100% - 9px) calc(100% - 13px),calc(100% - 18px) calc(100% - 13px),calc(100% - 18px) calc(100% - 6px),calc(100% - 30px) calc(100% - 6px),calc(100% - 30px) 100%,30px 100%,30px calc(100% - 6px),18px calc(100% - 6px),18px calc(100% - 13px),9px calc(100% - 13px),9px calc(100% - 22px),0 calc(100% - 22px);
@@ -2985,7 +3031,7 @@ body[data-skin=deco] .ttl{font:400 23px/1 var(--f-head);color:var(--acc2)}
 body[data-skin=deco] .mini b{font:400 18px/1.1 var(--f-head)}
 body[data-skin=deco] .ib,body[data-skin=deco] .np{border-radius:0;background:rgba(6,12,11,.78);color:var(--acc2);clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
 body[data-skin=deco] .ib.meb{clip-path:none;border-radius:50%}body[data-skin=deco] .meb .cv.r{border-radius:50%}body[data-skin=deco] .ib:hover{background:var(--acc);color:var(--acc-ink);transform:none}
-body[data-skin=deco] .np{clip-path:none;box-shadow:inset 0 0 0 1px rgba(220,182,80,.5)}body[data-skin=deco] .np i{border-radius:0;transform:rotate(45deg);background:var(--acc)}
+body[data-skin=deco] .np{clip-path:none;box-shadow:inset 0 0 0 1px rgba(220,182,80,.5)}
 body[data-skin=deco] .pad{gap:46px;padding:0 32px 60px}
 body[data-skin=deco] :is(.hero,.actions)+.pad{padding-top:34px}
 body[data-skin=deco] .bh{flex-direction:column;align-items:center;gap:10px;margin-bottom:20px;text-align:center}
@@ -3058,7 +3104,7 @@ body[data-skin=deco] .sheetnav a[aria-current=page],body[data-skin=deco] .sheetm
 body[data-skin=deco] .wrban{margin:18px 0 0;border-radius:0;color:var(--ink);background:radial-gradient(90% 160% at 50% 0,#1d2a25,#070a09);border:7px dotted #ffe2a0;background-clip:padding-box;box-shadow:0 0 0 2px var(--acc)}body[data-skin=deco] .wrban .wrtx b{font:400 23px/1.15 var(--f-head);color:var(--acc2)}body[data-skin=deco] :is(.wrban,.ann) .x{border-radius:0}
 body[data-skin=deco] .mepad>*{width:100%;max-width:820px;margin-inline:auto}body[data-skin=deco] .mepad :is(.merow2,.medata,.skins,#lkBox){max-width:none}
 body[data-skin=deco] :is(#svgCal,#svgRhy) rect{rx:1px}
-body[data-skin=deco] .foot{margin:0 32px;padding:22px 0 44px;border-top:3px double var(--acc);color:var(--muted);font-size:14.5px;text-align:center}
+body[data-skin=deco] .footl{justify-content:center}body[data-skin=deco] .foot{margin:0 32px;padding:22px 0 44px;border-top:3px double var(--acc);color:var(--muted);font-size:14.5px;text-align:center}
 body[data-skin=deco] .idc{--idi:var(--ink);--ids:none;--idg:none;--idgi:var(--acc2);--idb:repeating-conic-gradient(from -90deg at 50% 100%,rgba(220,182,80,.07) 0 4deg,transparent 4deg 9deg),var(--jade);--idsh:none;padding:34px;border-radius:0;border:24px solid transparent;border-image:var(--cadre) 40/24px;background-clip:padding-box!important}
 body[data-skin=deco] .idt h2,body[data-skin=deco] .sth h2{font:400 clamp(31px,4.2vw,54px)/1.04 var(--f-head);letter-spacing:0;color:var(--acc2)}
 body[data-skin=deco] .idt .rk,body[data-skin=deco] .sth .rk{font:600 16px/1.2 var(--f-ui);opacity:1;color:var(--ink)}
@@ -3073,7 +3119,7 @@ body[data-skin=deco] .abv{gap:0;max-width:none}body[data-skin=deco] .abv>li{padd
 @media (max-width:1000px){body[data-skin=deco] .side{border-right:1px solid var(--acc)}}
 @media (max-width:720px){
 body[data-skin=deco] .hero{--hp:218px;padding-bottom:22px;background-size:100% 60px,auto}body[data-skin=deco] .hero .htx{padding:26px 34px 22px;min-width:calc(100% - 24px);max-width:calc(100% - 24px)}body[data-skin=deco] .dc{margin-bottom:-34px}
-body[data-skin=deco] .ht{font-size:clamp(34px,10.4vw,54px)}body[data-skin=deco] .kick{font-size:15.5px}body[data-skin=deco] .hl{font-size:16px}body[data-skin=deco] .since{font-size:14px}
+body[data-skin=deco] .ht{font-size:clamp(34px,10.4vw,54px)}body[data-skin=deco] #lgTitle{font-size:clamp(28px,8.4vw,50px)}body[data-skin=deco] .kick{font-size:15.5px}body[data-skin=deco] .hl{font-size:16px}body[data-skin=deco] .since{font-size:14px}
 body[data-skin=deco] [data-view=stats] .hero{--hp:268px}body[data-skin=deco] .dcv{height:146px;padding:0 12px}body[data-skin=deco] [data-view=stats] .dc{margin-bottom:-30px}body[data-skin=deco] .arh{--hp:250px}body[data-skin=deco] .arh .dc{margin-bottom:-150px}
 body[data-skin=deco] .dact{gap:12px;padding-inline:20px}body[data-skin=deco] .dact .btn{padding-inline:12px;font-size:14.5px;box-shadow:none}
 body[data-skin=deco] .actions{padding:16px}body[data-skin=deco] .actions .seg span{padding:7px 11px 5px;font-size:14.5px}
@@ -3114,6 +3160,8 @@ body[data-skin=deco] .cmph .cmps .field.field{font-size:clamp(19px,2.6vw,29px);l
 body[data-skin=deco] .cft i{background:var(--acc)}body[data-skin=deco] .cft i:nth-child(3n){background:#f7eed6}
 </style>
 <style id="cs-abstrait" media="not all">
+@font-face{font-family:'Syne';font-style:normal;font-weight:400 800;font-display:swap;src:url(police-syne-ext.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-130,U+132-133,U+136-137,U+139-148,U+14A-14D,U+150-151,U+154-15B,U+15E-167,U+16A-16B,U+16E-17E,U+192,U+218-21B,U+22E,U+2C7,U+2DD,U+300-304,U+306-308,U+30A-30C,U+326-328,U+1E80-1E85,U+1EF2-1EF3,U+2020}
+@font-face{font-family:'Syne';font-style:normal;font-weight:400 800;font-display:swap;src:url(police-syne.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 body[data-skin=abstrait]{color-scheme:dark;--bg:#0b0919;--panel:rgba(17,14,38,.84);--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--elev:#1a1636;--hover:rgba(255,255,255,.07);--chip:rgba(255,255,255,.08);--chip2:rgba(255,255,255,.16);--ink:#f2f0ff;--muted:#b7b1d8;--dim:#9a93c2;--line:rgba(255,255,255,.1);--acc:#7cf5ff;--acc2:#a7f9ff;--acc-ink:#0b0919;--bar:#8b7dff;--hS:70%;--hL:30%;--hL2:14%;--tL:14%;--q0:#1c1838;--shadow:0 18px 40px rgba(0,0,0,.45);--up:#7ef0b2;--dn:#ff9ab8;--f-ui:"Figtree",system-ui,sans-serif;--f-head:"Syne","Figtree",sans-serif;--f-num:"Figtree",sans-serif;--numw:800;--iri:linear-gradient(135deg,#7cf5ff,#a78bfa 52%,#f472b6);--glass:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));--edge:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.08);--tc:#0b0919}
 body[data-skin=abstrait]{background:radial-gradient(60% 50% at 88% 4%,rgba(124,58,237,.5),transparent 70%),radial-gradient(50% 46% at 4% 92%,rgba(20,184,206,.34),transparent 70%),radial-gradient(46% 40% at 62% 78%,rgba(236,72,153,.2),transparent 70%),#0b0919;background-attachment:fixed}
 body[data-skin=abstrait] .app{gap:12px;padding:12px}
@@ -3276,10 +3324,8 @@ body[data-skin=abstrait] svg.g3{--dim:#cdc6f2}
 body[data-skin=abstrait] .row{margin-block:-20px 0;padding-block:20px 28px}@media (min-width:721px){body[data-skin=abstrait] .row{--rp:18px}}
 body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick a):is(a,button,[tabindex],[role=button]):hover{translate:0 -2px}
 </style>
-</head>
-<body data-skin="nuit" class="booting">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="volg"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".24" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--bar);opacity:.4"/><rect width="2.4" height="6" style="fill:var(--acc)"/></pattern><linearGradient id="dcb" x2="0" y2="1"><stop stop-color="#f0cf78"/><stop offset=".5" stop-color="#c0923a"/><stop offset="1" stop-color="#6b4c18"/></linearGradient><linearGradient id="dcp" x2="0" y2="1"><stop stop-color="#fff4d2"/><stop offset=".4" stop-color="#ff9d74"/><stop offset="1" stop-color="#a8402a"/></linearGradient><pattern id="edh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#ece9e0"/><rect width="1.9" height="4" fill="#1b1a17"/></pattern></defs></svg>
-<noscript><div class="nojs"><h1>Sillon, tes stats Spotify</h1><p>Sillon lit ton historique Spotify dans ton navigateur et en tire ton temps d'écoute, tes artistes et tes titres préférés, des récaps façon Wrapped, des classements, les stats de tes playlists et des prédictions.</p><p>Il a besoin de JavaScript : active-le pour ce site, puis recharge la page.</p></div></noscript>
+<noscript><style>.boot{display:none!important}</style><div class="nojs"><h1>Sillon, tes stats Spotify</h1><p>Sillon lit ton historique Spotify dans ton navigateur et en tire ton temps d'écoute, tes artistes et tes titres préférés, des récaps façon Wrapped, des classements, les stats de tes playlists et des prédictions.</p><p>Il a besoin de JavaScript : active-le pour ce site, puis recharge la page.</p></div></noscript>
 <div class="app">
 <aside class="side" id="side">
   <div class="sbox">
@@ -3332,7 +3378,6 @@ body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick
     </div>
   </header>
 
-<div class="boot" id="boot" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="d1" cx="20" cy="20" r="19"/><circle class="d2" cx="20" cy="20" r="15"/><circle class="d2" cx="20" cy="20" r="11.5"/><circle class="d3" cx="20" cy="20" r="6.5"/><circle class="d4" cx="20" cy="20" r="1.5"/></svg><p>Je charge tes écoutes…</p><small>C'est plus long que d'habitude. Si rien ne vient, recharge la page.</small><noscript><p>Sillon a besoin de JavaScript : active-le dans ton navigateur, puis recharge la page.</p></noscript></div>
 
 <!-- ===== ACCUEIL ===== -->
 <section class="view" data-view="stats" aria-label="Accueil">
@@ -3470,7 +3515,7 @@ body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick
 
 <!-- ===== RÉCAPS ===== -->
 <section class="view" data-view="recaps" aria-label="Récaps" hidden>
-  <div class="hero sm" id="rHero"><div class="htx"><p class="kick">Façon Wrapped, pour chaque période</p><h1 class="ht">Récaps</h1><p class="hl" id="rcLead"></p></div></div>
+  <div class="hero sm" id="rHero"><div class="htx"><p class="kick orn">Façon Wrapped, pour chaque période</p><h1 class="ht">Récaps</h1><p class="hl" id="rcLead"></p></div></div>
   <div class="pad">
     <section class="blk rcfeat" id="rcFeat" hidden></section>
     <section class="blk" id="wrRc" hidden><div class="bh"><div><h2>Tes années</h2><p class="sub">Chaque année en stories, façon Wrapped : ton top, ton mois préféré, ta journée record, ton profil d'auditeur</p></div></div><div class="wrrow" id="wrList"></div></section>
@@ -3485,7 +3530,7 @@ body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick
 
 <!-- ===== CLASSEMENTS ===== -->
 <section class="view" data-view="classements" aria-label="Classements" hidden>
-  <div class="hero sm" id="kHero"><div class="htx"><p class="kick">Tes artistes, triés comme tu veux</p><h1 class="ht">Classements</h1><p class="hl" id="rkLead"></p></div></div>
+  <div class="hero sm" id="kHero"><div class="htx"><p class="kick orn">Tes artistes, triés comme tu veux</p><h1 class="ht">Classements</h1><p class="hl" id="rkLead"></p></div></div>
   <div class="actions">
     <div class="chips" id="rkScope" role="group" aria-label="Période du classement">
       <button data-sc="all" aria-pressed="true">Tout l'historique</button>
@@ -3587,7 +3632,7 @@ body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick
 </section>
 
 <section class="view" data-view="guide" aria-label="Guide" hidden>
-  <div class="hero sm" id="gdHero"><div class="htx"><p class="kick">Pour les nouveaux</p><h1 class="ht">Mettre tes stats dans Sillon</h1><p class="hl">Choisis ta plateforme : la fiche t'explique tout, de la demande au fichier à déposer. Quelques minutes de clics, puis on attend le fichier.</p></div></div>
+  <div class="hero sm" id="gdHero"><div class="htx"><p class="kick orn">Pour les nouveaux</p><h1 class="ht">Mettre tes stats dans Sillon</h1><p class="hl">Choisis ta plateforme : la fiche t'explique tout, de la demande au fichier à déposer. Quelques minutes de clics, puis on attend le fichier.</p></div></div>
   <div class="pad">
     <div class="gpick" id="gdPick" role="group" aria-label="Ta plateforme"></div>
     <article class="gfiche" id="gdBody" aria-live="polite"></article>
@@ -3595,17 +3640,17 @@ body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick
 </section>
 
 <section class="view" data-view="global" aria-label="Stats globales" hidden>
-  <div class="hero sm"><div class="htx"><p class="kick">Tous ensemble</p><h1 class="ht">Stats globales</h1><p class="hl">Les écoutes de toutes les personnes qui utilisent Sillon, additionnées. Aucun nom, aucun titre.</p></div></div>
+  <div class="hero sm"><div class="htx"><p class="kick orn">Tous ensemble</p><h1 class="ht">Stats globales</h1><p class="hl">Les écoutes de toutes les personnes qui utilisent Sillon, additionnées. Aucun nom, aucun titre.</p></div></div>
   <div class="pad" id="glBody"></div>
 </section>
 
 <section class="view" data-view="admin" aria-label="Poste admin" hidden>
-  <div class="hero sm"><div class="htx"><p class="kick">Réservé</p><h1 class="ht">Poste admin</h1><p class="hl" id="adLead"></p></div></div>
+  <div class="hero sm"><div class="htx"><p class="kick orn">Réservé</p><h1 class="ht">Poste admin</h1><p class="hl" id="adLead"></p></div></div>
   <div class="pad" id="adBody"></div>
 </section>
 
 <section class="view" data-view="toi" aria-label="Toi" hidden>
-  <div class="hero sm"><div class="htx"><p class="kick">Ton profil</p><h1 class="ht" id="meTitle">Toi</h1><p class="hl" id="meLead"></p></div></div>
+  <div class="hero sm"><div class="htx"><p class="kick orn">Ton profil</p><h1 class="ht" id="meTitle">Toi</h1><p class="hl" id="meLead"></p></div></div>
   <div class="pad mepad" id="mePage">
     <section class="card meid" id="meId"></section>
     <section class="blk sao" id="acTop" hidden><div class="bh"><div><h2>Ton compte</h2><p class="sub">Pour retrouver tes stats sur un autre appareil, ou après avoir changé de tel, sans réimporter ton fichier</p></div></div><div class="mergeb acbox" id="acBox"><div id="acBody"></div></div></section>
@@ -3626,12 +3671,17 @@ body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick
 </section>
 
 <section class="view" data-view="apropos" aria-label="À propos" hidden>
-  <div class="hero sm"><div class="htx"><p class="kick">À propos</p><h1 class="ht">Sillon</h1><p class="hl" id="abLead"></p></div></div>
+  <div class="hero sm"><div class="htx"><p class="kick orn">Qui fait quoi</p><h1 class="ht">À propos de Sillon</h1><p class="hl" id="abLead"></p></div></div>
   <div class="pad" id="abBody"></div>
 </section>
 
+<section class="view" data-view="legal" aria-label="Infos légales" hidden>
+  <div class="hero sm"><div class="htx"><p class="kick orn">Noir sur blanc</p><h1 class="ht" id="lgTitle">Mentions légales</h1><p class="hl" id="lgLead"></p></div></div>
+  <div class="pad" id="lgBody"></div>
+</section>
+
 <section class="view" data-view="suggestions" aria-label="Suggestions" hidden>
-  <div class="hero sm"><div class="htx"><p class="kick">À découvrir</p><h1 class="ht" id="sgTitle">Suggestions</h1><p class="hl" id="sgLead"></p></div></div>
+  <div class="hero sm"><div class="htx"><p class="kick orn">À découvrir</p><h1 class="ht" id="sgTitle">Suggestions</h1><p class="hl" id="sgLead"></p></div></div>
   <div class="pad" id="sgBody"></div>
 </section>
 
@@ -3639,7 +3689,7 @@ body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick
 <section class="view" data-view="artiste" aria-label="Artiste" hidden><div class="arp" id="arPage"></div></section>
 
 <section class="view" data-view="playlists" aria-label="Playlists" hidden>
-  <div class="hero sm"><div class="htx"><p class="kick">Tes playlists, tes stats</p><h1 class="ht">Playlists</h1><p class="hl" id="plLead"></p></div></div>
+  <div class="hero sm"><div class="htx"><p class="kick orn">Tes playlists, tes stats</p><h1 class="ht">Playlists</h1><p class="hl" id="plLead"></p></div></div>
   <div class="pad" id="plBody"></div>
 </section>
 <section class="view" data-view="playlist" aria-label="Playlist" hidden><div class="plp" id="plPage"></div></section>
@@ -3648,7 +3698,7 @@ body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick
     <p id="footGl" hidden></p>
     <p id="footStore">Ton fichier est lu dans ton navigateur. On garde seulement titres, artistes, dates, durées et appareils : les adresses IP de l'export sont ignorées.</p>
     <p>Besoin d'aide pour importer tes stats ? <a href="#guide">Le guide, étape par étape</a>.</p>
-    <p><a href="#apropos">À propos de Sillon</a> : les versions, les services utilisés et comment marche le site.</p>
+    <nav class="footl" aria-label="Infos du site"><a href="#apropos">À propos</a><a href="#legal/mentions">Mentions légales</a><a href="#legal/confidentialite">Confidentialité et cookies</a><a href="#legal/conditions">Conditions d'utilisation</a></nav>
     <p id="footCr">Site fait par Claude (Anthropic), mais toutes les idées sont d'origine humaine.</p>
     <p>Sillon n'est affilié ni à Spotify, ni à Google, ni à Deezer, ni à Last.fm. Raccourcis : ← → pour naviguer, 1 à 5 pour la période.</p>
   </footer>
@@ -3737,7 +3787,7 @@ body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick
       <li>Demande <b>Intégralité de votre historique de streaming</b>. Pas « Données de compte » : celle-là ne couvre que la dernière année, donc elle serait vide pour un vieux compte.</li>
       <li>Quand le mail arrive, clique ci-dessous et choisis son ZIP.</li>
     </ol>
-    <p class="note">Tu as aussi écouté sur YouTube Music ? Dépose simplement son fichier : tout s'additionne de la même façon.</p>
+    <p class="note">Tu as aussi écouté sur YouTube Music ? Dépose son fichier : tout s'additionne de la même façon.</p>
     <button class="btn lite" id="pickMerge"><svg class="ic" viewBox="0 0 24 24"><path d="M6 4v5a6 6 0 0 0 6 6h0a6 6 0 0 1 6 6"/><path d="M18 4v5a6 6 0 0 1-3 5.2"/></svg>Fusionner un compte</button>
     <ul class="srcs" id="srcList"></ul>
   </div>
@@ -3765,7 +3815,7 @@ body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick
   <textarea id="copyBox" hidden aria-label="Résumé à copier"></textarea>
   <div class="danger">
     <button class="btn" id="wipe">Effacer mes données</button>
-    <span id="wipeConfirm" hidden>Tout ton historique importé sera supprimé.<span id="wipeLk" hidden> Cet appareil sera délié ; tes autres appareils gardent leurs stats.</span><span id="wipeRb" hidden> Ton robot continuera sur GitHub, mais cet appareil n'aura plus sa clé.</span> <button class="btn" id="wipeYes">Oui, effacer</button> <button class="btn" id="wipeNo">Annuler</button></span>
+    <div id="wipeConfirm" role="group" aria-label="Effacer mes données" hidden><p id="wipeTx"></p><div class="btns"><button class="btn" id="wipeYes">Oui, tout effacer</button><button class="btn" id="wipeAll" hidden>Effacer partout</button><button class="btn" id="wipeNo">Annuler</button></div><p class="note" id="wipeMsg" role="status"></p></div>
   </div>
 </div>
 
@@ -3777,6 +3827,7 @@ body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick
 <div id="tip" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="ann" id="ann" role="status" hidden></div>
+<div class="ann acc" id="acc" role="region" aria-label="Stats globales" hidden></div>
 <div class="upd" id="upd" role="status" aria-live="polite" hidden></div>
 <div id="dropHint" hidden>Lâche ton fichier pour l'importer</div>
 <input type="file" id="file" accept=".zip,.json,.csv,.html,application/zip,application/json,text/csv" multiple hidden>
@@ -3931,11 +3982,19 @@ process.exitCode = rate;
 <script src="config.js"></script>
 <script>
 {
-const SILLON_V = '2.15.8';
-const SILLON_BUILD = 59;
+const SILLON_V = '2.16.0';
+const SILLON_BUILD = 60;
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
+['2.16.0', 'Y', '2027-01-01', [
+'Trois nouvelles pages en bas du site : les mentions légales, la confidentialité et les cookies, et les conditions d\'utilisation.',
+'Stats globales : Sillon te demande maintenant si tu veux en faire partie. Tant que tu n\'as pas dit oui, rien n\'est envoyé, et tu peux changer d\'avis dans tes réglages.',
+'Effacer mes données : tout part vraiment de ton appareil (pseudo, photo, connexion à Spotify, réglages). Si tes appareils sont reliés, tu peux aussi effacer la copie en ligne.',
+'Les polices des thèmes sont rangées avec le site : ton navigateur ne demande plus rien à Google pour les afficher.',
+'L\'écran de chargement arrive plus tôt, surtout sur un réseau lent.',
+'Des textes plus simples, et moins de petites phrases décoratives au-dessus des titres.',
+]],
 ['2.15.8', 'M', '2027-01-01', [
 'Platine : les boutons, la barre de temps et le volume ne bougent plus quand le son change, dans les cinq thèmes, sur ordi et sur téléphone.',
 'Quand tu éteins « Au hasard », ta dernière playlist prend la suite après le son en cours, à l\'endroit où tu en étais. Celles écoutées dans Spotify comptent aussi.',
@@ -4153,7 +4212,7 @@ const AB_SVC = [
 ['Spotify oEmbed', 'Le titre et la pochette des morceaux d\'une playlist collée que t\'as jamais écoutés.', 'Version GitHub'],
 ['GitHub Pages', 'Hébergement du site.', 'Version GitHub'],
 ['GitHub Actions', 'Lance le robot des écoutes en continu, si tu l\'installes : tes derniers morceaux, chiffrés, dans le dépôt du site.', 'Version GitHub, en option'],
-['Google Fonts', 'Les polices des thèmes, chargées seulement pour celui que tu utilises.', 'Les deux versions'],
+['Google Fonts', 'Les polices des thèmes. Dans la version GitHub, elles sont rangées avec le site : rien n\'est demandé à Google.', 'Version Claude'],
 ['Claude (Anthropic)', 'Hébergement et stockage de la version Claude, estimation des genres et des discographies, score de compatibilité, morceau en cours et playlists via le connecteur Spotify.', 'Version Claude']
 ];
 const $ = (s, r = document) => r.querySelector(s);
@@ -4243,8 +4302,8 @@ const SKIN_SUB = { nuit: 'le thème de base', edito: 'façon journal', deco: 'un
 const SKIN_LIGHT = new Set(['edito', 'y2k']);
 const SKIN_CHART = { nuit: 'round', edito: 'square', deco: 'tour', y2k: 'seg', abstrait: 'vol' };
 const GRANS = ['day', 'week', 'month', 'year', 'all'];
-const SET0 = { chart: 'auto', avg: false, grid: true, peak: true, hue: 'artist', motion: 'normal', cov: 'real', dur: 'hm', date: 'short', home: 'stats', gran0: 'last', remind: 30, ytc: true, stats: true };
-const SET_OK = { chart: ['auto', 'round', 'square', 'vol', 'tour', 'line', 'area', 'seg', 'note'], avg: [true, false], grid: [true, false], peak: [true, false], hue: ['artist', 'theme'], motion: ['normal', 'calm'], cov: ['real', 'gen'], dur: ['hm', 'dec', 'min'], date: ['short', 'num'], home: ['stats', 'recaps', 'classements', 'profil', 'playlists', 'global'], gran0: ['last', 'day', 'week', 'month', 'year', 'all'], remind: [30, 90, 0], ytc: [true, false], stats: [true, false] };
+const SET0 = { chart: 'auto', avg: false, grid: true, peak: true, hue: 'artist', motion: 'normal', cov: 'real', dur: 'hm', date: 'short', home: 'stats', gran0: 'last', remind: 30, ytc: true, stats: '' };
+const SET_OK = { chart: ['auto', 'round', 'square', 'vol', 'tour', 'line', 'area', 'seg', 'note'], avg: [true, false], grid: [true, false], peak: [true, false], hue: ['artist', 'theme'], motion: ['normal', 'calm'], cov: ['real', 'gen'], dur: ['hm', 'dec', 'min'], date: ['short', 'num'], home: ['stats', 'recaps', 'classements', 'profil', 'playlists', 'global'], gran0: ['last', 'day', 'week', 'month', 'year', 'all'], remind: [30, 90, 0], ytc: [true, false], stats: ['', 'oui', false] };
 const SKIN_OF = {};
 const FONT_BASE = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap';
 const SKIN_FONTS = {
@@ -4254,6 +4313,7 @@ edito: 'Manufacturing+Consent&family=Libre+Caslon+Condensed:ital,wght@0,500;0,70
 const feuille = (k, on) => { const e = document.getElementById('cs-' + k), m = on ? 'all' : 'not all'; if (e && e.media !== m) e.media = m; };
 function skinFonts(k) {
 for (const t in SKIN_FONTS) feuille(t, t === k);
+if (SA) return;
 if (!document.getElementById('fo-base')) { const l = document.createElement('link'); l.id = 'fo-base'; l.rel = 'stylesheet'; l.href = FONT_BASE; document.head.appendChild(l); }
 if (!SKIN_FONTS[k] || document.getElementById('fo-' + k)) return;
 const l = document.createElement('link'); l.id = 'fo-' + k; l.rel = 'stylesheet';
@@ -4261,7 +4321,7 @@ l.href = 'https://fonts.googleapis.com/css2?family=' + SKIN_FONTS[k] + '&display
 document.head.appendChild(l);
 }
 const SKIN_HUE = { nuit: 141, edito: 4, deco: 42, y2k: 210, abstrait: 262 };
-const VIEWS = ['stats', 'profil', 'recaps', 'classements', 'predictions', 'guide', 'global', 'toi', 'suggestions', 'apropos', 'artiste', 'playlists', 'playlist', 'platine', 'admin'];
+const VIEWS = ['stats', 'profil', 'recaps', 'classements', 'predictions', 'guide', 'global', 'toi', 'suggestions', 'apropos', 'legal', 'artiste', 'playlists', 'playlist', 'platine', 'admin'];
 const S = { view: 'stats', gran: 'week', anchor: 0, metric: 'ms', content: 'music', thr: 30, noSkip: false, cmp: true, focus: null, skin: 'nuit', rcMore: { m: false, w: false, s: false }, top: { art: 10, trk: 10, alb: 10 }, logN: 30, calYear: null, rk: { scope: 'all', sort: 'plays', dir: 'desc', n: 50, step: 'm', crowd: 0, sc: { e: 'a', p: 'loop', n: 200 } }, live: false, recMode: 'new', set: Object.assign({}, SET0), skinAuto: true, plat: null, setAt: 0, arName: '', plId: '' };
 let D = null, G = null, T = null, DEMO = true, P = null, Q = null, booted = false, dataVer = 0;
 let seenT = null, seenT2 = null, seenA = null, seenL = null, stampC = 1;
@@ -5001,7 +5061,7 @@ if (Store.enRetard()) dataFile(async () => {}).catch(() => {});
 plFrais();
 if (SA && !SPA.editing) { const t = tampon('sillon-sp-tok') || 'null'; if (t !== JSON.stringify(SPA.tok) && !SPA._r) { SPA.load(); if (!$('#dataModal').hidden) renderSpBox(); } }
 }
-addEventListener('storage', e => { if (e.key === null || /^sillon-(prefs|data2|maj|pl-maj|sp-tok)$/.test(e.key)) onglets(); });
+addEventListener('storage', e => { if (e.key === 'sillon-efface' && e.newValue) { effFige(); location.reload(); return; } if (e.key === null || /^sillon-(prefs|data2|maj|pl-maj|sp-tok)$/.test(e.key)) onglets(); });
 addEventListener('pageshow', e => { if (e.persisted) onglets(); });
 const ecritTout = () => { Prefs.ecrit(); plEcrit(); };
 addEventListener('pagehide', ecritTout);
@@ -5240,7 +5300,7 @@ if (prev === 'platine' && S.view !== 'platine') ptQuit();
 if (prev !== S.view) extArret();
 document.documentElement.classList.toggle('ptx', S.view === 'platine');
 $$('.view').forEach(v => v.hidden = v.dataset.view !== S.view);
-$$('.snav a, .bnav a, .sheet a[data-v]').forEach(a => a.setAttribute('aria-current', a.dataset.v === (S.view === 'playlist' ? 'playlists' : S.view) ? 'page' : 'false'));
+$$('.snav a, .bnav a, .sheet a[data-v]').forEach(a => a.setAttribute('aria-current', a.dataset.v === (S.view === 'playlist' ? 'playlists' : S.view === 'legal' ? 'apropos' : S.view) ? 'page' : 'false'));
 navExtra();
 let back = null;
 if (prev !== S.view) {
@@ -5254,12 +5314,13 @@ heroVisible = true;
 renderView(); updateMini(); d3Ask(); lecMaj();
 if (SCY) checkHero();
 if (back) { lzFlush(); const go = () => window.scrollTo(0, back); go(); requestAnimationFrame(() => { go(); const y1 = scrollY; setTimeout(() => { if (Math.abs(scrollY - y1) < 2 && Math.abs(scrollY - back) > 4) go(); }, 350); }); }
+accVient();
 if (S.view === 'toi' && (sub === 'reglages' || sub === 'compte')) { const go = () => { const e = $(sub === 'compte' ? '#acTop' : '#setTop'); if (e) e.scrollIntoView({ block: 'start' }); }; lzFlush(); requestAnimationFrame(() => { go(); const y1 = scrollY; setTimeout(() => { if (Math.abs(scrollY - y1) < 2) go(); }, 450); }); }
 }
 function renderView() {
 lzDrop();
 if (!D || !G || !T) return;
-if (['guide', 'global', 'toi', 'suggestions', 'apropos', 'admin'].includes(S.view)) { renderHead(); if (S.view === 'guide') renderGuide(); else if (S.view === 'global') renderGlobal(); else if (S.view === 'admin') renderAdmin(); else if (S.view === 'toi') renderMe(true); else if (S.view === 'apropos') renderAbout(); else renderSugg(); dress(); titreOnglet(); return; }
+if (['guide', 'global', 'toi', 'suggestions', 'apropos', 'legal', 'admin'].includes(S.view)) { renderHead(); if (S.view === 'guide') renderGuide(); else if (S.view === 'global') renderGlobal(); else if (S.view === 'admin') renderAdmin(); else if (S.view === 'toi') renderMe(true); else if (S.view === 'apropos') renderAbout(); else if (S.view === 'legal') renderLegal(); else renderSugg(); dress(); titreOnglet(); return; }
 renderHead();
 if (S.view === 'stats') render();
 else if (S.view === 'recaps') renderRecaps();
@@ -5279,7 +5340,7 @@ $('#top').classList.toggle('solid', !heroVisible);
 $('#mini').hidden = !(S.view === 'stats' && !heroVisible);
 $('#topTitle').textContent = S.view === 'stats' ? '' : VIEW_T[S.view];
 }
-const VIEW_T = { artiste: 'Artiste', playlists: 'Playlists', playlist: 'Playlist', get platine() { return ptMot().nom; }, toi: 'Toi', suggestions: 'Suggestions', apropos: 'À propos', stats: 'Accueil', profil: 'Ta carte', recaps: 'Récaps', classements: 'Classements', predictions: 'Prédictions', guide: 'Guide', global: 'Stats globales', admin: 'Poste admin' };
+const VIEW_T = { artiste: 'Artiste', playlists: 'Playlists', playlist: 'Playlist', get platine() { return ptMot().nom; }, toi: 'Toi', suggestions: 'Suggestions', apropos: 'À propos', get legal() { return LG[lgPage()]; }, stats: 'Accueil', profil: 'Ta carte', recaps: 'Récaps', classements: 'Classements', predictions: 'Prédictions', guide: 'Guide', global: 'Stats globales', admin: 'Poste admin' };
 let heroVisible = true;
 function checkHero() {
 const v = $(`.view[data-view="${S.view}"]`); if (!v) return;
@@ -6257,7 +6318,7 @@ for (const [x, , l] of place(0, 1) || place(1, 1) || place(2, 1) || place(2, 0))
 const head = i => cum ? 'Au ' + fmtDay(Math.min(B.s(i + 1), B.hi) - 1) : akLab(B, i);
 const ratio = mk === 'obs' || !!AKM[mk].fin;
 const fmtV = v => Number.isFinite(v) ? (v > 0 || cum || ratio ? Md.f(v) : 'Pas écouté') : 'Pas assez d\'écoutes';
-const more = (j, i) => { const q = j * n + i; if (mk === 'obs' && TT && TT[q] >= 0 && Number.isFinite(V[q])) return ' · « ' + D.tn[TT[q]] + ' »'; if (AKM[mk].fin && M.N[q]) return ' · ' + fmtN(M.SK[q]) + ' sur ' + fmtN(M.N[q]); return ''; };
+const more = (j, i) => { const q = j * n + i; if (mk === 'obs' && TT && TT[q] >= 0 && Number.isFinite(V[q])) return ' : « ' + D.tn[TT[q]] + ' »'; if (AKM[mk].fin && M.N[q]) return ' · ' + fmtN(M.SK[q]) + ' sur ' + fmtN(M.N[q]); return ''; };
 const lineY = (j, px, grey) => {
 const u = za + (px - mL) / ux; let a = 0, b = S2 - 1; if (u < U[0] || u > U[b]) return NaN;
 while (b - a > 1) { const m = (a + b) >> 1; if (U[m] <= u) a = m; else b = m; }
@@ -6285,7 +6346,7 @@ s += `<rect class="hit" data-i="${i}" x="${x0}" y="0" width="${(x1 - x0).toFixed
 s += '<g class="akhv" clip-path="url(#akClip)"></g>';
 svg.innerHTML = s;
 svg._akg = { mL, pw, za, zb, n, ux };
-svg._tip = i => { const g = near(); return tips[i] + (g >= 0 ? `<span class="akt akq"><i></i><b>${esc(fmtV(V[g * n + i]))}</b><span>${esc(D.artists[ids[g]] + more(g, i))}${rank.get(ids[g]) ? ' · n°' + NS + rank.get(ids[g]) : ''}</span></span>` : ''); };
+svg._tip = i => { const g = near(); return tips[i] + (g >= 0 ? `<span class="akt akq"><i></i><b>${esc(fmtV(V[g * n + i]))}</b><span>${esc(D.artists[ids[g]] + more(g, i))}${rank.get(ids[g]) ? ', n°' + NS + rank.get(ids[g]) : ''}</span></span>` : ''); };
 svg._click = null;
 svg._hov = i => {
 const g = svg.querySelector('.akhv'); if (!g) return;
@@ -6468,7 +6529,7 @@ if (SC.z && SC.z.key !== SC.pts.key) SC.z = null;
 msg.hidden = pts.length >= 2;
 if (pts.length < 2) { msg.textContent = 'Pas assez de points sur cette période pour comparer.'; fig(svg, () => { svg.innerHTML = ''; scCanvas(null); }); $('#scTab').innerHTML = ''; return; }
 fig(svg, () => drawSc(svg));
-$('#scTab').innerHTML = `<table><thead><tr><th>${esc(cap(what[0]))}</th><th class="n">${esc(SCM[mx].n)}</th><th class="n">${esc(SCM[my].n)}</th></tr></thead><tbody>${pts.slice(0, 50).map(x => `<tr><td>${esc(scName(e, x))}${scBy(e, x) ? ' · ' + esc(scBy(e, x)) : ''}</td><td class="n">${esc(SCM[mx].f(scVal(C, mx, x)))}</td><td class="n">${esc(SCM[my].f(scVal(C, my, x)))}</td></tr>`).join('')}</tbody></table>`;
+$('#scTab').innerHTML = `<table><thead><tr><th>${esc(cap(what[0]))}</th><th class="n">${esc(SCM[mx].n)}</th><th class="n">${esc(SCM[my].n)}</th></tr></thead><tbody>${pts.slice(0, 50).map(x => `<tr><td>${esc(scName(e, x))}${scBy(e, x) ? ', ' + esc(scBy(e, x)) : ''}</td><td class="n">${esc(SCM[mx].f(scVal(C, mx, x)))}</td><td class="n">${esc(SCM[my].f(scVal(C, my, x)))}</td></tr>`).join('')}</tbody></table>`;
 }
 function scAxis(m, vals) {
 const M = SCM[m]; let a = Infinity, b = -Infinity; for (const v of vals) { if (v < a) a = v; if (v > b) b = v; }
@@ -6729,21 +6790,21 @@ $('#dataModal').hidden = false; $('#ov').hidden = false; $('#notif').hidden = tr
 updateDataStatus();
 $('#how').open = DEMO;
 renderHow();
-$('#copyBox').hidden = true; $('#wipeConfirm').hidden = true; $('#wipe').hidden = DEMO;
+$('#copyBox').hidden = true; $('#wipeConfirm').hidden = true; $('#wipe').hidden = !effPerso();
 if (SA) renderLink();
 $('[data-close]', $('#dataModal')).focus();
 }
 function openMerge() { openData(); $('#mergeBox').scrollIntoView({ block: 'start' }); $('#pickMerge').focus(); }
 function updateDataStatus() {
-const where = { db: 'Sauvegardé dans ton espace privé, lié à ton compte Claude : tu le retrouves sur tes autres appareils, et personne d\'autre ne peut le voir, même pas la personne qui a créé le site.', idb: SA ? (lkMe() ? 'Tes écoutes sont gardées dans ce navigateur, avec une copie chiffrée pour tes appareils reliés : personne d\'autre ne peut la lire, même pas la personne qui a mis le site en ligne.' : 'Tes écoutes sont gardées dans ce navigateur seulement : personne d\'autre n\'y a accès, même pas la personne qui a mis le site en ligne.') + (puOn() ? ' Seuls leurs totaux, sans ton nom, s\'ajoutent aux stats globales.' : '') : 'Sauvegardé dans ce navigateur seulement.', none: 'Pas sauvegardé : il faudra réimporter ton fichier à la prochaine visite.' }[Store.where];
+const where = { db: 'Sauvegardé dans ton espace privé, lié à ton compte Claude : tu le retrouves sur tes autres appareils, et personne d\'autre ne peut le voir, même pas la personne qui a créé le site.', idb: SA ? (lkMe() ? 'Tes écoutes sont gardées dans ce navigateur, avec une copie chiffrée pour tes appareils reliés' + (acMe() ? '. Sa clé est rangée avec ton compte Google, chez Firebase.' : ' : personne d\'autre ne peut la lire, même pas la personne qui a mis le site en ligne.') : 'Tes écoutes sont gardées dans ce navigateur seulement : personne d\'autre n\'y a accès, même pas la personne qui a mis le site en ligne.') + (puOn() ? ' Leurs totaux comptent dans les stats globales.' : '') : 'Sauvegardé dans ce navigateur seulement.', none: 'Pas sauvegardé : il faudra réimporter ton fichier à la prochaine visite.' }[Store.where];
 const c = createdDay();
-$('#dmStatus').innerHTML = DEMO ? '<b>Pour l\'instant : données d\'exemple, inventées.</b><small>Importe ton export pour voir tes vraies stats.</small>' : `<b>${nMot(D.n, 'morceau lancé', 'morceaux lancés')}, du ${fmtDay(D.firstDay)} au ${fmtDay(D.lastDay)}</b><small>${c ? 'Compte créé le ' + fmtDay(c) + '. ' : ''}${esc(where)}</small>`;
+$('#dmStatus').innerHTML = DEMO ? '<b>Pour l\'instant : données d\'exemple, inventées.</b><small>Importe ton export pour voir les tiennes.</small>' : `<b>${nMot(D.n, 'morceau lancé', 'morceaux lancés')}, du ${fmtDay(D.firstDay)} au ${fmtDay(D.lastDay)}</b><small>${c ? 'Compte créé le ' + fmtDay(c) + '. ' : ''}${esc(where)}</small>`;
 $('#footStore').textContent = DEMO ? 'Ton fichier sera lu dans ton navigateur. On garde seulement titres, artistes, dates, durées et appareils : les adresses IP de l\'export sont ignorées.' : (where + ' Sillon garde les titres, artistes, dates, durées et appareils, rien d\'autre.');
 $('#skName').textContent = 'Thème : ' + SKIN_NAMES[S.skin];
 renderSyncBox(); renderSources(); renderSpBox();
 }
 function closeAll() {
-$('#drawer').hidden = true; $('#dataModal').hidden = true; $('#recap').hidden = true; $('#ov').hidden = true; hideTip(); mergeMode = false;
+$('#drawer').hidden = true; $('#dataModal').hidden = true; $('#recap').hidden = true; $('#ov').hidden = true; hideTip(); mergeMode = false; accVient();
 if (STO) { STO = null; stoSndStop(); $('#sto').hidden = true; $('#stoSlides').innerHTML = ''; document.documentElement.classList.remove('nosc'); d3Ask(); }
 if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
 }
@@ -8777,7 +8838,7 @@ if (!SPA.cid || SPA.editing) {
 b.innerHTML = `<p class="note">Pour utiliser ta propre app Spotify : crée-la sur le <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">tableau de bord développeur Spotify</a> (Spotify demande un compte Premium pour ça), coche « Web API » et « Web Playback SDK » (le lecteur qui joue les sons entiers), et mets cette adresse de redirection :</p><p><code class="cp">${red}</code></p><div class="sprow"><input class="field" id="spCid" placeholder="Client ID de ton app" autocomplete="off" spellcheck="false" aria-label="Client ID de ton app Spotify"><button class="btn pri" id="spSave">Enregistrer</button>${cfg || SPA.cid ? '<button class="more" id="spCancel">Annuler</button>' : ''}</div>`;
 } else if (!SPA.ok()) {
 b.innerHTML = (SPA.fromCfg ? `<p class="note">Pas obligatoire : tes stats et les pochettes marchent sans. Ça ajoute tes 50 derniers morceaux à chaque ouverture, et des pochettes encore plus exactes. Il faut que la personne qui gère le site ait ajouté ton compte à son app Spotify (cinq comptes au plus, en plus du sien). Sinon, Spotify refuse la connexion.${puOn() ? ' Cette personne verra ton pseudo Spotify, jamais ce que tu écoutes.' : ''}</p>` : `<p class="note">Client ID enregistré. L'adresse de redirection déclarée dans ton app doit être exactement : <code class="cp">${red}</code></p>`) +
-`<div class="sprow"><button class="btn pri" id="spLogin">Connecter Spotify</button><button class="more" id="spReset">${SPA.fromCfg ? 'Utiliser ma propre app Spotify' : 'Changer de Client ID'}</button></div>`;
+`<div class="sprow"><button class="btn pri" id="spLogin">Connecter Spotify</button><button class="more" id="spReset">${SPA.fromCfg ? 'Utiliser ma propre app Spotify' : 'Changer de Client ID'}</button></div>${lgAccord()}`;
 } else if (SPA.denied) {
 b.innerHTML = `<p class="note">${spNonHTML(SPA.denied)} En attendant, tout marche, pochettes comprises, sauf tes derniers morceaux automatiques.</p><div class="sprow"><button class="btn pri" id="spAutre">Changer de compte Spotify</button><button class="btn" id="spSync">Réessayer</button><button class="btn" id="spOut">Déconnecter</button></div>`;
 } else {
@@ -10956,6 +11017,7 @@ const { F, db } = await fbInit(), K = await lkKeysFor(L.s);
 const mref = F.doc(db, 'vaults', K.vid), ms = await F.getDoc(mref);
 LK.lastPull = Date.now();
 const local = DEMO ? null : D;
+if (!ms.exists() && L.ver) { lkParti(); return; }
 if (!ms.exists()) {
 if (local || Prefs.data.sync.ppAt || Prefs.data.sync.meAt || S.setAt) { L.ver = await lkPush(F, db, K, null); L.sig = lkLocalSig(); }
 } else {
@@ -10971,6 +11033,12 @@ if (lkLocalSig() !== L.sig) { L.ver = await lkPush(F, db, K, m.ver); L.sig = lkL
 } else if (lkLocalSig() !== L.sig) { L.ver = await lkPush(F, db, K, m.ver); L.sig = lkLocalSig(); }
 }
 L.at = Date.now(); Prefs.save();
+}
+function lkParti() {
+const sy = Prefs.data.sync; delete sy.link; delete sy.acct; LK.k = null; LK.err = ''; Prefs.save();
+fbInit().then(({ U, auth }) => U.signOut(auth)).then(() => { FBP = null; FB.uid = null; }).catch(() => {});
+updateDataStatus(); if (S.view === 'toi') renderMe();
+toast('La copie en ligne a été effacée depuis un autre appareil. Celui-ci garde ses stats, mais n\'est plus relié.', 6000);
 }
 async function lkSync(force) {
 if (!lkMe() || !fbCfg() || !booted) return;
@@ -11210,14 +11278,14 @@ if (acMe()) acCheck(); else fbInit().catch(() => {});
 const A = acMe(), L = lkMe(), bk = L && L.bk && L.bk.c, dis = AC.busy ? ' disabled' : '';
 const gRow = A
 ? `<div class="acrow"><div><b>Connecté avec Google</b><small>${esc(A.email || A.name || 'ton compte Google')}. ${A.ok === false ? 'La connexion n\'est pas allée jusqu\'au bout : tes stats ne suivent pas encore.' : 'Tes stats, ton pseudo et ta photo te suivent sur tous les appareils où tu te connectes.'}</small></div><div class="gact">${A.ok === false ? `<button class="btn lite" data-ac="finish"${dis}>Terminer la connexion</button>` : ''}<button class="btn" data-ac="out"${dis}>Se déconnecter</button></div></div>`
-: `<div class="acrow"><div><b>Avec ton compte Google</b><small>Le plus simple : connecte-toi sur chaque appareil, et tes stats te suivent.</small></div><button class="btn lite" data-ac="google"${dis}>Se connecter avec Google</button></div>`;
+: `<div class="acrow"><div><b>Avec ton compte Google</b><small>Connecte-toi sur chaque appareil, et tes stats te suivent.</small></div><button class="btn lite" data-ac="google"${dis}>Se connecter avec Google</button></div>`;
 const cRow = bk
 ? `<div class="acrow"><div><b>Ton code de sauvegarde</b><p class="accode" aria-label="Code de sauvegarde ${esc(bk.split('').join(' '))}">${bkFmt(bk)}</p><small>Garde-le pour toi. Sur un nouvel appareil, tape-le ici et tout revient.</small></div><div class="gact"><button class="btn" data-ac="copy">Copier</button><button class="btn" data-ac="new"${dis}>Changer de code</button></div></div>`
 : `<div class="acrow"><div><b>Avec un code de sauvegarde</b><small>Sans compte : 20 caractères à garder quelque part. Tes écoutes restent chiffrées, personne d'autre ne peut les lire.</small></div><button class="btn" data-ac="new"${dis}>Créer mon code</button></div>`;
 box.innerHTML = `${gRow}${cRow}
     ${AC.busy ? `<p class="note" aria-live="polite">${esc(AC.busy)}</p>` : ''}${AC.err ? `<p class="lkerr" role="alert">${esc(AC.err)}</p>` : ''}
     ${A ? '' : `<div class="lkjoin"><label class="grf"><span>Tu as déjà un code de sauvegarde ?</span><input class="field" id="acIn" maxlength="32" placeholder="ABCD-EFGH-JKLM-NPQR-STUV" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="btn" data-ac="restore"${dis}>Retrouver mes stats</button></div>`}
-    <p class="note acsec">Avec Google, la clé de tes données reliées est rangée dans Firebase avec ton compte : la personne qui gère Firebase pourrait techniquement y accéder. Avec le code seul, personne d'autre que toi.</p>`;
+    <p class="note acsec">Avec Google, la clé de tes données reliées est rangée dans Firebase avec ton compte : la personne qui gère Firebase pourrait techniquement y accéder. Avec le code seul, personne d'autre que toi. ${lgLien('confidentialite/relier', 'En savoir plus')}</p>`;
 }
 async function acAct(a, el) {
 if (AC.busy) return;
@@ -11245,7 +11313,7 @@ const B = $('#acBody'); if (!B) return;
 B.addEventListener('click', e => { const b = e.target.closest('[data-ac]'); if (b && !b.disabled) acAct(b.dataset.ac, b); });
 B.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'acIn') { e.preventDefault(); acAct('restore', B.querySelector('[data-ac=restore]')); } });
 }
-const MORE_V = SA ? ['toi', 'profil', 'playlists', 'playlist', 'platine', 'predictions', 'suggestions', 'guide', 'apropos'] : ['toi', 'playlists', 'playlist', 'platine', 'predictions', 'guide', 'apropos'];
+const MORE_V = SA ? ['toi', 'profil', 'playlists', 'playlist', 'platine', 'predictions', 'suggestions', 'guide', 'apropos', 'legal'] : ['toi', 'playlists', 'playlist', 'platine', 'predictions', 'guide', 'apropos', 'legal'];
 const meName = () => String((Prefs.data.sync && Prefs.data.sync.me) || '').trim();
 function meAvatar(cls) {
 const pp = Prefs.data.sync && Prefs.data.sync.pp, n = meName(), c = cls ? ' ' + cls : '';
@@ -11329,7 +11397,7 @@ lkAutoPush();
 }
 function renderVersion() {
 const b = $('#meVer'); if (!b) return;
-b.innerHTML = `<p class="small mever"><a href="#apropos">Sillon ${SILLON_V}</a>${SA ? ', version GitHub' : ''} : les nouveautés et les infos du site.</p>`;
+b.innerHTML = `<p class="small mever"><a href="#apropos">Sillon ${SILLON_V}</a>${SA ? ', version GitHub' : ''} : les nouveautés et les infos du site. ${lgLien('confidentialite', 'Confidentialité')}.</p>`;
 }
 function versionNotice() {
 let seen = null; try { seen = localStorage.getItem('sillon-ver'); if (seen && !localStorage.getItem('sillon-vs')) seen = SV_OLD[seen] || seen; localStorage.setItem('sillon-ver', SILLON_V); localStorage.setItem('sillon-vs', '2'); } catch (e) { return; }
@@ -11352,7 +11420,7 @@ b.innerHTML = `
 'Quand tu ramènes la barre à 0 sans rien couper, l\'export peut garder une seule ligne, plus longue que le morceau : 10 minutes pour un son de 2 minutes. Sillon estime alors combien d\'écoutes elle contient (ici, environ 5) et l\'affiche à part, avec un ≈. Rien n\'est ajouté à tes écoutes.',
 'Tes playlists restent dans ce navigateur. Spotify ne dit pas depuis quelle playlist tu lances un morceau : les stats d\'une playlist comptent toutes tes écoutes de ses morceaux.',
 SA ? 'Tes écoutes restent dans ce navigateur. Si tu relies tes appareils, une copie chiffrée passe par Firebase : personne d\'autre ne peut la lire, même pas la personne qui a mis le site en ligne.' : 'Tes données sont gardées dans ton espace privé Claude, lié à ton compte.',
-...(SA ? ['Pour les stats globales, chaque appareil envoie une petite fiche : ton nombre d\'écoutes, ton temps d\'écoute et tes nombres d\'artistes et de titres, ta plateforme, ton thème, le genre d\'appareil, la version de Sillon, les jours où tu l\'ouvres et ses erreurs, et ton pseudo Spotify si ton compte est connecté. Jamais ce que tu écoutes. Seule la personne qui gère le site voit ces fiches. Tout le monde voit la somme, sans aucun nom. Tu peux couper ça dans Toi, Réglages.', 'Pour les pochettes, les genres, les suggestions et les extraits, des noms d\'albums, d\'artistes et de sons sont envoyés à Deezer (et à Last.fm, si le site a une clé qui marche), le temps de la recherche. Pour les images que tu télécharges, une pochette peut aussi être demandée à Apple (iTunes). Jamais ton historique.', 'La page d\'écoute joue les sons entiers avec le lecteur de Spotify : il se charge seulement quand tu l\'ouvres, et seulement si t\'as donné le droit. Elle demande aussi à Spotify ce qui joue sur tes appareils, pour montrer le bon son : Sillon ne le garde pas et ne l\'envoie nulle part. Sillon ne compte pas lui-même ce que tu y joues : un son n\'arrive dans tes stats que si Spotify le note dans ton historique.', 'Si tu installes le robot des écoutes en continu, GitHub le lance toutes les demi-heures : il lit tes 50 derniers morceaux Spotify et les range chiffrés dans le dépôt du site. La clé n\'est que dans ton secret GitHub et sur tes appareils.'] : [])
+...(SA ? ['Pour les stats globales, si tu dis oui, chaque appareil envoie une petite fiche : ton nombre d\'écoutes, ton temps d\'écoute et tes nombres d\'artistes et de titres, ta plateforme, ton thème, le genre d\'appareil, la version de Sillon, les jours où tu l\'ouvres et ses erreurs, et ton pseudo Spotify si ton compte est connecté. Jamais ce que tu écoutes. Seule la personne qui gère le site voit ces fiches. Tout le monde voit la somme, sans aucun nom. Rien ne part sans ton accord, et tu peux changer d\'avis dans Toi, Réglages.', 'Pour les pochettes, les genres, les suggestions et les extraits, des noms d\'albums, d\'artistes et de sons sont envoyés à Deezer (et à Last.fm, si le site a une clé qui marche), le temps de la recherche. Pour les images que tu télécharges, une pochette peut aussi être demandée à Apple (iTunes). Jamais ton historique.', 'La page d\'écoute joue les sons entiers avec le lecteur de Spotify : il se charge seulement quand tu l\'ouvres, et seulement si t\'as donné le droit. Elle demande aussi à Spotify ce qui joue sur tes appareils, pour montrer le bon son : Sillon ne le garde pas et ne l\'envoie nulle part. Sillon ne compte pas lui-même ce que tu y joues : un son n\'arrive dans tes stats que si Spotify le note dans ton historique.', 'Si tu installes le robot des écoutes en continu, GitHub le lance toutes les demi-heures : il lit tes 50 derniers morceaux Spotify et les range chiffrés dans le dépôt du site. La clé n\'est que dans ton secret GitHub et sur tes appareils.'] : [])
 ])}</section>
   <section class="blk"><div class="bh"><div><h2>Services et API</h2><p class="sub">Ce que Sillon utilise en dehors de ton navigateur</p></div></div>
     <table class="abtab"><thead><tr><th>Service</th><th>À quoi il sert</th><th>Version</th></tr></thead><tbody>${AB_SVC.map(([n, d, v]) => `<tr><td>${esc(n)}</td><td>${esc(d)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>
@@ -11375,7 +11443,7 @@ SA ? 'Tes écoutes restent dans ce navigateur. Si tu relies tes appareils, une c
 ...(SA ? ['La connexion Spotify ne récupère que tes 50 derniers morceaux : pour tout ton historique, il faut l\'export.', 'Sans liaison, chaque appareil garde ses propres données.'] : [])
 ])}</section>
   <section class="blk"><div class="bh"><div><h2>Un souci ?</h2><p class="sub">${SA ? 'Copie le rapport et envoie-le à la personne qui gère le site' : 'Copie le rapport et colle-le à Claude'}. Il ne contient ni tes écoutes, ni tes clés.</p></div></div><div class="gact adl"><button class="btn" data-abrap>Copier le rapport</button><a class="btn" href="#admin">${SA ? 'Poste admin' : 'Commandes de dépannage'}</a></div></section>
-  <section class="blk"><div class="bh"><div><h2>Crédits</h2></div></div><p class="abcred">Conçu par Ethan, développé avec Claude (Anthropic). Sillon n'est affilié ni à Spotify, ni à Google, ni à Deezer, ni à Last.fm.</p></section>`;
+  <section class="blk"><div class="bh"><div><h2>Crédits</h2></div></div><p class="abcred">Conçu par Ethan, développé avec Claude (Anthropic). Sillon n'est affilié ni à Spotify, ni à Google, ni à Deezer, ni à Last.fm.</p><p class="abcred">${lgLien('mentions', 'Mentions légales')}, ${lgLien('confidentialite', 'confidentialité et cookies')}, ${lgLien('conditions', 'conditions d\'utilisation')}.</p></section>`;
 }
 let moreFocus = null;
 function openMore() {
@@ -11406,6 +11474,129 @@ B.addEventListener('change', e => { if (e.target.id === 'mePpIn' && e.target.fil
 B.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'meName') { e.preventDefault(); meAct('name', B.querySelector('[data-me=name]')); } });
 if (SA) $$('.csa').forEach(e => { e.hidden = true; });
 renderMeTop(); versionNotice();
+}
+const LG_DATE = '1er janvier 2027';
+const LG = { mentions: 'Mentions légales', confidentialite: 'Confidentialité', conditions: 'Conditions d\'utilisation' };
+const lgPage = () => { const k = location.hash.split('/')[1]; return LG[k] ? k : 'mentions'; };
+const lgLien = (k, t) => `<a href="#legal/${k}">${t}</a>`;
+const lgExt = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+function lgContact() {
+const c = String((window.SILLON && window.SILLON.contact) || '').trim(), R = SA && rbRepo();
+if (/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(c)) return `écris à <a href="mailto:${esc(c)}">${esc(c)}</a>`;
+return R ? `passe par ${lgExt(`https://github.com/${esc(R)}/issues`, 'la page GitHub du site')}. Il faut un compte GitHub, et ce que tu y écris est public : n'y mets rien de personnel` : 'demande à la personne qui t\'a donné l\'adresse du site';
+}
+const lgAccord = () => SA ? `<p class="note">En te connectant, tu acceptes les ${lgLien('conditions', 'conditions d\'utilisation')} et la ${lgLien('confidentialite', 'politique de confidentialité')}.</p>` : '';
+const LG_LEAD = {
+mentions: 'Qui publie Sillon, qui l\'héberge, et à qui appartient ce que tu vois.',
+confidentialite: 'Ce que Sillon garde, ce qui sort de ton appareil, et comment tout effacer.',
+conditions: 'Ce que tu peux attendre de Sillon, et ce qu\'il te demande.'
+};
+const LG_TXT = {
+mentions: () => [
+['', 'Qui publie le site', `<p>Sillon est un site personnel et gratuit, sans publicité et sans rien à vendre. Ethan le publie à titre non professionnel. Son identité complète n'est pas affichée, comme l'article 1-1 de la loi du 21 juin 2004 pour la confiance dans l'économie numérique le permet.</p><p>Pour écrire à la personne qui gère le site, ${lgContact()}.</p>`],
+['', 'Qui l\'héberge', `<p>GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. ${lgExt('https://support.github.com', 'Le contacter')}.</p>`],
+['', 'À qui appartient quoi', ['Les idées de Sillon sont celles d\'Ethan. Le code, les dessins et les objets en 3D ont été faits avec Claude (Anthropic).', 'Les pochettes et les extraits appartiennent à leurs artistes et à leurs maisons de disques. Ils viennent de Spotify, de Deezer et d\'Apple, et servent à reconnaître ce que tu écoutes.', 'Les noms et logos de Spotify, YouTube Music, Google, Deezer, Apple et Last.fm appartiennent à ces entreprises. Sillon n\'est affilié à aucune d\'elles.', `Les polices sont libres, sous licence SIL Open Font ou Apache 2.0${SA ? ` : ${lgExt('polices-licences.txt', 'la liste et les licences')}` : ''}.`]]
+],
+confidentialite: () => [
+['', 'En bref', ['Ton historique est lu et gardé dans ton navigateur. Personne d\'autre ne le voit.', 'Sillon n\'a ni publicité, ni mesure d\'audience, et ne vend rien à personne.', 'Les stats globales sont facultatives : rien ne part sans ton accord.', 'Tu peux tout effacer toi-même, quand tu veux.']],
+['ici', 'Ce qui reste sur ton appareil', ['Tes écoutes : titres, artistes, albums, dates, durées et appareils. Les adresses IP de l\'export sont ignorées.', 'Tes playlists, tes réglages, ton pseudo, ta photo, tes avis sur les suggestions et les pochettes déjà vues.', 'Ta connexion à Spotify, si tu l\'as faite : une clé que Spotify donne à ton navigateur. Sillon ne voit jamais ton mot de passe.'], 'Ça reste dans la mémoire de ton navigateur jusqu\'à ce que tu l\'effaces.'],
+['cookies', 'Cookies', `<p>Sillon ne pose aucun cookie. Ce qu'il range dans ton navigateur sert seulement à faire marcher le site, c'est pour ça que tu ne vois pas de bandeau.</p><p>D'autres services peuvent poser les leurs quand ils répondent : Spotify si tu te connectes ou si tu ouvres son lecteur, Google si tu te connectes avec ton compte, et Deezer quand Sillon lui demande une pochette ou un extrait. Tu peux les bloquer ou les effacer dans les réglages de ton navigateur.</p>`],
+['dehors', 'Ce qui sort de ton appareil', lgServices(), 'Comme tout site, chacun de ces services voit l\'adresse IP de ton appareil quand il lui répond. GitHub, Google, Spotify et Apple peuvent traiter ces données hors d\'Europe, surtout aux États-Unis.'],
+['stats', 'Les stats globales, si tu dis oui', ['Ton nombre d\'écoutes, ton temps d\'écoute, et combien d\'artistes et de titres différents, en tout et cette semaine.', 'Ta plateforme, ton thème, le genre d\'appareil, son système, ton navigateur, la version de Sillon et les erreurs qu\'il a rencontrées.', 'Les jours où tu ouvres Sillon, une empreinte illisible de ta toute première écoute (pour ne pas te compter deux fois), et ton pseudo Spotify si ton compte est connecté.', 'Jamais un titre, un artiste, un mail, ni l\'heure d\'une écoute.'], `Seule la personne qui gère le site voit ces fiches ; tout le monde voit la somme, sans aucun nom. Elles sont rangées chez Firebase, un service de Google, tant que tu participes. Tu peux dire non, ou changer d'avis, dans <a href="#toi/reglages">tes réglages</a> : ta fiche est alors effacée.`],
+['relier', 'Si tu relies tes appareils', '<p>Une copie de tes écoutes, de tes réglages, de ton pseudo et de ta photo passe par Firebase. Elle est chiffrée sur ton appareil avant de partir. Avec un code, personne d\'autre ne peut la lire. Avec ton compte Google, sa clé est rangée à côté de ton compte : la personne qui gère Firebase pourrait techniquement y accéder, et Firebase garde ton adresse mail, ton nom et ta photo Google.</p><p>Ouvrir la page Toi ou les Stats globales donne aussi à ton navigateur un identifiant Firebase, sans nom ni mail.</p>'],
+['effacer', 'Tout effacer', `<p>« Effacer mes données » efface tout ce que Sillon garde sur cet appareil, ta fiche des stats globales et ta connexion à Spotify. Si tes appareils sont reliés, tu peux aussi effacer la copie en ligne, ton code de sauvegarde et la clé rangée avec ton compte Google.</p><div class="gact"><button class="btn" data-lg-eff>Effacer mes données</button></div><p>Pour retirer l'accès de Sillon du côté de Spotify, va dans ${lgExt('https://www.spotify.com/account/apps/', 'les applis autorisées de ton compte')}.</p>`],
+['droits', 'Tes droits', `<p>Les stats globales reposent sur ton accord. Le reste sert à te rendre le service que tu demandes.</p><p>Tu peux récupérer tes données (Données, « Sauvegarde »), les corriger, les effacer ou retirer ton accord, depuis le site. Pour le reste, ${lgContact()}. Si la réponse ne te va pas, tu peux ${lgExt('https://www.cnil.fr/fr/plaintes', 'te plaindre à la CNIL')}.</p>`],
+['mineurs', 'Si tu as moins de 15 ans', '<p>Demande à un de tes parents avant de dire oui aux stats globales, de relier tes appareils ou de connecter un compte.</p>']
+],
+conditions: () => [
+['', 'Le service', ['Sillon est gratuit. Il n\'y a rien à acheter, donc rien à rembourser.', 'Il calcule tes stats à partir de ton historique. Certains chiffres sont des estimations, et ils peuvent être différents de ceux de Spotify.', 'Il est fourni tel quel : il peut avoir des erreurs, changer ou s\'arrêter. Garde une sauvegarde de tes données (Données, « Sauvegarde »).', 'Écouter des sons entiers demande ton propre compte Spotify Premium. Sinon, tu entends des extraits de 30 secondes.']],
+['', 'Ce que Sillon te demande', ['Importe ton historique à toi, ou celui de quelqu\'un qui est d\'accord.', 'N\'essaie pas d\'entrer dans les données des autres, ni de bloquer ou de surcharger le site.', 'Respecte aussi les conditions des services que tu connectes.']],
+['', 'À propos de Spotify', ['Ethan est seul responsable de Sillon. Spotify et les autres services ne le sont pas.', 'Sillon ne promet rien au nom de Spotify, et toute garantie implicite de sa part est exclue.', 'Tu ne modifies pas la plateforme, le service ou les contenus de Spotify, et tu n\'en tires pas d\'œuvre dérivée.', 'Tu ne décompiles pas la plateforme de Spotify, tu ne la démontes pas et tu n\'essaies pas d\'en reconstituer le code.', 'Spotify est tiers bénéficiaire de ces conditions : il peut demander qu\'elles soient respectées.']],
+['', 'Et la loi', '<p>Ces conditions suivent le droit français. Elles ne t\'enlèvent aucun des droits que la loi te donne.</p>']
+]
+};
+function lgServices() {
+return `<table class="abtab lgtab"><thead><tr><th>Service</th><th>Quand</th><th>Ce qu'il reçoit</th></tr></thead><tbody>${[
+['GitHub', 'Quand le site s\'ouvre', 'La demande de la page, rien de tes écoutes. Si tu installes le robot des écoutes en continu, il range aussi tes derniers morceaux, chiffrés, dans le dépôt du site.'],
+['Spotify', 'Si tu connectes ton compte, ou si tu colles une playlist', 'Tes demandes : tes derniers morceaux, tes playlists, tes titres likés, ce qui joue. Les pochettes viennent aussi de chez lui.'],
+['Deezer', 'Pour les pochettes, les genres, les suggestions et les extraits', 'Des noms d\'artistes, d\'albums et de titres, jamais ton historique.'],
+['Apple (iTunes)', 'Pour une pochette que Deezer n\'a pas', 'Le nom de l\'album ou du titre.'],
+...(window.SILLON && window.SILLON.lastfmKey ? [['Last.fm', 'Pour les genres de la page Suggestions', 'Des noms d\'artistes.']] : []),
+['Firebase (Google)', 'Si tu dis oui aux stats globales, ou si tu relies tes appareils', 'Ta fiche de totaux, ou ta copie chiffrée. Le détail est plus bas.']
+].map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table>`;
+}
+let lgVue = '';
+function renderLegal() {
+const b = $('#lgBody'), k = lgPage(); if (!b) return;
+$('#lgTitle').textContent = LG[k]; $('#lgLead').textContent = LG_LEAD[k];
+const li = x => Array.isArray(x) ? `<ul class="abl">${x.map(y => `<li>${y}</li>`).join('')}</ul>` : x;
+b.innerHTML = typo(`<div class="chips lgch" role="group" aria-label="Infos légales">${Object.keys(LG).map(x => `<button type="button" data-lg="${x}" aria-pressed="${x === k}">${esc(LG[x])}</button>`).join('')}</div>
+    ${SA ? '' : '<p class="note">Ici, tu es sur la version Claude : tes données sont dans ton espace privé Claude. Ces textes parlent de la version en ligne.</p>'}
+    ${LG_TXT[k]().map(([id, t, x, fin]) => `<section class="blk"${id ? ` id="lg-${id}"` : ''}><div class="bh"><div><h2>${t}</h2></div></div><div class="lgtx">${li(x)}${fin ? `<p>${fin}</p>` : ''}</div></section>`).join('')}
+    <p class="small">Mis à jour le ${LG_DATE}.</p>`);
+titreOnglet(); updateMini();
+const p = location.hash.split('/')[2], e = p && document.getElementById('lg-' + p);
+if (e) requestAnimationFrame(() => e.scrollIntoView({ block: 'start' })); else if (lgVue && lgVue !== k) window.scrollTo(0, 0);
+lgVue = k;
+}
+document.addEventListener('click', e => {
+const x = e.target.closest && e.target.closest('[data-lg],[data-lg-eff]'); if (!x) return;
+if (x.dataset.lg) { location.hash = 'legal/' + x.dataset.lg; const n = $(`#lgBody [data-lg="${x.dataset.lg}"]`); setTimeout(() => { const m = $(`#lgBody [data-lg="${x.dataset.lg}"]`) || n; if (m) m.focus({ preventScroll: true }); }, 60); return; }
+openData(); effMontre();
+});
+const effPerso = () => !DEMO || !!(SA && (SPA.ok() || lkMe() || acMe() || rbMe() || puPartie())) || !!(meName() || Prefs.data.sync.pp);
+function effMontre() {
+const L = SA && (lkMe() || acMe());
+$('#wipeTx').textContent = `Sillon oublie tout ce qu'il garde ici : tes écoutes, tes playlists, ton pseudo, ta photo, tes réglages${SA ? ', ta connexion à Spotify et ta fiche des stats globales' : ''}.${L ? ' « Partout » efface aussi la copie en ligne, ton code de sauvegarde et ton compte sur Sillon. Tes autres appareils gardent leurs stats, mais ne sont plus reliés.' : ''}${SA && rbMe() ? ' Ton robot continuera sur GitHub : pour l\'arrêter, supprime son fichier dans le dépôt.' : ''} Ça ne s'annule pas : fais d'abord une sauvegarde si tu veux garder une copie.`;
+$('#wipeAll').hidden = !L; $('#wipeYes').textContent = L ? 'Effacer sur cet appareil' : 'Oui, tout effacer'; $('#wipeMsg').textContent = '';
+$('#wipe').hidden = false; $('#wipeConfirm').hidden = false; $('#wipeConfirm').scrollIntoView({ block: 'nearest' }); $('#wipeNo').focus({ preventScroll: true });
+}
+async function effEnLigne(partout) {
+const L = lkMe(), A = acMe(), at = puPartie(), c = lkNote();
+if (!SA || !fbCfg() || !(at || c || LK.code || partout && (L || A))) return '';
+const { F, db, U, auth, uid } = await fbInit(), retire = (...p) => F.deleteDoc(F.doc(db, ...p)), moi = auth.currentUser; let reste = '';
+lkStopCode(false); if (c) await lkEfface(c.pid);
+if (at) await retire('pulse', uid);
+if (partout && L) {
+const K = await lkKeysFor(L.s), ref = F.doc(db, 'vaults', K.vid);
+await F.runTransaction(db, async tx => { const s = await tx.get(ref); if (!s.exists()) return; for (let i = 0; i < (s.data().n || 0); i++) tx.delete(F.doc(db, 'vaults', K.vid, 'chunks', String(i))); tx.delete(ref); });
+if (L.bk && L.bk.c) await retire('backups', await bkId(L.bk.c));
+}
+if (partout && A && A.uid === uid) { await retire('users', uid); try { await U.deleteUser(moi); } catch (e) { console.warn('compte', e); reste = ' Firebase garde encore ton adresse Google dans sa liste de comptes : reconnecte-toi puis recommence, ou demande à la personne qui gère le site.'; } }
+else if (moi && moi.isAnonymous) await U.deleteUser(moi).catch(e => console.warn('compte', e));
+await U.signOut(auth).catch(() => {});
+return reste;
+}
+const effFige = () => { try { Storage.prototype.setItem = () => {}; } catch (e) {} };
+async function effIci(mot) {
+clearTimeout(Prefs.t); Prefs.sale = false; if (SA) try { PTS.coupe(); } catch (e) {}
+await Store.wipe();
+if (Store.db) try { await Store.col().doc('prefs').delete(); } catch (e) {}
+const th = JSON.stringify({ skin: S.skin, skinAuto: S.skinAuto });
+for (const M of [localStorage, sessionStorage]) try { for (const k of Object.keys(M)) if (/^(sillon|firebase)/.test(k)) M.removeItem(k); } catch (e) {}
+try { localStorage.setItem('sillon-prefs', th); for (const k of ['sillon-welcome', 'sillon-tour']) localStorage.setItem(k, '1'); } catch (e) {}
+if (!SA) { Prefs.data = { recs: { liked: [], disliked: [], seen: [] }, disco: {}, live: [], sync: {} }; loadPrefs(); setData(makeDemo(), true); applySkin(); updateDataStatus(); renderMeTop(); $('#wipeConfirm').hidden = true; $('#impMsg').textContent = mot; $('#wipe').hidden = true; return; }
+try { sessionStorage.setItem('sillon-efface', mot); localStorage.setItem('sillon-efface', '1'); localStorage.removeItem('sillon-efface'); } catch (e) {}
+effFige();
+try { await Store.idb('readwrite', st => st.clear()); } catch (e) {}
+try { await caches.delete('sillon-icon'); } catch (e) {}
+for (const n of ['firebaseLocalStorageDb', 'firebase-heartbeat-database', 'firebase-installations-database']) try { indexedDB.deleteDatabase(n); } catch (e) {}
+try { history.replaceState(null, '', '#stats'); } catch (e) {}
+location.reload();
+}
+let effBusy = false;
+async function effVa(partout) {
+if (effBusy) return; effBusy = true;
+const B = $$('#wipeConfirm button'), m = $('#wipeMsg'); B.forEach(b => { b.disabled = true; }); m.textContent = 'J\'efface…';
+try { await effIci('Tes données ont été effacées.' + await effEnLigne(partout)); }
+catch (e) { console.warn('effacer', e); m.textContent = `Rien n'a été effacé. ${fbErr(e)}`; }
+finally { effBusy = false; B.forEach(b => { b.disabled = false; }); }
+}
+function wireEfface() {
+$('#wipe').addEventListener('click', effMontre);
+$('#wipeNo').addEventListener('click', () => { $('#wipeConfirm').hidden = true; $('#wipe').hidden = !effPerso(); });
+$('#wipeYes').addEventListener('click', () => effVa(false)); $('#wipeAll').addEventListener('click', () => effVa(true));
+let t = ''; try { t = sessionStorage.getItem('sillon-efface') || ''; sessionStorage.removeItem('sillon-efface'); } catch (e) {} if (t) setTimeout(() => toast(t), 900);
 }
 const SG = { busy: false, data: null, err: '', prog: '', tag: null, tags: {}, ver: -1, pl: null, autoPl: false, avN: 0, avT: 0 };
 const SGC = lsMap('sillon-sugg');
@@ -12065,7 +12256,7 @@ const plFacons = open => plFold('Une playlist à la fois, en copier-coller', plC
 function plHow() {
 const y = svcGo() === 'ytm', st = plStatus(), ok = SPA.ok(), can = plCan(), sa = SA && SPA.cid && !can;
 const sp = PL.busy ? '' : !SA ? `<p>Sillon les demande à Spotify, par ton connecteur Claude. Vingt playlists au plus, et Spotify y cache une partie des morceaux : pour avoir une playlist en entier, copie-colle-la.</p><div class="gact"><button class="btn pri" data-pl="sync">Charger mes playlists</button></div>`
-: sa && !SPA.denied ? `<p>${ok ? 'Tu es connecté à Spotify, il manque juste le droit de lire tes playlists. Sillon ne modifie rien.' : 'Connecte Spotify : elles arrivent toutes, et se mettent à jour toutes seules. Sillon demande juste le droit de les lire.'}${!ok && puOn() ? ' La personne qui gère le site verra ton pseudo Spotify, jamais ce que tu écoutes.' : ''}</p><div class="gact"><button class="btn pri" data-pl="ask">${ok ? 'Donner le droit de les lire' : 'Connecter Spotify'}</button></div>${ok ? '' : '<p class="small">Spotify n\'accepte que cinq comptes sur ce site, en plus de celui qui l\'a créé. Le tien n\'y est pas ? Les deux façons juste en dessous marchent pour tout le monde.</p>'}` : '';
+: sa && !SPA.denied ? `<p>${ok ? 'Tu es connecté à Spotify, il manque juste le droit de lire tes playlists. Sillon ne modifie rien.' : 'Connecte Spotify : elles arrivent toutes, et se mettent à jour toutes seules. Sillon demande juste le droit de les lire.'}${!ok && puOn() ? ' La personne qui gère le site verra ton pseudo Spotify, jamais ce que tu écoutes.' : ''}</p><div class="gact"><button class="btn pri" data-pl="ask">${ok ? 'Donner le droit de les lire' : 'Connecter Spotify'}</button></div>${ok ? '' : lgAccord() + '<p class="small">Spotify n\'accepte que cinq comptes sur ce site, en plus de celui qui l\'a créé. Le tien n\'y est pas ? Les deux façons juste en dessous marchent pour tout le monde.</p>'}` : '';
 const A = `${sp}${plFacons(PL.err === 'refus' || SA && !SPA.cid || !!PL.cT)}`, B = PL_YTM();
 return `<div class="card plhow"><h2>Tes playlists, avec tes stats</h2><p class="plload" id="plSt" aria-live="polite">${!SA && PL.err ? esc(PL.err) : st}</p>${typo(y ? B + plFold('Avec Spotify', A) : A + plFold('Avec YouTube Music', B))}</div>`;
 }
@@ -12305,7 +12496,7 @@ return `<a class="sgcard sgalb" href="${esc(url)}" target="_blank" rel="noopener
 const sgSonWhy = x => x.avec ? `avec ${x.avec}, que t'écoutes déjà` : x.rg === 1 ? 'le plus connu de ses sons' : x.rg ? `le ${x.rg}${NS}e plus connu de ses sons`.replace(NS + 'e', 'e') : x.de.length ? 'va bien avec ' + listeEt(x.de.slice(0, 2)) : '';
 function sgSonLi(x, d) {
 const connu = d.K.A.has(x.ka) ? arIndex(x.a) : -1, nm = connu >= 0 ? `<a href="${esc(arHref(connu))}">${esc(D.artists[connu])}</a>` : `<a href="${esc(svcLink(x.a)[1])}" target="_blank" rel="noopener">${esc(x.a)}</a>`;
-return `<li class="sgs" data-c="${esc(x.k)}"><span class="sgsc">${covU(dzImg(x.im, 'cover'), 't|' + x.t + '|' + x.a, x.t)}${x.x ? extBtn('sgpl', sgPv(x), x.t, x.a, `« ${x.t} » ${deN(x.a)}`) : ''}</span><span class="nm"><b>${esc(x.t)}</b><small>${nm}${sgSonWhy(x) ? ` · ${esc(sgSonWhy(x))}` : ''}</small></span>
+return `<li class="sgs" data-c="${esc(x.k)}"><span class="sgsc">${covU(dzImg(x.im, 'cover'), 't|' + x.t + '|' + x.a, x.t)}${x.x ? extBtn('sgpl', sgPv(x), x.t, x.a, `« ${x.t} » ${deN(x.a)}`) : ''}</span><span class="nm"><b>${esc(x.t)}</b><small>${nm}${sgSonWhy(x) ? `. ${esc(cap(sgSonWhy(x)))}` : ''}</small></span>
     <span class="sgact"><button type="button" class="sgv" data-sgpt="${esc(x.k)}" title="${ptMot().pose}" aria-label="${ptMot().pose} : ${esc(x.t)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ptMot().ic}</svg></button>${sgAvB('s:' + x.k, x.t)}</span></li>`;
 }
 const sgJours = j => j < 1 ? 'aujourd\'hui' : j < 2 ? 'hier' : j < 21 ? `il y a ${j} jours` : `il y a ${Math.round(j / 7)} semaines`;
@@ -12323,7 +12514,7 @@ return d.sons.length ? sgBlk('Des sons pour toi', 'Jamais lancés, chez tes arti
 neufs: d => d.neufs && d.neufs.length ? sgBlk('Ça vient de sortir', 'Chez tes artistes, et pas encore dans tes écoutes', `<div class="sggrid">${d.neufs.map(x => sgAlbumCard(x, y => `${{ a: 'Album', e: 'EP', s: 'Single' }[y.ty] || 'Sortie'} ${deN(y.ar)}, ${sgJours(y.j)}`)).join('')}</div>`) : '',
 creuser: d => d.creuser && d.creuser.length ? sgBlk('À creuser', 'Des artistes que t\'as à peine effleurés, et qui te vont bien', `<div class="sggrid">${d.creuser.map(x => `<a class="sgcard sgcr" href="${esc(arHref(x.a))}"><div class="sgimg">${covA(x.a)}</div><b>${esc(D.artists[x.a])}</b><small>${esc((x.n < 2 ? 'Une seule écoute' : `${x.n} écoutes`) + (x.inv >= 3 ? `, et ${fmtN(x.inv)} fois en invité` : x.via && d.nomDe ? `, proche de ${d.nomDe(x.via)}` : x.qui >= 0 ? `, souvent lancé près de ${D.artists[x.qui]}` : ''))}</small></a>`).join('')}</div>`) : '',
 missed: d => d.missed && d.missed.length ? sgBlk('Les albums que tu as ratés', 'Des albums de tes artistes préférés que tu n\'as jamais lancés', `<div class="sggrid">${d.missed.map(x => sgAlbumCard(x, y => `${y.ar}, ton n°${NS}${y.rank}`)).join('')}</div>`) : '',
-oublies: d => d.oublies && d.oublies.length ? sgBlk('Ça fait longtemps', 'Des sons que t\'écoutais beaucoup, et que tu ne lances plus', `<ol class="sgsl">${d.oublies.map(t => `<li class="sgs"><span class="sgsc">${covT(t)}</span><span class="nm"><button type="button" class="sgsb" data-open="t:${t}">${esc(D.tn[t])}</button><small><a href="${esc(arHref(D.ta[t]))}">${esc(D.artists[D.ta[t]])}</a> · ${fmtPlays(GT().n[t])}, plus rien depuis ${esc(fmtMon(monSerial(GT().l[t])))}</small></span><span class="sgact"><button type="button" class="sgv" data-sgt="${t}" title="${ptMot().pose}" aria-label="${ptMot().pose} : ${esc(D.tn[t])}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ptMot().ic}</svg></button></span></li>`).join('')}</ol>`) : '',
+oublies: d => d.oublies && d.oublies.length ? sgBlk('Ça fait longtemps', 'Des sons que t\'écoutais beaucoup, et que tu ne lances plus', `<ol class="sgsl">${d.oublies.map(t => `<li class="sgs"><span class="sgsc">${covT(t)}</span><span class="nm"><button type="button" class="sgsb" data-open="t:${t}">${esc(D.tn[t])}</button><small><a href="${esc(arHref(D.ta[t]))}">${esc(D.artists[D.ta[t]])}</a>, ${fmtPlays(GT().n[t])}, plus rien depuis ${esc(fmtMon(monSerial(GT().l[t])))}</small></span><span class="sgact"><button type="button" class="sgv" data-sgt="${t}" title="${ptMot().pose}" aria-label="${ptMot().pose} : ${esc(D.tn[t])}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ptMot().ic}</svg></button></span></li>`).join('')}</ol>`) : '',
 tags(d) {
 const R = d.tags && d.tags.length ? d.tags : null, tg = SG.tag, td = tg && SG.tags[tg]; if (!R) return '';
 return sgBlk('Tes micro-genres', 'D\'après les tags Last.fm de tes artistes, pondérés par ton écoute. Touche-en un pour l\'explorer.', `<div class="sgtags" role="group" aria-label="Tes micro-genres">${R.map(x => `<button data-tag="${esc(x.t)}" aria-pressed="${x.t === tg}" style="--p:${Math.max(0.12, x.p).toFixed(2)}"><span>${esc(x.t)}</span><i aria-hidden="true"></i></button>`).join('')}</div>
@@ -12463,7 +12654,7 @@ const SET_UI = [
 { g: 'c', k: 'ytc', yt: 1, t: 'Clips YouTube', d: 'Avec YouTube Music, compte aussi les clips et les sons des chaînes d\'artistes que tu regardes sur YouTube. Change ton prochain import.' },
 { g: 's', k: 'home', t: 'Page d\'ouverture', d: 'La page qui s\'affiche quand tu ouvres Sillon.', o: [['stats', 'Accueil'], ['recaps', 'Récaps'], ['classements', 'Classements'], ['profil', 'Ta carte'], ['playlists', 'Playlists'], ['global', 'Stats globales', 1]] },
 { g: 's', k: 'gran0', t: 'Période de l\'accueil', d: 'Celle qui s\'affiche à l\'ouverture.', o: [['last', 'La dernière utilisée'], ['day', 'Jour'], ['week', 'Semaine'], ['month', 'Mois'], ['year', 'Année'], ['all', 'Tout']] },
-{ g: 's', k: 'stats', sa: 1, t: 'Compter dans les stats globales', d: 'Tes totaux s\'ajoutent à ceux des autres, sans ton nom. La personne qui gère le site voit aussi les erreurs de Sillon, et ton pseudo Spotify si ton compte est connecté. Jamais ce que tu écoutes.' },
+{ g: 's', k: 'stats', sa: 1, t: 'Compter dans les stats globales', d: 'Si tu dis oui, tes totaux s\'ajoutent à ceux des autres, sans ton nom. La personne qui gère le site voit aussi les erreurs de Sillon, et ton pseudo Spotify si ton compte est connecté. Jamais ce que tu écoutes.' },
 { g: 's', k: 'remind', t: 'Rappel pour mettre à jour tes stats', d: 'Sillon te prévient quand ton dernier import commence à dater.', o: [[30, 'Tous les mois'], [90, 'Tous les 3 mois'], [0, 'Jamais']] }
 ];
 const SET_G = { g: ['Graphiques', 'Pour les graphiques de l\'accueil, des fiches et des prédictions.'], d: ['Affichage', ''], c: ['Ce qui compte comme une écoute', 'Les mêmes réglages que le bouton de réglages de l\'accueil.'], s: ['Au démarrage', ''] };
@@ -12538,6 +12729,7 @@ function setVal(k, raw) {
 const d = SET_UI.find(x => x.k === k);
 let v = raw;
 if (k === 'thr' || k === 'remind') v = +raw;
+if (k === 'stats') v = raw ? 'oui' : false;
 if (d && d.s) S[k] = v; else S.set[k] = v;
 savePrefs();
 if (k === 'chart' || k === 'motion' || k === 'hue') applySet();
@@ -12552,7 +12744,7 @@ renderSettings(k, d && !d.o ? undefined : raw);
 setTouched();
 }
 function setReset() {
-S.set = Object.assign({}, SET0, S.set.stats === false ? { stats: false } : {}); S.cmp = true;
+S.set = Object.assign({}, SET0, { stats: S.set.stats }); S.cmp = true;
 S.content = 'music'; S.thr = 30; S.noSkip = false; S.skinAuto = false; S.skin = 'nuit';
 if (!platNow()) S.skin = 'nuit';
 savePrefs(); computeGlobal(); applySkin(); autoSkin(false);
@@ -12615,12 +12807,12 @@ box.innerHTML = `<button class="x welx" data-wel="close" aria-label="Fermer">×<
     <ul class="welf">
       <li>${WEL_ICON.rc}Tes récaps de la semaine, du mois et de l'année, façon Wrapped</li>
       <li>${WEL_ICON.rk}Classements et prédictions sur ce que tu écoutes</li>
-      ${SA ? `<li>${WEL_ICON.gr}Ta part dans les stats de tout le monde, sans ton nom</li>` : ''}
+      ${SA ? `<li>${WEL_ICON.gr}Ta part dans les stats de tout le monde, si tu veux bien</li>` : ''}
       <li>${WEL_ICON.lk}Tout reste dans ton navigateur : personne d'autre ne voit tes écoutes</li>
     </ul>
     <h3 class="welq">Tu écoutes ta musique sur…</h3>
     <div class="welp" role="group" aria-label="Ta plateforme">${Object.keys(SVCS).map(k => `<button type="button" data-wel="${k}"><i class="sw-${WEL_SW[k]}" aria-hidden="true"></i><span><b>${esc(SVCS[k].n)}</b><small>${esc(WEL_WAIT[k])}</small></span></button>`).join('')}</div>
-    <p class="welnote">Le guide t'explique ensuite comment récupérer tes données, étape par étape.</p>
+    <p class="welnote">Le guide t'explique ensuite comment récupérer tes données, étape par étape. ${lgLien('confidentialite', 'Ce que Sillon garde')}</p>
     <button class="welskip" data-wel="later">Regarder l'exemple d'abord</button>
     ${SA && fbCfg() ? '<p class="welre">Déjà sur Sillon sur un autre appareil ? <button class="lnk" data-wel="restore">Retrouver mes stats</button></p>' : ''}`;
 welPrev = document.activeElement;
@@ -12830,7 +13022,8 @@ const x = e.target.closest('[data-wrx]'); if (x) { try { localStorage.setItem('s
 }
 const PU = { busy: false, P: null, tot: null };
 const PU_H = 36e5;
-const puOn = () => !!(SA && fbCfg() && S.set.stats !== false);
+const puOn = () => !!(SA && fbCfg() && S.set.stats === 'oui');
+const puPartie = () => { const m = puMem(); return !!(m.at || m.sig); };
 function puMem() { let m = null; try { m = JSON.parse(localStorage.getItem('sillon-pouls') || 'null'); } catch (e) {} return m && typeof m === 'object' ? m : { f: Date.now(), j: [], at: 0 }; }
 const puMemSave = m => { try { localStorage.setItem('sillon-pouls', JSON.stringify(m)); } catch (e) {} };
 let PUC = null;
@@ -12870,7 +13063,7 @@ if (/permission|insufficient/i.test(String((e && (e.code || e.message)) || '')))
 return false;
 } finally { PU.busy = false; }
 }
-function puChange() { if (!SA || !fbCfg()) return; (S.set.stats === false ? puOublie() : puEnvoie(true)).catch(() => {}); updateDataStatus(); if (S.view === 'global') renderGlobal(); }
+function puChange() { if (!SA || !fbCfg()) return; (puOn() ? puEnvoie(true) : S.set.stats === false && puPartie() ? puOublie() : Promise.resolve()).catch(() => {}); accMontre(); updateDataStatus(); if (S.view === 'global') renderGlobal(); }
 async function puOublie() { try { const { F, db, uid } = await fbInit(); await F.deleteDoc(F.doc(db, 'pulse', uid)); const m = puMem(); m.at = 0; m.sig = ''; puMemSave(m); } catch (e) { console.warn('pouls', e); } }
 function puGens(P) { const by = new Map(); for (const x of P) { if (!x.h || !(x.n > 0)) continue; const o = by.get(x.h); if (!o || x.n > o.n) by.set(x.h, x); } return [...by.values()]; }
 function puSomme(P) {
@@ -12921,7 +13114,7 @@ puTot().then(() => { if (S.view === 'global') glDraw(true); }, e => { console.wa
 function glDraw(fin) {
 const b = $('#glBody'), T = PU.tot;
 if (!T || !(T.p > 0)) { b.innerHTML = fin ? `<div class="card"><p>Les stats globales arrivent : elles s'affichent dès que la personne qui gère Sillon les a activées.</p>${admMoi() ? '<div class="gact"><a class="btn pri" href="#admin">Ouvrir le poste admin</a></div>' : ''}</div>` : '<p class="plload"><span class="plspin" aria-hidden="true"></span>Je compte tout le monde…</p>'; return; }
-const C = puCompte(), toi = !DEMO && C.n > 0 && S.set.stats !== false, L = Array.isArray(T.L) ? T.L : [], rg = L.filter(x => x > C.mn).length + 1, N = Math.max(L.length, rg), part = toi && T.mn ? Math.min(1, C.mn / T.mn) : 0, wk = T.wk === lundi();
+const C = puCompte(), toi = !DEMO && C.n > 0 && puOn(), L = Array.isArray(T.L) ? T.L : [], rg = L.filter(x => x > C.mn).length + 1, N = Math.max(L.length, rg), part = toi && T.mn ? Math.min(1, C.mn / T.mn) : 0, wk = T.wk === lundi();
 const kp = puKpi;
 const M = L.slice(0, 60), mx = Math.max(1, M[0] || 0, toi ? C.mn : 0), moi = toi ? M.reduce((q, x, i) => q < 0 || Math.abs(x - C.mn) < Math.abs(M[q] - C.mn) ? i : q, -1) : -1;
 b.innerHTML = typo(`<section class="blk"><div class="glbig"><b>${esc(puTemps(T.mn))}</b><p>de musique écoutées par ${T.p > 1 ? `${nMot(T.p, 'personne')}` : 'une personne'} sur Sillon${puDuree(T.mn) ? `, soit ${esc(puDuree(T.mn))}` : ''}.</p></div>
@@ -12929,8 +13122,9 @@ b.innerHTML = typo(`<section class="blk"><div class="glbig"><b>${esc(puTemps(T.m
     ${toi ? `<section class="blk"><div class="bh"><div><h2>Et toi dans tout ça</h2><p class="sub">Une barre par personne, sans nom. La tienne est en couleur.</p></div></div>
       <div class="card gltoi"><p class="glrg"><b>${rg === 1 ? '1<sup>re</sup> place' : `${fmtN(rg)}<sup>e</sup> place`}</b> sur ${fmtN(N)}. ${part >= 0.001 ? `Tu pèses ${fmtPct(part)} du temps d'écoute de Sillon` : 'Tu commences tout juste'} : ${esc(fmtDur(C.mn * 60000))} et ${nMot(C.n, 'écoute')}.</p>
       <div class="glbars" role="img" aria-label="Le temps d'écoute de chacun, du plus grand au plus petit. Tu es à la place ${rg} sur ${N}.">${M.map((x, i) => `<i${i === moi ? ' class="moi"' : ''} style="height:${Math.max(2, x / mx * 100).toFixed(1)}%"></i>`).join('')}</div></div></section>`
+: !DEMO && accAttend() ? `<section class="blk"><div class="bh"><div><h2>Et toi dans tout ça</h2></div></div><div class="card glacc"><p>${ACC_TX}</p>${accBtns()}</div></section>`
 : DEMO ? '<section class="blk"><div class="card merow2"><p>Importe ton historique pour voir ta part.</p><button class="btn pri" data-act2="data">Importer mon fichier</button></div></section>' : ''}
-    <section class="blk"><p class="small glnote">Mis à jour ${esc(plAgo(T.at || Date.now()))}. Ces chiffres sont des totaux : personne ne voit qui écoute quoi. ${S.set.stats === false ? 'Tu as choisi de ne pas y être compté.' : 'Tu préfères ne pas y être compté ?'} <a class="lnk" href="#toi/reglages">C'est dans tes réglages</a>.</p></section>`);
+    <section class="blk"><p class="small glnote">Mis à jour ${esc(plAgo(T.at || Date.now()))}. Ces chiffres sont des totaux : personne ne voit qui écoute quoi. ${puOn() ? 'Tu es dedans.' : 'Tu n\'y es pas.'} <a class="lnk" href="#toi/reglages">Ça se change dans tes réglages</a>.</p></section>`);
 }
 function wireGlobal() { const b = $('#glBody'); if (b) b.addEventListener('click', e => { if (e.target.closest('[data-act2=data]')) openData(); }); }
 const annVue = () => { try { return localStorage.getItem('sillon-ann') || ''; } catch (e) { return ''; } };
@@ -12944,12 +13138,30 @@ const b = $('#ann'); if (!b) return; b.innerHTML = `<span><b>Message de Sillon</
 }
 document.addEventListener('click', e => { const x = e.target.closest && e.target.closest('[data-ann]'); if (!x) return; try { localStorage.setItem('sillon-ann', x.dataset.ann); } catch (er) {} $('#ann').hidden = true; });
 async function puBoot() {
+if (!puOn()) { try { const o = JSON.parse(localStorage.getItem('sillon-total') || 'null'); if (o && o.T) { PU.tot = puTotNet(o.T); puPied(); } } catch (e) {} return; }
 puTot().catch(() => {});
-if (!puOn()) return;
 await puEnvoie();
 annMontre().catch(() => {});
 if (admMoi() && !(PU.tot && Date.now() - (PU.tot.at || 0) < 3 * PU_H)) puTout().catch(e => console.warn('total', e));
 }
+const accAttend = () => SA && !!fbCfg() && S.set.stats === '';
+const ACC_TX = `Si tu dis oui, ton nombre d'écoutes, ton temps d'écoute et ton pseudo Spotify partent vers Firebase, un service de Google. Seule la personne qui gère le site voit ta fiche. Jamais ce que tu écoutes. <a href="#legal/confidentialite/stats">Tout ce qui est envoyé</a>`;
+const accBtns = () => '<div class="accb"><button type="button" class="btn" data-acc="oui">Oui, compte-moi</button><button type="button" class="btn" data-acc="non">Non merci</button></div>';
+let accT = 0;
+const accIci = () => !['platine', 'global', 'legal'].includes(S.view);
+function accVient() { clearTimeout(accT); const b = $('#acc'); if (b && !accIci()) b.hidden = true; if (accAttend()) accT = setTimeout(accMontre, 1500); }
+function accMontre() {
+const b = $('#acc'); if (!b) return;
+const libre = accAttend() && booted && !DEMO && !STO && accIci() && ['#ov', '#wel', '#find', '#inst', '#moreSheet'].every(x => { const e = $(x); return !e || e.hidden; });
+if (!libre) { b.hidden = true; return; }
+if (b.hidden) { b.innerHTML = typo(`<div><b>Ajouter tes totaux aux stats globales ?</b><p>${ACC_TX}</p>${accBtns()}</div>`); b.hidden = false; }
+}
+function accRep(oui) {
+const b = $('#acc'); if (b) b.hidden = true;
+setVal('stats', oui);
+toast(oui ? 'C\'est noté : tes totaux comptent. Tu peux changer d\'avis dans tes réglages.' : 'C\'est noté : rien n\'est envoyé.', 4200);
+}
+document.addEventListener('click', e => { const x = e.target.closest && e.target.closest('[data-acc]'); if (x) accRep(x.dataset.acc === 'oui'); });
 const TOUR = { on: false, i: 0, steps: [], back: null, t: 0 };
 const tourSeen = () => { try { return localStorage.getItem('sillon-tour') === '1'; } catch (e) { return true; } };
 const tourMark = () => { try { localStorage.setItem('sillon-tour', '1'); } catch (e) {} };
@@ -13056,7 +13268,7 @@ if (S.skin === 'edito' && home) { edHome(); if (SA) queueCovers(); } else { h.in
 if (S.skin === 'y2k' && home) $('#pTitle').insertAdjacentHTML('afterend', y2Egal());
 }
 const dzHero = () => S.skin === 'edito' ? edFolio() : S.skin === 'deco' ? `<div class="dz dc dc-${S.view}" data-k="deco" aria-hidden="true">${dcScene(S.view)}</div>` : S.skin === 'y2k' ? y2Ecran() : '';
-const DC_BAS = { stats: 'soleil', profil: 'paon', recaps: 'fontaine', classements: 'gradins', playlists: 'arches', playlist: 'arches', artiste: 'arches', predictions: 'astres', suggestions: 'eclairs', guide: 'portes', admin: 'portes', apropos: 'portes', global: 'globe', toi: 'eventail' };
+const DC_BAS = { stats: 'soleil', profil: 'paon', recaps: 'fontaine', classements: 'gradins', playlists: 'arches', playlist: 'arches', artiste: 'arches', predictions: 'astres', suggestions: 'eclairs', guide: 'portes', admin: 'portes', apropos: 'portes', legal: 'portes', global: 'globe', toi: 'eventail' };
 const dcScene = v => `<img class="dcb" src="deco-${DC_BAS[v] || 'soleil'}.webp" alt="" width="1800" height="558" decoding="async">${v === 'stats' ? dcCity() : ''}`;
 function dcMontre(h) {
 const i = h && $('.dcb', h); if (!i || i._ok) return; i._ok = 1;
@@ -13068,7 +13280,7 @@ const mx = Math.max(...V), pk = V.indexOf(mx), u = { day: ['une heure', 'heures'
 return `<div class="dcv">${V.map((x, i) => x > 0 ? `<i${i === pk ? ' class="pk"' : ''} style="--v:${Math.max(7, Math.round(x / mx * 100))}"><u></u></i>` : '<i></i>').join('')}</div><p class="dcg">${mx > 0 ? `Chaque tour, c'est ${k > 1 ? k + NS + u[1] : u[0]} d'écoute` : 'La ville dort'}</p>`;
 }
 const ED_NOM = 'Le Sillon';
-const ED_RUB = { profil: ['Portrait', 4], recaps: ['Spectacles', 6], classements: ['Sports', 10], artiste: ['Grand format', 12], playlists: ['Programmes', 14], playlist: ['Programmes', 15], predictions: ['Horoscope', 18], suggestions: ['Voyages', 20], global: ['Monde', 22], guide: ['Pratique', 24], toi: ['Abonnés', 26], apropos: ['L\'ours', 27], admin: ['Rédaction', 28] };
+const ED_RUB = { profil: ['Portrait', 4], recaps: ['Spectacles', 6], classements: ['Sports', 10], artiste: ['Grand format', 12], playlists: ['Programmes', 14], playlist: ['Programmes', 15], predictions: ['Horoscope', 18], suggestions: ['Voyages', 20], global: ['Monde', 22], guide: ['Pratique', 24], toi: ['Abonnés', 26], apropos: ['L\'ours', 27], legal: ['Annonces légales', 29], admin: ['Rédaction', 28] };
 const edPart = () => S.gran !== 'all' && P.r1 > D.lastDay + 1 && P.r0 <= D.lastDay;
 const edVal = e => S.metric === 'ms' ? fmtDur(e.ms) : fmtPlays(e.p);
 function edIssue() {
@@ -13126,7 +13338,7 @@ const cen = p => { let a = 0, j = 0; while (j < 255 && (a += Q[j]) < s * p) j++;
 for (let y = 0, q = 0; y < H; y++) { const f = Math.abs((y / pas) % 1 - .5) * 2; for (let x = 0; x < W; x++, q++) { const o = q * 4, t = clamp((L[q] - lo) / (hi - lo), 0, 1), en = clamp((1 - Math.pow(t, .85) - .1) / .74, 0, 1), a = en <= .02 ? 0 : en >= .96 ? 1 : clamp((f - 1 + en) * pas / 2 + .5, 0, 1); d[o] = 27; d[o + 1] = 26; d[o + 2] = 23; d[o + 3] *= a; } }
 k.putImageData(I, 0, 0); ED_GR[v] = c; if (e.isConnected) e.replaceChildren(c);
 }
-const Y2_FL = { stats: 'm', profil: 'f', recaps: 'o', classements: 'c', playlists: 'r', playlist: 'r', platine: 'l', predictions: 'r', suggestions: 'c', global: 'l', guide: 'g', toi: 'f', apropos: 'g', admin: 'g' };
+const Y2_FL = { stats: 'm', profil: 'f', recaps: 'o', classements: 'c', playlists: 'r', playlist: 'r', platine: 'l', predictions: 'r', suggestions: 'c', global: 'l', guide: 'g', toi: 'f', apropos: 'g', legal: 'g', admin: 'g' };
 const y2Teinte = h => (h = ((h % 360) + 360) % 360, h < 22 || h > 322 ? 'f' : h < 62 ? 'o' : h < 150 ? 'c' : h < 196 ? 'l' : h < 246 ? 'm' : 'r');
 const y2Coul = c => { const M = Math.max(...c), m = Math.min(...c), d = M - m; return !M || d / M < .16 || M < 26 ? 'g' : y2Teinte(60 * (M === c[0] ? (c[1] - c[2]) / d : M === c[1] ? 2 + (c[2] - c[0]) / d : 4 + (c[0] - c[1]) / d)); };
 const y2Parfum = () => S.view === 'artiste' ? y2Teinte(parseFloat($('#main').style.getPropertyValue('--hh')) || 210) : S.view === 'platine' && PT.pal ? (PT.pal.nb ? 'g' : y2Coul(PT.pal.c[0])) : Y2_FL[S.view] || 'm';
@@ -13272,7 +13484,7 @@ return [`<defs>${zD(k + 'q', [[0, '#2a1a04'], [.2, '#80591a'], [.62, '#dcb650'],
 zP('M582,322C640,350 700,348 704,392C706,410 696,420 684,424L672,416C680,410 684,402 682,394C678,372 622,372 566,344Z', u('o'), zS('#80591a', 1.4)) + pet(98, 12, 0, `url(#${k}q)`, zS('#80591a', 1.4)) + zC(X, Y, 28, `url(#${k}t)`) + zC(X, Y, 28, 'none', zS('#fff0c2', 1.6)) + zE(606, 424, 92, 13, '#0b0c0e') + zE(606, 422, 92, 13, '#1b1c20', zS('#5b5a58', 1)) + zE(606, 422, 62, 8.4, 'none', zS('#4b4a48', 1)) + zE(606, 422, 26, 3.8, u('c')) + zP('M684,412L632,421', 'none', zS('#dcb650', 5)) + zP('M506,434H706V466H506Z', u('W')) + zR(498, 430, 216, 7, u('o')) + zR(494, 466, 224, 7, u('w')) + zR(486, 473, 240, 7, u('w')) + zRay(606, 466, 5, 26, 0, 180, 9, '#dcb650', .5) + zP('M714,452H742V440H752', 'none', zS('#dcb650', 5)) + zC(754, 440, 6, u('o')), ''];
 }
 };
-zArt.admin = zArt.playlists; zArt.playlist = zArt.artiste;
+zArt.admin = zArt.playlists; zArt.playlist = zArt.artiste; zArt.legal = zArt.apropos;
 const D3 = { gl: null, cv: null, bad: false, mesh: {}, u: null, tex: null, texKey: '', objs: [], view: '', key: '', t: 0, last: 0, raf: 0, q: 1, slow: 0, seen: true, io: null, ry: 0, rx: 0, vy: 0, vx: 0, drag: null, ask: 0, in: 0, sto: false };
 function d3Lathe(p, seg) {
 const V = [], I = [], m = p.length;
@@ -13416,7 +13628,7 @@ sat([{ g: 'ball', k: 'chrome', p: [2, 1.2, .6], s: .22, a: c1 }, { g: 'ring', k:
 } else if (v === 'artiste' && T.length > 1) {
 add({ g: 'card', k: 'card', p: [-.62, 0, .16], s: 1.32, r: [0, .3, -.05], c: 1, a: c2, b: c1d }); add({ g: 'disc', k: 'vinyl', p: [.72, .06, -.04], sl: -1.1, s: 1.02, r: [1.571, 0, -.05], v: [0, .8, 0], c: 0, a: c1, b: c2, spin: 1, ty: .3 });
 sat([{ g: 'ball', k: 'chrome', p: [1.9, 1.15, .6], s: .24, a: c1 }, { g: 'ring', k: 'chrome', p: [2.05, -1.1, .4], s: .32, r: [.9, .4, 0], v: [.3, .24, 0], a: c2 }]);
-} else if (v === 'stats' || v === 'artiste' || v === 'playlist' || v === 'apropos') {
+} else if (v === 'stats' || v === 'artiste' || v === 'playlist' || v === 'apropos' || v === 'legal') {
 add({ g: 'disc', k: 'vinyl', s: 1.76, r: [1.2, 0, -.3], v: [0, .55, 0], c: 0, a: c1, b: c2, spin: 1 });
 sat([{ g: 'ring', k: 'chrome', p: [-2.35, -1.05, .5], s: .46, r: [.9, .4, 0], v: [.3, .24, 0], a: c2 }, { g: 'ball', k: 'chrome', p: [1.95, 1.22, .9], s: .34, a: c1 }, { g: 'ball', k: 'satin', p: [-1.75, 1.35, -1.4], s: .4, a: cy, b: vi }, { g: 'ball', k: 'glass', p: [1.72, -1.28, 1.3], s: .5, a: c2, o: .06 }, { g: 'ball', k: 'satin', p: [3.1, -.2, -2.4], s: .46, a: pk, b: vi }]);
 } else if (v === 'profil' && !sto) {
@@ -13533,7 +13745,7 @@ function d3Place(W, H, st) {
 const ar = SUBV.has(D3.view), wide = W > 640, half = 10 * Math.tan(14 * Math.PI / 180), hw = half * W / H, un = 2 * half / H;
 return { wide, un, cx: st ? .3 * W * un : hw * (wide ? (ar ? .64 : .56) : ar ? .58 : .3), cy: st ? (D3.view === 'classements' ? .388 : .352) * H * un : wide ? .02 : ar ? .62 : half - 116 * un, sc: st ? .083 * W * un : wide ? Math.min(1.12, hw / 6.4) : ar ? Math.min(.92, hw / 4.4) : 40 * un };
 }
-const D3_BOX = { stats: [.06, -.06, 1.92, 1.76], artiste: [.16, 0, 1.72, 1.1], playlist: [.06, -.06, 1.92, 1.76], playlists: [.1, -.12, 2.5, 1.55], apropos: [.06, -.06, 1.92, 1.76], profil: [.1, 0, 1.72, 1.16], recaps: [.46, -.27, 2.9, 1.29], classements: [.23, -.06, 2.92, 1.87], predictions: [.12, -.25, 1.47, 1.57], suggestions: [.69, -.35, 3.53, 1.9], global: [.51, -.63, 3.38, 1.58], guide: [.08, -.04, 1.7, 1.51], toi: [.38, -.1, 2.69, 2.08] };
+const D3_BOX = { stats: [.06, -.06, 1.92, 1.76], artiste: [.16, 0, 1.72, 1.1], playlist: [.06, -.06, 1.92, 1.76], playlists: [.1, -.12, 2.5, 1.55], apropos: [.06, -.06, 1.92, 1.76], legal: [.06, -.06, 1.92, 1.76], profil: [.1, 0, 1.72, 1.16], recaps: [.46, -.27, 2.9, 1.29], classements: [.23, -.06, 2.92, 1.87], predictions: [.12, -.25, 1.47, 1.57], suggestions: [.69, -.35, 3.53, 1.9], global: [.51, -.63, 3.38, 1.58], guide: [.08, -.04, 1.7, 1.51], toi: [.38, -.1, 2.69, 2.08] };
 function d3Fit() {
 const cv = D3.cv, box = cv && cv.parentElement && $('.htx', cv.parentElement); D3.fit = { x: 0, y: 0, f: 1 }; for (const o of D3.objs) { o.d = null; o.off = false; }
 if (!box || D3.sto || !d3Resize() || D3.W <= 640) return;
@@ -14494,7 +14706,7 @@ f.firstChild.animate([{ transform: `translate(${dx}px,${dy + 20}px) scale(${k})`
 await ptFinAn(a, o.duration); f.remove();
 }
 const PT_FONTS = { edito: 'Special+Elite', y2k: 'Space+Mono:wght@400;700&family=Permanent+Marker' };
-function ptFonts(k) { if (!PT_FONTS[k] || document.getElementById('fp-' + k)) return; const l = document.createElement('link'); l.id = 'fp-' + k; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + PT_FONTS[k] + '&display=swap'; document.head.appendChild(l); }
+function ptFonts(k) { if (SA || !PT_FONTS[k] || document.getElementById('fp-' + k)) return; const l = document.createElement('link'); l.id = 'fp-' + k; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + PT_FONTS[k] + '&display=swap'; document.head.appendChild(l); }
 function ptRender() {
 const b = $('#pt'); feuille('platine', 1); ptFonts(S.skin);
 if (!b.firstElementChild) {
@@ -16324,7 +16536,7 @@ if (t.closest('#spSync')) { syncSpotify(true); return; }
 if (t.closest('[data-gn]')) { estimateGenres(); return; }
 if (t.closest('#styPng')) { styPng().then(b => b && saveFile(`sillon-style-${fileTag()}.png`, b)); return; }
 if (t.closest('#prPng')) { idPng().then(b => b && saveFile(`sillon-profil-${fileTag()}.png`, b)); return; }
-if (t.closest('#spOut')) { SPA.logout(); plForget('api'); renderSpBox(); renderView(); toast('Spotify déconnecté'); return; }
+if (t.closest('#spOut')) { SPA.logout(); plForget('api'); renderSpBox(); renderView(); toast(DEMO ? 'Spotify déconnecté' : 'Spotify déconnecté. Tes écoutes déjà ajoutées restent ici : « Effacer mes données » les enlève.', 5200); return; }
 });
 $('#yrTable').addEventListener('keydown', e => { const y = e.target.closest('tr[data-y]'); if (y && e.key === 'Enter') setView('year', Math.min(D.lastDay, dn(+y.dataset.y, 11, 31)), true); });
 $('#focusX').addEventListener('click', () => { S.focus = null; render(); });
@@ -16344,9 +16556,7 @@ $('#exCsv').addEventListener('click', () => saveFile(`sillon-tops-${fileTag()}.c
 $('#exCard').addEventListener('click', async () => { const b = await posterPng(recapData(S.gran, S.anchor)); if (b) saveFile(`sillon-recap-${fileTag()}.png`, b); });
 $('#exBak').addEventListener('click', async () => { if (DEMO) { toast('Rien à sauvegarder : ce sont des données d\'exemple.'); return; } const bytes = await gz(pack(D)); saveFile(`sillon-sauvegarde-${fileTag()}.json`, JSON.stringify({ format: 'sillon-backup', v: 1, savedAt: new Date().toISOString(), data: b64(bytes) })); });
 $('#exCopy').addEventListener('click', async () => { const t = summary(); try { await navigator.clipboard.writeText(t); toast('Résumé copié'); } catch (e) { const box = $('#copyBox'); box.value = t; box.hidden = false; box.select(); toast('Copie bloquée ici : sélectionne le texte et copie-le.'); } });
-$('#wipe').addEventListener('click', () => { $('#wipeLk').hidden = !lkMe(); $('#wipeRb').hidden = !rbMe(); $('#wipeConfirm').hidden = false; $('#wipeYes').focus(); });
-$('#wipeNo').addEventListener('click', () => { $('#wipeConfirm').hidden = true; });
-$('#wipeYes').addEventListener('click', async () => { lkStopCode(true); if (SA && fbCfg() && puMem().at) puOublie(); await Store.wipe(); $('#wipeConfirm').hidden = true; Prefs.data.sync = {}; try { localStorage.removeItem('sillon-robot-code'); localStorage.removeItem('sillon-dz-pl'); } catch (e) {} Prefs.save(); setData(makeDemo(), true); updateDataStatus(); $('#impMsg').textContent = 'Tes données ont été effacées.'; $('#wipe').hidden = true; });
+wireEfface();
 document.addEventListener('keydown', winKeys, true);
 addEventListener('keydown', e => {
 if (e.key === 'Escape') { if (!$('#drawer').hidden || !$('#dataModal').hidden || !$('#recap').hidden || !$('#sto').hidden) closeAll(); fl.classList.remove('open'); $('#sugg').hidden = true; return; }
@@ -16396,7 +16606,7 @@ booted = true;
 const has = !!(X && X.n); hasData(has);
 if (has) await bootData(X, false);
 else if (!D || !G) await bootDemo();
-else if (['guide', 'global', 'toi', 'suggestions', 'apropos', 'admin'].includes(S.view)) renderView(); else renderHead();
+else if (['guide', 'global', 'toi', 'suggestions', 'apropos', 'legal', 'admin'].includes(S.view)) renderView(); else renderHead();
 document.body.classList.remove('booting');
 updateDataStatus(); autoSkin(true); welcomeMaybe();
 if (S.skinGone) { savePrefs(); toast(`Le thème ${S.skinGone} n'existe plus. Te voilà sur Spotify : tu peux en choisir un autre dans Toi, Réglages.`, 7000); S.skinGone = ''; }

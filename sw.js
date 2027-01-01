@@ -25,8 +25,8 @@ self.addEventListener('fetch', e => {
   e.waitUntil(net.catch(() => {}));
   /* une page inconnue ouvre Sillon ; un fichier inconnu, lui, reste introuvable */
   const copie = () => caches.match(e.request, { ignoreSearch: true }).then(r => r || (page ? caches.match('./index.html') : undefined));
-  /* les images des thèmes : la copie gardée tout de suite, la neuve pour la prochaine fois */
-  if (/\.webp$/.test(u.pathname)) { e.respondWith(copie().then(c => c || net)); return; }
+  /* les images et les polices des thèmes : la copie gardée tout de suite, la neuve pour la prochaine fois */
+  if (/\.(webp|woff2)$/.test(u.pathname)) { e.respondWith(copie().then(c => c || net)); return; }
   const vite = net.catch(() => null), lent = new Promise(ok => { if (fresh) setTimeout(ok, ATTENTE); });
   e.respondWith(Promise.race([vite, lent]).then(r => r && r.status < 500 ? r : copie().then(c => c || r || net)));
 });
