@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-GAQyPV/ZTuaIC7QBvNFDUOG+rUqGB2mz7bDkRlADO10=' 'unsafe-eval' https://www.gstatic.com/firebasejs/ https://apis.google.com https://api.deezer.com https://ws.audioscrobbler.com https://sdk.scdn.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-GPMIe6ShDNiRWoAItJYEAEZJl8AOmLHDXgVfibvFfik=' 'unsafe-eval' https://www.gstatic.com/firebasejs/ https://apis.google.com https://api.deezer.com https://ws.audioscrobbler.com https://sdk.scdn.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#121212">
 <title>Sillon : tes stats Spotify, ton Wrapped toute l'année</title>
@@ -1854,12 +1854,15 @@ body[data-skin=deco] .pttb .ptfo2{mix-blend-mode:normal;opacity:.8;animation-nam
 .ptct{will-change:transform;border-radius:8px;box-shadow:var(--ox,0) var(--oy,18px) 46px rgba(0,0,0,.52),0 2px 6px rgba(0,0,0,.4)}
 .ptct .cv{border-radius:8px}
 #pt .cv,#pt .cv:hover{filter:none}#pt .cv::after{display:none}
-.pttx{display:flex;flex-direction:column;align-items:flex-start;gap:13px;max-width:460px}
+.pttx{--g:13px;display:flex;flex-direction:column;align-self:stretch;min-height:0;width:100%;max-width:460px;margin-bottom:clamp(0px,calc((100dvh - 780px)*.5),140px);justify-content:flex-end}
+.pthz,.ptfx,.ptpi{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g)}.pthz{flex:none}.ptfx{width:100%}.pthz>*,.ptfx>*,.ptpi>*{flex:none}.ptpi{flex:none;margin-top:var(--g)}
+.vide .pttx{justify-content:center}
+.serre .ptec,.serre .ptpet .yp,.pttx:has(.ptnt:not(:empty)) .ptpq{display:none}#pt .serre .pta{font-size:17px}#pt.vide .pta{display:block}.serre .pthm{align-self:stretch;min-width:0}.serre .ptmo{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:34px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}.serre .ptmo::-webkit-scrollbar{display:none}.ptt.coupe{overflow-clip-margin:0}
 .ptt{max-width:100%;font:var(--ptw,800) clamp(30px,3.9vw,72px)/1.03 var(--f-head);letter-spacing:var(--pts,-.03em);overflow-wrap:break-word;text-wrap:balance;-webkit-user-select:text;user-select:text;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:clip;overflow-clip-margin:.14em}
-.pta{font:600 clamp(18px,1.65vw,28px)/1.25 var(--f-ui);-webkit-user-select:text;user-select:text}
+.pta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:600 clamp(18px,1.65vw,28px)/1.25 var(--f-ui);-webkit-user-select:text;user-select:text}
 .ptec{max-width:36ch;font:500 15px/1.45 var(--f-ui);color:var(--pm);text-wrap:pretty}
 .pttm{font:500 16px/1 var(--f-ui);font-variant-numeric:tabular-nums;color:var(--pm)}.pttm b{font-weight:700;color:var(--pi)}.pttm i{margin-left:10px;font-style:normal;font-size:14px}
-div.pttm{align-self:stretch}.ptln{position:relative;display:block;height:6px;max-width:360px;margin:11px 0 3px;border-radius:99px;background:rgba(255,255,255,.2);cursor:pointer;touch-action:none}.ptln[hidden]{display:none}.pttm .ptln.ptln{margin-left:0}
+div.pttm{align-self:stretch}.ptln{position:relative;display:block;height:6px;max-width:360px;margin:11px 0 3px;border-radius:99px;background:rgba(255,255,255,.2);cursor:pointer;touch-action:none}.ptln.nul{cursor:default;opacity:.55}.pttm .ptln.ptln{margin-left:0}
 .ptln::before{content:"";position:absolute;inset:-14px 0}.ptln b{position:absolute;inset:0;border-radius:inherit;background:var(--lnc,#fff);clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0)}
 .ptnt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:38ch;font:500 14.5px/1.45 var(--f-ui);color:var(--pm)}.ptnt:empty{display:none}.ptnt a{color:var(--pi)}
 .ptb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border:0;border-radius:var(--btr,999px);background:var(--bt,#fff);color:var(--bti,#0d0d0f);font:700 15px/1.2 var(--f-ui);transition:transform .15s,filter .15s}
@@ -2011,6 +2014,7 @@ body[data-skin=nuit] .ptsb{display:block}.tourne .ptsb{opacity:1}
 @media (max-height:700px){.ptpg{--dh2:min(84dvh,780px)}}
 @media (max-height:640px){.ptfv{display:none}}
 .ptac{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:2px 0}
+#ptPl{min-width:9.1em}#ptLk{min-width:6.7em}#pt:not(.vide) #ptRg[hidden]{display:inline-flex!important;visibility:hidden}
 .ptib{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:44px;padding:8px 16px 8px 13px;border:0;border-radius:var(--ibr,999px);background:var(--ib,rgba(255,255,255,.13));color:var(--ibi,#fff);box-shadow:var(--ibs,none);font:700 14.5px/1.1 var(--f-ui);transition:background-color .2s,transform .15s,color .2s}
 .ptib[hidden]{display:none}
 .ptib:hover{background:var(--ibh,rgba(255,255,255,.24))}.ptib:active{transform:scale(.95)}
@@ -2041,6 +2045,7 @@ body[data-skin=nuit] .ptsb{display:block}.tourne .ptsb{opacity:1}
 .ptsm p{padding:8px 12px 10px;opacity:.86}
 .ptsm label{display:flex;gap:10px;align-items:flex-start;margin-top:4px;padding:11px 12px 8px;border-top:1px solid color-mix(in srgb,var(--smi,#fff) 18%,transparent);cursor:pointer}
 .ptsm input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--sma,#1ed760)}
+@media (min-width:821px) and (min-height:521px){.ptpi{container-type:inline-size}@container (max-width:256px){#pt .ptac{gap:6px}#pt .ptib{gap:6px;padding-inline:9px 10px;font-size:13.5px}#pt #ptPl{min-width:8.5em}}@container (max-width:226px){#pt .ptac{gap:6px 4px}#pt .ptib{gap:4px;padding-inline:7px 8px;font-size:12.5px;letter-spacing:-.01em}#pt .ptib .ic{width:18px;height:18px}#pt #ptPl{min-width:8.2em}}}
 .lec{--v1:#3a3a40;--v2:#232327;--v3:#8a8a92;position:fixed;right:20px;bottom:20px;z-index:52;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:10px;width:min(500px,calc(100vw - 24px));padding:10px 8px 13px 10px;border-radius:12px;background:var(--elev);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 18px 46px rgba(0,0,0,.45);animation:lecin .42s cubic-bezier(.2,.85,.25,1)}
 .lec[hidden]{display:none}
 @keyframes lecin{from{opacity:0;transform:translateY(26px)}}
@@ -2128,12 +2133,13 @@ body[data-skin=deco] .ptct{border-radius:0;box-shadow:0 0 0 5px #0a1210,0 0 0 6.
 .pttop{left:4px;top:calc(4px + env(safe-area-inset-top))}
 .ptst{grid-template-columns:minmax(0,34fr) minmax(0,66fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:20px 16px;padding:calc(52px + env(safe-area-inset-top)) 16px 18px}
 .ptdk{grid-column:1/-1;grid-row:1}
-.ptcv{grid-row:2;justify-self:start;max-width:none}
-.pttx{gap:8px;max-width:none}
+.ptcv{grid-area:2/1;justify-self:start;max-width:none}
+.pttx{--g:8px;grid-column:1/-1;grid-row:2;max-width:none;margin:0;pointer-events:none}.pttx>*{pointer-events:auto}
 .ptpg{transition:none}
-.ptt{font-size:clamp(24px,7.4vw,54px);-webkit-line-clamp:4}.pta{font-size:clamp(17px,2.6vw,24px)}.ptec,.ptnt{font-size:clamp(13.5px,1.9vw,16px);max-width:none}
-.pttx{max-height:100%;min-height:0;overflow-y:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.ptt,.pta{flex:none}.ptsp{order:1;flex:none}.ptac{order:2;flex:none;margin:0}.pttm{order:3;flex:none}.pthm{order:4;flex:none}.ptnt{order:5;flex:none}.ptec{order:6;flex:none}
-.ptib{padding:0;width:46px}.ptib span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ptt{font-size:clamp(24px,7.4vw,54px);-webkit-line-clamp:4}.pta{font-size:clamp(17px,2.6vw,24px)}#pt:not(.vide) .pta{-webkit-line-clamp:2}#pt:not(.vide) .serre .pta{-webkit-line-clamp:1}.ptec,.ptnt{font-size:clamp(13.5px,1.9vw,16px);max-width:none}
+.pthz{flex:1 1 0;min-height:0;margin:0 -14px 0 calc((100% - 16px)*.34 + 2px);padding:0 14px;overflow-y:auto;scrollbar-width:none;-webkit-mask:linear-gradient(#000 calc(100% - 12px),transparent);mask:linear-gradient(#000 calc(100% - 12px),transparent)}.ptec{order:1}.pttx:has(.ptnt:not(:empty)) .ptec{display:none}.ptac{margin:0}.ptln{max-width:none}
+.vide .pttx{justify-content:flex-start}.vide .pthz{flex:none}.vide .ptpi{margin-left:calc((100% - 16px)*.34 + 16px)}
+#pt .ptib{min-width:0}.ptib{padding:0;width:46px}.ptib span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .vide .ptib{width:auto;padding:8px 16px 8px 13px}.vide .ptib span{position:static;width:auto;height:auto;clip:auto}
 .ptsm{position:fixed;left:12px;right:12px;bottom:calc(var(--dw) + 12px);width:auto}
 .ptsp{min-height:40px;margin-top:0}
@@ -2155,9 +2161,10 @@ body[data-skin=deco] .ptct{border-radius:0;box-shadow:0 0 0 5px #0a1210,0 0 0 6.
 .ptpg{--dw:54px;--dh2:calc(100dvh - 6px);--dk:min(42vw,calc((100dvh - var(--dw) - 58px) * var(--rat,1.2)));--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right)}
 .pttop{top:0;left:calc(8px + var(--sl))}
 .ptst{gap:clamp(16px,2.6vw,30px);padding:42px calc(clamp(18px,3.4vw,40px) + var(--sr)) 12px calc(clamp(18px,3.4vw,40px) + var(--sl))}
-.pttx{gap:6px;max-height:100%;overflow-y:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.ptsp{order:1;flex:none}.ptac{order:2;flex:none}.pttm{order:3;flex:none}.pthm{order:4;flex:none}.ptnt{order:5;flex:none}.ptt{flex:none;font-size:clamp(20px,3vw,34px);-webkit-line-clamp:2}.pta{flex:none}.pta{font-size:16px}.ptnt{gap:6px;font-size:13.5px}
+.ptst{grid-template-columns:minmax(0,.66fr) var(--dk) minmax(0,1.34fr)}#pt:not(.vide) .serre .pta{-webkit-line-clamp:1}
+.pttx{--g:6px;margin:0}.pthz{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.ptt{font-size:clamp(20px,3vw,34px);-webkit-line-clamp:2}.pta{font-size:16px}.ptnt{gap:6px;font-size:13.5px}
 .ptec,.ptfv,.ptno,.ptcl{display:none}
-.ptac{gap:6px;margin:0}.ptib{min-height:40px;padding:0 12px}#pt:not(.vide) .ptib span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ptsm{position:fixed;left:auto;right:calc(14px + var(--sr));bottom:calc(var(--dw) + 8px)}
+.ptac{gap:6px;margin:0}#pt:not(.vide) .ptib{min-width:0}.ptib{min-height:40px;padding:0 12px}#pt:not(.vide) .ptib span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ptsm{position:fixed;left:auto;right:calc(14px + var(--sr));bottom:calc(var(--dw) + 8px)}
 .ptsp,.ptb{min-height:40px;margin-top:0}.ptb{padding:6px 18px}
 .ptdf{padding-inline:calc(16px + var(--sl)) calc(16px + var(--sr))}.ptla{padding:6px 14px}
 .ptdq{min-height:40px}#pt .ptdq input{height:40px}.ptdi{top:44px}
@@ -2264,17 +2271,16 @@ body[data-skin=y2k] .ptrot::before{content:"";position:absolute;inset:3.4%;borde
 body[data-skin=y2k] .ptfd b{background:var(--gel);box-shadow:var(--gels)}
 body[data-skin=y2k] .ptct{margin-left:18px;border-radius:3px;box-shadow:-13px 0 0 #232c3d,-14px 0 0 #6b7790,-5px 0 0 5px rgba(255,255,255,.16),-5px 0 0 6px rgba(255,255,255,.5),var(--ox,0) var(--oy,18px) 40px rgba(0,0,0,.6)}body[data-skin=y2k] .ptct .cv{border-radius:2px}
 .ptpet{display:none}
-body[data-skin=y2k] .pttx{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-content:center;justify-items:start;width:100%;max-width:520px}
-body[data-skin=y2k] .pttx::before{content:"";grid-area:1/1/7/2;align-self:stretch;justify-self:stretch;margin-bottom:-18px;border-radius:16px;background:linear-gradient(114deg,rgba(255,255,255,.14) 0 22%,rgba(255,255,255,.05) 34%,transparent 34.2%),var(--lcd);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 6px 22px rgba(0,0,0,.5),0 0 0 4px #e9eef5,0 0 0 5px #8b9ab2,0 16px 36px rgba(0,0,0,.45)}
-body[data-skin=y2k] .pttx>*{position:relative;grid-column:1}body[data-skin=y2k] .pttx>:is(.ptpet,.ptt,.pta,.ptec,.pttm){margin-inline:20px}
-body[data-skin=y2k] .ptpet{grid-row:1;justify-self:stretch;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px;color:var(--li);font:400 21px/1 var(--f-lcd)}
+body[data-skin=y2k] .pttx{max-width:520px}
+body[data-skin=y2k] .ptfx{box-sizing:border-box;gap:0;padding:14px 20px 10px;border-radius:16px;background:linear-gradient(114deg,rgba(255,255,255,.14) 0 22%,rgba(255,255,255,.05) 34%,transparent 34.2%),var(--lcd);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 6px 22px rgba(0,0,0,.5),0 0 0 4px #e9eef5,0 0 0 5px #8b9ab2,0 16px 36px rgba(0,0,0,.45)}
+body[data-skin=y2k] .ptpet{align-self:stretch;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;color:var(--li);font:400 21px/1 var(--f-lcd)}
 body[data-skin=y2k] .ptpet::before{content:"À l'arrêt";align-self:flex-start}body[data-skin=y2k] :is([data-st=joue],[data-st=va]) .ptpet::before{content:"En lecture"}body[data-skin=y2k] [data-st=pause] .ptpet::before{content:"En pause"}
 body[data-skin=y2k] .ptpet .yp{width:116px}body[data-skin=y2k] :is([data-st=joue],[data-st=va]) .ptpet .q,body[data-skin=y2k] .ptpg:not([data-st=joue],[data-st=va]) .ptpet .j{display:none}
-body[data-skin=y2k] .ptt{grid-row:2;margin-top:2px;font:400 clamp(36px,min(5.4vw,9.6vh),104px)/.82 var(--f-lcd);color:#fff;text-shadow:0 0 20px color-mix(in srgb,var(--f1) 70%,transparent),2px 3px 0 rgba(0,0,0,.35)}
-body[data-skin=y2k] .pta{grid-row:3;margin-top:9px;font-weight:700}body[data-skin=y2k] .ptec{grid-row:4;margin-top:7px;color:var(--li)}
-body[data-skin=y2k] .pttm{grid-row:5;justify-self:stretch;margin-top:11px;color:var(--li);font:400 25px/1 var(--f-lcd)}body[data-skin=y2k] .pttm b{font-weight:400}body[data-skin=y2k] .pttm i{font-size:21px}
-body[data-skin=y2k] .ptac{grid-row:8;margin-top:34px}body[data-skin=y2k] .ptvl{grid-row:7;margin:24px 0 0}@media (pointer:fine){body[data-skin=y2k] .ptpg:not(.vide) .ptac{margin-top:6px}}body[data-skin=y2k] .pthm{grid-row:9;margin-top:12px}body[data-skin=y2k] .ptnt{grid-row:10;margin-top:10px}body[data-skin=y2k] .ptsp{grid-row:6;min-height:34px;margin:8px 20px -4px}
-body[data-skin=y2k] .ptln{height:16px;border-radius:4px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}body[data-skin=y2k] .ptln b{inset:3px;border-radius:0;background:repeating-linear-gradient(90deg,var(--li) 0 7px,transparent 7px 9px)}
+body[data-skin=y2k] .ptt{margin-top:2px;font:400 clamp(36px,min(5.4vw,9.6vh),104px)/.82 var(--f-lcd);color:#fff;text-shadow:0 0 20px color-mix(in srgb,var(--f1) 70%,transparent),2px 3px 0 rgba(0,0,0,.35)}
+body[data-skin=y2k] .pta{margin-top:9px;font-weight:700}body[data-skin=y2k] .ptec{margin-top:7px;color:var(--li)}
+body[data-skin=y2k] .pttm{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px;border-radius:12px;background:var(--lcd);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 3px 12px rgba(0,0,0,.5),0 0 0 3px #e9eef5,0 0 0 4px #8b9ab2,0 8px 20px rgba(0,0,0,.35);color:var(--li);font:400 25px/1 var(--f-lcd)}body[data-skin=y2k] .pttm b{font-weight:400}body[data-skin=y2k] .pttm i{font-size:21px}
+body[data-skin=y2k] .ptpi{margin-top:18px}body[data-skin=y2k] .ptac{margin-top:5px}body[data-skin=y2k] .ptsp{min-height:34px;margin:8px 0 0}body[data-skin=y2k] .ptfx~:is(.ptnt,.pthm){margin-top:5px}
+body[data-skin=y2k] .ptln.ptln{flex:1 1 80px;margin:0;height:16px;border-radius:4px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}body[data-skin=y2k] .ptln b{inset:3px;border-radius:0;background:repeating-linear-gradient(90deg,var(--li) 0 7px,transparent 7px 9px)}
 body[data-skin=y2k] .pthome{background:var(--alu);color:#152238;box-shadow:inset 0 0 0 1px #8b9ab2,0 2px 6px rgba(0,0,0,.4)}body[data-skin=y2k] .pthome:hover{background:var(--gel);color:#fff}
 body[data-skin=y2k] .ptmo button{background:rgba(255,255,255,.12)}body[data-skin=y2k] .ptmo button[aria-pressed=true]{background:var(--gel);box-shadow:var(--gels);color:#fff}
 body[data-skin=y2k] .ptib[aria-pressed=true]{box-shadow:var(--gels)}body[data-skin=y2k] .ptib[aria-pressed=true]:hover{background:var(--gel);filter:brightness(1.1)}
@@ -2286,21 +2292,23 @@ body[data-skin=y2k] .ptcd{padding-inline:34px}body[data-skin=y2k] :is(.ptdp,.ptp
 body[data-skin=y2k] .lec{border-radius:18px;background:var(--alu);box-shadow:var(--fen),0 0 0 5px rgba(255,255,255,.5),0 0 0 6px rgba(16,36,76,.35),0 18px 40px rgba(16,36,76,.5)}
 body[data-skin=y2k] .lect{padding:6px 11px 5px;border-radius:9px;background:var(--lcd);box-shadow:var(--lcds);color:#fff}body[data-skin=y2k] .lect b{font:400 22px/1 var(--f-lcd)}body[data-skin=y2k] .lect small{color:var(--li)}
 body[data-skin=y2k] .lecx.go{background:var(--gel);box-shadow:var(--gels);color:#fff}body[data-skin=y2k] .lecc .cv{border-radius:2px}
+@media (max-width:1180px) and (min-width:821px){body[data-skin=y2k] .ptfx{padding-inline:14px}body[data-skin=y2k] .ptsp{gap:9px;white-space:nowrap;font-size:13.5px}}
 @media (max-width:599px) and (min-height:521px){body[data-skin=deco] .ptpg{--dk:min(calc(100vw - 24px),calc((100dvh - var(--dw) - 346px) * var(--rat,1.2)))}}
-@media (min-width:600px) and (max-width:820px) and (min-height:521px),(min-width:600px) and (max-width:1100px) and (max-aspect-ratio:1/1){.ptpg{--dk:min(calc(100vw - 24px),calc((100dvh - var(--dw) - 450px) * var(--rat,1.2)),700px)}}
+@media (min-width:600px) and (max-width:820px) and (min-height:521px),(min-width:600px) and (max-width:1100px) and (max-aspect-ratio:1/1){.ptpg{--dk:min(calc(100vw - 24px),calc((100dvh - var(--dw) - 450px) * var(--rat,1.2)),700px)}body[data-skin=y2k] .ptpg{--dk:min(calc(100vw - 24px),calc((100dvh - var(--dw) - 486px) * var(--rat,1.2)),700px)}}
 @media (max-width:820px) and (min-height:521px),(max-width:1100px) and (max-aspect-ratio:1/1){
-body[data-skin=y2k] .pttx{align-content:start;overflow-y:auto;padding:5px;margin:-5px}body[data-skin=y2k] .pttx>:is(.ptpet,.ptt,.pta,.ptec,.pttm,.ptsp){margin-inline:13px}
-body[data-skin=y2k] .ptpet{margin-top:9px;font-size:18px}body[data-skin=y2k] .ptpet .yp{width:58px;margin:-3px 0 -3px}body[data-skin=y2k] .ptt{font-size:clamp(34px,10.4vw,72px)}body[data-skin=y2k] .pta{margin-top:5px}
-body[data-skin=y2k] .ptsp.ptsp{grid-row:4;margin-top:2px;margin-bottom:-6px;padding:0;background:none;box-shadow:none;gap:10px;font-size:13px;white-space:nowrap}body[data-skin=y2k] .pttx::before{grid-row:1/6}
-body[data-skin=y2k] .ptac,body[data-skin=y2k] .ptpg:not(.vide) .ptac{grid-row:7;margin-top:28px}body[data-skin=y2k] .ptvl{grid-row:12;margin:4px 0 0}body[data-skin=y2k] .pttm{grid-row:8;margin-top:12px;margin-inline:0}body[data-skin=y2k] .pthm{grid-row:9}body[data-skin=y2k] .ptnt{grid-row:10}body[data-skin=y2k] .ptec{grid-row:11;margin-inline:0}
+body[data-skin=y2k] .pttx{max-width:none}body[data-skin=y2k] .pthz{margin-top:-5px;padding-block:5px}body[data-skin=y2k] .ptfx{padding:9px 13px 4px}
+body[data-skin=y2k] .ptpet{font-size:18px}body[data-skin=y2k] .ptpet .yp{width:58px;margin:-3px 0 -3px}body[data-skin=y2k] .ptt{font-size:clamp(34px,10.4vw,72px)}body[data-skin=y2k] .pta{margin-top:5px}
+body[data-skin=y2k] .ptsp.ptsp{margin-top:2px;padding:0;background:none;box-shadow:none;gap:10px;font-size:13px;white-space:nowrap}
+body[data-skin=y2k] .ptpi{margin-top:9px}body[data-skin=y2k] .ptac{margin:4px 0 5px}body[data-skin=y2k] .pttm{padding:7px 13px 7px}body[data-skin=y2k] .ptec{margin:0 0 7px}
 body[data-skin=y2k] .ptct{margin-left:12px;box-shadow:-9px 0 0 #232c3d,-10px 0 0 #6b7790,0 0 0 1px rgba(255,255,255,.4),0 10px 24px rgba(0,0,0,.5)}
 body[data-skin=y2k] .ptcd{padding-inline:28px}
 }
-@media (max-height:520px) and (min-aspect-ratio:1/1){body[data-skin=y2k] .ptpet{display:none}body[data-skin=y2k] .ptsp svg{width:82px;height:auto}body[data-skin=y2k] .pttx{align-content:start;padding:5px;margin:-5px}body[data-skin=y2k] .ptt{margin-top:12px;font-size:clamp(28px,4.4vw,48px)}body[data-skin=y2k] .pttx>:is(.ptt,.pta,.ptsp,.pttm){margin-inline:13px}body[data-skin=y2k] .ptsp{grid-row:4;min-height:30px;margin-block:4px 0;gap:7px;white-space:nowrap;font-size:12px}body[data-skin=y2k] .ptac{gap:5px;flex-wrap:nowrap}body[data-skin=y2k] .ptib{min-width:0;padding:0 9px}body[data-skin=y2k] .pttx::before{grid-row:1/7}body[data-skin=y2k] .ptac{margin-top:26px}}
-@media (max-height:700px) and (min-width:821px) and (min-height:521px){.pttx{gap:8px}.ptib{min-height:40px;padding-block:6px}.ptsp{min-height:36px;margin-top:0}.ptt{-webkit-line-clamp:5}body[data-skin=y2k] .ptpet .yp{width:74px}body[data-skin=y2k] .ptac{margin-top:28px}}
-@media (max-height:640px) and (min-width:821px) and (min-height:521px){body[data-skin=y2k] .ptpet .yp{display:none}body:not([data-skin=y2k]) .pttx{gap:6px}body:not([data-skin=y2k]) .ptac{gap:6px;margin:0}body:not([data-skin=y2k]) .ptib{min-height:34px;padding-block:3px}.pthm{align-self:stretch;min-width:0}.ptmo{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent);padding-right:34px}.ptmo::-webkit-scrollbar{display:none}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){body[data-skin=y2k] .ptpet{display:none}body[data-skin=y2k] .ptsp svg{width:82px;height:auto}body[data-skin=y2k] .pthz{padding-block:5px}body[data-skin=y2k] .ptfx{padding:10px 13px 4px}body[data-skin=y2k] .ptt{font-size:clamp(28px,4.4vw,48px)}body[data-skin=y2k] .ptsp{min-height:30px;margin-block:4px 0;gap:7px;white-space:nowrap;font-size:12px}body[data-skin=y2k] .ptac{gap:5px;margin-bottom:9px}body[data-skin=y2k] .ptib{min-width:0;padding:0 9px}body[data-skin=y2k] .ptpi{margin-top:7px}body[data-skin=y2k] .ptac{margin-top:3px}body[data-skin=y2k] .pttm{padding:6px 12px;font-size:21px}}
+@media (max-height:860px) and (min-width:821px){body[data-skin=y2k] .ptpet .yp{width:86px}body[data-skin=y2k] .pta{font-size:19px}}
+@media (max-height:700px) and (min-width:821px) and (min-height:521px){.pttx{--g:8px}.ptib{min-height:40px;padding-block:6px}.ptsp{min-height:36px;margin-top:0}.ptt{-webkit-line-clamp:5}body[data-skin=y2k] .ptpet .yp{width:70px}body[data-skin=y2k] .ptfx{padding-block:9px 5px}body[data-skin=y2k] .ptpi{margin-top:12px}body[data-skin=y2k] .pttm{padding:7px 14px}}
+@media (max-height:640px) and (min-width:821px) and (min-height:521px){body[data-skin=y2k] .ptpet .yp{display:none}.pttx{--g:6px}.ptac{gap:6px;margin:0}.ptib{min-height:34px;padding-block:3px}.pthm{align-self:stretch;min-width:0}.ptmo{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent);padding-right:34px}.ptmo::-webkit-scrollbar{display:none}}
 @media (max-width:380px){.ptac{gap:6px}.ptib{width:43px;min-width:0}body[data-skin=y2k] .ptsp.ptsp{gap:7px;font-size:12px}}
-@media (max-width:820px) and (min-height:521px) and (max-height:700px){body[data-skin=y2k] .ptpet{margin-top:7px;font-size:16px}body[data-skin=y2k] .ptpet .yp{display:none}body[data-skin=y2k] .ptt{font-size:clamp(25px,7.6vw,56px)}body[data-skin=y2k] .pta{margin-top:2px;font-size:15px}body[data-skin=y2k] .ptsp.ptsp{min-height:32px;margin-top:0}body[data-skin=y2k] .ptac{margin-top:24px}}
+@media (max-width:820px) and (min-height:521px) and (max-height:700px){body[data-skin=y2k] .ptpet{margin-top:7px;font-size:16px}body[data-skin=y2k] .ptpet .yp{display:none}body[data-skin=y2k] .ptt{font-size:clamp(25px,7.6vw,56px)}body[data-skin=y2k] .pta{margin-top:2px;font-size:15px}body[data-skin=y2k] .ptsp.ptsp{min-height:32px;margin-top:0}}
 body[data-skin=abstrait] .ptpg{--f-ty:"DM Mono","Courier New",monospace;--ptw:700;--pr:7%/8.4%;--pb:linear-gradient(140deg,rgba(255,255,255,.26),rgba(255,255,255,.05) 34%,rgba(255,255,255,.02) 60%,rgba(255,255,255,.14)),linear-gradient(135deg,#2a2460,#171233 50%,#231548);--pba:#0b0919;--pe:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.12);--pk:rgba(242,240,255,.8);
 --m1:#5a4fa8;--m2:#c9c3ff;--m3:#f2ffff;--b1:#1d183d;--h1:#7cf5ff;--h2:#1a1636;--h3:#f472b6;--led:#7cf5ff;--dot:rgba(11,9,25,.75);--cp:#8b7dff;
 --rim:conic-gradient(from 30deg,#7cf5ff,#a78bfa 16%,#f472b6 32%,#ffd2ea 40%,#a78bfa 52%,#7cf5ff 68%,#e8ffff 76%,#a78bfa 88%,#7cf5ff);--mat:#1a1636;--mat2:#a78bfa;
@@ -2313,7 +2321,7 @@ body[data-skin=abstrait] .ptpg .h0{fill:none;stroke:#a78bfa;stroke-width:3;opaci
 body[data-skin=abstrait] .ptpg .b1{fill:url(#ptBille)}body[data-skin=abstrait] .ptpg .b2{fill:url(#ptBille2)}
 body[data-skin=abstrait] .ptmt{background:linear-gradient(100deg,#7cf5ff,#b9a5ff);color:#0b0919}
 body[data-skin=abstrait] :is(.ptdp,.ptpc){border-radius:14px}
-@media (max-height:520px) and (max-width:800px) and (min-aspect-ratio:1/1){body[data-skin=y2k] .ptsp.ptsp{flex-wrap:wrap;gap:3px 6px;max-width:calc(100% - 17px);font-size:11.5px;letter-spacing:-.01em;margin-inline:11px 6px}body[data-skin=y2k] .ptsp svg{width:72px}}
+@media (max-height:520px) and (max-width:800px) and (min-aspect-ratio:1/1){body[data-skin=y2k] .ptsp.ptsp{flex-wrap:wrap;gap:3px 6px;font-size:11.5px;letter-spacing:-.01em}body[data-skin=y2k] .ptsp svg{width:72px}}
 .pt3a{align-self:center;margin-left:4px;color:rgba(255,255,255,.86);font:600 13.5px/1.25 var(--f-ui);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.7);pointer-events:none}.pt3a[hidden]{display:none}@media (max-width:820px){.pt3a{font-size:12.5px;max-width:44vw}}
 body[data-skin=nuit] .pthome{padding:0 18px 0 7px;background:rgba(0,0,0,.62);box-shadow:0 8px 20px rgba(0,0,0,.35);font-weight:800;transition:background-color .2s,transform .15s}
 body[data-skin=nuit] .pthome .ic{box-sizing:border-box;width:30px;height:30px;padding:6px;border-radius:50%;background:#2a2a2a;stroke-width:2.6;transition:background-color .2s,color .2s}body[data-skin=nuit] .pthome:hover{background:#000;transform:scale(1.03)}body[data-skin=nuit] .pthome:hover .ic,body[data-skin=nuit] .pt3d[aria-pressed=true] .ic{background:#1ed760;color:#000}body[data-skin=nuit] .pthome:active{transform:scale(.97)}body[data-skin=nuit] .pt3d[aria-pressed=true]{background:rgba(0,0,0,.62);color:#fff}body[data-skin=nuit] .pt3d[aria-pressed=true]:hover{background:#000}
@@ -2327,7 +2335,6 @@ body[data-skin=abstrait] .pttop{gap:12px}body[data-skin=abstrait] .pthome{--r2:c
 body[data-skin=abstrait] .pthome:active,body[data-skin=abstrait] .pt3d[aria-pressed=true]{transform:translateY(3px);box-shadow:0 2px 0 var(--r2),0 5px 10px rgba(0,0,0,.4),inset 0 1.5px 0 rgba(255,255,255,.4)}body[data-skin=abstrait] .pt3d[aria-pressed=true]{background:linear-gradient(180deg,#fff,#ddd6ff);color:#150f30}
 @media (max-width:820px){body[data-skin] .pthome{min-height:36px;font-size:14px}body[data-skin=edito] .pthome{font-size:17px}body[data-skin=nuit] .pthome .ic{width:26px;height:26px;padding:5px}body[data-skin=y2k] .pthome .ic{width:27px;height:27px;padding:5px}}
 body[data-skin=deco] .ptt{overflow-clip-margin:.03em}@media (max-width:820px) and (min-height:701px){body[data-skin=deco] .ptt{-webkit-line-clamp:3}}
-@media (max-width:820px) and (min-height:521px){body[data-skin=y2k] .pttm{padding:7px 11px 8px;border-radius:12px;background:rgba(3,22,12,.76)}}
 .ptsl{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font:600 14px/1 var(--f-ui)}.ptsl[hidden]{display:none}
 #ptNavs{position:absolute;z-index:640;left:50%;bottom:10px;width:max-content;max-width:94vw;transform:translateX(-50%)}.ptdb.lu #ptNavs,[data-m=pile] #ptNavs{display:none}
 .ptsl .ptnv{flex:none;background:rgba(255,255,255,.16);color:#fff}.ptsl .ptnv:hover{background:rgba(255,255,255,.3)}.ptsl .ptnv:disabled{opacity:.35;cursor:default}
@@ -3642,6 +3649,7 @@ body[data-skin=abstrait] :is(.pod,.tile,.rec,.pal,.game,.sgcard,.rcm,.rcz,.gpick
     <p id="footStore">Ton fichier est lu dans ton navigateur. On garde seulement titres, artistes, dates, durées et appareils : les adresses IP de l'export sont ignorées.</p>
     <p>Besoin d'aide pour importer tes stats ? <a href="#guide">Le guide, étape par étape</a>.</p>
     <p><a href="#apropos">À propos de Sillon</a> : les versions, les services utilisés et comment marche le site.</p>
+    <p id="footCr">Site fait par Claude (Anthropic), mais toutes les idées sont d'origine humaine.</p>
     <p>Sillon n'est affilié ni à Spotify, ni à Google, ni à Deezer, ni à Last.fm. Raccourcis : ← → pour naviguer, 1 à 5 pour la période.</p>
   </footer>
 </main>
@@ -3923,11 +3931,17 @@ process.exitCode = rate;
 <script src="config.js"></script>
 <script>
 {
-const SILLON_V = '2.15.7';
-const SILLON_BUILD = 58;
+const SILLON_V = '2.15.8';
+const SILLON_BUILD = 59;
 const SV_OLD = { '2.19.1': '2.8.6', '2.19.0': '2.8.5', '2.18.0': '2.8.4', '2.17.0': '2.8.3', '2.16.0': '2.8.2', '2.15.0': '2.8.1', '2.14.0': '2.8.0', '2.13.0': '2.7.2', '2.12.1': '2.7.1', '2.12.0': '2.7.0', '2.11.1': '2.6.2', '2.11.0': '2.6.1', '2.10.0': '2.6.0', '2.9.2': '2.5.2', '2.9.1': '2.5.1', '2.9.0': '2.5.0', '2.8.0': '2.4.5', '2.7.1': '2.4.4', '2.7.0': '2.4.3', '2.6.0': '2.4.2', '2.5.1': '2.4.1', '2.5.0': '2.4.0', '2.4.0': '2.3.1' };
 const SV_TYPE = { X: 'Refonte', Y: 'Grosse mise à jour', M: 'Mise à jour', Z: 'Correctifs', I: 'Première version' };
 const SILLON_LOG = [
+['2.15.8', 'M', '2027-01-01', [
+'Platine : les boutons, la barre de temps et le volume ne bougent plus quand le son change, dans les cinq thèmes, sur ordi et sur téléphone.',
+'Quand tu éteins « Au hasard », ta dernière playlist prend la suite après le son en cours, à l\'endroit où tu en étais. Celles écoutées dans Spotify comptent aussi.',
+'Sur téléphone, tous les boutons tiennent sur une ligne, sous une barre de temps plus longue.',
+'Le pied de page dit que le site est fait par Claude, et que toutes les idées sont d\'origine humaine.',
+]],
 ['2.15.7', 'Z', '2027-01-01', [
 'Platine : un deuxième clic sur « Au hasard » l\'éteint. Le son en cours va jusqu\'au bout, puis ta liste d\'avant reprend où elle en était. Sans liste, la musique s\'arrête.',
 '« Suivant » ne rallume plus le hasard tout seul.',
@@ -8745,7 +8759,7 @@ for (const r of ['short_term', 'medium_term', 'long_term']) { const j = await SP
 try { localStorage.setItem('sillon-sp-top', String(Date.now())); } catch (e) {}
 }
 const rp = await SPA.get('/me/player/recently-played?limit=50'), items = (rp && rp.items) || [];
-spKo(0); seedCovers(items.map(x => x.track)); CC.save();
+spKo(0); seedCovers(items.map(x => x.track)); CC.save(); ptLiSpotify(items);
 const added = DEMO ? 0 : await addRecent(items);
 try { localStorage.setItem('sillon-sp-sync', String(Date.now())); } catch (e) {}
 if (!added) renderView();
@@ -14306,7 +14320,7 @@ if (S.view !== 'platine') { PTS.pos(); if (PT.st === 'joue') PTS.veille(); lecTi
 const d = PTS.dur(), p = PT.st === 'repos' ? 0 : PTS.pos(), t = $('#ptTm'), s = $('#ptPr'); if (!t) return;
 const h = `<b>${ptMin(p)}</b>${d ? ` / ${ptMin(d)}` : ''}${ptExt() ? `<i>extrait${d ? '' : ' de 30 secondes'}</i>` : ''}`; if (t._h !== h) { t._h = h; t.innerHTML = h; }
 ptLcd(); if (ptObj().ecran && PT.st !== 'joue') p3Kick();
-const ln = $('#ptLn'); if (ln && !PT.gl) { ln.hidden = !d; ln.style.setProperty('--p', d ? clamp(p / d, 0, 1).toFixed(4) : '0'); } $('#ptDk').style.setProperty('--av', d ? clamp(p / d, 0, 1).toFixed(4) : '0');
+const ln = $('#ptLn'); if (ln && !PT.gl) { ln.classList.toggle('nul', !d); ln.style.setProperty('--p', d ? clamp(p / d, 0, 1).toFixed(4) : '0'); } $('#ptDk').style.setProperty('--av', d ? clamp(p / d, 0, 1).toFixed(4) : '0');
 if (s) { const v = Math.floor(p / 1000); if (PT.pv !== v || PT.pd !== d) { PT.pv = v; PT.pd = d; s.setAttribute('aria-valuemax', String(Math.round(d / 1000))); s.setAttribute('aria-valuenow', String(v)); s.setAttribute('aria-valuetext', d ? `${ptDit(p)} sur ${ptDit(d)}` : ptDit(p)); } }
 if (PT.st === 'joue') PTS.veille(); if (PT.st === 'joue' && !PT.drag && !PT.bt && !PT.chg && d) { PT.ang = ptAngP(p / d); ptBrasMet(); }
 }
@@ -14387,12 +14401,12 @@ const PT_SPO = '<svg class="ptlogo" viewBox="0 0 512 160" role="img" aria-label=
 const ptLien = x => x.id ? `https://open.spotify.com/${x.pod ? 'episode' : 'track'}/${encodeURIComponent(x.id)}` : spSearchUrl(x.t + ' ' + (x.a[0] || ''));
 function ptInfo() {
 const x = PT.x, b = $('#ptTx'); if (!b) return;
-if (!x) { b.innerHTML = `<h2 class="ptt">Choisis un son</h2><p class="pta">Ouvre les archives, en bas : tes titres likés et tes playlists y sont rangés. Ou laisse faire le hasard.</p>${ptActHTML()}<div class="ptnt" id="ptNt" aria-live="polite"></div>`; ptTable(); ptActes(); return; }
+if (!x) { b.innerHTML = `<div class="pthz" id="ptHz"><div class="ptfx"><h2 class="ptt">Choisis un son</h2><p class="pta">Ouvre les archives, en bas : tes titres likés et tes playlists y sont rangés. Ou laisse faire le hasard.</p></div><div class="ptnt" id="ptNt" aria-live="polite"></div>${ptHasHTML()}</div><div class="ptpi">${ptActHTML()}</div>`; ptTable(); ptActes(); return; }
 const s = ptStat(x), u = ptLien(x);
-b.innerHTML = `${S.skin === 'y2k' ? y2Danse() : ''}<h2 class="ptt" id="ptT">${esc(x.t)}</h2><p class="pta">${esc(x.a.join(', ') || 'Artiste inconnu')}</p>
+b.innerHTML = `<div class="pthz" id="ptHz"><div class="ptfx">${S.skin === 'y2k' ? y2Danse() : ''}<h2 class="ptt" id="ptT">${esc(x.t)}</h2><p class="pta" title="${esc(x.a.join(', '))}">${esc(x.a.join(', ') || 'Artiste inconnu')}</p>
     <p class="ptec">${ptNu() ? (s.p ? fmtPlays(s.p) + (s.p > 1 && s.f >= 0 ? `, la première le ${fmtDay(D.day[s.f])}` : '') : 'Jamais écouté jusqu\'ici') + '.' : s.p ? `${fmtPlays(s.p)}, ${s.p > 1 ? `gravées sur le disque${NB}: la première au bord, aujourd'hui au centre` : 'gravée sur le disque'}.` : `Jamais écouté jusqu'ici${NB}: le disque est encore vierge.`}</p>
-    <div class="pttm" aria-hidden="true"><span id="ptTm"></span><i class="ptln" id="ptLn"><b></b></i></div>${ptActHTML()}${PT_VOL}<div class="ptnt" id="ptNt" aria-live="polite"></div>
-    <a class="ptsp" href="${esc(u)}" target="_blank" rel="noopener">${PT_SPO}<span>${x.id ? 'Ouvrir ce son' : 'Chercher ce son'}</span></a>`;
+    <a class="ptsp" href="${esc(u)}" target="_blank" rel="noopener">${PT_SPO}<span>${x.id ? 'Ouvrir ce son' : 'Chercher ce son'}</span></a></div><div class="ptnt" id="ptNt" aria-live="polite"></div>${ptHasHTML()}</div>
+    <div class="ptpi"><div class="pttm" aria-hidden="true"><span id="ptTm"></span><i class="ptln" id="ptLn"><b></b></i></div>${ptActHTML()}${PT_VOL}</div>`;
 ptBarre(); ptTable(); ptActes(); ptVolVue(); PT.pv = -1; ptTic(); ptNoteSon();
 }
 function ptBarre() {
@@ -14420,13 +14434,16 @@ f.addEventListener('keydown', e => { const d = { ArrowRight: .05, ArrowUp: .05, 
 }
 function ptAjuste() {
 const t = $('#ptT'), b = $('#ptTx'); if (!t || S.view !== 'platine' || !b.offsetWidth) return;     t.style.fontSize = '';
-const tel = PT_TEL.matches, st = getComputedStyle(b.parentElement), H = b.parentElement.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom);
-const max = tel ? Math.max(110, $('#ptDk').offsetHeight * .3) : Math.max(80, H * .5); let f = parseFloat(getComputedStyle(t).fontSize);
-for (let n = 0; n < 44 && f > 17 && (t.scrollWidth > t.clientWidth + 1 || t.offsetHeight > max || !tel && Math.max(b.offsetHeight, b.scrollHeight) > H + 1); n++) { f *= .94; t.style.fontSize = f.toFixed(1) + 'px'; }
+const z = $('#ptHz'), sp = $('.ptsp', z), nt = $('#ptNt'), tel = PT_TEL.matches, serre = s => b.classList.toggle('serre', s), st = getComputedStyle(b.parentElement), H = b.parentElement.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom);
+const max = tel ? Math.max(110, $('#ptDk').offsetHeight * .3) : Math.max(80, H * .5); let f; t.style.overflowWrap = 'normal';
+const bas = e => e.offsetTop + e.offsetHeight - z.offsetTop, trop = () => tel ? bas(nt.firstChild ? nt : sp) > z.clientHeight - 10 : z.offsetTop < 0 || z.scrollHeight > z.clientHeight + 1 && getComputedStyle(z).overflowY === 'auto';
+const coupe = () => t.scrollHeight > t.clientHeight + f * .5, tasse = () => { t.style.fontSize = ''; f = parseFloat(getComputedStyle(t).fontSize);
+for (let n = 0; n < 44 && f > 17 && (f > 21 && (t.scrollWidth > t.clientWidth + 1 || !tel && coupe()) || t.offsetHeight > max || trop()); n++) { f *= .94; t.style.fontSize = f.toFixed(1) + 'px'; } };
+serre(false); tasse(); if (tel || innerHeight <= 520 ? trop() : f < 30) { serre(true); tasse(); } t.style.overflowWrap = ''; t.classList.toggle('coupe', coupe());
 }
 const ptNote = h => { const n = $('#ptNt'); if (n && n._h !== (h || '')) { n._h = h || ''; n.innerHTML = n._h; ptAjuste(); } };
 async function ptMet(x, pal, im) {
-PT.x = x; PT.pal = null; PT.vieux = 1; ptGarde(x); ptSorti(x); aimVoit(x); lecMaj(); if (!ptVu()) return true;
+PT.x = x; PT.pal = null; PT.vieux = 1; ptGarde(x); ptSorti(x); if (x.li && x.li.id) ptLiNote(x); aimVoit(x); lecMaj(); if (!ptVu()) return true;
 ptCovMet(x); $('#pt').classList.toggle('vide', !x); if (SA) queueCovers();
 const g = im && $('#ptCt img'); if (g && !g.complete) { const u = g.src, n = new Image(); n.onload = () => { g.src = u; }; g.src = im; n.src = u; }
 ptInfo(); const el = $('#ptCt .cv'), ok = () => PT.x === x && S.view === 'platine';
@@ -14676,7 +14693,7 @@ if (SA) queueCovers();
 const el = $('.ptpc .cv', w); if (el.clientWidth) PTAV.px = el.clientWidth; const ok = () => PTT.fiche === me && PTT.o; ptPal(x, el, ok).then(p => { if (!p || PTT.fiche !== me) return; PTT.pal = p; const v = $('#ptVi'); if (v) p.c.forEach((c, k) => v.style.setProperty('--v' + (k + 1), ptHex(ptEntre(c, .012, .42)))); });
 }
 const ptDisqueF = () => ptArcOn() ? $('.ptv.dv .ptvd', $('#ptAr')) : $('#ptVi');
-const ptPose = () => { if (PTT.x) ptChoisit(PTT.x, ptDisqueF(), ptArcOn() ? ($('.ptv.dv', $('#ptAr')) || {})._pal : PTT.pal, 0, PTT.R.slice(PTT.sel + 1, PTT.sel + 101).map(ptSon).filter(y => y.t && !y.pod)); };
+const ptPose = () => { const f = PTT.f, li = f ? { id: f.all ? '' : f.id, nom: f.nom } : null, avec = y => Object.assign(y, { li }); if (PTT.x) ptChoisit(avec(PTT.x), ptDisqueF(), ptArcOn() ? ($('.ptv.dv', $('#ptAr')) || {})._pal : PTT.pal, 0, PTT.R.slice(PTT.sel + 1, PTT.sel + 101).map(ptSon).filter(y => y.t && !y.pod).map(avec)); };
 function ptTiroirWire() {
 new MutationObserver(L => { if (L.some(m => m.target.id !== 'ptAv')) ptAutour(); }).observe($('#ptAv'), { childList: true, subtree: true });
 $('#ptDf').addEventListener('click', () => ptTiroir(!PTT.o));   $('#ptVo').addEventListener('click', () => { if (Date.now() - PTT.le > 350) ptTiroir(false); });
@@ -14982,12 +14999,12 @@ const ptActHTML = () => `<div class="ptac" id="ptAc" role="group" aria-label="Ce
     <button type="button" class="ptib" data-pt="suite" id="ptNx" hidden>${PT_IS.suite}<span>Suivant</span></button>
     <button type="button" class="ptib lk" data-pt="like" id="ptLk" aria-pressed="false" hidden>${PT_IS.coeur}<span></span></button>
     <button type="button" class="ptib" data-pt="hasard" id="ptHs" aria-pressed="false" title="${PT_HT}">${PT_IS.de}<span>Au hasard</span></button>
-    <button type="button" class="ptib" data-pt="range" id="ptRg" hidden title="Arrêter, et ramener le bras sur son support">${PT_IS.bras}<span>Ranger</span></button>
     <button type="button" class="ptib" data-pt="sortie" id="ptSo" aria-expanded="false" aria-controls="ptSm" hidden>${PT_IS.sortie}<span>Sortie</span></button>
-    <div class="ptsm" id="ptSm" role="group" aria-label="Où sort le son" hidden></div></div>${ptHasHTML()}`;
+    <button type="button" class="ptib" data-pt="range" id="ptRg" hidden title="Arrêter, et ramener le bras sur son support">${PT_IS.bras}<span>Ranger</span></button>
+    <div class="ptsm" id="ptSm" role="group" aria-label="Où sort le son" hidden></div></div>`;
 function ptActes() {
 if (!$('#ptAc')) return; const x = PT.x, on = PT.st !== 'repos';
-aimPeint($('#ptLk'), x); { const h = $('#ptHs'), m = ptHasOn(); h.setAttribute('aria-pressed', String(m)); h.title = m ? 'Arrêter le hasard : ce son va jusqu\'au bout' : PT_HT; } $('#ptNx').hidden = !(x && D); $('#ptRg').hidden = !(x && on);
+aimPeint($('#ptLk'), x); { const h = $('#ptHs'), m = ptHasOn(); h.setAttribute('aria-pressed', String(m)); h.title = m ? 'Arrêter le hasard : après ce son, ta dernière playlist prend la suite' : PT_HT; } $('#ptNx').hidden = !(x && D); $('#ptRg').hidden = !(x && on);
 const rg = $('#ptRg'); { const [i, t, n] = ptSans() ? ['stop', 'Arrêter', 'Arrêter la lecture'] : ['bras', 'Ranger', 'Arrêter, et ramener le bras sur son support']; if (rg.lastChild.textContent !== t) { rg.innerHTML = PT_IS[i] + `<span>${t}</span>`; rg.title = n; } }
 const pl = $('#ptPl'), va = PT.st === 'joue' || PT.st === 'va'; pl.hidden = !x; $('path', pl).setAttribute('d', PT_IC[va ? 'pause' : 'play']); $('span', pl).textContent = va ? 'Pause' : PT.st === 'pause' ? 'Reprendre' : 'Lancer'; $('#ptGo').title = va ? 'Mettre en pause' : PT.st === 'pause' ? 'Reprendre' : ptNu() ? 'Lancer le son' : 'Lancer le disque';
 $('#ptSo').hidden = !(ptDroit() && !PTS.np()); if ($('#ptSo').hidden) ptSortieOuvre(false); ptHasVue(); ptAjuste();
@@ -15204,11 +15221,23 @@ if (!D) return; PTS.amorce(); if (PTS.rd) ptBoude(PT.x); const libre = ptDroit()
 if (!x) { ptNote(PTA.m === 'tout' || PTA.m === 'pur' ? 'Il n\'y a pas encore de son à tirer au hasard. <a href="#guide">Importe tes écoutes</a>, ou va chercher <a href="#playlists">tes playlists</a>.' : 'Rien dans ce tas-là pour l\'instant. Essaie « Mélange ».'); return; }
 if (!seul) { if (!PTS.rd) PTA.av = PTS.file; PTS.rd = 1; } PTS.file = L; ptChoisit(x, $('.ptpk'), null, 1);
 }
+const ptLiNote = x => { const o = ptLitLS('sillon-pt-li', {}); o.pl = { id: x.li.id, u: x.id || '', t: x.t || '', at: Date.now() }; ptMetLS('sillon-pt-li', o); };
+function ptLiSpotify(I) {
+const M = new Map(); for (const i of I) { const c = i && i.context, m = c && (c.type === 'collection' ? ['', 'like'] : /^spotify:(?:user:[^:]+:)?playlist:(\w+)$/.exec(c.uri || '')); if (m && i.track && !M.has(m[1])) M.set(m[1], { id: m[1], u: i.track.id || '', t: i.track.name || '', at: Date.parse(i.played_at) || 0 }); }
+if (M.size) ptMetLS('sillon-pt-li', { ...ptLitLS('sillon-pt-li', {}), sp: [...M.values()].slice(0, 8) });
+}
+const ptLiSuite = (p, R) => { const li = { id: p.id, nom: p.like ? 'Titres likés' : p.nom || 'Sans nom' }; return R.filter(x => x.t && !x.pod).slice(0, 100).map(x => Object.assign(ptOfRow(x), { li })); };
+function ptLiRetour() {
+const av = PTA.av || []; PTA.av = null; if (av.length) return av; const o = ptLitLS('sillon-pt-li', {}), L = plList().filter(p => { const it = plItems(p.id); return it && it.L.some(x => x.t && !x.pod); }); if (!L.length) return [];
+const e = [o.pl, ...o.sp || []].filter(Boolean).sort((a, b) => b.at - a.at).map(m => [L.find(p => p.id === m.id), m]).find(z => z[0]), der = p => plSum(p).last, rang = p => p.like ? 0 : plAutre(p) ? 1 : 2;
+const p = e ? e[0] : L.sort((a, b) => rang(b) - rang(a) || der(b) - der(a))[0], R = plRows(p.id), m = e && e[1], i = m ? R.findIndex(x => m.u && x.id === m.u || normT(x.t) === normT(m.t)) + 1 : 0, S = ptLiSuite(p, R.slice(i)), F = S.length ? S : ptLiSuite(p, R);
+if (F.length > 1 && ptMeme(F[0], PT.x)) F.shift(); return F;
+}
 const ptHasOn = () => !!(PTS.rd && PT.st !== 'repos' && D);
 function ptHasBouton() {
-if (!ptHasOn()) { ptHasard(); return; } const F = PTA.av || []; PTA.av = null; PTS.arrete(F); ptActes(); ptTic(); toast(F.length ? 'Hasard arrêté : ta liste reprend après ce son' : 'Hasard arrêté : ça s\'arrête après ce son');
+if (!ptHasOn()) { ptHasard(); return; } const F = ptLiRetour(), l = F.length && F[0].li; PTS.arrete(F); ptActes(); ptTic(); ptApres(); toast(l ? `Hasard arrêté. Après ce son : « ${l.nom} »` : F.length ? 'Hasard arrêté : ta liste reprend après ce son' : 'Hasard arrêté : ça s\'arrête après ce son');
 }
-const ptHasHTML = () => `<div class="pthm" id="ptHm" hidden><div class="ptmo" role="group" aria-label="Dans quel tas tirer">${Object.entries(PTA_M).map(([k, t]) => `<button type="button" data-hm="${k}" aria-pressed="${PTA.m === k}">${t}</button>`).join('')}</div><p class="ptpq" id="ptPq"></p></div>`;
+const ptHasHTML = () => `<div class="pthm" id="ptHm" hidden><p class="ptpq" id="ptPq"></p><div class="ptmo" role="group" aria-label="Dans quel tas tirer">${Object.entries(PTA_M).map(([k, t]) => `<button type="button" data-hm="${k}" aria-pressed="${PTA.m === k}">${t}</button>`).join('')}</div></div>`;
 function ptHasVue() {
 const h = $('#ptHm'); if (!h) return; const on = ptHasOn(); h.hidden = !on; if (!on) return; const F = ptUrne();
 $$('[data-hm]', h).forEach(b => { const f = PTA_F[b.dataset.hm]; b.setAttribute('aria-pressed', String(b.dataset.hm === PTA.m)); b.hidden = !!f && !F[f[0]].length; }); const t = PT.x && PT.x.pq || '', p = $('#ptPq'); if (p.textContent !== t) p.textContent = t;
@@ -15698,7 +15727,7 @@ const dx = e.clientX - g.x, dy = e.clientY - g.y; g.x = e.clientX; g.y = e.clien
 const fin = e => { T.delete(e.pointerId); if (T.size < 2) pin = 0; if (!g || g.id !== e.pointerId) return; if (g.la) { P3.fini = Date.now(); if (g.m) P3.menu = Date.now(); } g = null; P3.tire = 0; b.classList.remove('tire'); };
 for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(k, fin); window.addEventListener('pointerup', fin);
 b.addEventListener('click', e => { if (P3.fini && Date.now() - P3.fini < 120) { P3.fini = 0; e.stopPropagation(); e.preventDefault(); } }, true); b.addEventListener('contextmenu', e => { if (P3.tire || Date.now() - (P3.menu || 0) < 400) e.preventDefault(); });
-b.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey || !libre(e)) return; const x = $('#ptTx'); if (x.contains(e.target) && x.scrollHeight > x.clientHeight + 2) return; e.preventDefault(); p3Zoom(Math.exp(-clamp(e.deltaMode ? e.deltaY * 34 : e.deltaY, -160, 160) * .0014), e.clientX, e.clientY); p3Su(); }, { passive: false });
+b.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey || !libre(e)) return; const x = $('#ptHz') || $('#ptTx'); if (x.contains(e.target) && x.scrollHeight > x.clientHeight + 2) return; e.preventDefault(); p3Zoom(Math.exp(-clamp(e.deltaMode ? e.deltaY * 34 : e.deltaY, -160, 160) * .0014), e.clientX, e.clientY); p3Su(); }, { passive: false });
 b.addEventListener('dblclick', e => { if (libre(e) && !e.target.closest('.ptgo')) p3Droit(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) p3Kick(); });
 }
